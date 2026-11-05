@@ -125,6 +125,12 @@ ISensor* SensorFactory::create(
                 slot.slotId, slot.implementationConfiguration.sht4x.i2c,
                 i2cBusManager_, logger_);
             break;
+        case SensorImplementation::Ads1115:
+            if (slot.hardware.i2c.address < 0x48 || slot.hardware.i2c.address > 0x4B) {
+                result = SensorFactoryResult::InvalidResource; return nullptr;
+            }
+            sensor = new (target) Ads1115Sensor(slot.slotId, slot.hardware.i2c, i2cBusManager_, monotonicClock_);
+            break;
         case SensorImplementation::SHTC3:
             sensor = new (target) SHTC3Sensor(
                 slot.slotId, slot.implementationConfiguration.shtc3.i2c,
@@ -170,6 +176,9 @@ void SensorFactory::destroy(size_t storageIndex) {
             break;
         case SensorImplementation::SHT4x:
             static_cast<SHT4xSensor*>(target)->~SHT4xSensor();
+            break;
+        case SensorImplementation::Ads1115:
+            static_cast<Ads1115Sensor*>(target)->~Ads1115Sensor();
             break;
         case SensorImplementation::SHTC3:
             static_cast<SHTC3Sensor*>(target)->~SHTC3Sensor();

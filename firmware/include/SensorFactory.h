@@ -8,6 +8,7 @@
 #include "BME280Sensor.h"
 #include "SHT4xSensor.h"
 #include "SHTC3Sensor.h"
+#include "Ads1115Sensor.h"
 #include "SolarPositionSensor.h"
 #include "HardwareResources.h"
 #include "Logger.h"
@@ -59,6 +60,7 @@ private:
         BME280Sensor,
         SHT4xSensor,
         SHTC3Sensor,
+        Ads1115Sensor,
         SolarPositionSensor,
         RainGaugeSensor, RainDetectorInstance>::type;
 

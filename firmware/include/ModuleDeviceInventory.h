@@ -17,6 +17,7 @@ enum class ModuleDeviceInventoryStatus : uint8_t {
     UnknownBindingTarget,
     ResourceUnavailable,
     InvalidParameters,
+    SensorConfigurationRequired,
 };
 
 struct ModuleDeviceBindingResolution {

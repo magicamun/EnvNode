@@ -818,3 +818,5 @@ ENVNODE_WEB_TEXT(RainEndConfirmedAt, "Rain end detected at", "Regenende erkannt 
 ENVNODE_WEB_TEXT(FrequencyUnit, "Frequency", "Frequenz")
 
 ENVNODE_WEB_TEXT(NetworkLogging, "Network logging", "Netzwerklogging")
+
+ENVNODE_WEB_TEXT(ModuleDescriptorEncodingFailed, "The module descriptor could not be encoded. No EEPROM data was written.", "Der Moduldeskriptor konnte nicht codiert werden. Es wurden keine EEPROM-Daten geschrieben.")

@@ -5,6 +5,7 @@
 namespace EnvNode {
 namespace {
 
+const PresentationUnit VoltageUnits[] = {PresentationUnit::Volt};
 const PresentationUnit FrequencyUnits[] = {PresentationUnit::Hertz, PresentationUnit::Kilohertz};
 const PresentationUnit NoUnit[] = {PresentationUnit::None};
 const PresentationUnit TemperatureUnits[] = {
@@ -97,6 +98,9 @@ const MeasurementTypeMetadata MeasurementMetadata[] = {
     {MeasurementType::RainDetectorFrequency, "rain_detector_frequency", "Rain Detector Frequency", ValueKind::FloatingPoint,
         PresentationUnit::Hertz, 1, MeasurementSemantics::State,
         FrequencyUnits, unitCount(FrequencyUnits), PresentationUnit::Hertz},
+    {MeasurementType::InputVoltage, "input_voltage", "Input Voltage", ValueKind::FloatingPoint,
+        PresentationUnit::Volt, 5, MeasurementSemantics::State,
+        VoltageUnits, unitCount(VoltageUnits), PresentationUnit::Volt},
 };
 
 constexpr size_t MeasurementMetadataCount =

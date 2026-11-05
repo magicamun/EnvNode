@@ -119,9 +119,11 @@ bool deriveModuleDeviceInventory(
         }
 
         if(device.kind==HardwareDescriptorDeviceKind::Infrastructure) {
-            // Classic ESP32 has no storage/radio driver. Keep the hardware
-            // descriptor visible without activating unsupported infrastructure.
-            entry.status=ModuleDeviceInventoryStatus::UnsupportedDriver;
+            // ADC runtime is configured in a sensor slot. Other unsupported
+            // infrastructure remains visible without activation.
+            entry.status = resourcesResolved && device.driver.apiVersion == 1
+                && identifierMatches(device.driver.id, static_cast<uint8_t>(HardwareDescriptorDriverCode::Ads1115), "org.envnode.driver.ads1115")
+                ? ModuleDeviceInventoryStatus::SensorConfigurationRequired : ModuleDeviceInventoryStatus::UnsupportedDriver;
             continue;
         }
         if (device.kind != HardwareDescriptorDeviceKind::Actuator) {
@@ -175,6 +177,7 @@ const char* moduleDeviceDriverName(const DescriptorContract& driver) {
 
 const char* moduleDeviceInventoryStatusName(ModuleDeviceInventoryStatus status) {
     switch (status) {
+        case ModuleDeviceInventoryStatus::SensorConfigurationRequired: return "SensorConfigurationRequired";
         case ModuleDeviceInventoryStatus::Ready: return "Ready";
         case ModuleDeviceInventoryStatus::UnsupportedDeviceKind: return "UnsupportedDeviceKind";
         case ModuleDeviceInventoryStatus::UnsupportedDriver: return "UnsupportedDriver";

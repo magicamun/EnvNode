@@ -21,6 +21,7 @@ enum class SensorImplementation : uint8_t {
     SHTC3 = 8,
     SolarPosition = 9,
     RainDetector = 10,
+    Ads1115 = 11,
 };
 
 constexpr size_t MaxImplementationMeasurementTypeCount = 6;

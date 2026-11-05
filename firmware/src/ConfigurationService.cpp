@@ -322,7 +322,8 @@ void ConfigurationService::loadSensorSlots(bool checkOccupancy) {
             loaded[index].hardware = HardwareResourceAssignment::gpioResource(GpioResource(gpio));
         } else if (loaded[index].implementation == SensorImplementation::BME280
             || loaded[index].implementation == SensorImplementation::SHT4x
-            || loaded[index].implementation == SensorImplementation::SHTC3) {
+            || loaded[index].implementation == SensorImplementation::SHTC3
+            || loaded[index].implementation == SensorImplementation::Ads1115) {
             loaded[index].hardware = HardwareResourceAssignment::i2cResource(
                 I2CResource(i2cBus, i2cAddress));
         } else {
@@ -759,6 +760,10 @@ bool ConfigurationService::validateSensorSlot(const SensorSlotConfiguration& slo
             && slot.implementationConfiguration.sht4x.i2c.bus == slot.hardware.i2c.bus
             && slot.implementationConfiguration.sht4x.i2c.address == slot.hardware.i2c.address
             && slot.hardware.i2c.address == 0x44;
+    }
+    if (slot.implementation == SensorImplementation::Ads1115) {
+        return slot.hardware.kind == HardwareResourceKind::I2C
+            && slot.hardware.i2c.address >= 0x48 && slot.hardware.i2c.address <= 0x4B;
     }
     if (slot.implementation == SensorImplementation::SHTC3) {
         return slot.hardware.kind == HardwareResourceKind::I2C

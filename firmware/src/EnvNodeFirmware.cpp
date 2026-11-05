@@ -52,6 +52,7 @@
 #include "ModuleDiscoveryService.h"
 #include "HardwareDescriptorStore.h"
 #include "ModuleDescriptorProvisioningService.h"
+#include "ModuleSafeOutputs.h"
 #include "ModuleActuatorComposer.h"
 
 namespace EnvNode {
@@ -85,9 +86,15 @@ static HardwareDescriptorStore slotAHardwareDescriptorStore(slotAModuleEeprom);
 static HardwareDescriptorStore slotBHardwareDescriptorStore(slotBModuleEeprom);
 static ModuleDiscoveryService moduleDiscoveryService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore);
+static void applySafeModuleOutputs(const ModuleDiscoveryService& discovery) {
+    applyModuleSafeOutputs(discovery, currentBoardProfile(), [](GpioResource gpio) {
+        digitalWrite(gpio.number, LOW); // Set latch before enabling output.
+        pinMode(gpio.number, OUTPUT);
+    });
+}
 static ModuleDescriptorProvisioningService moduleDescriptorProvisioningService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore,
-    moduleDiscoveryService);
+    moduleDiscoveryService, applySafeModuleOutputs);
 static ModuleActuatorComposer moduleActuatorComposer;
 static ConfigurationService configurationService(&logger);
 static ValueRuntime valueRuntime(configurationService);
@@ -180,6 +187,7 @@ void setupEnvNodeFirmware() {
 
     i2cBusManager.begin();
     moduleDiscoveryService.scan();
+    applySafeModuleOutputs(moduleDiscoveryService);
     i2cBusManager.scanAll();
     for (size_t index = 0; index < ModuleDiscoveryService::SlotCount; ++index) {
         const ModuleSlot slot = static_cast<ModuleSlot>(index);

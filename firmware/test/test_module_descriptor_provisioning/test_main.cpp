@@ -259,7 +259,7 @@ void test_missing_driver_does_not_prevent_provisioning() {
     bool changed = false;
     for (size_t i = 0; i + sizeof(driver) <= size; ++i) {
         if (memcmp(payload + i, driver, sizeof(driver)) == 0) {
-            payload[i + 4] = 2; changed = true; break;
+            payload[i + 4] = 3; changed = true; break; // 2 is now ADS1115; 3 remains unknown.
         }
     }
     TEST_ASSERT_TRUE(changed);

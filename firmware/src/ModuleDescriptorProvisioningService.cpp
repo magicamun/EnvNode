@@ -9,9 +9,11 @@ namespace EnvNode {
 ModuleDescriptorProvisioningService::ModuleDescriptorProvisioningService(
     HardwareDescriptorStore& slotAStore,
     HardwareDescriptorStore& slotBStore,
-    ModuleDiscoveryService& discoveryService)
+    ModuleDiscoveryService& discoveryService,
+    void (*applySafeOutputs)(const ModuleDiscoveryService&))
     : stores_{&slotAStore, &slotBStore}
-    , discoveryService_(discoveryService) {
+    , discoveryService_(discoveryService)
+    , applySafeOutputs_(applySafeOutputs) {
 }
 
 HardwareDescriptorStore* ModuleDescriptorProvisioningService::store(
@@ -49,6 +51,7 @@ ModuleDescriptorProvisioningResult ModuleDescriptorProvisioningService::provisio
 
     scratch.reset();
     discoveryService_.scan();
+    if (applySafeOutputs_) applySafeOutputs_(discoveryService_);
     const ModuleDiscoveryResult* discovered = discoveryService_.result(slot);
     if (discovered == nullptr
         || discovered->source != ModuleDiscoverySource::Descriptor
