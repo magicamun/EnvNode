@@ -1,34 +1,11 @@
 #pragma once
 
 #include "HardwareDescriptorCompatibility.h"
+#include "ModuleDescriptorProvisioningTypes.h"
 #include "HardwareDescriptorStore.h"
 #include "ModuleDiscoveryService.h"
 
 namespace EnvNode {
-
-enum class ModuleDescriptorProvisioningStatus : uint8_t {
-    Success,
-    ConfirmationRequired,
-    InvalidSlot,
-    InvalidDescriptor,
-    IncompatibleDescriptor,
-    StorageUnavailable,
-    WriteFailed,
-    VerificationFailed,
-    RediscoveryFailed,
-};
-
-struct ModuleDescriptorProvisioningResult {
-    ModuleDescriptorProvisioningStatus status =
-        ModuleDescriptorProvisioningStatus::InvalidDescriptor;
-    ModuleSlot slot = ModuleSlot::A;
-    HardwareDescriptorDecodeStatus decodeStatus =
-        HardwareDescriptorDecodeStatus::InvalidCbor;
-    HardwareDescriptorCompatibilityStatus compatibilityStatus =
-        HardwareDescriptorCompatibilityStatus::UnsupportedPlatform;
-    HardwareDescriptorBank bank = HardwareDescriptorBank::None;
-    uint32_t generation = 0;
-};
 
 class ModuleDescriptorProvisioningService {
 public:
@@ -37,6 +14,7 @@ public:
         HardwareDescriptorStore& slotBStore,
         ModuleDiscoveryService& discoveryService);
 
+    bool snapshot(ModuleSlot slot,ProvisioningSnapshot& out) { auto* s=store(slot);return s&&s->snapshot(out,slot); }
     ModuleDescriptorProvisioningResult provision(
         ModuleSlot slot,
         const uint8_t* payload,
@@ -48,10 +26,7 @@ private:
 
     HardwareDescriptorStore* stores_[ModuleDiscoveryService::SlotCount];
     ModuleDiscoveryService& discoveryService_;
-    HardwareDescriptor descriptorScratch_ = {};
 };
 
-const char* moduleDescriptorProvisioningStatusName(
-    ModuleDescriptorProvisioningStatus status);
 
 } // namespace EnvNode

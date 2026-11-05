@@ -1,6 +1,8 @@
 #pragma once
+#include <functional>
 
-#include <Preferences.h>
+#include "BaseSettingsService.h"
+#include "EnvNodeConfigurationStorage.h"
 #include "Configuration.h"
 #include "IConfigurationService.h"
 
@@ -9,11 +11,16 @@ class IOnOffActuatorResolver;
 
 class ConfigurationService : public IConfigurationService {
 public:
+    explicit ConfigurationService(ILogger* logger = nullptr) : logger_(logger) {}
     void setActuatorResolver(const IOnOffActuatorResolver* resolver) { actuatorResolver_ = resolver; }
+    void setModuleHardwareResolver(std::function<bool(const HardwareResourceAssignment&)> resolver) {
+        moduleOwnsHardware_ = resolver;
+    }
     void loadConfiguration() override;
     const Configuration& getConfiguration() const override;
     Locale getLocale() const override;
 
+    bool setNetworkLoggingConfiguration(const NetworkLoggingConfiguration&) override;
     bool setPressureReduction(const PressureReductionConfiguration& configuration) override;
     bool setGeoPosition(const GeoPosition& position) override;
     bool setDeviceName(const String& deviceName) override;
@@ -40,6 +47,7 @@ public:
     bool restoreConfiguration(const Configuration& candidate) override;
 
 private:
+    BaseSettingsService baseSettings();
     bool persistValues(const ValueConfiguration& values);
     void loadValues();
     void initializeDefaults();
@@ -90,11 +98,12 @@ private:
         const ActuatorSlotConfiguration* actuatorSlots,
         const DisplayConfiguration* display = nullptr) const;
 
+    bool loadingConfiguration_ = false;
+    std::function<bool(const HardwareResourceAssignment&)> moduleOwnsHardware_;
     const IOnOffActuatorResolver* actuatorResolver_ = nullptr;
+    ILogger* logger_ = nullptr;
     Configuration configuration_;
-    Preferences preferences_;
-    bool preferencesInitialized_ = false;
-    String activeNamespace_ = "weather";
+    ConfigurationStorage storage_{EnvNodeConfigurationStorage};
 };
 
 } // namespace EnvNode

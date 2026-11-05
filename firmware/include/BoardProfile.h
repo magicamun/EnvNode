@@ -3,21 +3,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "BoardIdentityTypes.h"
 #include "HardwareResources.h"
 #include "ModuleSlot.h"
+#include "BoardPortMap.h"
 
 namespace EnvNode {
-
-enum class BoardProfileId : uint8_t {
-    EnvNodeMainboard = 0,
-    EnvNodeWeather = 1,
-    EnvNodeMini = 2,
-};
-
-struct BoardRevision {
-    uint8_t major;
-    uint8_t minor;
-};
 
 struct BoardModuleSlotCapability {
     ModuleSlot slot;
@@ -38,14 +29,21 @@ struct BoardProfile {
     size_t i2cBusCount;
     const BoardModuleSlotCapability* moduleSlots;
     size_t moduleSlotCount;
+    GpioResource spiClock;
+    GpioResource spiMiso;
+    GpioResource spiMosi;
 };
 
+bool boardPortMapRuntimeSupported(const BoardPortMap&, DescriptorSemanticVersion);
+bool selectCurrentBoardPortMap(const BoardPortMap&);
 const BoardProfile& currentBoardProfile();
 const BoardProfile* boardProfile(BoardProfileId id);
+const BoardProfile* boardProfile(BoardProfileId id, BoardRevision revision);
 size_t boardProfileCount();
 const BoardProfile* boardProfileAt(size_t index);
 BoardProfileId buildFallbackBoardProfileId();
 bool selectCurrentBoardProfile(BoardProfileId id);
+bool selectCurrentBoardProfile(BoardProfileId id, BoardRevision revision);
 const BoardModuleSlotCapability* boardModuleSlot(
     const BoardProfile& board,
     ModuleSlot slot);

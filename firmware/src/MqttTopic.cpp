@@ -39,12 +39,17 @@ String mqttDeviceTopicRoot(const String& deviceName) {
 
 const char* mqttMeasurementTypeTopic(MeasurementType type) {
     switch (type) {
+        case MeasurementType::DewPoint: return "dew_point";
+        case MeasurementType::AbsoluteHumidity: return "absolute_humidity";
+        case MeasurementType::SolarAzimuth: return "solar_azimuth";
+        case MeasurementType::SolarElevation: return "solar_elevation";
         case MeasurementType::Temperature: return "temperature";
         case MeasurementType::RelativeHumidity: return "relative_humidity";
         case MeasurementType::SeaLevelPressure: return "sea_level_pressure";
         case MeasurementType::AtmosphericPressure: return "atmospheric_pressure";
         case MeasurementType::SolarIrradiance: return "solar_irradiance";
         case MeasurementType::SolarCellTemperature: return "solar_cell_temperature";
+        case MeasurementType::RainDetectorFrequency: return "rain_detector_frequency";
         case MeasurementType::RainDetectorLevel: return "rain_detector_level";
         case MeasurementType::RainDetectorWet: return "rain_detector_wet";
         case MeasurementType::RainGaugeTip: return "rain_gauge_tip";

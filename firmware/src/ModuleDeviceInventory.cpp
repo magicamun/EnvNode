@@ -33,6 +33,7 @@ const DescriptorRequirement* findRequirement(
 bool resolveRequirement(
     const DescriptorRequirement& requirement,
     const BoardModuleSlotCapability& slot,
+    const BoardProfile& board,
     ModuleDeviceBindingResolution& resolution) {
     resolution.logicalResource = requirement.resource;
     resolution.kind = requirement.kind;
@@ -50,6 +51,10 @@ bool resolveRequirement(
         else return false;
         resolution.resolved = true;
         return true;
+    }
+    if(requirement.kind==HardwareDescriptorResourceKind::SPI && requirement.resource.equals("SPI")) {
+        resolution.spiClock=board.spiClock;resolution.spiMiso=board.spiMiso;resolution.spiMosi=board.spiMosi;
+        resolution.resolved=true;return true;
     }
     if (requirement.kind == HardwareDescriptorResourceKind::Power
         && requirement.resource.equals("+5V")
@@ -104,7 +109,7 @@ bool deriveModuleDeviceInventory(
                 entry.status = ModuleDeviceInventoryStatus::UnknownBindingTarget;
                 continue;
             }
-            if (!resolveRequirement(*requirement, *slot, resolution)) {
+            if (!resolveRequirement(*requirement, *slot, board, resolution)) {
                 resourcesResolved = false;
                 entry.status = ModuleDeviceInventoryStatus::ResourceUnavailable;
             } else if (resolution.name.equals("output")
@@ -113,6 +118,12 @@ bool deriveModuleDeviceInventory(
             }
         }
 
+        if(device.kind==HardwareDescriptorDeviceKind::Infrastructure) {
+            // Classic ESP32 has no storage/radio driver. Keep the hardware
+            // descriptor visible without activating unsupported infrastructure.
+            entry.status=ModuleDeviceInventoryStatus::UnsupportedDriver;
+            continue;
+        }
         if (device.kind != HardwareDescriptorDeviceKind::Actuator) {
             entry.status = ModuleDeviceInventoryStatus::UnsupportedDeviceKind;
         } else if (!identifierMatches(
@@ -158,6 +169,7 @@ const char* moduleDeviceDriverName(const DescriptorContract& driver) {
             "org.envnode.driver.ads1115")) {
         return "ads1115";
     }
+    if(!driver.id.coded && driver.id.text.equals("org.envnode.driver.sd-spi")) return "sd-spi";
     return "unknown";
 }
 

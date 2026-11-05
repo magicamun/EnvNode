@@ -1,4 +1,9 @@
 #include <cstring>
+#include <fstream>
+#include <iterator>
+#include <vector>
+#include "ModuleProfileTemplate.h"
+#include "ModuleActuatorComposer.h"
 
 #include <Arduino.h>
 #include <unity.h>
@@ -222,8 +227,93 @@ void test_storage_failure_is_reported() {
         static_cast<int>(result.status));
 }
 
+void test_future_firmware_module_is_provisioned_and_reserves_ports() {
+    Fixture fixture;
+    uint8_t payload[1024];
+    const size_t size = buildDuoRelay(payload, sizeof(payload));
+    // Change the encoded minimum from 0.5.0 to 9.5.0, keeping valid CBOR.
+    const uint8_t version[] = {15, 0x83, 0, 5, 0};
+    bool changed = false;
+    for (size_t i = 0; i + sizeof(version) <= size; ++i) {
+        if (memcmp(payload + i, version, sizeof(version)) == 0) {
+            payload[i + 2] = 9; changed = true; break;
+        }
+    }
+    TEST_ASSERT_TRUE(changed);
+    const auto result = fixture.provisioning.provision(ModuleSlot::A, payload, size, true);
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(ModuleDescriptorProvisioningStatus::Success), static_cast<int>(result.status));
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(HardwareDescriptorCompatibilityStatus::FirmwareTooOld), static_cast<int>(result.compatibilityStatus));
+    const auto* module = fixture.discovery.result(ModuleSlot::A);
+    TEST_ASSERT_TRUE(module->identified());
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(HardwareDescriptorCompatibilityStatus::FirmwareTooOld), static_cast<int>(module->descriptorCompatibility));
+    TEST_ASSERT_TRUE(fixture.discovery.ownsHardware(HardwareResourceAssignment::gpioResource(GpioResource(4))));
+    TEST_ASSERT_TRUE(fixture.discovery.ownsHardware(HardwareResourceAssignment::gpioResource(GpioResource(13))));
+    TEST_ASSERT_FALSE(fixture.discovery.ownsHardware(HardwareResourceAssignment::gpioResource(GpioResource(5))));
+}
+
+void test_missing_driver_does_not_prevent_provisioning() {
+    Fixture fixture;
+    uint8_t payload[1024];
+    const size_t size = buildDuoRelay(payload, sizeof(payload));
+    const uint8_t driver[] = {18, 0x81, 0xa2, 20, 1, 21, 1};
+    bool changed = false;
+    for (size_t i = 0; i + sizeof(driver) <= size; ++i) {
+        if (memcmp(payload + i, driver, sizeof(driver)) == 0) {
+            payload[i + 4] = 2; changed = true; break;
+        }
+    }
+    TEST_ASSERT_TRUE(changed);
+    const auto result = fixture.provisioning.provision(ModuleSlot::B, payload, size, true);
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(ModuleDescriptorProvisioningStatus::Success), static_cast<int>(result.status));
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(HardwareDescriptorCompatibilityStatus::MissingDriver), static_cast<int>(result.compatibilityStatus));
+    TEST_ASSERT_TRUE(fixture.discovery.ownsHardware(HardwareResourceAssignment::gpioResource(GpioResource(14))));
+    TEST_ASSERT_TRUE(fixture.discovery.ownsHardware(HardwareResourceAssignment::gpioResource(GpioResource(16))));
+}
+
+size_t sdPayload(uint8_t* output,size_t capacity) {
+    std::ifstream f("../docs/site/assets/hardware/v1/sd-card-0.1.3c199c82946fc67bb48455b4ebcc81b7cbbc883f867fb96cece29718e57bb2d1.module.cbor",std::ios::binary);
+    std::vector<uint8_t> bytes{std::istreambuf_iterator<char>(f),std::istreambuf_iterator<char>()};
+    TEST_ASSERT_FALSE(bytes.empty());ModuleManufacturingData m;
+    memcpy(m.instanceId,InstanceId,16);size_t size=0;
+    TEST_ASSERT_TRUE(instantiateModuleProfile(bytes.data(),bytes.size(),m,output,capacity,size));return size;
+}
+void test_unsupported_storage_descriptor_keeps_resources_visible_and_relay_composition() {
+    Fixture f;uint8_t payload[2048];const size_t size=sdPayload(payload,sizeof(payload));
+    const auto result=f.provisioning.provision(ModuleSlot::A,payload,size,true);
+    TEST_ASSERT_NOT_EQUAL(HardwareDescriptorCompatibilityStatus::Compatible,result.compatibilityStatus);
+    const auto* module=f.discovery.result(ModuleSlot::A);TEST_ASSERT_NOT_NULL(module);
+    ModuleDeviceInventoryEntry entries[MaximumDescriptorDevices];size_t count=0;
+    TEST_ASSERT_TRUE(deriveModuleDeviceInventory(module->descriptor,currentBoardProfile(),ModuleSlot::A,entries,MaximumDescriptorDevices,count));
+    TEST_ASSERT_EQUAL_UINT(1,count);TEST_ASSERT_EQUAL(ModuleDeviceInventoryStatus::UnsupportedDriver,entries[0].status);
+    TEST_ASSERT_EQUAL_STRING("sd-spi",moduleDeviceDriverName(entries[0].driver));
+    TEST_ASSERT_TRUE(entries[0].capabilities.contains(HardwareDescriptorCapabilityCode::StorageSd));
+    unsigned resolved=0;
+    for(size_t i=0;i<entries[0].bindingCount;++i) {
+        const auto& b=entries[0].bindings[i];TEST_ASSERT_TRUE(b.resolved);++resolved;
+        if(b.name.equals("bus")) {
+            TEST_ASSERT_EQUAL(HardwareDescriptorResourceKind::SPI,b.kind);
+            TEST_ASSERT_EQUAL(currentBoardProfile().spiClock.number,b.spiClock.number);
+            TEST_ASSERT_EQUAL(currentBoardProfile().spiMiso.number,b.spiMiso.number);
+            TEST_ASSERT_EQUAL(currentBoardProfile().spiMosi.number,b.spiMosi.number);
+        }
+    }
+    TEST_ASSERT_EQUAL_UINT(3,resolved);
+    ModuleActuatorComposer composer;SensorSlotConfiguration sensors[MaxSensorSlotCount]={};
+    TEST_ASSERT_EQUAL_UINT(0,composer.compose(f.discovery,currentBoardProfile(),sensors));
+    const size_t relaySize=buildDuoRelay(payload,sizeof(payload));f.provisioning.provision(ModuleSlot::B,payload,relaySize,true);
+    TEST_ASSERT_EQUAL_UINT(2,composer.compose(f.discovery,currentBoardProfile(),sensors));
+    for(size_t i=0;i<composer.count();++i) TEST_ASSERT_EQUAL(ModuleSlot::B,composer.definitions()[i].moduleSlot);
+}
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_unsupported_storage_descriptor_keeps_resources_visible_and_relay_composition);
+
+
+
+
+
+    RUN_TEST(test_future_firmware_module_is_provisioned_and_reserves_ports);
+    RUN_TEST(test_missing_driver_does_not_prevent_provisioning);
     RUN_TEST(test_duo_relay_template_is_deterministic_valid_and_compatible);
     RUN_TEST(test_instance_uuid_is_rfc_9562_version_4);
     RUN_TEST(test_confirmation_is_required_before_descriptor_write);

@@ -70,7 +70,8 @@ HardwareResourceValidationResult BoardCapabilities::validate(
     HardwareInterfaceKind interfaceKind,
     const HardwareResourceAssignment& assignment,
     GpioCapability requiredGpioCapabilities) const {
-    if (interfaceKind == HardwareInterfaceKind::Simulation) {
+    if (interfaceKind == HardwareInterfaceKind::Simulation
+        || interfaceKind == HardwareInterfaceKind::Calculated) {
         return assignment.kind == HardwareResourceKind::None
             ? HardwareResourceValidationResult::Valid
             : HardwareResourceValidationResult::ResourceNotRequired;
@@ -103,17 +104,10 @@ HardwareResourceValidationResult BoardCapabilities::validate(
     return HardwareResourceValidationResult::Valid;
 }
 
-const char* i2cBusName(I2CBus bus) {
-    switch (bus) {
-        case I2CBus::I2C0: return "I2C0";
-        case I2CBus::I2C1: return "I2C1";
-        default: return "unknown I2C bus";
-    }
-}
-
 const char* hardwareInterfaceKindName(HardwareInterfaceKind kind) {
     switch (kind) {
         case HardwareInterfaceKind::Simulation: return "Simulation";
+        case HardwareInterfaceKind::Calculated: return "Calculated";
         case HardwareInterfaceKind::GPIO: return "GPIO";
         case HardwareInterfaceKind::I2C: return "I2C";
         case HardwareInterfaceKind::OneWire: return "OneWire";

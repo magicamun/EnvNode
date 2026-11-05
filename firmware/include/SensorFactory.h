@@ -2,11 +2,13 @@
 
 #include <cstddef>
 #include <type_traits>
+#include <memory>
 
 #include "AM2302Sensor.h"
 #include "BME280Sensor.h"
 #include "SHT4xSensor.h"
 #include "SHTC3Sensor.h"
+#include "SolarPositionSensor.h"
 #include "HardwareResources.h"
 #include "Logger.h"
 #include "SimulatedHumiditySensor.h"
@@ -14,6 +16,8 @@
 #include "SimulatedTemperatureSensor.h"
 #include "SensorSlotConfiguration.h"
 #include "RainGaugeSensor.h"
+#include "RainDetectorSensor.h"
+#include "Esp32RainFrequencyInput.h"
 #include "I2CBusManager.h"
 
 namespace EnvNode {
@@ -22,6 +26,7 @@ enum class SensorFactoryResult {
     Created,
     NoRuntimeSensor,
     InvalidStorageIndex,
+    StorageUnavailable,
     StorageOccupied,
     UnknownImplementation,
     InvalidResource,
@@ -29,7 +34,8 @@ enum class SensorFactoryResult {
 
 class SensorFactory {
 public:
-    SensorFactory(IMonotonicClock& monotonicClock, I2CBusManager& i2cBusManager, ILogger& logger);
+    SensorFactory(IMonotonicClock& monotonicClock, I2CBusManager& i2cBusManager, ILogger& logger,
+        const IConfigurationService* configuration = nullptr, const ITimeService* time = nullptr);
     ~SensorFactory();
 
     ISensor* create(
@@ -39,6 +45,12 @@ public:
     void destroyAll();
 
 private:
+    struct RainDetectorInstance {
+        Esp32RainFrequencyInput input;
+        RainDetectorSensor sensor;
+        RainDetectorInstance(SensorId id, uint8_t gpio, IMonotonicClock& clock)
+            : input(), sensor(id,gpio,input,clock) {}
+    };
     using SensorStorage = typename std::aligned_union<0,
         SimulatedTemperatureSensor,
         SimulatedHumiditySensor,
@@ -47,14 +59,17 @@ private:
         BME280Sensor,
         SHT4xSensor,
         SHTC3Sensor,
-        RainGaugeSensor>::type;
+        SolarPositionSensor,
+        RainGaugeSensor, RainDetectorInstance>::type;
 
     void destroy(size_t storageIndex);
 
     IMonotonicClock& monotonicClock_;
     I2CBusManager& i2cBusManager_;
     ILogger& logger_;
-    SensorStorage storage_[MaxSensorSlotCount];
+    const IConfigurationService* configuration_;
+    const ITimeService* time_;
+    std::unique_ptr<SensorStorage[]> storage_;
     SensorImplementation constructed_[MaxSensorSlotCount];
 };
 

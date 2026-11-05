@@ -5,6 +5,7 @@
 namespace EnvNode {
 namespace {
 
+const PresentationUnit FrequencyUnits[] = {PresentationUnit::Hertz, PresentationUnit::Kilohertz};
 const PresentationUnit NoUnit[] = {PresentationUnit::None};
 const PresentationUnit TemperatureUnits[] = {
     PresentationUnit::DegreeCelsius,
@@ -38,6 +39,9 @@ template <size_t Size>
 constexpr uint8_t unitCount(const PresentationUnit (&)[Size]) {
     return static_cast<uint8_t>(Size);
 }
+
+const PresentationUnit DensityUnits[] = {PresentationUnit::GramPerCubicMetre};
+const PresentationUnit AngleUnits[] = {PresentationUnit::Degree};
 
 const MeasurementTypeMetadata MeasurementMetadata[] = {
     {MeasurementType::Unknown, "unknown", "Unknown", ValueKind::None, PresentationUnit::None, 0,
@@ -78,6 +82,21 @@ const MeasurementTypeMetadata MeasurementMetadata[] = {
     {MeasurementType::SeaLevelPressure, "sea_level_pressure", "Sea-level Pressure (derived)", ValueKind::FloatingPoint,
         PresentationUnit::Pascal, 1, MeasurementSemantics::State,
         PressureUnits, unitCount(PressureUnits), PresentationUnit::Pascal},
+    {MeasurementType::DewPoint, "dew_point", "Dew Point (derived)", ValueKind::FloatingPoint,
+        PresentationUnit::DegreeCelsius, 1, MeasurementSemantics::State,
+        TemperatureUnits, unitCount(TemperatureUnits), PresentationUnit::DegreeCelsius},
+    {MeasurementType::AbsoluteHumidity, "absolute_humidity", "Absolute Humidity (derived)", ValueKind::FloatingPoint,
+        PresentationUnit::GramPerCubicMetre, 1, MeasurementSemantics::State,
+        DensityUnits, unitCount(DensityUnits), PresentationUnit::GramPerCubicMetre},
+    {MeasurementType::SolarAzimuth, "solar_azimuth", "Solar Azimuth (derived)", ValueKind::FloatingPoint,
+        PresentationUnit::Degree, 1, MeasurementSemantics::State,
+        AngleUnits, unitCount(AngleUnits), PresentationUnit::Degree},
+    {MeasurementType::SolarElevation, "solar_elevation", "Solar Elevation (derived)", ValueKind::FloatingPoint,
+        PresentationUnit::Degree, 1, MeasurementSemantics::State,
+        AngleUnits, unitCount(AngleUnits), PresentationUnit::Degree},
+    {MeasurementType::RainDetectorFrequency, "rain_detector_frequency", "Rain Detector Frequency", ValueKind::FloatingPoint,
+        PresentationUnit::Hertz, 1, MeasurementSemantics::State,
+        FrequencyUnits, unitCount(FrequencyUnits), PresentationUnit::Hertz},
 };
 
 constexpr size_t MeasurementMetadataCount =
@@ -101,6 +120,14 @@ bool hasStructurallyValidPayload(const Measurement& measurement) {
 }
 
 } // namespace
+
+bool isDerivedMeasurementType(MeasurementType type) {
+    return type == MeasurementType::SeaLevelPressure
+        || type == MeasurementType::DewPoint
+        || type == MeasurementType::AbsoluteHumidity
+        || type == MeasurementType::SolarAzimuth
+        || type == MeasurementType::SolarElevation;
+}
 
 bool isSupportedMeasurementType(MeasurementType type) {
     return measurementTypeMetadata(type).type != MeasurementType::Unknown;

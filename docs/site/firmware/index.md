@@ -1,9 +1,13 @@
 # Firmware bedienen
 
 Diese Anleitung führt von der ersten Verbindung mit EnvNode bis zu Messung,
-Schalten, Anzeige und MQTT. Sie beschreibt den Firmware-Quellstand vom
-14. Oktober 2026 (Firmware 0.6.1). Die Sprache der Oberfläche ist einstellbar; englische
+Schalten, Anzeige und MQTT. Die einzelnen Kapitel nennen bei Bedarf ihren
+Funktionsstand. Der klassische ESP32 verwendet nun UDP-Netzwerklogging;
+die SD-Beschreibung dokumentiert den historischen Stand. Die Sprache der Oberfläche ist einstellbar; englische
 Seitennamen stehen hier zur eindeutigen Zuordnung in Klammern.
+
+Du beginnst gerade mit EnvNode? [Der Einstieg](../getting-started/index.md) erklärt
+auch die benötigte Hardware und verbindet die einzelnen Einrichtungsschritte.
 
 ## Orientierung in der Weboberfläche
 
@@ -41,6 +45,12 @@ optionalen Koordinaten, die tatsächliche Sensorhöhe, die lokale Temperaturausw
 und den getrennten abgeleiteten Druckwert einschließlich Qualität und Rückfallverhalten.
 Die Funktion steht ab Firmware 0.6.0 zur Verfügung.
 
+## Diagnoseaufzeichnung
+
+[Netzwerklogging](network-logging.md) beschreibt den rsyslog-Empfänger,
+Diagnoseauswahl, Verlustzähler und Rotation. [SD-Karte](sd-card.md) bleibt als
+historische Referenz erhalten; der klassische ESP32 unterstützt sie nicht mehr.
+
 ## Zwei durchgehende Beispiele
 
 - [Mini mit SHT4x: von der Verdrahtung zur MQTT-Messung](example-measurement.md)
@@ -49,5 +59,5 @@ Die Funktion steht ab Firmware 0.6.0 zur Verfügung.
 Die Hardwareanleitungen erklären Bestückung und elektrische Prüfungen.
 Diese Bedienungsanleitung setzt einen entsprechend geprüften Aufbau voraus.
 Firmwareunterstützung und Hardware-Reifegrad werden getrennt beschrieben;
-RainDetector, SCT013 und der ADS1115-Messpfad sind keine fertigen Sensoroptionen
-in der aktuellen Sensorregistry.
+RainDetector ist im klassischen Build integriert. SCT013 und weitere
+Analogpfade benötigen eigene Integration und gemessene Ressourcenbudgets.

@@ -20,7 +20,7 @@ bleiben lesbar; fehlende Einstellungen werden als nicht konfiguriert übernommen
 
 ## Web-OTA
 
-1. Ein passendes `firmware.bin` für das ESP32-Ziel bauen.
+1. Ein passendes Anwendungsimage unter [Downloads](downloads.md) laden oder selbst bauen.
 2. In der Weboberfläche **Firmware** öffnen und das Anwendungsimage hochladen.
 3. Upload-Ergebnis prüfen. Ein erfolgreicher Upload stellt das Image bereit,
    startet das Gerät aber noch nicht neu.
@@ -44,6 +44,15 @@ funktionierende Aktualisierung ermöglicht, bleibt USB-Flash der Wiederherstellu
 Ein I²C-Scan prüft Erreichbarkeit, nicht die richtige Sensorimplementierung.
 Fehlende Werte zunächst lokal untersuchen, bevor Broker oder Home Assistant
 als Ursache angenommen werden.
+
+## Netzwerkaufzeichnung
+
+Systemlogs und freigegebene Diagnosen werden über UDP an rsyslog gesendet.
+Die RAM-Loganzeige bleibt davon unabhängig. Der klassische ESP32 unterstützt
+keine SD-Aufzeichnung mehr. Aufbewahrung und Rotation erfolgen beim Empfänger.
+
+[Einrichtung und Verlustzähler](network-logging.md) ·
+[Historischer SD-Betrieb](sd-card.md)
 
 ## Factory Reset
 
