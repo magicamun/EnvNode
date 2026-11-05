@@ -111,3 +111,66 @@ Moduldeskriptor/-speicherung und LOW-Sicherung). Zwei Node-Formulartests prüfen
 Profilwahl/Schreibschutz und ADS1115-/BME280-/SHT-Adresswechsel. Die erzeugten
 Hardwareprofile sind konsistent. Physische ADC-Messwerte sind noch vom Nutzer
 zu prüfen; die Softwaretests ersetzen keine Hardware-Abnahme.
+
+## Aufbaufortschritt und nächster Prüfschritt
+
+2026-11-05: Nutzer meldet Fertigbestückung und eingesetztes Modul.
+Zuvor physisch bestätigt: ADS1115 auf I2C1/0x49, Rohwert 3,
+Konfigurationsregister 0xC383, 0,375 mV, fault=none.
+Boost-/Lasttest weiterhin offen. Firmware hält Enable nach gültiger
+Identifikation auf LOW; daher zuerst den deaktivierten Zustand prüfen.
+J5 laut PCB-Padnetzen: 1 GND, 2 +24V, 3 LOOP_RETURN, 4 AIN0.
+Ohne Sonde sind an Pin 3 und 4 ungefähr 0 V plausibel. An Pin 2 ist trotz
+LOW eine Spannung nahe der 5-V-Eingangsspannung über L1/D2 möglich.
+24 V werden erst nach gezielter Freigabe des Boosts erwartet.
+
+Offene Dokumentationskorrektur (vom Nutzer vorgemerkt): D2 eindeutig als
+ENP-00106 / Diodes Incorporated B260S1F-7 / Schottky 60 V, 2 A /
+Gehäuse SOD-123F benennen; Gehäusecode B26 und Kathodenstreifen erklären.
+Kathode = Pad 1 = +24V, Anode = SW. Website und PDF-Anleitung gemeinsam
+abgleichen; bisheriges „bisher“ und der unklare Verweis auf die Einkaufs-BOM
+sind zu bereinigen. Herstellerquelle:
+https://www.diodes.com/datasheet/download/B260S1F.pdf
+
+## Manueller Boost-Testschalter
+
+Unter **Diagnose → AnalogHydroPressure Boost-Test** bzw.
+`/diagnostics/boost` gibt es einen manuellen **30-Sekunden-Test** und
+**Sofort ausschalten**. Es wird nichts in NVS gespeichert. Ein Neustart
+aktiviert den Test nicht. Wiederholte EIN-Anfragen verlängern einen laufenden
+Test nicht; gleichzeitig ist nur ein Slot freigegeben.
+
+EIN ist ausschließlich für einen gültigen, kompatiblen AnalogHydroPressure-
+Rev.-0.6-Deskriptor mit passender LOW-Sicherheitsbindung an AUX_GPIO2 möglich.
+Das Formular ist an die erkannte Modulinstanz gebunden. Veraltete Instanz,
+falscher Slot und unpassendes Modul werden abgewiesen. Reprovisioning stoppt
+einen laufenden Test; die Anwendung kontrolliert zusätzlich Identität und Pin.
+GET-Aufrufe schalten niemals ein; EIN/AUS verwenden POST.
+
+Die Abschaltung erfolgt im Controller und zusätzlich über einen unabhängigen
+ESP32-`esp_timer` (Task-Callback, kein Browser-Timer). Dadurch bleibt sie auch
+bei einer beschäftigten Anwendungsschleife wirksam. Wenn der Timer nicht
+angelegt/gestartet werden kann, wird der Ausgang nicht HIGH geschaltet.
+Die Seitenanzeige ist eine Momentaufnahme; Neuladen aktualisiert den Status.
+
+### Erster Boost-Versuch ohne Sonde
+
+- Sonde und Zusatzlast abgesteckt lassen. Messbereich DC-Spannung passend für
+  mehr als 24 V; schwarze Spitze fest an J5.1, rote an J5.2.
+- Im ausgeschalteten Zustand ungefähr 5 V bestätigen.
+- Für Slot A **30 Sekunden einschalten**. Ausgang sollte etwa 24 V erreichen.
+  Bei deutlich zu hoher Spannung, auffälliger Erwärmung oder anderem
+  Fehlverhalten sofort AUS und Versorgung trennen.
+- AUS bzw. Zeitablauf: Ausgang fällt über C7/R6 wieder Richtung Eingangsspannung.
+  LOW ist keine Lasttrennung; 5 V können über L1/D2 verbleiben.
+- Erst nach diesem Leerlauftest folgt ein definierter Lasttest. Sonde zuletzt.
+
+Build und Flash bleiben beim Nutzer. Das bereits provisionierte Modul muss
+für den Schalter nicht erneut beschrieben werden.
+
+Validierung des Schalters: 20 Host-Tests bestanden (Modul-Provisioning,
+ADC-Regression, Slot A/B, falsches Modul/Instanz, 30-s-Grenze, Uhrüberlauf,
+keine Verlängerung durch wiederholtes EIN, sofort AUS, Fehler der
+Ausgangs-/Timerbereitstellung, Identitätswechsel und HTTP-Methoden).
+ESP32-Build, Flash und physischer Timer-/Spannungsnachweis erfolgen durch
+den Nutzer; der ESP32-Timeradapter wurde nicht durch den Host-Test ausgeführt.

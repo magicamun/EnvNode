@@ -425,7 +425,7 @@ WebService::WebService(ILogger& logger, IConfigurationService& configurationServ
     const BoardIdentityResolution& boardIdentityResolution,
     BoardProvisioningService& boardProvisioningService,
     ModuleDiscoveryService& moduleDiscoveryService,
-    ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService)
+    ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService, BoostTestController* boostTestController)
     : logger_(logger), configurationService_(configurationService), valueRuntime_(valueRuntime), wifiService_(wifiService),
       mqttService_(mqttService), timeService_(timeService), localeFormatter_(localeFormatter),
       sensorManager_(sensorManager), actuatorRuntime_(actuatorRuntime),
@@ -437,11 +437,16 @@ WebService::WebService(ILogger& logger, IConfigurationService& configurationServ
       boardProvisioningService_(boardProvisioningService),
       moduleDiscoveryService_(moduleDiscoveryService),
       moduleDescriptorProvisioningService_(moduleDescriptorProvisioningService),
+      boostTestController_(boostTestController),
       webHost_(logger, wifiService), server_(webHost_.server()),
       networkRoutes_(webHost_, configurationService, wifiService, *this, *this),
       logRoutes_(webHost_, *this, logReader) {}
 
 void WebService::begin() {
+    if (boostTestController_) {
+        boostTestRoutes_.reset(new (std::nothrow) BoostTestWebRoutes(server_,*this,*boostTestController_));
+        if (boostTestRoutes_) webHost_.registerRoutes(*boostTestRoutes_);
+    }
     webHost_.registerRoutes(*this);
     webHost_.registerRoutes(networkRoutes_);
     webHost_.registerRoutes(logRoutes_);
@@ -2100,6 +2105,7 @@ void WebService::renderDiagnostics() {
     }
     c += "</section>";
     for(size_t index=0;index<sensorManager_.sensorCount();++index){SensorRuntimeInfo i; if(!sensorManager_.runtimeInfo(index,i))continue;SensorRuntimeStatus s;sensorManager_.runtimeStatus(i.id,s);c+=(String("<section class='card'><h2>") + uiText(TextId::Sensor) + " " + "")+localeFormatter_.formatNumber(i.id,0)+" · "+escapeHtml(i.name)+(String("</h2><div class='kv'><span>") + uiText(TextId::Type) + "</span><span>")+escapeHtml(i.type)+(String("</span><span>") + uiText(TextId::State) + "</span><span>")+sensorStateName(i.state, configurationService_.getLocale())+(String("</span><span>") + uiText(TextId::Accepted) + "</span><span>")+localeFormatter_.formatNumber(s.acceptedMeasurementCount,0)+(String("</span><span>") + uiText(TextId::Rejected) + "</span><span>")+localeFormatter_.formatNumber(s.rejectedMeasurementCount,0)+(String("</span><span>") + uiText(TextId::PreSyncDiscarded) + "</span><span>")+localeFormatter_.formatNumber(s.preSyncDiscardCount,0)+(String("</span><span>") + uiText(TextId::LastSampleEmissions) + "</span><span>")+localeFormatter_.formatNumber(s.lastSampleEmissionCount,0)+"</span></div></section>";}
+    if (boostTestRoutes_) c += "<section class='card'><a class='button' href='/diagnostics/boost'>AnalogHydroPressure Boost-Test</a></section>";
     sendPage(uiText(TextId::Diagnostics), "/diagnostics", std::move(c));
 }
 
