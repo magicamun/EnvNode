@@ -170,6 +170,8 @@ void test_hydro_profile_is_available_and_can_be_provisioned() {
         static_cast<unsigned>(HardwareDescriptorCodec::decode(f.administration.payload.data(),
             f.administration.payload.size(),HardwareDescriptorObjectKind::Module,descriptor)));
     TEST_ASSERT_TRUE(descriptor.typeId.equals("org.envnode.module.analog-hydro-pressure"));
+    TEST_ASSERT_NULL(strstr(f.pages.content.c_str(), "DuoRelay"));
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(), "module descriptor"));
     TEST_ASSERT_EQUAL_UINT8(6,descriptor.hardwareRevision.minor);
 }
 int main() {

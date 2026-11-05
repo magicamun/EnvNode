@@ -820,3 +820,5 @@ ENVNODE_WEB_TEXT(FrequencyUnit, "Frequency", "Frequenz")
 ENVNODE_WEB_TEXT(NetworkLogging, "Network logging", "Netzwerklogging")
 
 ENVNODE_WEB_TEXT(ModuleDescriptorEncodingFailed, "The module descriptor could not be encoded. No EEPROM data was written.", "Der Moduldeskriptor konnte nicht codiert werden. Es wurden keine EEPROM-Daten geschrieben.")
+
+ENVNODE_WEB_TEXT(ModuleDescriptorWrittenToBank, "The module descriptor was encoded, validated, written to Bank", "Der Moduldeskriptor wurde codiert, validiert und geschrieben: Bank")

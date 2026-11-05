@@ -219,7 +219,7 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
 
     if (result.status == ModuleDescriptorProvisioningStatus::Success) {
         const char* bank = result.bank == HardwareDescriptorBank::B ? "B" : "A";
-        String message = (String(uiText(TextId::TheDuoRelayDescriptorWasEncodedValidatedWrittenTo)) + " ");
+        String message = (String(uiText(TextId::ModuleDescriptorWrittenToBank)) + " ");
         message += bank;
         message += (String(uiText(TextId::VerifiedAndRediscoveredWithInstanceUuid)) + " ");
         message += descriptorUuid(manufacturing.instanceId);
