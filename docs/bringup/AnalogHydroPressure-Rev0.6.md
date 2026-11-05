@@ -37,3 +37,14 @@ Die Firmware hat weiterhin keinen registrierten ADS1115-Drucksensorpfad.
 Bus-/Adressprüfung und Identifikation sind möglich; ADS-Rohmessungen und
 gezielter Boost-Betrieb benötigen weitere Integration. Keine Firmware wurde
 aufgespielt und kein Boost eingeschaltet.
+
+## Validierung des Abgleichs
+
+- `esp32dev_serial_diagnostics`: erfolgreich gebaut, Firmware 0.8.7.
+- RAM statisch 100912/327680 Bytes, Flash 1574401/1835008 Bytes.
+- `test_board_provisioning`, `test_i2c_transport`, `test_udp_logging`:
+  23/23 Tests bestanden (einschließlich UDP-Loopback).
+- Image: `firmware/.pio/build/esp32dev_serial_diagnostics/envnode-0.8.7.bin`.
+- Hardwareänderungen: neun vorher geänderte Dateien bytegenau gegen Stash
+  kontrolliert; keine offenen Mergekonflikte, `git diff --check` erfolgreich.
+- Diese Prüfungen bestätigen Build und Softwaretests, keine physische Messung.
