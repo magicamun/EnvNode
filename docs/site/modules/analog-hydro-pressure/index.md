@@ -5,17 +5,17 @@ pdf:
   title: AnalogHydroPressure
   subtitle: Bestückungs- und Bring-up-Anleitung
   hardware_revision: '0.6'
-  document_version: '1.1'
-  document_date: '2026-10-28'
-  source_document_date: '2026-10-28'
-  status: Dokumentation abgeschlossen - Hardwareprüfstand siehe Anleitung
+  document_version: '1.2'
+  document_date: '2026-11-05'
+  source_document_date: '2026-11-05'
+  status: ADC und Boost-Leerlauf geprüft - Lasttest und Kalibrierung offen
 ---
 
 # AnalogHydroPressure 0.6 - Bestückung und Inbetriebnahme
 
 FullSize-Modul für Zweileiter-Drucksonden mit 4–20 mA, lokaler 24-V-Versorgung und ADS1115. Revision 0.6 ersetzt Lötjumper durch steckbare Bus-/Adressjumper und verwendet die Bourns-Spule SDR1005-R68ML sowie einen THT-Präzisionsshunt.
 
-**Dokumentation abgeschlossen am 28. Oktober 2026.** Der Fertigungs- und Erprobungsstand wird im Abschlusskapitel getrennt geführt.
+**Dokumentstand: 5. November 2026.** Am aufgebauten Modul sind ADC-Kommunikation, Bus-/Adresswahl, Boost-Leerlauf und Abschaltung bestätigt. Lastverhalten, Messgenauigkeit und Sondenkalibrierung sind noch offen; siehe Messprotokoll.
 
 [Anleitung als PDF](../../assets/downloads/AnalogHydroPressure_Rev0.6_Anleitung.pdf){ .md-button }
 [Alte Revisionen](old-revisions.md){ .md-button }
@@ -37,7 +37,7 @@ Vorderseite (F.Cu) und bestückte Rückseite (B.Cu). Nicht hinterlegte 3D-Modell
 | C4 | 1 | 4,7 µF, mindestens 10 V | ENP-00067 | 1206, 5-V-Eingang |
 | C7 | 1 | 4,7 µF, 50 V | ENP-00068 | 1210, Boost-Ausgang |
 | D1 | 1 | BAT54S | ENP-00029 | SOT-23, ADC-Begrenzung |
-| D2 | 1 | Schottky, bisher B260S1F-7 | ENP-00106 | SOD-123F; genaue MPN gegen Einkaufs-BOM bestätigen |
+| D2 | 1 | Diodes Incorporated B260S1F-7; Schottky, 60 V / 2 A | ENP-00106 | SOD-123F; Gehäuseaufdruck B26; Kathode an Pad 1 / +24V |
 | L1 | 1 | Bourns SDR1005-R68ML, 0,68 µH | ENP-00140 | Handlötpads; kein 3D-Modell |
 | R1 | 1 | 150 Ω, 0,1 %, ≤25 ppm/K, >0,125 W | ENP-00032 | THT 0207, Raster 10,16 mm |
 | R2 | 1 | 4,7 kΩ | ENP-00005 | 1206 |
@@ -48,14 +48,15 @@ Vorderseite (F.Cu) und bestückte Rückseite (B.Cu). Nicht hinterlegte 3D-Modell
 | U1 | 1 | 24LC32A-I/SN | ENP-00102 | SOIC-8, Unterseite |
 | U2 | 1 | ADS1115IDGS | ENP-00027 | TSSOP/VSSOP-10, 0,5 mm |
 | U3 | 1 | LT8330S6 | ENP-00075 | TSOT-23-6 |
-| J1, J2 | 2 | Buswahl 1×3 plus je eine Kappe | Zuordnen | 2,54 mm |
-| J6 | 1 | Adresswahl 2×4 plus eine Kappe | Zuordnen | 2,54 mm |
+| J1, J2 | 2 | Buswahl 1×3, zugeschnitten | ENP-00143 | 2,54 mm |
+| J6 | 1 | Adresswahl 2×4, zugeschnitten | ENP-00144 | 2,54 mm |
+| J1, J2, J6 | 3 | Jumperkappe | ENP-00101 | Genau eine Kappe je Busheader und eine auf J6 |
 | J3 | 1 | Modulstecker 2×7 | ENP-00059 | THT, Bottom-Mount |
 | J4 | 1 | JST-PH 2-polig | ENP-00012 | Sondenanschluss |
 | J5 | 0/1 | Messheader 1×4 | Optional | Darf DNP bleiben |
-| PCB | 1 | AnalogHydroPressure 0.6 | Revisionsartikel zuordnen | 38 × 64 mm |
+| PCB | 1 | AnalogHydroPressure 0.6 | ENP-00142 | 38 × 64 mm |
 
-Die Artikelzuordnungen stammen aus der Rev.-0.6-Vorlage vom 22.10.2026; neue Jumper- und PCB-Artikel sind dort noch nicht zugeordnet. Das ist kein Nachweis aktueller Lagerbestände. Die Bauteilreferenzen unterscheiden sich erheblich von Rev. 0.5. U1 = EEPROM, U2 = ADC, U3 = Boost; Modulstecker = J3.
+Artikelstamm: PCB **ENP-00142**, bestücktes Modul **ENK-00029**, Bausatz mit losen Teilen **ENK-00042**. Die Artikelzuordnungen sind kein Nachweis aktueller Lagerbestände. Die Bauteilreferenzen unterscheiden sich erheblich von Rev. 0.5. U1 = EEPROM, U2 = ADC, U3 = Boost; Modulstecker = J3.
 
 Bereitlegen: Feinlötkolben, Vergrößerung, Multimeter, Oszilloskop mit kurzer Masseleitung, strombegrenzte 5-V-/3,3-V-Versorgung, I²C-Master, 4–20-mA-Testquelle und mindestens 1-W-Lastwiderstand mit 1,2 kΩ.
 
@@ -89,6 +90,14 @@ L1 hat kein hinterlegtes 3D-Modell und ist trotzdem zu bestücken. Nicht mit ein
 5. J3 von unten einsetzen und mit Gegenbuchse rechtwinklig halten.
 6. J1/J2, J6 und J4 auf der Oberseite bestücken; J5 nur bei Bedarf.
 7. Reinigen, Brücken ausschließen und Kappen ausschließlich spannungsfrei setzen.
+
+### D2 eindeutig zuordnen und ausrichten
+
+**ENP-00106** ist die interne Artikelnummer; **B260S1F-7** die Hersteller-Bestellnummer. **SOD-123F** bezeichnet die Gehäuseform, nicht einen anderen Diodentyp. Die Bestückungsvorgabe ist eine Schottky-Diode von Diodes Incorporated mit 60 V Sperrspannung und 2 A Nennstrom. Auf dem kleinen Gehäuse steht als Typcode **B26**, ergänzt um einen Datumscode.
+
+Der Polaritätsstreifen kennzeichnet die **Kathode K**. Sie gehört auf **D2 Pad 1 / +24V / C7.1**. Die andere Seite, **Anode A / Pad 2**, gehört an den **SW-Knoten von U3 und L1**. Verbindlich sind Padnummer und Netz, nicht die Leserichtung des Aufdrucks. Im KiCad-Schaltplan steht weiterhin der generische Symbolwert `D_Schottky`; die konkrete Bestückung wird durch diese Stückliste festgelegt.
+
+[Herstellerdatenblatt B260S1F](https://www.diodes.com/datasheet/download/B260S1F.pdf): Gehäuse, Kennzeichnung und Polarität auf Seite 1, Abmessungen auf Seite 4.
 
 ## 4. Anschlüsse und Konfiguration
 
@@ -141,44 +150,93 @@ J3.9 sowie SPI sind ohne Messfunktion. U1 hat A1 HIGH, A2 LOW, A0 an J3.3: Ident
 
 ## 6. Erstinbetriebnahme
 
-1. Ohne Sonde und stromlos verdrahten. AUX_GPIO2 LOW halten.
-2. 3,3 V und 5 V über ein geeignetes Mainboard bzw. Prüfadapter strombegrenzt bereitstellen; Versorgungspolarität und Ruhestrom dokumentieren.
-3. U1 und ADS1115 auf dem tatsächlich gewählten Bus suchen. ACK und gültigen Modul-Descriptor getrennt prüfen.
-4. Boost gezielt HIGH schalten. Ausgang gegen GND messen; nominal etwa 24 V. Bei Strombegrenzung, Überschwingen oder auffälliger Erwärmung abschalten.
-5. 1,2-kΩ-Last mit mindestens 1 W anschließen: nominal 20 mA und 0,48 W bei 24 V. Spannungsreserve, Ripple und Temperatur von U3/L1/D2 erfassen.
-6. Enable LOW und Ausgangsverlauf dokumentieren; Restspannung und passiven Pfad berücksichtigen.
-7. Mit einer geeigneten 4–20-mA-Quelle den Messpfad prüfen, anschließend erst die passende Sonde anschließen und kalibrieren.
+### Digitale Seite und ADC ohne Sonde
+
+1. Ohne Sonde und stromlos verdrahten; R5 als Enable-Pulldown bestücken. Jumper passend setzen. Versorgung und Kurzschlussfreiheit prüfen.
+2. Geeignetes Mainboard mit 3,3 V und 5 V verwenden. EEPROM-Erreichbarkeit und einen gültigen Moduldeskriptor getrennt prüfen.
+3. Mit dem Teststand aus `feature/analog-hydro-pressure` unter Hardware/Provisioning das lokale Profil **EnvNode AnalogHydroPressure 0.6** und den richtigen Slot auswählen, aktuellen Inhalt lesen und das Schreiben ausdrücklich bestätigen. Das Mainboard-EEPROM nicht überschreiben.
+4. Einen Sensor-Slot **ADS1115 AIN0** anlegen; Bus und Adresse gemäß Jumperstellung wählen, zunächst 1000 ms Intervall. Speichern und Sensoränderungen anwenden. Der aktuelle Prüfaufbau verwendet Slot A, EEPROM 0x52 und ADS1115 auf **I2C1 / 0x49**.
+5. Ohne Sonde ist eine gültige Spannung nahe 0 V plausibel. Unter Messwerten erscheint die Eingangsspannung; Druck und Wasserstand werden noch nicht berechnet.
+6. Für Rohwerte Netzwerkprotokollierung und erweiterte Diagnose des Sensor-Slots aktivieren. Das Ereignis `ads1115_sample` enthält `bus` (0 = I2C0, 1 = I2C1), `address` dezimal (73 = 0x49), vorzeichenbehafteten `raw`, Registerwert `config`, bei Erfolg `voltage_v` und `fault`.
+
+Der Treiber misst AIN0 gegen GND mit PGA ±4,096 V, 128 SPS, Einzelmessung und deaktiviertem Komparator. 1 Code entspricht **125 µV**. Bei abgeschlossener Messung ist `config = 50051 = 0xC383` normal. Gemessen wurden **raw = 3, entsprechend 0,375 mV, fault = none**. Kleine negative Codes nahe Null werden nicht abgeschnitten. Der PGA-Bereich erlaubt keine Eingangsspannung oberhalb der ADC-Versorgung.
+
+`Ungültig / eingeschränkt` ist keine erwartete Folge einer noch fehlenden Boost-Bestückung. Bei `write_failed` zuerst tatsächlichen Bus und Adresse prüfen: Im ersten Versuch stand der Sensor auf I2C0, die Jumper auf I2C1. Nach Korrektur und Anwenden der Sensoränderungen waren die Messungen gültig. Ein `raw = 0` zusammen mit einem Fehler ist kein gemessener Nullwert.
+
+### Boost zunächst AUS prüfen
+
+Sonde und Zusatzlast abgesteckt lassen. Multimeter auf Gleichspannung, Bezug an **J5.1 (GND)**. J5.2 führt den Versorgungsausgang, J5.3 LOOP_RETURN und J5.4 AIN0. Im deaktivierten Zustand wurden **ungefähr 5 V an J5.2** und nahe 0 V an J5.3/J5.4 bestätigt.
+
+Der Pfad **+5V → L1 → D2 → Ausgang** bleibt auch bei Enable LOW leitfähig. C7 lädt sich deshalb ungefähr auf die Eingangsspannung abzüglich der lastabhängigen Diodenspannung. Der Netzname +24V bedeutet nicht, dass dort bei ausgeschaltetem Boost 24 V anliegen müssten. Enable ist keine galvanische Lasttrennung.
+
+### Manueller Boost-Test ohne Last
+
+1. Multimeter fest zwischen J5.1 und J5.2 anschließen; Messbereich für mehr als 24 V wählen. Sonde und Last bleiben abgesteckt.
+2. **Diagnose → AnalogHydroPressure Boost-Test** öffnen (`/diagnostics/boost`). Für den erkannten Slot **30 Sekunden einschalten** wählen. Eine erneute Provisionierung ist dafür nicht nötig.
+3. Erwartet sind etwa 24 V. Im Leerlauf wurden am Multimeter **23,9 V** bestätigt. Bei auffälliger Spannung, Stromaufnahme oder Erwärmung sofort ausschalten und Versorgung trennen.
+4. **Sofort ausschalten** bzw. den Zeitablauf prüfen. Bestätigt ist ein Rückgang Richtung 5 V nach etwa **1–2 Sekunden**. C7/R6 und der passive Eingangspfad bestimmen den Verlauf.
+
+Der Testzustand wird nicht gespeichert. Nach Neustart bleibt der Boost aus. EIN ist an eine passende Rev.-0.6-Modulinstanz gebunden; wiederholtes EIN verlängert einen laufenden Test nicht. Reprovisioning beendet den Test. Die Abschaltung erfolgt in der Anwendung und zusätzlich über einen unabhängigen ESP32-Timer. Die Webanzeige ist eine Momentaufnahme; Neuladen aktualisiert sie. R5 sichert Enable während Reset und vor der Modulidentifikation.
+
+### Definierter Lasttest - nächster offener Schritt
+
+Stromlos eine **1,2-kΩ-Last mit mindestens 1 W Nennleistung** zwischen J5.2 und J5.1 anschließen. Das entspricht bei 24 V ungefähr **20 mA und 0,48 W**. Erst danach den 30-Sekunden-Test starten. Ausgangsspannung, Einbruch, Ripple sowie Temperatur von U3/L1/D2 prüfen. Der Lastwiderstand darf warm werden. Dieser Test belastet die Versorgung direkt gegen GND; er prüft noch nicht den Shunt-/ADC-Messpfad.
+
+Mehrere Widerstände können eine geeignete Last bilden, etwa 2 × 2,4 kΩ / 0,5 W parallel oder 2 × 600 Ω / 0,5 W in Reihe. Jeder Widerstand setzt dabei ungefähr 0,24 W um. Tatsächliche Werte und Nennleistungen prüfen. **Der Lasttest wurde noch nicht durchgeführt.**
+
+### Messpfad und Sonde zuletzt
+
+Nach bestandenem Versorgungstest mit einer geeigneten 4–20-mA-Testquelle den Messpfad bei 4, 12 und 20 mA gegen das Multimeter prüfen. Keine beliebige Spannung an J4 einspeisen und keine 24 V an AIN0 legen.
+
+Die Sonde wird **als letzter Schritt** angeschlossen und mit der bisherigen Messung verglichen. Für die Kalibrierung mehrere bekannte senkrechte Eintauchtiefen des Sonden-Messpunkts unter der Wasseroberfläche verwenden. Referenzwerte und Flüssigkeit dokumentieren; Nullpunkt, Steigung und Wiederholbarkeit prüfen. Dieser Vergleich und die Sondenkalibrierung stehen noch aus.
 
 ## 7. Messprotokoll
 
-| Prüfung | Erwartung | Ist / Datum |
-| --- | --- | --- |
-| +3V3_SYS / +5V | Nominal 3,3 / 5 V | |
-| EEPROM / ADC | 0x52 oder 0x53 / gewählte Adresse | |
-| Boost ohne Last / mit 1,2 kΩ | Etwa 24 V, Ripple dokumentieren | |
-| 4 mA am Shunt | 0,600 V | |
-| 12 mA am Shunt | 1,800 V | |
-| 20 mA am Shunt | 3,000 V | |
-| Enable LOW / HIGH | Verlauf, Strom und Temperatur erfassen | |
-| Sonde / Druckbereich / Kalibrierung | Identifikation und Referenzwerte | |
+Die folgenden Ist-Werte wurden vom Nutzer am realen Aufbau am **5. November 2026** gemeldet. Nicht dokumentierte Messungen bleiben ausdrücklich offen.
 
-Die Shuntwerte folgen U = I × 150 Ω. ADS1115-Rohwert hängt von der konfigurierten Verstärkung ab; keinen festen Umrechnungsfaktor ohne PGA-Einstellung verwenden.
+| Prüfung | Erwartung | Ist / Status |
+| --- | --- | --- |
+| +3V3_SYS / +5V direkt | Nominal 3,3 / 5 V | Keine separaten Ist-Werte protokolliert |
+| Modul-EEPROM | Slot A 0x52 | Erreichbar; Rev.-0.6-Provisioning erfolgreich |
+| ADC-Bus-/Adresswahl | 2 Busse × 4 Adressen | Alle 8 Kombinationen per Jumper erreichbar |
+| Aktuelle ADC-Konfiguration | I2C1 / 0x49 / AIN0 | Bestätigt; Sensor-Slot 7 |
+| ADC ohne Sonde | Nahe 0 V, gültig | raw 3; 0,375 mV; config 0xC383; fault none |
+| Boost AUS, J5.2 gegen .1 | Nahe Eingangsspannung | Etwa 5 V bestätigt |
+| J5.3 / J5.4 ohne Sonde | Nahe 0 V | Prüfung vom Nutzer als passend bestätigt |
+| Boost EIN, ohne Last | Etwa 24 V | **23,9 V am Multimeter** |
+| AUS / Zeitablauf | Rückgang Richtung 5 V | **Etwa 1–2 Sekunden** bestätigt |
+| Boost mit 1,2 kΩ | Etwa 24 V bei ca. 20 mA | **Offen** |
+| 4 / 12 / 20 mA am Shunt | 0,600 V / 1,800 V / 3,000 V | **Offen** |
+| Ripple / Eingangsstrom / Temperatur | Unter definierter Last erfassen | **Offen** |
+| Sonde / Referenzvergleich / Kalibrierung | Mehrere bekannte Eintauchtiefen | **Offen; Sonde zuletzt** |
+
+Die Shuntwerte folgen U = I × 150 Ω. Leerlaufspannung und erfolgreiche Kommunikation sind keine Bestätigung der Lastfestigkeit oder Messgenauigkeit.
 
 ## 8. Fehlerbilder und Firmware
 
 | Befund | Prüfen |
 | --- | --- |
 | ADC fehlt | Buskappen J1/J2, eine Adresskappe, Versorgung, U2-Lötstellen |
+| Ungültig / write_failed | Laufenden Sensor-Bus und Adresse gegen Jumper prüfen; Änderungen speichern und anwenden |
+| Andere ADC-Fehler | fault/config/raw aus ads1115_sample prüfen; Registerabweichung, Timeout oder Sättigung unterscheiden |
 | Keine Boostfunktion | +5V, AUX_GPIO2, U3/L1/D2 und Rückkopplung R3/R4 |
 | Restspannung trotz LOW | Passiver L1/D2-Pfad; kein Beweis für defekten Enable |
 | Messfehler | R1, Teststrom, ADC-PGA, Filter und Bezugspotential |
 | EEPROM antwortet, Modul bleibt unbekannt | Passender Descriptor und Firmwareprofil |
 
-Ein gültiger Modul-Descriptor aktiviert nicht automatisch ADC und Boost. Eine konkrete Firmware-Mindestversion wird hier nicht festgelegt. Hardwareprotokoll und spätere Firmware-Freigabe bleiben getrennt.
+Der Teststand liegt im Branch `feature/analog-hydro-pressure`: ADC und Modulprofil ab Commit `ec7276b`, neutrale Provisioning-Bestätigung ab `1260631`, manueller Boost-Schalter ab `a0bf0ab`. Die Firmware trägt weiterhin die Versionsnummer 0.8.7; diese Funktionen sind damit nicht pauschal für jeden 0.8.7-Build zugesagt. Build und Flash führt der Nutzer aus.
+
+Das Modulprofil reserviert AUX_GPIO2 und hält den Boost nach gültiger Identifikation zunächst LOW. Der ADS1115 wird separat im Sensor-Slot konfiguriert; Bus-/Adressänderungen erfordern keinen neuen Moduldeskriptor. Im Modulinventar bezeichnet `SensorConfigurationRequired` diesen manuellen Konfigurationspfad. Erst der manuelle Testschalter gibt den Boost vorübergehend frei. Eine Druck-/Wasserstandsberechnung oder automatische Sondenspeisung ist in dieser ersten Teststufe nicht freigegeben.
 
 ## 9. Abschluss und Prüfstand
 
-Die Dokumentation ersetzt den Rev.-0.6-Entwurf vom 22.10.2026; Rev. 0.5 liegt unter „Alte Revisionen“. Der damalige Designreview nennt DRC einschließlich Zonenfüllung/Parität ohne Befund sowie ERC ohne Fehler und mit zehn Warnungen. Diese CAD-Ergebnisse sind historisch und keine neue Hardwaremessung. Reale Boost-, Last-, Temperatur- und Kalibrierprüfungen sind im Aufbauprotokoll zu ergänzen. Die Anleitung ist redaktionell abgeschlossen; die Bauteil-/Artikelhinweise oben bleiben ausdrücklich sichtbar.
+Rev. 0.6 ist vom Nutzer fertig bestückt. ADC-Rohmessung, acht Bus-/Adresskombinationen, Modul-Provisioning, Boost-Leerlauf mit 23,9 V sowie Ausschalten/Zeitablauf mit 1–2 Sekunden Abbau sind bestätigt. Last-, Ripple-, Temperatur-, Genauigkeits- und Sondentests sind offen. Die Hardware ist damit teilweise erprobt, nicht vollständig abgenommen.
+
+Rev. 0.5 liegt unter „Alte Revisionen“. Der Designreview vom Oktober nennt DRC einschließlich Zonenfüllung/Parität ohne Befund sowie ERC ohne Fehler und mit zehn Warnungen. Diese CAD-Ergebnisse sind historisch; es wurde für dieses Dokumentationsupdate kein neuer CAD-Prüflauf ausgeführt.
+
+### Vorschlag für die nächste Platinenrevision
+
+Eine **per Jumper zuschaltbare Testlast/Testschleife** vormerken. Vor Umsetzung klären, ob sie nur den 24-V-Ausgang belastet oder als separate Testfunktion auch den Shunt-Messpfad einbezieht. Widerstandswert, Verlustleistung, Wärmeabstand und Kennzeichnung auslegen; die Last muss im Normalbetrieb getrennt sein. Dies ist ein Vorschlag, keine Änderung an der gefertigten Rev. 0.6.
 
 ### Quellenstand
 

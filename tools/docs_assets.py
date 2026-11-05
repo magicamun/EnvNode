@@ -78,6 +78,12 @@ for _ref in ("ADC1", "J5"):
         _name = f"{_ref}-{_view}-annotated.png"
         DOWNLOADS[f"assets/images/connectors/{_name}"] = f"images/envnode-mini/connectors/{_name}"
 
+# Preserve the earlier Rev.0.6 download URL as an alias of the current source-built guide.
+GENERATED_PDF_ALIASES = {
+    "assets/downloads/AnalogHydroPressure_Bestueckungs_und_Bringup_Rev0.6.pdf":
+        "assets/downloads/AnalogHydroPressure_Rev0.6_Anleitung.pdf",
+}
+
 def pdf_documents(config):
     """An explicit manifest selects current and archived guides; never sort revisions."""
     import yaml
@@ -120,6 +126,10 @@ def on_files(files, config, **kwargs):
             content = reference_path.read_bytes()
         files.append(File.generated(config, document["target"], content=content))
     root = Path(config.config_file_path).resolve().parent
+    for alias, canonical in GENERATED_PDF_ALIASES.items():
+        document = next(d for d in pdf_documents(config) if d["target"] == canonical)
+        content = (root / document["preview"]).read_bytes() if _preview else b""
+        files.append(File.generated(config, alias, content=content))
     for target, source in DOWNLOADS.items():
         path = root / source
         if not path.is_file():
@@ -141,6 +151,10 @@ def on_post_build(config, **kwargs):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.render_all(config, pdf_documents(config))
+    for alias, canonical in GENERATED_PDF_ALIASES.items():
+        destination = Path(config["site_dir"]) / alias
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((Path(config["site_dir"]) / canonical).read_bytes())
 # Current mechanical RainDetector revisions; historical downloads remain available.
 for _name, _rev in (("Head", "0.2"), ("Controller", "0.4")):
     _pdf = f"RainDetector{_name}_Bestueckungs_und_Bringup_Rev{_rev}.pdf"

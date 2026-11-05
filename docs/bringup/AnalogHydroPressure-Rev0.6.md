@@ -174,3 +174,18 @@ keine Verlängerung durch wiederholtes EIN, sofort AUS, Fehler der
 Ausgangs-/Timerbereitstellung, Identitätswechsel und HTTP-Methoden).
 ESP32-Build, Flash und physischer Timer-/Spannungsnachweis erfolgen durch
 den Nutzer; der ESP32-Timeradapter wurde nicht durch den Host-Test ausgeführt.
+
+## Physischer Zwischenstand - 2026-11-05
+
+Der Nutzer hat den Boost-Testschalter gebaut/geflasht und getestet: 23,9 V am
+Multimeter ohne Last; OFF und Zeitablauf führen nach etwa 1-2 Sekunden zurück
+Richtung 5 V. Zusammen mit dem zuvor bestätigten ADC-Zero-Test ist die erste
+Inbetriebnahmestufe erfolgreich. Kein Last-, Ripple-, Temperatur- oder
+Kalibriernachweis daraus ableiten. Der Lasttest mit 1,2 kOhm / mindestens 1 W
+steht bis zur Auswahl geeigneter THT-Widerstände aus. Sonde zuletzt, danach
+Vergleich mit der bisherigen Messung bei mehreren bekannten Eintauchtiefen.
+
+D2-Klarstellung ist in der kanonischen Website-/PDF-Quelle eingearbeitet;
+Bestückungsvorgabe ENP-00106 / B260S1F-7 / SOD-123F / B26 / Kathode an +24V.
+Für eine nächste Revision ist eine jumper-schaltbare Testlast vorgeschlagen;
+Versorgungslast und Testschleife durch den Shunt sind vor Entwurf zu trennen.
