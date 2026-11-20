@@ -15,11 +15,9 @@ Druck und – mit passender Sonde und Umrechnung – Füllstand erfassen.
 
 ## Firmwareunterstützung
 
-Für diesen Messpfad gibt es derzeit keine fertige Sensorauswahl in der gemeinsamen
-EnvNode-Firmware. Eine ADS1115-Adresse im I²C-Scan oder ein gültiger Modul-Descriptor
-bestätigt noch keine Druckmessung und aktiviert nicht automatisch den Boost.
-Eine Software-Inbetriebnahmeanleitung folgt mit der integrierten Unterstützung.
-
+Die Firmware kann den ADS1115 als I²C-Sensor konfigurieren und die Spannung
+an AIN0 erfassen. Eine erkannte I²C-Adresse oder ein gültiger Modul-Deskriptor
+bestätigt noch keine Druckmessung.
 Buswahl und Adressjumper sind in der technischen Anleitung revisionsbezogen
 beschrieben. Die Messkette muss mit einer geeigneten Stromquelle und anschließend
 mit der konkreten Sonde geprüft werden.

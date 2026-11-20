@@ -23,6 +23,7 @@ enum class PresentationUnit : uint8_t {
     Hertz = 15,
     Kilohertz = 16,
     Ampere = 17,
+    Volt = 18,
 };
 
 } // namespace EnvNode

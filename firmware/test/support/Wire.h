@@ -16,6 +16,7 @@ public:
     std::map<uint8_t, uint8_t> results;
     std::map<uint8_t, std::vector<uint8_t>> memory;
     std::deque<uint8_t> endResults, incoming;
+    std::deque<std::vector<uint8_t>> scriptedReads;
     std::vector<uint8_t> outgoing;
     std::vector<Transmission> transmissions;
     bool begin(int data, int clock) { ++begins; sda=data; scl=clock; return beginOk; }
@@ -41,7 +42,13 @@ public:
         return 0;
     }
     size_t requestFrom(uint8_t address,uint8_t size) {
-        ++requests; incoming.clear(); const size_t count=std::min(static_cast<size_t>(size),readLimit);
+        ++requests; incoming.clear();
+        if (!scriptedReads.empty()) {
+            const auto bytes = scriptedReads.front(); scriptedReads.pop_front();
+            for (size_t i = 0; i < bytes.size() && i < readLimit; ++i) incoming.push_back(bytes[i]);
+            return incoming.size();
+        }
+        const size_t count=std::min(static_cast<size_t>(size),readLimit);
         auto& data=storage(address);
         for(size_t i=0;i<count;++i) incoming.push_back(data[(cursor+i)%4096]);
         cursor+=count; return count;

@@ -1,71 +1,72 @@
-# EnvNode AnalogHydroPressure
+# EnvNode AnalogHydroPressure - Revision 0.6
 
-`AnalogHydroPressure` is a FullSize daughterboard for a two-wire 4–20 mA hydrostatic pressure probe. The current hardware is Revision 0.5, succeeding the legacy `AnalogInput` module.
+EnvNode-owned documentation follows the root LICENSE.
 
-## Project Files
+FullSize daughterboard for a two-wire 4-20 mA pressure probe. KiCad sources and
+PCB revision: 0.6. Firmware branch: feature/analog-hydro-pressure, synchronized
+with main c20fdf3 (0.8.7); ADC and boost test integration followed on this branch.
 
-- `AnalogHydroPressure.kicad_pro`
-- `AnalogHydroPressure.kicad_sch`
-- `AnalogHydroPressure.kicad_pcb`
-- `Analog.kicad_sch` — analog input and ADS1115
-- `24VBoost.kicad_sch` — local probe-supply generation
-- `Documentation/AnalogHydroPressure_Bestueckungs_und_Bringup_Rev0.5.pdf` — assembly, configuration, and bring-up guide
+## Current documentation
 
-## Functional Structure
+- [Assembly, configuration and bring-up](../../../../../docs/site/modules/analog-hydro-pressure/index.md)
+- [Printable Rev 0.6 guide](../../../../../docs/pdf/reference/AnalogHydroPressure_Rev0.6_Anleitung.pdf)
+- [Source hashes and design-check report](../../../../../docs/site/modules/analog-hydro-pressure/index.md#quellenstand)
+- [Historical Rev 0.5 guide](Documentation/AnalogHydroPressure_Bestueckungs_und_Bringup_Rev0.5.pdf)
 
-The module has two hierarchical circuit sections:
+## Configuration
 
-- The analog section converts the probe loop current across a 150 ohm, 0.1% burden resistor, filters and clamps the signal, and digitizes it with an `ADS1115IDGS` on the I2C bus selected by JP5 (SDA) and JP6 (SCL).
-- The boost section uses an `LT8330S6` to generate the local 24 V probe rail from the module interface's `+5V` supply.
+J3 is the bottom-mounted 2x7 module connector. J1 selects ADC SDA; J2 selects
+ADC SCL. Both use pins 1-2 for I2C0 or 2-3 for I2C1. Never mix bus selections.
+The U1 identity EEPROM remains on I2C0: 0x52 in slot A, 0x53 in slot B.
 
-The ADS1115 address is selected with one of four solder jumpers for addresses `0x48` through `0x4B`. Exactly one address jumper must be closed before operation.
+J6 is a 2x4 address header. Fit exactly one shunt across 1-2 (0x48), 3-4 (0x49),
+5-6 (0x4A), or 7-8 (0x4B). In top view with the title at the top, these are
+0x4B, 0x4A, 0x49, 0x48 from left to right. Change shunts with all power removed.
 
-JP5 (SDA) and JP6 (SCL) select the ADS1115 bus. Bridge pins 1-2 on both for I2C0, or pins 2-3 on both for I2C1. Both jumpers must select the same bus. Without both bridges the ADS1115 is disconnected from the bus. Never bridge all three pins or mix the bus selections. These jumpers do not select the 5 V supply. The identity EEPROM remains on I2C0.
+## Rev 0.6 changes
 
-## Local Libraries
+Solder jumpers replaced by 2.54 mm pin headers. L1 is Bourns SDR1005-R68ML,
+0.68 uH (InvenTree ENP-00140), using
+EnvNode-Footprints:L_Bourns_SDR1005_HandSolder. The shunt R1 uses a 10.16 mm
+THT footprint. Boost layout and feedback were regrouped; the SW net is 0.5 mm.
+U3 is the LT8330; R3/R4 set approximately 24 V. R5 pulls enable low.
+J3.10/AUX_GPIO2 drives U3.4; Mini A GPIO13, Mini B GPIO14.
 
-The LT8330 symbol is stored in:
+J4.1 is +24 V, J4.2 LOOP_RETURN. Optional J5 exposes GND, +24 V, LOOP_RETURN,
+AIN0 on pins 1-4. U2 is the ADS1115, U1 the underside identity EEPROM.
+D2 is specified as Diodes Incorporated B260S1F-7, ENP-00106, Schottky
+60 V / 2 A, SOD-123F (body code B26). Cathode band: pad 1 / +24V;
+anode: pad 2 / SW. The schematic symbol value remains generic D_Schottky.
+Manufacturer: https://www.diodes.com/datasheet/download/B260S1F.pdf
 
-`hardware/kicad/Libraries/EnvNode-Symbols.kicad_sym`
+The LT8330 symbol and new L1 footprint live in ../../../Libraries/.
+The old slide-switch footprint is not used by this revision.
 
-The C&K switch footprint is stored in:
+## Validation and limitations
 
-`hardware/kicad/Libraries/EnvNode-Footprints.pretty/SW_Slide_CK_OS202011MS2QS1.kicad_mod`
+2026-10-22: DRC with in-memory zone refill and schematic parity: zero violations,
+zero unconnected items, zero parity issues. ERC: zero errors, ten known warnings.
+See the review record for ignored checks and source hashes. No source files
+were modified by these checks. At that review, physical tests were still outstanding. The measured
+2026-11-05 status below supersedes that historical bring-up status. PCB fabrication was reported
+by the user; the uploaded fabrication package was not independently audited.
+The earlier review did not implement firmware or deploy the website. The current test firmware and physical results are recorded below.
 
-The project-level `sym-lib-table` maps the symbol library. The footprint library name must resolve as `EnvNode-Footprints` in KiCad.
+## Bring-up status - 2026-11-05
 
-The analog measurement path remains electrically functional without the identity EEPROM. Without a valid module descriptor, firmware cannot identify the module, validate compatibility or derive module-specific settings. ADC acquisition and boost control then require explicit manual configuration and suitable driver support.
+User-confirmed: EEPROM at 0x52 in slot A and Rev.0.6 provisioning; ADS1115
+reachable in all eight bus/address jumper combinations. Current route I2C1,
+0x49; raw 3 = 0.375 mV, config 0xC383, fault none without probe.
+Completed boost stage: about 5 V disabled, 23.9 V enabled without load,
+return toward 5 V in about 1-2 seconds after OFF/timeout.
+Load, ripple, thermal, measurement accuracy and probe calibration remain open.
+Probe is to be connected last, then compared with the old measurement at known
+immersion depths. Next test: 1.2 kohm / at least 1 W supply load.
 
-## Bring-up Priorities
-
-1. Populate and inspect the 5 V input and LT8330 boost section.
-2. Power it from a current-limited 5 V supply before connecting a probe.
-3. Verify startup, switching waveform, output voltage, ripple, and component temperature under the intended load.
-4. Verify that exactly one ADS1115 address jumper is closed and that the ADC is detected on the I2C bus selected by JP5 (SDA) and JP6 (SCL).
-5. Apply known loop currents and verify approximately 0.6 V at 4 mA and 3.0 V at 20 mA across the nominal 150 ohm burden.
-6. Verify the bottom-side U3 (24LC32A-I/SN, ENP-00102) and C1 (100 nF, ENP-00006), the 3.3 V supply and I2C0 address 0x52 (Slot A) or 0x53 (Slot B). Validate the module descriptor; an I2C response alone does not confirm provisioning. Use a matching descriptor, never the DuoRelay template.
-7. Calibrate the complete measurement path with the intended pressure probe.
-
-## Validation and Release Status
-
-Revision 0.4 uses the B260S1F-7 boost diode, selectable ADS1115 address jumpers, and an optional DNP measurement header for GND, `+24V`, `LOOP_RETURN`, and `AIN0`. The bottom-side identification EEPROM U3 and its 100 nF decoupling capacitor C1 are part of the standard assembly. J2 remains optional / DNP. The PCB remains Revision 0.5.
-
-At the historical design checkpoint on 2026-09-28, schematic ERC and PCB DRC completed without errors or violations, schematic/PCB parity was clean, and the layout received a visual plausibility review. These checks do not replace physical power-supply bring-up, thermal and EMC verification, probe calibration, or production testing.
-
-The Revision 0.5 assembly/bring-up guide documents AUX_GPIO2 / connector pin 10 for boost enable, including continuity checks, startup sequencing, updated PCB views, and source hashes. Revision 0.4 remains available as a historical guide; its article list predates the enable reassignment. Physical boost-converter validation, thermal and EMC verification, probe calibration, and production testing remain required before production release.
-
-## Connector review — 2026-09-28
-
-The module uses J1 pin 5 for I2C0 SDA and pin 6 for I2C0 SCL. Mini Revision 0.7 and WeatherStation Revision 0.2 both match this assignment in schematic and PCB; the earlier mainboard I2C0 mismatch is resolved for these revisions. I2C1 uses pin 7 SDA and pin 8 SCL and can be selected for the ADS1115 through JP5/JP6.
-
-Revision 0.5 moves LT8330 EN/UVLO and its R7 pull-down to J1 pin 10 / AUX_GPIO2 in both schematic and PCB. J1 pin 9 / AUX_GPIO1 is now unused and available for a future conditioned SCT013 analog signal; no SCT013 circuit is implemented yet. Firmware must use AUX_GPIO2 for boost enable: GPIO13 on Mini Slot A and WeatherStation Slot A, GPIO14 on Mini Slot B. Firmware was not modified as part of this hardware revision.
-
-The Revision 0.5 review on 2026-09-28, with zone refill, found no PCB DRC violations, unconnected pads, or schematic/PCB parity issues. Schematic ERC reports zero errors and ten warnings (unused labelled signals and duplicate local/global label names). The separate connector comparison confirms the corrected I2C0 assignment on Mini Revision 0.7 and WeatherStation Revision 0.2.
-
-## Documentation verification — 2026-10-05
-
-The Revision 0.5 guide was checked against an exported schematic netlist and PCB pad nets. J1.10, U4.4 (EN/UVLO), and R7.1 share AUX_GPIO2; J1.9 remains separate. The PCB views use the common ORing camera angles with preserved proportions. No new full ERC/DRC run or physical validation was performed during this documentation update.
-
-## Documentation update — 2026-10-17
-
-The bottom view and source checksums in the current guide were updated from the saved KiCad project. U3 and C1 are shown populated. No new ERC/DRC run or physical validation was performed for this documentation update.
+Canonical guide: docs/site/modules/analog-hydro-pressure/index.md (repository
+root); generated PDF: docs/pdf/reference/AnalogHydroPressure_Rev0.6_Anleitung.pdf.
+Firmware test procedure: docs/bringup/AnalogHydroPressure-Rev0.6.md.
+The branch now implements configurable ADS1115 AIN0 voltage acquisition and a
+30-second manual boost test with OFF and an independent ESP32 timer. It does
+not yet provide calibrated probe pressure/level or automatic probe supply.
+Next-revision proposal: jumper-selectable test load; not implemented in Rev.0.6.

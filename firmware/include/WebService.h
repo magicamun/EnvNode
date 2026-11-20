@@ -35,6 +35,7 @@
 #include "ModuleDescriptorProvisioningService.h"
 #include "ValueRuntime.h"
 #include "ModuleDeviceInventory.h"
+#include "BoostTestWebRoutes.h"
 
 namespace EnvNode {
 
@@ -60,7 +61,8 @@ public:
         const BoardIdentityResolution& boardIdentityResolution,
         BoardProvisioningService& boardProvisioningService,
         ModuleDiscoveryService& moduleDiscoveryService,
-        ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService);
+        ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService,
+        BoostTestController* boostTestController = nullptr);
 
     void begin() override;
     void loop() override;
@@ -187,6 +189,8 @@ private:
     BoardProvisioningService& boardProvisioningService_;
     ModuleDiscoveryService& moduleDiscoveryService_;
     ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService_;
+    BoostTestController* boostTestController_;
+    std::unique_ptr<BoostTestWebRoutes> boostTestRoutes_;
     WebHost webHost_;
     WebServer& server_;
     NetworkWebRoutes networkRoutes_;

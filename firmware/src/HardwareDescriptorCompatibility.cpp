@@ -26,7 +26,9 @@ bool supportedDriver(const DescriptorContract& driver) {
     return driver.apiVersion == 1
         && (matches(driver.id,
             static_cast<uint8_t>(HardwareDescriptorDriverCode::GpioOnOff),
-            "org.envnode.driver.gpio-on-off"));
+            "org.envnode.driver.gpio-on-off")
+            || matches(driver.id, static_cast<uint8_t>(HardwareDescriptorDriverCode::Ads1115),
+                "org.envnode.driver.ads1115"));
 }
 
 bool supportedCapability(const DescriptorIdentifier& capability) {

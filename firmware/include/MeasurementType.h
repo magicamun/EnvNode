@@ -25,11 +25,12 @@ enum class MeasurementType : uint8_t {
     SolarElevation,
     RainDetectorFrequency,
     ElectricCurrent,
+    InputVoltage,
 
 };
 
 constexpr uint8_t SupportedMeasurementTypeCount =
-    static_cast<uint8_t>(MeasurementType::ElectricCurrent);
+    static_cast<uint8_t>(MeasurementType::InputVoltage);
 
 enum class MeasurementSemantics : uint8_t {
     Unknown,

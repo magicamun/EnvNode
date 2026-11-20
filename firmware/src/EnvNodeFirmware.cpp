@@ -53,6 +53,9 @@
 #include "ModuleDiscoveryService.h"
 #include "HardwareDescriptorStore.h"
 #include "ModuleDescriptorProvisioningService.h"
+#include "ModuleSafeOutputs.h"
+#include "BoostTestController.h"
+#include <esp_timer.h>
 #include "ModuleActuatorComposer.h"
 
 namespace EnvNode {
@@ -86,9 +89,35 @@ static HardwareDescriptorStore slotAHardwareDescriptorStore(slotAModuleEeprom);
 static HardwareDescriptorStore slotBHardwareDescriptorStore(slotBModuleEeprom);
 static ModuleDiscoveryService moduleDiscoveryService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore);
+static BoostTestController boostTestController(moduleDiscoveryService,monotonicClock,logger,
+    [](GpioResource gpio,bool enabled) -> bool {
+        // Independent one-shot task timer also switches LOW if the app loop is busy.
+        static esp_timer_handle_t timeout = nullptr;
+        static uint8_t timeoutPin = 0;
+        if (timeout) esp_timer_stop(timeout);
+        if (!enabled) {digitalWrite(gpio.number,LOW);pinMode(gpio.number,OUTPUT);return true;}
+        timeoutPin = gpio.number;
+        if (!timeout) {
+            esp_timer_create_args_t args = {};
+            args.callback = [](void* pin) {digitalWrite(*static_cast<uint8_t*>(pin),LOW);};
+            args.arg = &timeoutPin;
+            args.dispatch_method = ESP_TIMER_TASK;
+            args.name = "boost_test_off";
+            if (esp_timer_create(&args,&timeout) != ESP_OK) return false;
+        }
+        if (esp_timer_start_once(timeout,static_cast<uint64_t>(BoostTestController::DurationMs)*1000) != ESP_OK) return false;
+        digitalWrite(gpio.number,HIGH);pinMode(gpio.number,OUTPUT);return true;
+    });
+static void applySafeModuleOutputs(const ModuleDiscoveryService& discovery) {
+    boostTestController.stop();
+    applyModuleSafeOutputs(discovery, currentBoardProfile(), [](GpioResource gpio) {
+        digitalWrite(gpio.number, LOW); // Set latch before enabling output.
+        pinMode(gpio.number, OUTPUT);
+    });
+}
 static ModuleDescriptorProvisioningService moduleDescriptorProvisioningService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore,
-    moduleDiscoveryService);
+    moduleDiscoveryService, applySafeModuleOutputs);
 static ModuleActuatorComposer moduleActuatorComposer;
 static ConfigurationService configurationService(&logger);
 static ValueRuntime valueRuntime(configurationService);
@@ -154,7 +183,7 @@ static OTAService otaService(logger, runtimeManager, &sctUploadGuard);
 #else
 static OTAService otaService(logger, runtimeManager);
 #endif
-static WebService webService(logger, configurationService, valueRuntime, wifiService, mqttService, timeService, localeFormatter, sensorManager, actuatorRuntime, controllerRuntime, measurementSnapshotCache, recentLogStore, homeAssistantDiscoveryPublisher, runtimeManager, otaService, i2cBusManager, boardIdentityResolver.resolution(), boardProvisioningService, moduleDiscoveryService, moduleDescriptorProvisioningService);
+static WebService webService(logger, configurationService, valueRuntime, wifiService, mqttService, timeService, localeFormatter, sensorManager, actuatorRuntime, controllerRuntime, measurementSnapshotCache, recentLogStore, homeAssistantDiscoveryPublisher, runtimeManager, otaService, i2cBusManager, boardIdentityResolver.resolution(), boardProvisioningService, moduleDiscoveryService, moduleDescriptorProvisioningService, &boostTestController);
 static Application app(logger, configurationService, wifiService, webService, mqttService, timeService, sensorManager, actuatorRuntime, controllerRuntime, runtimeManager, homeAssistantDiscoveryPublisher, mqttMessageRouter, actuatorMqttAdapter, actuatorStatePublisher, controllerMqttAdapter, controllerStatePublisher, mqttDescriptionPublisher, displayService, valueMqttAdapter, valueStatePublisher);
 static bool normalRuntimeStarted = false;
 
@@ -191,6 +220,7 @@ void setupEnvNodeFirmware() {
 
     i2cBusManager.begin();
     moduleDiscoveryService.scan();
+    applySafeModuleOutputs(moduleDiscoveryService);
     i2cBusManager.scanAll();
     for (size_t index = 0; index < ModuleDiscoveryService::SlotCount; ++index) {
         const ModuleSlot slot = static_cast<ModuleSlot>(index);
@@ -251,7 +281,9 @@ void setupEnvNodeFirmware() {
 void loopEnvNodeFirmware() {
     if (normalRuntimeStarted) {
         const uint32_t applicationStartUs=micros();
+        boostTestController.service();
         app.loop();
+        boostTestController.service();
         serviceNetworkLogging(configurationService.getConfiguration(),micros()-applicationStartUs);
         serviceSystemDiagnostics();
     }

@@ -6,6 +6,7 @@ namespace EnvNode {
 namespace {
 
 const PresentationUnit CurrentUnits[] = {PresentationUnit::Ampere};
+const PresentationUnit VoltageUnits[] = {PresentationUnit::Volt};
 const PresentationUnit FrequencyUnits[] = {PresentationUnit::Hertz, PresentationUnit::Kilohertz};
 const PresentationUnit NoUnit[] = {PresentationUnit::None};
 const PresentationUnit TemperatureUnits[] = {
@@ -100,6 +101,9 @@ const MeasurementTypeMetadata MeasurementMetadata[] = {
         FrequencyUnits, unitCount(FrequencyUnits), PresentationUnit::Hertz},
     {MeasurementType::ElectricCurrent, "electric_current", "AC RMS current", ValueKind::FloatingPoint,
         PresentationUnit::Ampere, 3, MeasurementSemantics::State, CurrentUnits, unitCount(CurrentUnits), PresentationUnit::Ampere},
+    {MeasurementType::InputVoltage, "input_voltage", "Input Voltage", ValueKind::FloatingPoint,
+        PresentationUnit::Volt, 5, MeasurementSemantics::State,
+        VoltageUnits, unitCount(VoltageUnits), PresentationUnit::Volt},
 };
 
 constexpr size_t MeasurementMetadataCount =

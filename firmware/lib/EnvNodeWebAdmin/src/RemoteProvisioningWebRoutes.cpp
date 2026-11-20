@@ -64,7 +64,7 @@ String HardwareProvisioningWebRoutes::remoteProfilesSection(){
         c+="' data-image='"+escapeHtml(p.imageUrl?p.imageUrl:"")+"'>"+escapeHtml(p.displayName)+" "+revision+"</option>";
     }
     if(options_.modules)c+=ProvisioningBuiltinModule;
-    c+="</select></label><input type='hidden' name='boardProfileKey' id='provision-board-key'><input type='hidden' name='descriptorTemplate' value='duo-relay-0.3'>";
+    c+="</select></label><input type='hidden' name='boardProfileKey' id='provision-board-key'><input type='hidden' name='descriptorTemplate' id='provision-module-template' value='duo-relay-0.3'>";
     c+="<input type='hidden' name='remoteProfileEntry' id='remote-profile-entry'><input type='hidden' name='remoteProfileData' id='remote-profile-data'>";
     c+="<input type='hidden' name='snapshotToken' id='provision-snapshot-token'><section class='notice'><h3>";
     c+=de?"Aktuell im EEPROM":"Currently in EEPROM";

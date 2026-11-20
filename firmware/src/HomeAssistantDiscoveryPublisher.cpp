@@ -25,6 +25,7 @@ const MeasurementType DiscoverableMeasurementTypes[] = {
     MeasurementType::SolarIrradiance,
     MeasurementType::SolarCellTemperature,
     MeasurementType::ElectricCurrent,
+    MeasurementType::InputVoltage,
     MeasurementType::RainDetectorFrequency,
     MeasurementType::RainDetectorLevel,
     MeasurementType::RainDetectorWet,
@@ -55,6 +56,7 @@ bool supports(const SensorRuntimeInfo& info, MeasurementType type) {
         case MeasurementType::SolarIrradiance: return info.supportsSolarIrradiance;
         case MeasurementType::SolarCellTemperature: return info.supportsSolarCellTemperature;
         case MeasurementType::ElectricCurrent: return info.supportsElectricCurrent;
+        case MeasurementType::InputVoltage: return info.supportsInputVoltage;
         case MeasurementType::RainDetectorFrequency: return info.supportsRainDetectorFrequency;
         case MeasurementType::RainDetectorLevel: return info.supportsRainDetectorLevel;
         case MeasurementType::RainDetectorWet: return info.supportsRainDetectorWet;
@@ -72,6 +74,7 @@ const char* entityPlatform(MeasurementType type) {
 
 const char* deviceClass(MeasurementType type) {
     switch (type) {
+        case MeasurementType::InputVoltage: return "voltage";
         case MeasurementType::DewPoint:
         case MeasurementType::Temperature:
         case MeasurementType::SolarCellTemperature: return "temperature";

@@ -5,7 +5,7 @@
 namespace EnvNode {
 namespace {
 
-constexpr size_t ImplementationCount = static_cast<size_t>(SensorImplementation::SCT013) + 1;
+constexpr size_t ImplementationCount = static_cast<size_t>(SensorImplementation::Ads1115) + 1;
 
 const SensorImplementationMetadata* implementations() {
     static const SensorImplementationMetadata registeredImplementations[ImplementationCount] = {
@@ -57,6 +57,10 @@ const SensorImplementationMetadata* implementations() {
             SensorProvenance::Physical, {MeasurementType::ElectricCurrent}, 1,
             HardwareInterfaceKind::ADC, GpioCapability::AnalogInput, "ADC1 voltage output SCT013Head",
             SensorSchedule::periodic(5000), "Rated current and voltage, calibration, filter and gate"},
+        {SensorImplementation::Ads1115, "ads1115", "ADS1115 AIN0",
+            SensorProvenance::Physical, {MeasurementType::InputVoltage}, 1,
+            HardwareInterfaceKind::I2C, GpioCapability::None, "AIN0 to GND, +/-4.096 V, 128 SPS",
+            SensorSchedule::periodic(1000), "I2C bus and address 0x48-0x4B; boost not controlled"},
     };
     return registeredImplementations;
 }

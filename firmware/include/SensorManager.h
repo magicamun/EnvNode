@@ -65,6 +65,7 @@ struct SensorRuntimeInfo {
     bool supportsSolarIrradiance = false;
     bool supportsSolarCellTemperature = false;
     bool supportsElectricCurrent = false;
+    bool supportsInputVoltage = false;
     bool supportsRainDetectorFrequency = false;
     bool supportsRainDetectorLevel = false;
     bool supportsRainDetectorWet = false;

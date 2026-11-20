@@ -105,6 +105,7 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
       if (entry && entry.image) { image.alt = entry.name + ' ' + entry.revision.join('.'); image.src = entry.local ? entry.image : 'https://docs.envnode.de/' + entry.image; }
       else image.removeAttribute('src');
       find('provision-board-key').value = entry && entry.local && !entry.kind ? entry.key.slice(6) : '';
+      find('provision-module-template').value = entry && entry.local && entry.kind ? entry.key.slice(7) : '';
       form.action = entry && entry.local ? (entry.kind ? '/hardware/module-descriptor/write' : '/hardware/board-identity/write') : '/hardware/profile/write';
       readSnapshot(); comparison();
     }

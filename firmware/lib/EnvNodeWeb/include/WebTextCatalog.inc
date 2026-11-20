@@ -832,3 +832,6 @@ ENVNODE_WEB_TEXT(SctGateOff, "Gate off (mA)", "Nullschwelle aus (mA)")
 ENVNODE_WEB_TEXT(SctGateOn, "Gate on (mA)", "Nullschwelle ein (mA)")
 ENVNODE_WEB_TEXT(SctGateHint, "Both thresholds zero: disabled.", "Beide Schwellen 0: deaktiviert.")
 ENVNODE_WEB_TEXT(SctCurrent, "AC RMS current", "Effektivstrom")
+ENVNODE_WEB_TEXT(ModuleDescriptorEncodingFailed, "The module descriptor could not be encoded. No EEPROM data was written.", "Der Moduldeskriptor konnte nicht codiert werden. Es wurden keine EEPROM-Daten geschrieben.")
+
+ENVNODE_WEB_TEXT(ModuleDescriptorWrittenToBank, "The module descriptor was encoded, validated, written to Bank", "Der Moduldeskriptor wurde codiert, validiert und geschrieben: Bank")
