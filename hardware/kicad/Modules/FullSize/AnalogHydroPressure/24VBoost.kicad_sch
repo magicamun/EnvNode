@@ -1211,6 +1211,16 @@
 		)
 		(uuid "f0548aa1-3f4c-4d63-90e1-6f3a525f835c")
 	)
+	(label "SW"
+		(at 167.64 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd150907-df4c-49cd-8de9-ec2e7a01ee1b")
+	)
 	(global_label "GND"
 		(shape input)
 		(at 226.06 100.33 270)
@@ -1472,7 +1482,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "09f384b2-b039-4fb9-9656-9888527137f0")
-		(property "Reference" "C9"
+		(property "Reference" "C7"
 			(at 210.82 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1536,7 +1546,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "C9")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -1554,7 +1564,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e6c1252-26f2-4e33-908d-db039375a1c7")
-		(property "Reference" "R8"
+		(property "Reference" "R6"
 			(at 228.6 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1618,7 +1628,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "R8")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -1636,7 +1646,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2c0d92a2-90d3-4e8c-b22e-853e3ff77ca8")
-		(property "Reference" "R6"
+		(property "Reference" "R4"
 			(at 118.11 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1700,7 +1710,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "R6")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -1718,7 +1728,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2ce6191e-e9c4-439e-98ed-7b4017b9af5f")
-		(property "Reference" "R5"
+		(property "Reference" "R3"
 			(at 118.11 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1782,7 +1792,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "R5")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -1800,7 +1810,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "464164b4-9597-4063-b815-1dfe1acea206")
-		(property "Reference" "C8"
+		(property "Reference" "C5"
 			(at 104.14 102.8699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1864,7 +1874,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "C8")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -1882,7 +1892,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "51872f13-4f0f-40d6-8f3a-f36e0c9e19f9")
-		(property "Reference" "R7"
+		(property "Reference" "R5"
 			(at 124.46 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1946,7 +1956,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "R7")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -1964,7 +1974,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a591a8a4-5706-4cba-844a-d377fd83aa67")
-		(property "Reference" "U4"
+		(property "Reference" "U3"
 			(at 138.43 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2038,7 +2048,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "U4")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -2134,7 +2144,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "daa4955e-d2b0-4e4b-814c-7709a84f881d")
-		(property "Reference" "C6"
+		(property "Reference" "C4"
 			(at 86.36 102.8699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2198,7 +2208,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "C6")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -2216,7 +2226,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e096dbb2-c0f7-4e91-a1f8-3f65f14edc9a")
-		(property "Reference" "C7"
+		(property "Reference" "C6"
 			(at 162.56 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2280,7 +2290,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "C7")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -2320,7 +2330,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-3012"
+		(property "Footprint" "EnvNode-Footprints:L_Bourns_SDR1005_HandSolder"
 			(at 163.83 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2380,7 +2390,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fd19c6c0-09ab-43c5-9316-4a453f7f9c22")
-		(property "Reference" "D3"
+		(property "Reference" "D2"
 			(at 176.8475 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2442,7 +2452,7 @@
 		(instances
 			(project "AnalogHydroPressure"
 				(path "/d4f5e987-f509-4ce4-9428-d20b1343f07d/8eeb2309-a217-4417-82d3-a805c85054e2"
-					(reference "D3")
+					(reference "D2")
 					(unit 1)
 				)
 			)

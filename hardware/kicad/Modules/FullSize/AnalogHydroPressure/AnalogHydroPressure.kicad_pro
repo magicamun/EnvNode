@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 0.6,
-          "width": 1.95
+          "drill": 1.0,
+          "height": 1.7,
+          "width": 1.7
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -511,6 +511,21 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "SW",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -518,7 +533,16 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Default",
+        "pattern": ""
+      },
+      {
+        "netclass": "SW",
+        "pattern": "/SW"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -661,7 +685,7 @@
         "uuid": "d4f5e987-f509-4ce4-9428-d20b1343f07d"
       }
     ],
-    "used_designators": "J1-4,H1-2,C1-5,D1-2,#PWR9-16,U2-4,#FLG1-4,JP1-8,R1-4,SW1",
+    "used_designators": "J1-7,L1,H1-2,C1-7,D1-2,#PWR1-4,#PWR9-16,U1-4,#FLG1-4,JP1-8,R1-7,SW1",
     "variants": []
   },
   "sheets": [
