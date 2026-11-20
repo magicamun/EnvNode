@@ -17,6 +17,11 @@ Für die erste Messung den Boost strombegrenzt speisen und bei Leerlauf,
 etwa 4 mA, 19,4 mA und knapp 35 mA prüfen. Beim Einschalten und bei
 Lastwechseln die lokale 5-V-Schiene und den 24-V-Ausgang beobachten.
 
+J7 schaltet den übernommenen 1,2-kΩ-Prüfwiderstand R7 zu. Bei 24 V zieht er
+rund 20 mA und setzt rund 0,48 W um. J7 für den Sondenbetrieb offen lassen.
+Für Dauertests die Belastbarkeit des konkret bestückten R7 prüfen oder
+einen externen Lastwiderstand mit mindestens 1 W verwenden.
+
 EnvNode-owned documentation follows the root LICENSE.
 
 FullSize daughterboard for a two-wire 4-20 mA pressure probe. KiCad sources and
