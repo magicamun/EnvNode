@@ -408,7 +408,10 @@ void test_new_measurement_metadata_ids_and_structural_validation() {
     TEST_ASSERT_EQUAL_UINT8(10, static_cast<uint8_t>(MeasurementType::HydrostaticPressure));
     TEST_ASSERT_EQUAL_UINT8(11, static_cast<uint8_t>(MeasurementType::WaterLevel));
     TEST_ASSERT_EQUAL_UINT8(12, static_cast<uint8_t>(MeasurementType::SeaLevelPressure));
-    TEST_ASSERT_EQUAL_UINT8(18, SupportedMeasurementTypeCount);
+    TEST_ASSERT_EQUAL_UINT8(18, static_cast<uint8_t>(MeasurementType::ElectricCurrent));
+    TEST_ASSERT_EQUAL_UINT8(17, static_cast<uint8_t>(PresentationUnit::Ampere));
+    TEST_ASSERT_EQUAL_STRING("electric_current", measurementTypeStableId(MeasurementType::ElectricCurrent));
+    TEST_ASSERT_EQUAL_UINT8(19, SupportedMeasurementTypeCount);
     TEST_ASSERT_EQUAL_UINT8(19, static_cast<uint8_t>(MeasurementType::InputVoltage));
     TEST_ASSERT_EQUAL_STRING("input_voltage", measurementTypeStableId(MeasurementType::InputVoltage));
     float volts = 0;
