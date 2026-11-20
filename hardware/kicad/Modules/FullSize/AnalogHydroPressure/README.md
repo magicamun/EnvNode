@@ -1,5 +1,22 @@
 # EnvNode AnalogHydroPressure - Revision 0.6
 
+## Rev 0.8 · LM2577-Boost in Entwicklung
+
+Der Schaltplan verwendet den LM2577T-ADJ/LF03 (TO-220-5) für nominal 24 V
+bei bis zu 35 mA Gesamtlast als Entwurfsziel. Der Boost läuft, sobald +5 V
+anliegen. Der bisherige EN-Pfad über AUX_GPIO2 ist im Rev-0.8-Schaltplan
+entfernt. Die GPIO-Abschaltung folgt nach Prüfung der Boost-Stufe.
+
+Die PCB-Datei enthält als Basis das Layout von Rev 0.7. In KiCad das PCB aus
+dem Schaltplan aktualisieren, dann die Boost-Bauteile platzieren und neu
+routen. Die Leistungsschleife U3–D2–C7 möglichst kurz halten, C5 direkt an
+VIN und GND setzen und FB vom SW-Knoten fernhalten. Vor der Fertigung
+müssen Abschaltung, Layout und DRC abgeschlossen sein.
+
+Für die erste Messung den Boost strombegrenzt speisen und bei Leerlauf,
+etwa 4 mA, 19,4 mA und knapp 35 mA prüfen. Beim Einschalten und bei
+Lastwechseln die lokale 5-V-Schiene und den 24-V-Ausgang beobachten.
+
 EnvNode-owned documentation follows the root LICENSE.
 
 FullSize daughterboard for a two-wire 4-20 mA pressure probe. KiCad sources and
