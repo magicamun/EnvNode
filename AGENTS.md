@@ -369,3 +369,13 @@ EnvNode-owned materials follow the root LICENSE (LicenseRef-EnvNode-Use-and-Redi
 Describe the project as source-available, not OSI open source. Preserve third-party
 licenses and notices. New standalone downloads and source files should carry an
 appropriate notice pointing to LICENSE; do not relicense third-party material.
+
+# AnalogHydroPressure integration into main
+
+When merging AnalogHydroPressure work (including Rev 0.8) into main, preserve
+the SCT013 implementation already on the target main branch. Keep its
+configuration and measurement IDs, ADC port selection, DMA acquisition, and OTA
+pause/resume behavior compatible. Resolve shared firmware changes so both
+SCT013 and ADS1115 remain supported. Before merging, build esp32dev with SCT DMA
+enabled and run the SCT013, configuration backup, OTA lifecycle, and shared sensor
+form regression tests.
