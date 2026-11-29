@@ -45,9 +45,9 @@ Vorderseite (F.Cu) und bestückte Rückseite (B.Cu). Nicht hinterlegte 3D-Modell
 | U1 | 1 | ICM7555IBAZ, CMOS-Timer | ENP-00020 | SOIC-8 |
 | PCB | 1 | RainDetectorController PCB Rev. 0.4 | ENP-00138 | 62,12 × 54,52 mm |
 
-Die Tabelle nennt den Bedarf pro Platine. Die bisherige Kitnummer bestätigt keine auf den neuen PCB-Artikel umgestellte Kit-BOM.
+Die Tabelle nennt den Bedarf pro Platine. Der Lötbausatz **ENK-00006** enthält die Controller-Platine **ENP-00138**.
 
-J3/J4 bleiben DNP: Die beiden 1x4-Anschlusspositionen werden in dieser Bestückungsvariante nicht als Stecker bestückt. Anschlussvariante und zugentlastete Kontaktierung separat festlegen. Pigtails und Montagematerial sind hier nicht enthalten.
+J3/J4 bleiben DNP: Die beiden 1x4-Anschlusspositionen werden in dieser Bestückungsvariante nicht als Stecker bestückt. Anschlussvariante und zugentlastete Kontaktierung separat festlegen. Der Lötbausatz **ENK-00006** enthält zwei vierpolige JST-PH-kompatible Pigtails **ENP-00127** (je 100 mm) für Heizung und Messung. Montagematerial ist separat erforderlich.
 
 R2 und R4 sind als zwei Stück desselben Artikels zusammengefasst. J1/J2 sind konkrete BKL-2x2-Buchsen; Steckhöhe und mechanische Paarung mit dem Head separat prüfen.
 

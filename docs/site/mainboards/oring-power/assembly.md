@@ -50,6 +50,8 @@ J1 und USB-C J3 liegen direkt parallel auf +5 V. Sie sind keine gegeneinander en
 
 ### 1.1 Elektronische Bestückung
 
+Der Lötbausatz für diese Revision ist **ENK-00054**. Er enthält die Leiterplatte **ENP-00118** und die losen Bauteile aus der folgenden Tabelle.
+
 | Ref. | Anz. | Wert / Funktion | EnvNode-Part | Gehäuse / Footprint |
 | --- | --- | --- | --- | --- |
 | C1, C5 | 2 | 100 nF, 10 %, X7R | ENP-00006 | 1206 / 3216 Metric |

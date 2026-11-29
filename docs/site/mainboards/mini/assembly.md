@@ -28,13 +28,18 @@ ESP32-Mainboard mit zwei Modulslots und zwei direkten ADC-Eingängen. C1 blockt 
 | --- | --- |
 | Leiterplatte der dokumentierten Revision | ENP-00180 |
 | Bausatz ohne ORing | ENK-00044 |
-| Bausatz mit losem ORing-Bauteilsatz | ENK-00043 |
+| Bausatz mit losem ORing-Bauteilsatz und ESP32-Entwicklungsboard | ENK-00043 |
+| Shop-Lötbausatz mit losem ORing-Bauteilsatz, ohne ESP32-Entwicklungsboard | ENK-00056 |
 | Bestückte Baugruppe | ENK-00045 |
 
-Der Bausatz mit ORing enthält den Grundbausatz und **ENK-00007** als lose
+Der Bausatz mit ORing enthält den Grundbausatz und **ENK-00054** (ORing Power Rev. 0.1.2) als lose
 ORing-Teile. Das ORing-Modul zuerst nach seiner [Aufbauanleitung](../oring-power/assembly.md)
 bestücken und prüfen. In der Mainboard-Bestückungsliste steht das fertig geprüfte
 Modul **ENK-00021** als einzusetzende Baugruppe.
+
+Der Shop-Lötbausatz **ENK-00056** enthält den Sockel für U3. Das kompatible,
+38-polige ESP32-Entwicklungsboard **ENP-00010** ist separat erforderlich und
+in der folgenden Bestückungsliste für das vollständige Mainboard aufgeführt.
 
 ### Weiter zur Software-Inbetriebnahme
 
