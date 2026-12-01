@@ -44,6 +44,11 @@ als Messwerte nachgebildet; optionale Unterbrechung/Zusatzverbindung dienen dem
 Test der Oberfläche. Es werden keine GPIOs angesteuert. **Ein Moduswechsel verwirft
 alle bisherigen Ergebnisse**, auch wenn dasselbe Board geladen bleibt.
 
+![Tester-Weboberfläche mit der Auswahl von Controller, Adapter, Betriebsart und Boardrevision](../../assets/images/tester/anschlusspruefung-auswahl.png)
+
+*Tester-Firmware 0.15.0 im Simulationsmodus. Geladen ist EnvNode Weather 0.2
+mit PCB 0.2.1. Die Oberfläche fordert dazu auf, den GPIO-Pigtail mit GPIO16 zu verbinden.*
+
 ## Einen Anschluss prüfen
 
 1. Anschluss in der Liste auswählen. Die Anwendung nennt den passenden GPIO-,
@@ -158,6 +163,17 @@ die Rückwärtsschutzfunktion der Referenzdiode selbst wird weiterhin nicht gepr
 Die elektrische Abnahme dieser erweiterten Auswertung erfolgt am echten Board.
 
 ## LEDs, Matrix und Gesamturteil
+
+![Prüfergebnis für GPIO16 mit rot markiertem Kontakt im Boardbild und Fehlerstatus in der Anschlussliste](../../assets/images/tester/anschlusspruefung-ergebnis.png)
+
+*Beispiel aus der Simulation. Nach der Prüfung meldet die Anschlussliste für
+GPIO16 einen Fehler. Im Boardbild ist der unterbrochene Kontakt rot markiert.*
+
+![Ausschnitt der Prüfmatrix mit rotem Kreuz für den fehlenden Durchgang von Kontakt 1 zu Prüfeingang 14](../../assets/images/tester/anschlusspruefung-matrix.png)
+
+*Die Matrix zeigt, welcher Vergleich fehlgeschlagen ist. Beim simulierten
+Fehler fehlt für Kontakt 1 (GND) unter anderem der Durchgang zu Prüfeingang 14.
+Weitere Spalten lassen sich in der Weboberfläche horizontal einblenden.*
 
 | Anzeige | Bedeutung |
 | --- | --- |
