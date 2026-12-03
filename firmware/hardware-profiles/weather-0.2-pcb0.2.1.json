@@ -438,53 +438,6 @@
     ],
     "connectors": [
       {
-        "id": "GPIO16",
-        "label": "GPIO16",
-        "pigtail": "gpio",
-        "pins": [
-          {
-            "number": 1,
-            "net": "GND",
-            "x": 120.926,
-            "y": 55.23,
-            "expected": [
-              14,
-              32,
-              38
-            ],
-            "covered": true
-          },
-          {
-            "number": 2,
-            "net": "+5V",
-            "x": 120.926,
-            "y": 57.23,
-            "expected": [
-              19
-            ],
-            "covered": true
-          },
-          {
-            "number": 3,
-            "net": "GPIO16",
-            "x": 120.926,
-            "y": 59.23,
-            "expected": [
-              27
-            ],
-            "covered": true
-          },
-          {
-            "number": 4,
-            "net": "+3V3_SYS",
-            "x": 120.926,
-            "y": 61.23,
-            "expected": [],
-            "covered": false
-          }
-        ]
-      },
-      {
         "id": "GPIO14",
         "label": "GPIO14",
         "pigtail": "gpio",
@@ -525,6 +478,53 @@
             "number": 4,
             "net": "+3V3_SYS",
             "x": 113.16,
+            "y": 61.23,
+            "expected": [],
+            "covered": false
+          }
+        ]
+      },
+      {
+        "id": "GPIO16",
+        "label": "GPIO16",
+        "pigtail": "gpio",
+        "pins": [
+          {
+            "number": 1,
+            "net": "GND",
+            "x": 120.926,
+            "y": 55.23,
+            "expected": [
+              14,
+              32,
+              38
+            ],
+            "covered": true
+          },
+          {
+            "number": 2,
+            "net": "+5V",
+            "x": 120.926,
+            "y": 57.23,
+            "expected": [
+              19
+            ],
+            "covered": true
+          },
+          {
+            "number": 3,
+            "net": "GPIO16",
+            "x": 120.926,
+            "y": 59.23,
+            "expected": [
+              27
+            ],
+            "covered": true
+          },
+          {
+            "number": 4,
+            "net": "+3V3_SYS",
+            "x": 120.926,
             "y": 61.23,
             "expected": [],
             "covered": false
@@ -1443,8 +1443,8 @@
     "source": "hardware/kicad/MainBoards/Weatherstation/Weatherstation.kicad_pcb",
     "commit": "ff906605036ccac222eda68e9d515e630a9cae6c",
     "refs": [
-      "GPIO16",
       "GPIO14",
+      "GPIO16",
       "GPIO17",
       "GPIO27",
       "GPIO32",

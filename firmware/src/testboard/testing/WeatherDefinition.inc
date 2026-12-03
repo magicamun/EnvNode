@@ -40,16 +40,16 @@ static const SocketContact WeatherSocket[] = {
     {38, "GND", 104.648f, 60.706f},
 };
 static const Contact WeatherContacts0[] = {
-    {1, "GND", 120.926f, 55.23f, 139586445312ULL},
-    {2, "+5V", 120.926f, 57.23f, 262144ULL},
-    {3, "GPIO16", 120.926f, 59.23f, 67108864ULL},
-    {4, "+3V3_SYS", 120.926f, 61.23f, 0ULL},
-};
-static const Contact WeatherContacts1[] = {
     {1, "GND", 113.16f, 55.23f, 139586445312ULL},
     {2, "+5V", 113.16f, 57.23f, 262144ULL},
     {3, "GPIO14", 113.16f, 59.23f, 2048ULL},
     {4, "+3V3_SYS", 113.16f, 61.23f, 0ULL},
+};
+static const Contact WeatherContacts1[] = {
+    {1, "GND", 120.926f, 55.23f, 139586445312ULL},
+    {2, "+5V", 120.926f, 57.23f, 262144ULL},
+    {3, "GPIO16", 120.926f, 59.23f, 67108864ULL},
+    {4, "+3V3_SYS", 120.926f, 61.23f, 0ULL},
 };
 static const Contact WeatherContacts2[] = {
     {1, "GND", 128.692f, 55.23f, 139586445312ULL},
@@ -164,8 +164,8 @@ static const Contact WeatherContacts18[] = {
     {14, "CS", 141.93f, 83.73f, 268435456ULL},
 };
 static const Connector WeatherConnectors[] = {
-    {"GPIO16", Pigtail::Gpio, 4, WeatherContacts0},
-    {"GPIO14", Pigtail::Gpio, 4, WeatherContacts1},
+    {"GPIO14", Pigtail::Gpio, 4, WeatherContacts0},
+    {"GPIO16", Pigtail::Gpio, 4, WeatherContacts1},
     {"GPIO17", Pigtail::Gpio, 4, WeatherContacts2},
     {"GPIO27", Pigtail::Gpio, 4, WeatherContacts3},
     {"GPIO32", Pigtail::Gpio, 4, WeatherContacts4},

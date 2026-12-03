@@ -70,8 +70,8 @@ void test_new_revisions_use_40_inputs_and_forward_reference_paths() {
         TEST_ASSERT_EQUAL(b->count==8?2080:3440,total);
     }
     const auto* mini=findBoard("mini-0.9-pcb0.9.0");
-    TEST_ASSERT_EQUAL_STRING("J7",mini->connectors[2].id);TEST_ASSERT_EQUAL_STRING("J10",mini->connectors[5].id);
-    TEST_ASSERT_TRUE((mini->connectors[7].contacts[2].expected>>38)&1); // Slot B address strap
+    TEST_ASSERT_EQUAL_STRING("J8",mini->connectors[2].id);TEST_ASSERT_EQUAL_STRING("J10",mini->connectors[5].id);
+    TEST_ASSERT_TRUE((mini->connectors[6].contacts[2].expected>>38)&1); // Slot B address strap
 }
 void test_new_board_revisions_have_explicit_reset_profiles_and_preserve_legacy() {
     FixtureSelection selection;TEST_ASSERT_TRUE(selection.selectCode(3));

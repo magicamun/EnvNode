@@ -103,7 +103,7 @@ struct IndependentProbe : ITestFixture {
     Sample read(bool& connected) override {
         if (busy) return Sample::Busy;
         connected = contact == 1 ? socket == 14 || socket == 32 || socket == 38 || socket == 33 || socket == 36
-            : contact == 2 ? socket == 19 : contact == 3 && socket == 27;
+            : contact == 2 ? socket == 19 : contact == 3 && socket == 12;
         return Sample::Ready;
     }
     void release() override { selected = false; ++releases; }
@@ -112,9 +112,9 @@ void test_weather_profile_matches_direct_nets_and_marks_sys_rail_uncovered() {
     const auto& board = weatherBoard();
     TEST_ASSERT_EQUAL(19, board.count);
     const auto& gpio = board.connectors[0];
-    TEST_ASSERT_EQUAL_STRING("GPIO16", gpio.id);
+    TEST_ASSERT_EQUAL_STRING("GPIO14", gpio.id);
     TEST_ASSERT_EQUAL_UINT64((1ULL << 13) | (1ULL << 31) | (1ULL << 37), gpio.contacts[0].expected);
-    TEST_ASSERT_EQUAL_UINT64(1ULL << 26, gpio.contacts[2].expected);
+    TEST_ASSERT_EQUAL_UINT64(1ULL << 11, gpio.contacts[2].expected);
     TEST_ASSERT_EQUAL_UINT64(0, gpio.contacts[3].expected);
     TEST_ASSERT_EQUAL_STRING("+3V3_DEVKIT", board.socket[0].net);
     TEST_ASSERT_EQUAL_STRING("+3V3_SYS", gpio.contacts[3].net);
@@ -286,9 +286,9 @@ void test_mini_profile_has_independent_slot_wiring_and_explicit_address_ties() {
     TEST_ASSERT_EQUAL(6, boardCount()); TEST_ASSERT_EQUAL(8, board.count);
     TEST_ASSERT_EQUAL_PTR(&board, findBoard("mini-0.8-pcb0.8.1"));
     TEST_ASSERT_NULL(findBoard("unknown")); TEST_ASSERT_NULL(boardAt(boardCount()));
-    TEST_ASSERT_EQUAL_UINT64(1ULL << 4, board.connectors[0].contacts[2].expected);
-    TEST_ASSERT_EQUAL_UINT64(1ULL << 5, board.connectors[1].contacts[2].expected);
-    const auto& a = board.connectors[6]; const auto& b = board.connectors[7];
+    TEST_ASSERT_EQUAL_UINT64(1ULL << 5, board.connectors[0].contacts[2].expected);
+    TEST_ASSERT_EQUAL_UINT64(1ULL << 4, board.connectors[1].contacts[2].expected);
+    const auto& a = board.connectors[7]; const auto& b = board.connectors[6];
     TEST_ASSERT_EQUAL_STRING("J1", a.id); TEST_ASSERT_EQUAL_STRING("J2", b.id);
     TEST_ASSERT_EQUAL_UINT64((1ULL << 13) | (1ULL << 31) | (1ULL << 37), a.contacts[2].expected);
     TEST_ASSERT_EQUAL_UINT64(0, b.contacts[2].expected);
@@ -393,7 +393,7 @@ void test_40_input_profile_checks_references_without_reading_past_old_socket_tab
     for (size_t i=0; i<4; ++i) contacts[i]=weatherBoard().connectors[0].contacts[i];
     contacts[0].expected |= 1ULL << 39;
     contacts[3].expected = 1ULL << 38;
-    const Connector connector{"GPIO16",Pigtail::Gpio,4,contacts};
+    const Connector connector{"GPIO14",Pigtail::Gpio,4,contacts};
     BoardDefinition board = weatherBoard(); board.socket=inputs; board.connectors=&connector;
     board.count=1; board.inputCount=40;
     SimulatedFixture fixture; TestRunner runner(fixture); uint32_t now=0;

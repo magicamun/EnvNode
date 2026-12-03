@@ -93,8 +93,11 @@ void test_policy_is_bound_to_exact_known_electrical_revision() {
     board=weatherBoard();SocketContact socket[38];std::copy_n(board.socket,38,socket);
     socket[32].net="OTHER";board.socket=socket;TEST_ASSERT_NULL(measurementPolicy(board));
     board=weatherBoard();Connector connectors[MaxConnectors];std::copy_n(board.connectors,board.count,connectors);
+    board.connectors=connectors;
+    std::swap(connectors[0],connectors[1]);
+    TEST_ASSERT_EQUAL_PTR(measurementPolicy(weatherBoard()),measurementPolicy(board));
     Contact contacts[4];std::copy_n(connectors[0].contacts,4,contacts);contacts[0].expected^=1;
-    connectors[0].contacts=contacts;board.connectors=connectors;TEST_ASSERT_NULL(measurementPolicy(board));
+    connectors[0].contacts=contacts;TEST_ASSERT_NULL(measurementPolicy(board));
 }
 void test_directed_rules_do_not_hide_other_shorts_or_measurement_errors() {
     DirectedProbe fixture;TestRunner runner(fixture);uint32_t now=0;runner.load(weatherBoard());

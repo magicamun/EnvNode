@@ -27,10 +27,23 @@ const MeasurementPolicy* measurementPolicy(const BoardDefinition& b) {
         !b.socket||!b.connectors||b.inputCount!=c->inputCount||b.count!=c->count)return nullptr;
     for(size_t i=0;i<b.inputCount;++i)
         if(b.socket[i].number!=c->socket[i].number||!equal(b.socket[i].net,c->socket[i].net))return nullptr;
-    for(size_t i=0;i<b.count;++i){const auto& x=b.connectors[i];const auto& y=c->connectors[i];
-        if(!equal(x.id,y.id)||x.pigtail!=y.pigtail||x.count!=y.count||!x.contacts)return nullptr;
-        for(size_t j=0;j<x.count;++j)if(x.contacts[j].number!=y.contacts[j].number||
-            x.contacts[j].expected!=y.contacts[j].expected||!equal(x.contacts[j].net,y.contacts[j].net))return nullptr;
+    // Catalog and built-in profiles can list the same connectors in a different order.
+    for (size_t i = 0; i < c->count; ++i) {
+        const auto& expected = c->connectors[i];
+        const Connector* actual = nullptr;
+        for (size_t j = 0; j < b.count; ++j) {
+            if (equal(b.connectors[j].id, expected.id)) {
+                actual = &b.connectors[j];
+                break;
+            }
+        }
+        if (!actual || actual->pigtail != expected.pigtail ||
+            actual->count != expected.count || !actual->contacts) return nullptr;
+        for (size_t j = 0; j < expected.count; ++j) {
+            const auto& x = actual->contacts[j];
+            const auto& y = expected.contacts[j];
+            if (x.number != y.number || x.expected != y.expected || !equal(x.net, y.net)) return nullptr;
+        }
     }
     return (equal(b.id,"weather-0.3-pcb0.3.0")||equal(b.id,"weather-0.4-pcb0.4"))?&WeatherPolicy:&Policy;
 }
