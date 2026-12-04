@@ -10,6 +10,13 @@ const verdicts=[tr('ungeprüft','pending'),tr('bestanden','passed'),tr('Fehler',
 const verdictColors=['#94a3b8','#35dc73','#ff4747','#ffbf42'];
 const kind={reset:'Reset / JST-PH',gpio:'GPIO / JST-PH',i2c:'I²C / JST-SH',module:tr('Modul / 2×7','Module / 2×7')};
 const svg=(name,attrs,parent)=>{const el=document.createElementNS(ns,name);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el;};
+function contactLabel(connector, pin){
+ if(connector.pigtail!=='module')return pin.net;
+ const net=pin.net.replace(/^\/ESP32Core\//i,'');
+ // On these Mini revisions, J2 pin 14 is the slot B chip select by board definition.
+ const mini=['mini-0.8-pcb0.8.1','mini-0.9-pcb0.9.0','mini-0.10-pcb0.10.0'].includes(board.id);
+ return mini&&connector.id==='J2'&&pin.number===14&&net==='GPIO27'?'CS1 (GPIO27)':net;
+}
 function drawing(){
  shown=-1;cells=[];socketLeds=[];contactLeds=[];portItems=[];
  $('test-drawing').replaceChildren();$('test-connectors').replaceChildren();
@@ -17,14 +24,14 @@ function drawing(){
  const image=svg('image',{x:board.bounds[0],y:board.bounds[1],width:board.bounds[2],height:board.bounds[3],href:board.imageUrl||'/test/board.svg?board='+encodeURIComponent(board.id)},root);
  if(board.imageUrl)image.onerror=()=>{image.onerror=()=>{$('test-error').textContent=tr('Board-Bild nicht verfügbar.','Board image unavailable.');};image.setAttribute('href','/test/board.svg?board='+encodeURIComponent(board.id));};
  board.socket.forEach(p=>{const el=svg('circle',{cx:p.x,cy:p.y,r:1,fill:colors[0],stroke:'#fff','stroke-width':.25},root);svg('title',{},el).textContent=`${p.label||p.number}: ${p.net}`;socketLeds.push(el);});
- board.connectors.forEach((c,i)=>{contactLeds[i]=c.pins.map(p=>{const el=svg('rect',{x:p.x-.65,y:p.y-.65,width:1.3,height:1.3,fill:p.covered?colors[0]:'#ffbf42',stroke:'#fff','stroke-width':.2},root);svg('title',{},el).textContent=`${c.id} / ${p.number}: ${p.net}`;return el;});const li=document.createElement('li'), button=document.createElement('button');button.type='button';button.onclick=()=>command('select',{connector:i});li.appendChild(button);$('test-connectors').appendChild(li);portItems.push(button);});
+ board.connectors.forEach((c,i)=>{contactLeds[i]=c.pins.map(p=>{const el=svg('rect',{x:p.x-.65,y:p.y-.65,width:1.3,height:1.3,fill:p.covered?colors[0]:'#ffbf42',stroke:'#fff','stroke-width':.2},root);svg('title',{},el).textContent=`${c.id} / ${p.number}: ${contactLabel(c,p)}`;return el;});const li=document.createElement('li'), button=document.createElement('button');button.type='button';button.onclick=()=>command('select',{connector:i});li.appendChild(button);$('test-connectors').appendChild(li);portItems.push(button);});
  activeMarker=svg('rect',{fill:'none',stroke:'#57baff','stroke-width':.7,'stroke-dasharray':'1 0.5',visibility:'hidden'},root);
 }
 function matrix(c){
  shown=state.step;cells=[];$('test-matrix').replaceChildren();if(!c)return;
  const head=document.createElement('tr'), label=document.createElement('th');label.textContent=tr('Kontakt / Netz','Contact / net');head.appendChild(label);
  for(let p=1;p<=board.socket.length;p++){const th=document.createElement('th');th.textContent=board.socket[p-1].label||p;head.appendChild(th);}$('test-matrix').appendChild(head);
- c.pins.forEach(p=>{const row=document.createElement('tr'),th=document.createElement('th');th.textContent=`${p.number} · ${p.net}${p.covered?'':' ⚠'}`;row.appendChild(th);for(let n=1;n<=board.socket.length;n++){const td=document.createElement('td');td.textContent='·';td.title=`${c.id}/${p.number} → ${n}: ${p.expected.includes(n)?tr('Durchgang erwartet','continuity expected'):tr('Trennung erwartet','isolation expected')}`;row.appendChild(td);cells.push(td);}$('test-matrix').appendChild(row);});
+ c.pins.forEach(p=>{const row=document.createElement('tr'),th=document.createElement('th');const name=contactLabel(c,p);th.textContent=`${p.number} · ${name}${p.covered?'':' ⚠'}`;if(name!==p.net)th.title=p.net;row.appendChild(th);for(let n=1;n<=board.socket.length;n++){const td=document.createElement('td');td.textContent='·';td.title=`${c.id}/${p.number} → ${n}: ${p.expected.includes(n)?tr('Durchgang erwartet','continuity expected'):tr('Trennung erwartet','isolation expected')}`;row.appendChild(td);cells.push(td);}$('test-matrix').appendChild(row);});
 }
 function paint(){
  const c=board.connectors[state.step], phase=state.phase, pendingBoard=$('test-board').value!==board.id;
