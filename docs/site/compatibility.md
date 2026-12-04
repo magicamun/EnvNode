@@ -29,7 +29,7 @@ entwickelt wurden. **0.5.0 Basis** bezeichnet den Stand ab `e449374`.
 
 | Mainboard | Hardwarestand | Firmware-Zuordnung | Betriebsnachweis | Mindeststand Firmware | Kommentar |
 | --- | --- | --- | --- | --- | --- |
-| [Mini 0.10.0](mainboards/mini/revisions/0.10.0.md) | Aktueller CAD-Stand | EnvNode Mini, Identity 0.10 | Physische Abnahme ausstehend | 0.8.11 | Zwei Modulslots; Resetanschluss RST1. Tester ab 0.15.0. |
+| [Mini 0.10.0](mainboards/mini/revisions/0.10.0.md) | Aktueller CAD-Stand | EnvNode Mini, Identity 0.10 | Physische Abnahme ausstehend | 0.8.11 | Zwei Modulslots und Resetanschluss RST1. Prüfprofil ab Tester 0.15.0. Anschlussprüfung und Board-Provisioning mit dem Stand für 0.16.0 praktisch bestätigt. |
 | [Weather 0.4](mainboards/weatherstation/revisions/0.4.md) | Aktueller CAD-Stand | EnvNode Weather, Identity 0.4 | Physische Abnahme ausstehend | 0.8.11 | Ein Modulslot J5; Resetanschluss RST1. Tester ab 0.15.0. |
 | [Mini 0.9.0](mainboards/mini/revisions/0.9.0.md) | Vollständige Aufbauanleitung vorhanden | EnvNode Mini, Identity 0.9 | Elektrische Prüfung je Aufbau; kein zusätzlicher Betriebsnachweis hier | 0.8.2 | Steckbare Pull-ups und lokale EEPROM-Abblockung; zwei Modulslots. |
 | [Weather 0.3.0](mainboards/weatherstation/revisions/0.3.0.md) | Vollständige Aufbauanleitung vorhanden | EnvNode Weather, Identity 0.3 | Prüf-/Provisioningbetrieb dokumentiert; kein pauschaler Nachweis jeder Sensorbestückung | 0.8.2 | Ein Modulslot; steckbare Pull-ups und lokale EEPROM-Abblockung. |

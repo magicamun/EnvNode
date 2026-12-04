@@ -63,11 +63,15 @@ praktische Inbetriebnahme hat sich **100 ms** als sinnvoll erwiesen.
 
 ## Stand der Abnahme
 
-Die Legacy-Kombination und die Mainboard-Messlogik wurden praktisch erprobt.
-Neue Controller-/Adapterprofile sind aus den gespeicherten PCBs geprüft, durch
-Softwaretests abgesichert und müssen nach Fertigung am realen Aufbau abgenommen werden.
-Mainboard-Provisioning bleibt ein eigener Ablauf über SDA16/SCL5; Lesen, Schreiben und Persistenz wurden an Weather 0.3 praktisch bestätigt;
-weitere Boardtypen bleiben bei Bedarf real zu erproben. Modul-Provisioning ist im gemeinsamen Core angebunden und ebenfalls praktisch bestätigt.
+Der Aufbau aus Test-Controller 0.2 und ESP32 DevKitC Adapter 0.3 wurde
+am Mini 0.10 / PCB 0.10.0 funktional geprüft. Dazu gehören die Anschlussprüfung
+einschließlich RST1, der Selbsttest beider Reset-Ausgänge sowie das Schreiben
+und Rücklesen der Boardidentität über den separaten Provisioning-Bus an
+SDA16/SCL5. Die physische Abnahme von Weather 0.4 steht noch aus.
+
+Die Legacy-Kombination wurde ebenfalls praktisch erprobt. Bei Weather 0.3
+wurden Lesen, Schreiben und Persistenz der Boardidentität bestätigt.
+Modul-Provisioning ist im gemeinsamen Core angebunden und ebenfalls praktisch bestätigt.
 
 ## Reset-Prüfpigtail am Controller 0.2
 
@@ -84,4 +88,3 @@ Output-Pfaden sowie zum abgeschalteten Multiplexer werden geprüft. Kein Prüfli
 anschließen. Controller 0.1 bietet diese beiden Pfade nicht an.
 
 Mini 0.10.0 und Weather 0.4 haben eigene Prüf- und Provisioningprofile einschließlich RST1.
-Ältere Profile bleiben unverändert. Die physische Abnahme der neuen Revisionen bleibt offen.

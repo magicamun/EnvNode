@@ -1,8 +1,8 @@
 # Ein Mainboard prüfen
 
-**Stand 0.15.0:** Die Anschlussprüfung ist mit der echten Messhardware verbunden.
-Die vollständige Boardabnahme einschließlich der Diodenpfade wird jetzt erstmals
-praktisch erprobt. Vor einer Bewertung zunächst
+Der Test-Controller 0.2 mit ESP32 DevKitC Adapter 0.3 wurde am Mini 0.10
+einschließlich Diodenpfaden und RST1 praktisch geprüft. Vor einer Bewertung
+zunächst
 [Controller, Adapter und Pigtails prüfen](../commissioning/selbsttests.md).
 
 ## Prüfling vorbereiten

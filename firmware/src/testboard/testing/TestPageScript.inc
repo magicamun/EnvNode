@@ -11,7 +11,7 @@ const verdictColors=['#94a3b8','#35dc73','#ff4747','#ffbf42'];
 const kind={reset:'Reset / JST-PH',gpio:'GPIO / JST-PH',i2c:'I²C / JST-SH',module:tr('Modul / 2×7','Module / 2×7')};
 const svg=(name,attrs,parent)=>{const el=document.createElementNS(ns,name);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el;};
 function contactLabel(connector, pin){
- if(connector.pigtail!=='module')return pin.net;
+ if(connector.pigtail!=='module')return pin.net.replace(/^\/ADC\//i,'');
  const net=pin.net.replace(/^\/ESP32Core\//i,'');
  // On these Mini revisions, J2 pin 14 is the slot B chip select by board definition.
  const mini=['mini-0.8-pcb0.8.1','mini-0.9-pcb0.9.0','mini-0.10-pcb0.10.0'].includes(board.id);
