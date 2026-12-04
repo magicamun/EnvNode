@@ -450,7 +450,8 @@ int main() {
     RUN_TEST(test_fault_history_retains_raw_samples_across_successful_retest_and_is_bounded);
     RUN_TEST(test_report_pages_are_read_only_guarded_and_include_unselected_connectors);
     RUN_TEST(test_report_history_pagination_is_bounded_and_keeps_previous_attempts);
-    RUN_TEST(test_weather_rail_path_uses_pigtail_drive_and_requires_reference_anchor);
+    RUN_TEST(test_rail_path_uses_pigtail_drive_and_requires_reference_anchor);
+    RUN_TEST(test_mini010_net_tie_requires_ground_continuity_and_valid_reverse_checks);
     RUN_TEST(test_directed_paths_wait_for_valid_countercheck_and_recompute_history);
     RUN_TEST(test_directed_short_overrides_good_counterchecks_and_retest_removes_proof);
     RUN_TEST(test_missing_positive_paths_never_certify_reverse_isolation);

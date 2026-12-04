@@ -138,12 +138,11 @@ In der Simulation ergänzt **Gerichtete Sperrpfade überbrückt** gezielt Fehler
 Gegenrichtungen. Die normale Simulation bildet die gerichteten Pfade korrekt nach.
 Das ersetzt die noch ausstehende Abnahme am echten Mainboard nicht.
 
-## Weather 0.3: zusätzlicher Pfad GND → 3V3_SYS
+## Zusätzlicher Pfad GND → 3V3_SYS
 
-Seit 0.10.1 berücksichtigt die revisionsgebundene Regel für Weather 0.3 auch den
-am realen Board gemessenen Versorgungspfad: GND → 3V3_SYS leitet im Diodenbereich
-(etwa 0,656 V), die Gegenrichtung sperrt. Der verursachende Halbleiter ist damit
-noch nicht identifiziert. Diese Zusatzregel gilt vorerst **nur für Weather 0.3**.
+Die Tester-Firmware prüft diesen gerichteten Versorgungspfad bei Weather 0.3,
+Weather 0.4 und Mini 0.10 / PCB 0.10.0. Am Mini 0.10 leitet der Pfad im
+Diodentest bei etwa 0,70 V und sperrt in Gegenrichtung.
 
 Die Vorwärtsmessung erreicht über die vorhandene Referenzdiode D2 den Eingang
 `MB_3V3_SYS` (39). Zur Gegenprüfung speist die Firmware den **3V3_SYS-Kontakt des

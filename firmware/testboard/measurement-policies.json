@@ -7,8 +7,7 @@
       "profiles": [
         "weather-0.2-pcb0.2.1",
         "mini-0.8-pcb0.8.1",
-        "mini-0.9-pcb0.9.0",
-        "mini-0.10-pcb0.10.0"
+        "mini-0.9-pcb0.9.0"
       ],
       "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
       "rules": [
@@ -31,6 +30,33 @@
         "weather-0.3-pcb0.3.0",
         "weather-0.4-pcb0.4"
       ],
+      "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
+      "rules": [
+        {
+          "from": "GND",
+          "to": "I2C0_SDA",
+          "reverseSource": "I2C0_SDA"
+        },
+        {
+          "from": "GND",
+          "to": "I2C0_SCL",
+          "reverseSource": "I2C0_SCL"
+        },
+        {
+          "from": "GND",
+          "to": "Net-(D2-K)",
+          "reverseSource": "+3V3_SYS",
+          "note": "Forward via D2 to reference input 39; reverse drive is the unprotected SYS rail on the current pigtail, sensed at socket GND. Requires SYS-to-input39 and GND positive connections."
+        }
+      ],
+      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence."
+    },
+    {
+      "id": "mini010-ground-clamps-v3",
+      "profiles": [
+        "mini-0.10-pcb0.10.0"
+      ],
+      "groundedSourceNet": "EEPROM_A0_A (J1/3, tied to GND by NT1)",
       "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
       "rules": [
         {

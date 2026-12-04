@@ -324,15 +324,19 @@ missing/aborted proof, missing positive anchors, reverse shorts across connector
 retesting/history invalidation, remote binding and non-exempt faults. The ESP32
 build and simulation are checked; full physical DUT acceptance is still required.
 
-## Weather SYS rail reverse excitation (0.10.1)
+## SYS rail reverse excitation
 
-Weather 0.3 uses `weather-ground-clamps-v2`, extending the two EEPROM rules with
+Weather 0.3 and 0.4 use `weather-ground-clamps-v2`. Mini 0.10 / PCB 0.10.0 uses
+`mini010-ground-clamps-v3` after confirming the rail path on hardware. Both
+policies extend the two EEPROM rules with
 GND → `Net-(D2-K)` (reference input 39). `DirectedRule.reverseSource` decouples the
 forward sensed node behind D2 from reverse excitation at a `+3V3_SYS` pigtail pin.
 Reverse isolation is measured against normal socket GND. Positive GND paths and
 SYS-to-reference continuity are mandatory. A disconnected reference cannot prove
 blocking; reverse conduction fails. Reference-diode reverse protection itself is
-not certified. Other revisions retain their original policy until measured.
+not certified. Mini 0.10 J1/3 (`EEPROM_A0_A`) shares the forward GND rules
+via net tie NT1 and still requires its own direct GND continuity. On Weather 0.4,
+J5/3 is already GND and uses the same forward rules directly.
 The web state exposes `reverseSource`; the UI names the actual rail. Physical
 thresholds, settling, GPIO roles and published profile bytes remain unchanged.
 
