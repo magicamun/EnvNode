@@ -5,8 +5,8 @@ pdf:
   title: Weatherstation
   subtitle: Aufbau und elektrische Prüfung
   hardware_revision: '0.4'
-  document_version: '1.1'
-  document_date: '2026-11-15'
+  document_version: '1.2'
+  document_date: '2026-12-04'
   source_document_date: '2026-11-09'
   status: CAD-Stand dokumentiert - physische Abnahme ausstehend
 ---
@@ -22,31 +22,19 @@ ESP32-Mainboard mit einem Modulslot, acht I²C-Anschlüssen und zehn ADC-/GPIO-A
 [Übersicht und nächste Schritte](index.md){ .md-button }
 [Alte Revisionen](old-revisions.md){ .md-button }
 
-### Artikel und Kit-Varianten
+### Artikel
 
 | Ausführung | Artikel |
 | --- | --- |
 | Leiterplatte der dokumentierten Revision | ENP-00181 |
-| Bausatz ohne ORing | ENK-00047 |
-| Bausatz mit losem ORing-Bauteilsatz und ESP32-Entwicklungsboard | ENK-00046 |
 | Shop-Lötbausatz mit losem ORing-Bauteilsatz, ohne ESP32-Entwicklungsboard | ENK-00055 |
-| Bestückte Baugruppe | ENK-00048 |
+| Bestückte Baugruppe ohne ESP32-Entwicklungsboard | ENA-00017 |
 
-Der Bausatz mit ORing enthält den Grundbausatz und **ENK-00054** (ORing Power Rev. 0.1.2) als lose
-ORing-Teile. Das ORing-Modul zuerst nach seiner [Aufbauanleitung](../oring-power/assembly.md)
+Der Shop-Lötbausatz **ENK-00055** enthält die losen Teile für ORing Power Rev. 0.1.2 (**ENK-00054**). Das ORing-Modul zuerst nach seiner [Aufbauanleitung](../oring-power/assembly.md)
 bestücken und prüfen. In der Mainboard-Bestückungsliste steht das fertig geprüfte
-Modul **ENK-00021** als einzusetzende Baugruppe.
+Modul **ENA-00006** als einzusetzende Baugruppe.
 
-Der Shop-Lötbausatz **ENK-00055** enthält den Sockel für U3. Das kompatible,
-38-polige ESP32-Entwicklungsboard **ENP-00010** ist separat erforderlich und
-in der folgenden Bestückungsliste für das vollständige Mainboard aufgeführt.
-
-### Weiter zur Software-Inbetriebnahme
-
-Nach erfolgreicher elektrischer Prüfung folgt die
-[Geräte- und Netzwerkeinrichtung](../../firmware/configuration.md).
-Board Identity und Modulzuordnung beschreibt zentral
-[Hardware und Provisioning](../../firmware/provisioning.md).
+Zum Lieferumfang gehören die beiden Sockelleisten für U3. Die Baugruppe gilt mit montierten Sockelleisten und leerem U3-Sockel als fertig aufgebaut. Für Betrieb und aktive Funktionsprüfung wird ein kompatibles 38-poliges ESP32-DevKitC (**ENP-00010**) separat eingesteckt. Es ist separat erhältlich und kann für Prototypen zwischen Boards gewechselt werden.
 
 ## 3D-Ansicht
 
@@ -67,9 +55,8 @@ Vorderseite (F.Cu); die Rückseite trägt keine separat zu bestückenden Bauteil
 | D1, D2 | 2 | 1N4148W, Testreferenz | ENP-00033 | SOD-123 auf D_1206-Pads; Passform siehe TP1 |
 | RST1 | 1 | Resetanschluss, JST-PH 1×2 | ENP-00132 | B2B-PH-K, 2,00 mm; Pin 1 GND, Pin 2 EN |
 | TP1 | 2 Kontaktpositionen | Stiftleiste 1×2, Testreferenz | ENP-00145 | 2,54 mm; ein zweipoliger Abschnitt, keine Jumperkappe |
-| U1 | 1 | ORing-Power Rev. 0.1 bestückt, gefertigt | ENK-00021 | 39 x 15 mm, castellated Carrier |
+| U1 | 1 | ORing-Power Rev. 0.1 bestückt, gefertigt | ENA-00006 | 39 x 15 mm, castellated Carrier |
 | U2 | 1 | 24LC32, Board Identity | ENP-00102 | SOIC-8, I2C0-Adresse 0x50 |
-| U3 | 1 | ESP32-Entwicklungsboard | ENP-00010 | 38-polig; Pinout und Passform prüfen |
 | J5 | 1 | Modulsockel 2 x 7 | ENP-00109 | 2,54 mm, vertikale Buchsenleiste |
 | I2C0_1-I2C0_4 | 4 | JST-SH, 4-polig, top-entry | ENP-00122 | BM04B-SRSS-TB, 1,00 mm |
 | I2C1_1-I2C1_4 | 4 | JST-SH, 4-polig, top-entry | ENP-00122 | BM04B-SRSS-TB, 1,00 mm |
@@ -111,7 +98,7 @@ Die Darstellung zeigt den unbestückten ORing-Power-Carrier U1. Das fertige Vers
 
 | Bereich | Bauteile | Prüfschwerpunkt |
 | --- | --- | --- |
-| Mitte / links | U3, U2, C1 | DevKit-Ausrichtung, EEPROM Pin 1, Antennenfreiraum |
+| Mitte / links | U3-Sockel, U2, C1 | Sockelausrichtung, EEPROM Pin 1, Antennenfreiraum |
 | Rechts | J5, H1/H2 | Modulsockel, Pin 1 und mechanischer Freiraum |
 | Rechte Kante | I2C0_1-4, I2C1_1-4 | Top-entry, MP-Laschen und Buszuordnung |
 | Obere / linke Kante | ADC1-4, GPIO-Stecker | Signalbeschriftung und einheitliche Pinfolge |
@@ -123,7 +110,7 @@ Die Darstellung zeigt den unbestückten ORing-Power-Carrier U1. Das fertige Vers
 
 - ☐ U2: Pin 1 anhand Punkt/Kerbe und PCB-Markierung ausrichten.
 
-- ☐ U3: 38-poliges ESP32-DevKitC entsprechend der Beschriftung einsetzen; USB-Ende und Antennenseite vor dem Einsetzen kontrollieren.
+- ☐ U3-Sockel: Beide Sockelleisten gerade, parallel und mit der vorgesehenen Reihenweite ausrichten.
 
 - ☐ I2C0_1-4 und I2C1_1-4: Stecköffnung zeigt nach oben; mechanische Pads plan auflegen und vollständig benetzen.
 
@@ -142,7 +129,7 @@ Die Darstellung zeigt den unbestückten ORing-Power-Carrier U1. Das fertige Vers
 | 3 | JST-SH | MP-Pads zuerst fixieren; danach vier Signalpins löten. |
 | 4 | JST-PH und J5 | Buchsen gerade ausrichten und alle Pins löten. |
 | 5 | U1 | Fertig geprüftes ORing-Power-Modul exakt ausrichten und Castellations verlöten. |
-| 6 | U3 | Erst nach passiver und elektrischer Prüfung einsetzen. |
+| 6 | U3-Sockel | Zwei auf 19 Kontakte gekürzte Sockelleisten ausrichten und einlöten. |
 
 ## 4. Anschluss- und Adressbelegung
 
@@ -319,17 +306,21 @@ Grundregel: Erste Inbetriebnahme ohne ESP32-DevKitC, ohne Tochterplatine und ohn
 | 5 | +3V3_DEVKIT darf ohne eingesetztes DevKit keine unerwartete Fremdspeisung zeigen. |
 | 6 | Ruhestrom dokumentieren und mit einer bekannten guten Baugruppe vergleichen. |
 
-### 7.2 ESP32-DevKitC
+### 7.2 Funktionsprüfung mit separatem ESP32-DevKitC
 
 - ☐ Versorgung ausschalten und Restspannung abwarten.
 
-- ☐ U3 korrekt und ohne Reihenversatz einsetzen.
+- ☐ Das separate DevKitC ohne Reihenversatz in U3 einsetzen. USB-Ende und Antennenseite anhand der PCB-Markierung prüfen.
 
 - ☐ Strombegrenzt einschalten und +3V3_SYS erneut kontrollieren.
 
 - ☐ Serielle Ausgabe, Reset und Firmware-Start prüfen.
 
 - ☐ Bei gleichzeitig angeschlossenem USB die ORing-Funktion und fehlenden Rückstrom verifizieren.
+Nach erfolgreicher elektrischer Prüfung folgt die
+[Geräte- und Netzwerkeinrichtung](../../firmware/configuration.md).
+Board Identity und Modulzuordnung beschreibt zentral
+[Hardware und Provisioning](../../firmware/provisioning.md).
 
 ## 8. Bus-, Sensor- und Modulprüfung
 

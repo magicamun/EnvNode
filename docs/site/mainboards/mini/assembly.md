@@ -5,8 +5,8 @@ pdf:
   title: EnvNode Mini
   subtitle: Aufbau und elektrische Prüfung
   hardware_revision: '0.10.0'
-  document_version: '1.1'
-  document_date: '2026-11-15'
+  document_version: '1.2'
+  document_date: '2026-12-04'
   source_document_date: '2026-11-09'
   status: CAD-Stand dokumentiert - physische Abnahme ausstehend
 ---
@@ -22,31 +22,19 @@ ESP32-Mainboard mit zwei Modulslots und zwei direkten ADC-Eingängen. C1 blockt 
 [Übersicht und nächste Schritte](index.md){ .md-button }
 [Alte Revisionen](old-revisions.md){ .md-button }
 
-### Artikel und Kit-Varianten
+### Artikel
 
 | Ausführung | Artikel |
 | --- | --- |
 | Leiterplatte der dokumentierten Revision | ENP-00180 |
-| Bausatz ohne ORing | ENK-00044 |
-| Bausatz mit losem ORing-Bauteilsatz und ESP32-Entwicklungsboard | ENK-00043 |
 | Shop-Lötbausatz mit losem ORing-Bauteilsatz, ohne ESP32-Entwicklungsboard | ENK-00056 |
-| Bestückte Baugruppe | ENK-00045 |
+| Bestückte Baugruppe ohne ESP32-Entwicklungsboard | ENA-00016 |
 
-Der Bausatz mit ORing enthält den Grundbausatz und **ENK-00054** (ORing Power Rev. 0.1.2) als lose
-ORing-Teile. Das ORing-Modul zuerst nach seiner [Aufbauanleitung](../oring-power/assembly.md)
+Der Shop-Lötbausatz **ENK-00056** enthält die losen Teile für ORing Power Rev. 0.1.2 (**ENK-00054**). Das ORing-Modul zuerst nach seiner [Aufbauanleitung](../oring-power/assembly.md)
 bestücken und prüfen. In der Mainboard-Bestückungsliste steht das fertig geprüfte
-Modul **ENK-00021** als einzusetzende Baugruppe.
+Modul **ENA-00006** als einzusetzende Baugruppe.
 
-Der Shop-Lötbausatz **ENK-00056** enthält den Sockel für U3. Das kompatible,
-38-polige ESP32-Entwicklungsboard **ENP-00010** ist separat erforderlich und
-in der folgenden Bestückungsliste für das vollständige Mainboard aufgeführt.
-
-### Weiter zur Software-Inbetriebnahme
-
-Nach erfolgreicher elektrischer Prüfung folgt die
-[Geräte- und Netzwerkeinrichtung](../../firmware/configuration.md).
-Board Identity und Modulzuordnung beschreibt zentral
-[Hardware und Provisioning](../../firmware/provisioning.md).
+Zum Lieferumfang gehören die beiden Sockelleisten für U3. Die Baugruppe gilt mit montierten Sockelleisten und leerem U3-Sockel als fertig aufgebaut. Für Betrieb und aktive Funktionsprüfung wird ein kompatibles 38-poliges ESP32-DevKitC (**ENP-00010**) separat eingesteckt. Es ist separat erhältlich und kann für Prototypen zwischen Boards gewechselt werden.
 
 ## 3D-Ansicht
 
@@ -68,8 +56,7 @@ Vorderseite (F.Cu); die Rückseite trägt keine separat zu bestückenden Bauteil
 | RST1 | 1 | Resetanschluss, JST-PH 1×2 | ENP-00132 | B2B-PH-K, 2,00 mm; Pin 1 GND, Pin 2 EN |
 | TP1 | 2 Kontaktpositionen | Stiftleiste 1×2, Testreferenz | ENP-00145 | 2,54 mm; ein zweipoliger Abschnitt, keine Jumperkappe |
 | U1 | 1 | 24LC32, Board Identity | ENP-00102 | SOIC-8, I2C0-Adresse 0x50 |
-| U2 | 1 | ORing-Power Rev. 0.1 bestückt, gefertigt | ENK-00021 | 39 x 15 mm, castellated Carrier |
-| U3 | 1 | ESP32-Entwicklungsboard | ENP-00010 | 38-polig; Pinout und Passform prüfen |
+| U2 | 1 | ORing-Power Rev. 0.1 bestückt, gefertigt | ENA-00006 | 39 x 15 mm, castellated Carrier |
 | J1, J2 | 2 | Modulsockel 2 x 7 | ENP-00109 | 2,54 mm, vertikale Buchsenleiste |
 | J7-J10 | 4 | JST-SH, 4-polig, top-entry | ENP-00122 | BM04B-SRSS-TB, 1,00 mm |
 | ADC1, ADC2 | 2 | JST-PH, 4-polig, vertikal | ENP-00025 | B4B-PH-K, 2,00 mm |
@@ -104,7 +91,7 @@ Die Bestückungspläne zeigen die Leiterplatte senkrecht zur jeweiligen Seite. B
 
 | Bereich | Bauteile | Prüfschwerpunkt |
 | --- | --- | --- |
-| Mitte | U3, U1, C1 | DevKit-Ausrichtung, EEPROM Pin 1, Antennenfreiraum |
+| Mitte | U3-Sockel, U1, C1 | Sockelausrichtung, EEPROM Pin 1, Antennenfreiraum |
 | Slot A rechts | J1, R1/R2, J3/J4, NT1 | Slot-Adresse, Steckerorientierung |
 | Slot B links | J2, R3/R4, J5/J6, NT2 | Slot-Adresse, Steckerorientierung |
 | Außenkanten | J7-J10 | JST-SH MP-Laschen und 1-mm-Pins |
@@ -119,7 +106,7 @@ Die Referenzen ADC1 und ADC2 bezeichnen die beiden Steckverbinder. Beide Signale
 
 - ☐ U1: Pin 1 anhand Punkt/Kerbe und PCB-Markierung ausrichten.
 
-- ☐ U3: 38-poliges ESP32-DevKitC ohne Reihenversatz einsetzen; USB-Ende und Antennenseite prüfen.
+- ☐ U3-Sockel: Beide Sockelleisten gerade, parallel und mit der vorgesehenen Reihenweite ausrichten.
 
 - ☐ J7-J10: Stecköffnung nach oben; mechanische Pads plan auflegen und vollständig benetzen.
 
@@ -139,7 +126,7 @@ Die Referenzen ADC1 und ADC2 bezeichnen die beiden Steckverbinder. Beide Signale
 | 4 | ADC1/ADC2 | Plan und rechtwinklig ausrichten; THT-Pins löten. |
 | 5 | J1/J2 | Buchsenleisten gerade ausrichten und THT-Pins löten. |
 | 6 | U2 | Geprüftes ORing-Power-Modul ausrichten und Castellations verlöten. |
-| 7 | U3 | Erst nach passiver und elektrischer Prüfung einsetzen. |
+| 7 | U3-Sockel | Zwei auf 19 Kontakte gekürzte Sockelleisten ausrichten und einlöten. |
 
 ## 4. Anschluss- und Adressbelegung
 
@@ -260,9 +247,9 @@ Grundregel: Erste Inbetriebnahme ohne ESP32-DevKitC, Tochterplatinen und externe
 | 5 | ADC1/ADC2 Pin 3 darf ohne Signalquelle keine Überspannung führen. |
 | 6 | Ruhestrom dokumentieren und mit einer bekannten guten Baugruppe vergleichen. |
 
-### 6.2 ESP32-DevKitC und ADC-Eingänge
+### 6.2 Funktionsprüfung mit separatem ESP32-DevKitC
 
-- ☐ Versorgung ausschalten und U3 ohne Reihenversatz einsetzen.
+- ☐ Versorgung ausschalten und das separate DevKitC ohne Reihenversatz in U3 einsetzen. USB-Ende und Antennenseite anhand der PCB-Markierung prüfen.
 
 - ☐ Strombegrenzt einschalten; Firmware-Start und +3V3_SYS prüfen.
 
@@ -273,6 +260,10 @@ Grundregel: Erste Inbetriebnahme ohne ESP32-DevKitC, Tochterplatinen und externe
 - ☐ ADC-Rohwerte und skalierte Werte dokumentieren; keine Spannung über +3V3_SYS anlegen.
 
 - ☐ Bei gleichzeitigem USB-Anschluss ORing-Funktion und fehlenden Rückstrom prüfen.
+Nach erfolgreicher elektrischer Prüfung folgt die
+[Geräte- und Netzwerkeinrichtung](../../firmware/configuration.md).
+Board Identity und Modulzuordnung beschreibt zentral
+[Hardware und Provisioning](../../firmware/provisioning.md).
 
 ## 7. Bus-, EEPROM-, Modul- und GPIO-Prüfung
 

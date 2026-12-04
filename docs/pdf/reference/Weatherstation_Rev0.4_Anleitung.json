@@ -1,0 +1,46 @@
+{
+  "generator": "WeasyPrint fixed-template v1",
+  "metadata": {
+    "id": "weather-0.4",
+    "title": "Weatherstation",
+    "subtitle": "Aufbau und elektrische Prüfung",
+    "hardware_revision": "0.4",
+    "document_version": "1.2",
+    "document_date": "2026-12-04",
+    "source_document_date": "2026-11-09",
+    "status": "CAD-Stand dokumentiert - physische Abnahme ausstehend"
+  },
+  "pages": 14,
+  "source_pdf": null,
+  "source_pdf_sha256": null,
+  "markdown_sha256": "2902bcd5dd62ae4a3799201d6cab9d024dd321b619d8cdeb8f19f14621e20c89",
+  "template_sha256": "8fe14bba24cf57a0dc7500a1c5ae473f4138428c55b51d2b1ed56e62ae3cfdf7",
+  "print_style_sha256": "294aa57556339003efe69b7b7382e8dca4e786db817d03fec0c912eefe58d8a6",
+  "palette": {
+    "--envnode-gold": "#9E6C00",
+    "--envnode-accent": "#CC9319",
+    "--envnode-cover": "#CA8E01",
+    "--envnode-text": "#262626",
+    "--envnode-secondary": "#595959",
+    "--envnode-rule": "#D6D6D6",
+    "--envnode-neutral": "#F5F5F5",
+    "--envnode-info": "#FAF4E6",
+    "--envnode-white": "#FFFFFF"
+  },
+  "renderer_version": "68.0",
+  "generator_sha256": "e0b0a9df7793efc9e256e71be7f739f2d17a58013c7bd88e26335b821ff84c66",
+  "image_assets": {
+    "assets/product-boards/weatherstation-0.4/3d-assembled-front.png": "114ef18494139a14b1c2f5cf386eaef6a50e071d45aa8efc5eac92de66cf6817",
+    "assets/board-views/weatherstation-0.4/assembly-front.png": "ef8fb1bc0f14b85f06e674fbe24a92f110f5f7b66ac12d822b0984bad4909cbc"
+  },
+  "images": {
+    "assembly-front.png": "ef8fb1bc0f14b85f06e674fbe24a92f110f5f7b66ac12d822b0984bad4909cbc",
+    "3d-front.png": "fd33699fc18b7bbe4f7b7b01a8fe55e6c9b9497f8458e0726fbf413117854243"
+  },
+  "fonts": {
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
+    "DejaVuSansMono.ttf": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+  },
+  "pdf_sha256": "1cab4bffb6c7157d59e01e3a568c2852c72a4fc1141d1b1e566c0cf966b0848a"
+}
