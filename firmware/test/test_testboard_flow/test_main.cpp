@@ -210,6 +210,39 @@ void test_actual_test_page_and_definition_apis_are_simulation_only() {
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"simulation\":true"));
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"phase\":0"));
 }
+void test_idle_tester_sends_same_html_and_css_via_arduino() {
+    Fixture deferred;
+    TEST_ASSERT_TRUE(deferred.request("/test", HTTP_GET));
+    Fixture arduino;
+    bool measuring = false;
+    arduino.host.useArduinoResponsesWhen([&measuring]() { return !measuring; });
+    TEST_ASSERT_TRUE(arduino.server().request("/test", HTTP_GET));
+    TEST_ASSERT_FALSE(arduino.host.responsePending());
+    const auto& wire = arduino.server().responseBody;
+    const auto headerEnd = wire.find("\r\n\r\n");
+    TEST_ASSERT_TRUE(headerEnd != std::string::npos);
+    TEST_ASSERT_EQUAL_STRING(deferred.server().responseBody.c_str(), wire.c_str() + headerEnd + 4);
+
+    TEST_ASSERT_TRUE(deferred.request("/style.css", HTTP_GET));
+    arduino.server().responseBody.clear();
+    TEST_ASSERT_TRUE(arduino.server().request("/style.css", HTTP_GET));
+    TEST_ASSERT_FALSE(arduino.host.responsePending());
+    const auto cssHeaderEnd = wire.find("\r\n\r\n");
+    TEST_ASSERT_TRUE(cssHeaderEnd != std::string::npos);
+    TEST_ASSERT_EQUAL_STRING(deferred.server().responseBody.c_str(), wire.c_str() + cssHeaderEnd + 4);
+
+    bool callbackRan = false;
+    arduino.host.afterResponse([&callbackRan]() { callbackRan = true; });
+    arduino.host.loop();
+    TEST_ASSERT_FALSE(callbackRan);
+    delay(200);
+    arduino.host.loop();
+    TEST_ASSERT_TRUE(callbackRan);
+
+    measuring = true;
+    TEST_ASSERT_TRUE(arduino.server().request("/test", HTTP_GET));
+    TEST_ASSERT_TRUE(arduino.host.responsePending());
+}
 void test_free_selection_preserves_matrices_and_retest_replaces_only_selected_result() {
     SimulatedFixture fixture; TestRunner runner(fixture); uint32_t now = 0;
     TEST_ASSERT_FALSE(runner.selectConnector(0));
@@ -472,6 +505,7 @@ int main() {
     RUN_TEST(test_busy_backend_times_out_and_select_error_never_reads_a_stale_path);
     RUN_TEST(test_stale_and_invalid_web_actions_do_not_advance_the_session);
     RUN_TEST(test_actual_test_page_and_definition_apis_are_simulation_only);
+    RUN_TEST(test_idle_tester_sends_same_html_and_css_via_arduino);
     RUN_TEST(test_free_selection_preserves_matrices_and_retest_replaces_only_selected_result);
     RUN_TEST(test_out_of_order_completion_next_untested_and_selection_after_completion);
     RUN_TEST(test_web_selection_and_retest_are_strict_and_locked_while_running);

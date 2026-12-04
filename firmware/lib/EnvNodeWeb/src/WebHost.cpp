@@ -26,7 +26,7 @@ void WebHost::begin() {
     });
     server_.on("/style.css", HTTP_GET, [this]() {
         server_.sendHeader("Cache-Control", "public, max-age=86400");
-        queuePage(String(),String(),200,"text/css",sharedWebStyle());
+        sendResponse(String(),String(),200,"text/css",sharedWebStyle());
     });
     server_.begin();
     logger_.info("Web administration started");
@@ -36,10 +36,11 @@ void WebHost::sendStaticContent(const char* type,const char* bytes) {
         server_.send(503,"text/plain","Static content unavailable");return;
     }
     server_.sendHeader("Cache-Control","no-cache");
-    queuePage(String(),String(),200,type,bytes);
+    sendResponse(String(),String(),200,type,bytes);
 }
 void WebHost::afterResponse(std::function<void()> action) {
-    if(!response_.active()) {action();return;}
+    if(!response_.active() && !arduinoResponseSent_) {action();return;}
+    if(arduinoResponseSent_)afterResponseAt_=millis();
     afterResponse_=std::move(action);
 }
 void WebHost::loop() {
@@ -48,7 +49,7 @@ void WebHost::loop() {
         return;
     }
     if(response_.active()) {serviceResponse();return;}
-    server_.beginMeasurement();headerRenderMs_=0;
+    server_.beginMeasurement();headerRenderMs_=0;arduinoResponseSent_=false;
     const uint32_t started=millis();
     server_.handleClient();
     const uint32_t elapsed=millis()-started;
@@ -81,16 +82,38 @@ void WebHost::sendPage(const std::function<String()>& renderHeader,
         server_.send(503, "text/plain", renderFailureMessage);
         return;
     }
-    queuePage(std::move(header),std::move(content),status,"text/html; charset=utf-8",footer);
+    sendResponse(std::move(header),std::move(content),status,"text/html; charset=utf-8",footer);
 }
-void WebHost::queuePage(String header,String content,int status,const char* type,const char* footer) {
+void WebHost::sendResponse(String header,String content,int status,const char* type,const char* footer) {
     if(response_.active()) {logger_.error("HTTP response already active");return;}
+    const size_t footerSize = strlen(footer);
+    String wireHeader;
+    server_.prepareDeferredHeader(wireHeader, status, type,
+        header.length() + content.length() + footerSize);
+    if (arduinoResponsesReady_ && arduinoResponsesReady_()) {
+        arduinoResponseSent_ = true;
+        const size_t expected = wireHeader.length() + header.length() + content.length() + footerSize;
+        const size_t before = server_.writtenBytes();
+        const struct { const char* data; size_t length; } segments[] = {
+            {wireHeader.c_str(), wireHeader.length()}, {header.c_str(), header.length()},
+            {content.c_str(), content.length()}, {footer, footerSize},
+        };
+        for (const auto& segment : segments) {
+            if (!segment.length) continue;
+            const size_t sent = server_.writtenBytes();
+            server_.sendContent(segment.data, segment.length);
+            if (server_.writtenBytes() - sent != segment.length) break;
+        }
+        const size_t written = server_.writtenBytes() - before;
+        if (written != expected)
+            logger_.warnf("HTTP Arduino response incomplete: route=%s sent=%u expected=%u",
+                server_.uri().c_str(), static_cast<unsigned>(written), static_cast<unsigned>(expected));
+        return;
+    }
     responseClient_=server_.client();responseRoute_=server_.uri();
     responseSteps_=responseBlocked_=responseMaxGapMs_=responseMaxStepMs_=0;
     responseLastStepMs_=millis();
     responseWriteErrno_=0;
-    String wireHeader;
-    server_.prepareDeferredHeader(wireHeader,status,type,header.length()+content.length()+strlen(footer));
     if(wireHeader.length()>2048 || !wireHeader.endsWith("\r\n\r\n")
         || !response_.begin(std::move(wireHeader),std::move(header),std::move(content),footer,millis())) {
         logger_.warnf("HTTP response aborted: route=%s reason=buffer_limit_or_allocation",responseRoute_.c_str());

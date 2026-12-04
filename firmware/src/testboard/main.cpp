@@ -115,6 +115,7 @@ void setupTestBoard() {
     testRoutes.setBuildIdentity(FirmwareBuildInfo::GitCommit,FirmwareBuildInfo::BuildNumber);
     testRoutes.attachMeasurement(measurement);
     testRoutes.setHardwareBusy([]() { return diagnostics.active(); });
+    host.useArduinoResponsesWhen([]() { return !diagnostics.active() && tests.phase() != Testing::Phase::Running; });
     web.attachTestRoutes(testRoutes);
     provisioningRoutes.enableRemoteProfiles();
     web.attachDiagnosticsRoutes(diagnostics);

@@ -200,13 +200,17 @@ and R9 (2.2 kΩ) divide the HIGH voltage to approximately 2.27 V before multiple
 resistance; a full-scale ADC count is not expected. This is a manual commissioning
 tool, not an automatic continuity certification or a validated physical test result.
 
-## Browser response delivery (0.7.2)
+## Browser response delivery
 
-The tester uses the same bounded nonblocking HTTP response pump and idle-client
-gate as main. Page delivery yields between writes, and browser preconnections
-without request data cannot monopolize request parsing. Firmware diagnostics
-continue between response steps. Remote HTTPS profile downloads remain synchronous
-and may still briefly delay requests when refreshing or loading a remote profile.
+The tester and main firmware share an idle-client gate, so browser preconnections
+without request data cannot monopolize request parsing. While idle, the tester
+sends pages and shared assets through Arduino's HTTP sender. In a hardware A/B
+comparison, the same connector page arrived in 69–87 ms through Arduino.
+The nonblocking sender took 0.88–1.78 s for complete transfers and one stalled
+at 7,196 of 7,427 body bytes. During a connector measurement or hardware
+diagnostics, the tester uses the bounded nonblocking sender so measurement
+steps can continue between writes. Remote HTTPS profile downloads remain
+synchronous and may briefly delay requests.
 
 ## Guided physical fixture self-test (0.8.0)
 

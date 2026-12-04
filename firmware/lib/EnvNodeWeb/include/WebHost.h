@@ -15,6 +15,7 @@ public:
     WebServer& server();
     void registerRoutes(IWebRoutes& routes);
     void begin();
+    void useArduinoResponsesWhen(std::function<bool()> ready) { arduinoResponsesReady_ = std::move(ready); }
     void sendStaticContent(const char* type, const char* bytes);
     void loop();
     void afterResponse(std::function<void()> action);
@@ -26,10 +27,12 @@ private:
     bool connected() override;
     int send(const char* data,size_t size) override;
     void serviceResponse();
-    void queuePage(String header,String content,int status,const char* type,const char* footer);
+    void sendResponse(String header,String content,int status,const char* type,const char* footer);
     using Client=typename std::decay<decltype(std::declval<WebServer&>().client())>::type;
     Client responseClient_;
     HttpResponsePump response_;
+    std::function<bool()> arduinoResponsesReady_;
+    bool arduinoResponseSent_ = false;
     std::function<void()> afterResponse_;
     uint32_t afterResponseAt_=0;
     String responseRoute_;
