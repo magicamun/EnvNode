@@ -16,7 +16,8 @@ Durchkontaktierte Langlöcher gemäß Datenblatt, umlaufend 0,45 mm Kupferring.
 Gehäuse 11,5 × 14,1 mm; Gewindehals nominell 3,5 mm lang und 6 mm Durchmesser.
 F.Fab zeigt die nominelle Geometrie; F.CrtYd enthält 0,5 mm Reserve.
 Keine Gehäusebohrung und kein Platinenkantenausschnitt werden automatisch erzeugt.
-Kein 3D-Modell enthalten. Mutter/Freigängigkeit separat in der Gehäusekonstruktion berücksichtigen.
+Das [STEP-Hüllmodell von Lumberg](https://downloads.lumberg.com/3dmodelle/lumberg_1503_09.stp.gz) liegt unverändert in `../../Libraries/EnvNode-Footprints.3dshapes/`. Footprint und Platine referenzieren es relativ zum KiCad-Projektverzeichnis. Rechte am STEP-Modell verbleiben bei den jeweiligen Rechteinhabern.
+Mutter/Freigängigkeit separat in der Gehäusekonstruktion berücksichtigen.
 Vor Fertigung mechanische Passprobe mit Originalteil empfohlen.
 
 Die Padnummern entsprechen dem Hersteller, nicht automatisch einem generischen KiCad-Audiosymbol.

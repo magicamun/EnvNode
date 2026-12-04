@@ -447,6 +447,17 @@
 			(uuid "13693d3a-33c8-4c06-8408-4d38dec4786f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../Libraries/EnvNode-Footprints.3dshapes/Lumberg_1503_09.step"
+			(offset
+				(xyz 0 5.6 3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")

@@ -28,4 +28,9 @@
 (pad "3" thru_hole oval (at 5.05 7.8) (size 1.7000000000000002 2.4) (drill oval 0.8 1.5) (layers "*.Cu" "*.Mask"))
 (pad "4" thru_hole oval (at -4 11) (size 2.4 1.7000000000000002) (drill oval 1.5 0.8) (layers "*.Cu" "*.Mask"))
 (pad "5" thru_hole oval (at 2.65 6.4) (size 1.7000000000000002 2.4) (drill oval 0.8 1.5) (layers "*.Cu" "*.Mask"))
+(model "${KIPRJMOD}/../../Libraries/EnvNode-Footprints.3dshapes/Lumberg_1503_09.step"
+  (offset (xyz 0 5.6 3))
+  (scale (xyz 1 1 1))
+  (rotate (xyz -90 0 0))
+)
 )
