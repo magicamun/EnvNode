@@ -9,7 +9,7 @@ services:
     environment:
       ARCHIVE_BASE_URL: ${ARCHIVE_BASE_URL:-http://127.0.0.1:8088}
     ports:
-      - "127.0.0.1:${ARCHIVE_PORT:-8088}:8088"
+      - "${ARCHIVE_BIND:-127.0.0.1}:${ARCHIVE_PORT:-8088}:8088"
     volumes:
       - archive-data:/var/lib/envnode-test-archive
     restart: unless-stopped

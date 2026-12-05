@@ -104,17 +104,25 @@ def history(uuid, url, rows, offset, more):
     path = f"/boards/{uuid}"
     return page("Platinenhistorie", f"""<section>
 <label>Feste Historienadresse für InvenTree <input class="url" readonly value="{e(url)}"></label>
-<p><a class="button" href="{path}/label.pdf">QR-Einzeletikett als PDF</a>
-<a href="/labels?ids={uuid}">Im PDF-Bogen drucken</a></p></section>
+<p><a class="button" href="/labels?ids={uuid}">Etikett auf Avery-Bogen drucken</a>
+<a href="{path}/label.pdf">Einzeletikett 30 × 20 mm als PDF</a></p></section>
 <section><h2>Prüfläufe</h2>{runs_table(rows)}{pagination(path, {}, offset, more)}</section>""")
 
 
-def label_form(ids):
+def label_form(ids, rows, columns):
+    row_options = "".join(f"<option>{index}</option>" for index in range(1, rows + 1))
+    column_options = "".join(f"<option>{index}</option>" for index in range(1, columns + 1))
     return page("QR-Etiketten", f"""<section>
 <form action="/labels.pdf" method="post">
-<label>Bestätigte Platinen-UUIDs, eine pro Zeile
-<textarea name="ids" rows="8" maxlength="40000" required>{e(ids)}</textarea></label>
-<p>A4, 24 Etiketten pro Seite (66 × 34 mm). Mit 100 % Skalierung drucken.</p>
+<label>Platinen-UUIDs, eine pro Zeile
+<textarea name="ids" rows="3" maxlength="40000" required>{e(ids)}</textarea></label>
+<fieldset><legend>Startetikett auf dem ersten Bogen</legend>
+<div class="actions">
+<label>Zeile von oben<select name="row">{row_options}</select></label>
+<label>Spalte von links<select name="column">{column_options}</select></label>
+</div></fieldset>
+<p>Avery Zweckform 30x20-R, A4, 55 Etiketten à 30 × 20 mm.
+Weitere Etiketten folgen zeilenweise. Mit 100 % Skalierung drucken.</p>
 <button>PDF-Bogen erstellen</button></form></section>""")
 
 
@@ -211,6 +219,16 @@ def measurement_details(entry, selected_pin, socket):
     return "".join(panels) or "<p>Für diesen Anschluss sind keine ADC-Diagnoseproben gespeichert.</p>"
 
 
+def confirm_delete(run, versions):
+    path = f'/runs/{run["id"]}'
+    return page("Prüflauf endgültig löschen", f"""<section>
+<p>{e(run["name"])} · {e(timestamp(run["captured"]))} · Prüflauf #{run["id"]}</p>
+<p>Der Prüflauf und alle zugehörigen Originale ({versions}) werden dauerhaft aus dem Archiv gelöscht.</p>
+<div class="actions"><button type="button" id="delete-run" data-url="{path}/delete">Endgültig löschen</button>
+<a href="{path}">Abbrechen</a></div>
+<p id="delete-status" role="status"></p></section>""")
+
+
 def detail(run, report, versions, digest, connector_index, pin_number, image):
     board, state, entries = report["board"], report["state"], report["connectors"]
     connector, entry = board["connectors"][connector_index], entries[connector_index]
@@ -265,4 +283,5 @@ def detail(run, report, versions, digest, connector_index, pin_number, image):
 <ul class="ports">{ports}</ul></div></section>
 <section><h2>Matrix · {e(connector.get("label") or connector["id"])}</h2>
 {matrix(board, connector, entry, pin_number, lambda pin: anchor(connector_index, pin))}</section>
-<section><h2>Messdetails</h2>{measurement_details(entry, pin_number, board["socket"])}{details_html}</section>""")
+<section><h2>Messdetails</h2>{measurement_details(entry, pin_number, board["socket"])}{details_html}</section>
+<p><a href="{path}/delete">Prüflauf löschen …</a></p>""")

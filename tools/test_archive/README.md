@@ -22,6 +22,9 @@ python -m unittest discover -s tools/test_archive -v
 
 Die Suche filtert nach Prüfprofil, Boardname, Prüflauf-ID, exakter Platinen-UUID, Charge, Seriennummer, Fertigungsdatum, Messmodus und unzugeordneten Läufen. In der Detailansicht öffnen die Anschlussliste und die farbigen Kontaktmarkierungen die zugehörige Matrix. Die Matrix zeigt bewertete Ergebnisse und Rohstatus. Über den Kontakt ruft man die gespeicherten ADC-Diagnosen auf. Die Tester-SVGs kommen aus dem Repository. Für unbekannte Bildrevisionen bleibt die exportierte Kontaktgeometrie sichtbar.
 
+Über **Prüflauf löschen …** am Ende der Detailseite lässt sich ein Prüflauf nach
+Bestätigung mitsamt allen zugehörigen Originalen aus der Archivdatenbank entfernen.
+
 ## JSON-Vertrag und Archivierung
 
 | Feld | Bedeutung |
@@ -41,7 +44,7 @@ Bei einem EEPROM-Tausch wird eine neue UUID provisioniert. Die Webanwendung füh
 ## Historienadresse, Druck und InvenTree
 
 - Die feste Adresse lautet `https://<archiv-host>/boards/<uuid>`. Die Seite ist bereits vor dem ersten Import aufrufbar. Die UUID stammt aus einem bestätigten EEPROM-Lesevorgang oder der kontrollierten Provisionierung.
-- Auf der Historienseite gibt es ein Einzeletikett (66 × 34 mm) und einen vorausgefüllten Link zum Bogen. Unter **QR-Etiketten** lässt sich eine Liste von UUIDs als A4-PDF mit 24 Etiketten pro Seite drucken. Der QR-Code verweist auf dieselbe Historienadresse. Mit 100 % Skalierung drucken.
+- Auf der Historienseite öffnet **Etikett auf Avery-Bogen drucken** die vorausgefüllte Druckmaske. Zeile (von oben) und Spalte (von links) bestimmen das erste Etikett auf dem A4-Bogen Avery Zweckform 30x20-R (55 Etiketten à 30 × 20 mm). Weitere UUIDs folgen zeilenweise. Alternativ gibt es ein PDF im Einzelformat 30 × 20 mm. Auf dem Etikett stehen „Platinen-ID“ und die ersten acht Zeichen der UUID. Der QR-Code enthält die vollständige Historienadresse der Platine. Mit 100 % Skalierung drucken. [Avery-Vorlage](https://www.avery-zweckform.com/vorlage-30x20-r)
 - Die auf der Historienseite angezeigte Adresse im **External Link** des konkreten InvenTree-Lagerartikels hinterlegen. Für eine spätere Automatisierung unterstützt InvenTree `PATCH /api/stock/<id>/` mit `{"link":"https://<archiv-host>/boards/<uuid>"}`. Dabei bezeichnet `<id>` den Lagerartikel. [InvenTree-API für Lagerartikel](https://docs.inventree.org/en/stable/api/schema/stock/#patch-apistockid)
 
 ## Betrieb auf der InvenTree-VM
@@ -59,7 +62,7 @@ SQLite-Datenbank einschließlich Originalen liegt im Docker-Volume
 sichern und Wiederherstellungen prüfen. Lokale Datenbanken und echte Prüfprotokolle
 gehören außerhalb von Git.
 
-Compose veröffentlicht den Dienst nur auf dem Loopback-Interface der VM. Über
+Compose veröffentlicht den Dienst standardmäßig auf dem Loopback-Interface der VM. Über
 den SSH-Alias der VM erreicht man ihn beispielsweise mit:
 
 ```sh
@@ -71,7 +74,13 @@ dauerhaften Betrieb einen eigenen internen HTTPS-Host am Reverse Proxy einrichte
 und dort den Zugriff auf Berechtigte beschränken. Die App hat keine eigene
 Benutzerverwaltung. Den Proxy für JSON-Uploads bis 8 MiB konfigurieren.
 `ARCHIVE_PORT` steuert den lokalen VM-Port und `ARCHIVE_BASE_URL` den
-kanonischen Ursprung der Historienadressen. Vor dem produktiven Etikettendruck
+kanonischen Ursprung der Historienadressen. Für einen direkten internen Test
+setzt `ARCHIVE_BIND=0.0.0.0` die Portfreigabe auf alle IPv4-Interfaces.
+Konfiguration aus einer separaten Datei lässt sich mit
+`docker compose --env-file .env -f tools/test_archive/compose.yaml up -d --wait`
+übernehmen. Docker startet den Container mit `restart: unless-stopped` nach dem
+VM-Neustart, wenn der Docker-Dienst aktiviert ist und der Container zuvor lief.
+Vor dem produktiven Etikettendruck
 und dem Eintragen in InvenTree muss `ARCHIVE_BASE_URL` auf die dauerhaft
 erreichbare HTTPS-Adresse zeigen.
 

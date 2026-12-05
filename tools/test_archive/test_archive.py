@@ -120,6 +120,29 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(outcomes.count((1, "new")), 1)
         self.assertEqual(outcomes.count((1, "duplicate")), 7)
 
+    def test_confirmed_delete_removes_versions_and_preserves_other_runs(self):
+        first = report("test-run", BOARD_A)
+        second = report("test-run", BOARD_A, day=2)
+        kept = report("keep-run", BOARD_A)
+        for raw in (kept, first, second):
+            self.archive.import_report(raw)
+        # Simulate opening a database from before the ID counter existed.
+        with self.archive.connect() as db:
+            db.execute("DROP TABLE run_counter")
+        self.archive = Archive(self.archive.path)
+        self.app = validator(Application(self.archive, self.base))
+        target = "/runs/2/delete"
+        self.assertIn(b"Originale (2)", self.request(target)[1])
+        self.assertEqual(self.request(target, "POST", b"confirm=true", "application/x-www-form-urlencoded")[0], 415)
+        self.assertEqual(self.request(target, "POST", b"{}", "application/json")[0], 400)
+        self.assertEqual(self.request("/runs/2")[0], 200)
+        self.assertEqual(self.request(target, "POST", b'{"confirm":true}', "application/json")[0], 303)
+        self.assertEqual(self.request("/runs/2")[0], 404)
+        with self.archive.connect() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM originals WHERE run=2").fetchone()[0], 0)
+        self.assertEqual(self.archive.detail(1)[1], kept)
+        self.assertEqual(self.archive.import_report(first), (3, "new"))
+
     def test_search_suggestions_come_from_all_runs(self):
         self.archive.import_report(report())
         self.archive.import_report(report("suggested-run", BOARD_A, batch='Auftrag "42"'))
@@ -142,13 +165,21 @@ class ArchiveTests(unittest.TestCase):
 
     def test_label_routes(self):
         self.assertIn(b"Keine passenden", self.request(f"/boards/{BOARD_A}")[1])
+        _, form = self.request(f"/labels?ids={BOARD_A}")
+        self.assertIn(b'<select name="row">', form)
+        self.assertIn(b'<select name="column">', form)
+        self.assertIn(BOARD_A.encode(), form)
         for status, pdf in (
             self.request(f"/boards/{BOARD_A}/label.pdf"),
-            self.request("/labels.pdf", "POST", urlencode({"ids": "\n".join([BOARD_A] * 25)}).encode(),
+            self.request("/labels.pdf", "POST", urlencode({"ids": "\n".join([BOARD_A, BOARD_B]),
+                                                           "row": 11, "column": 5}).encode(),
                          "application/x-www-form-urlencoded"),
         ):
             self.assertEqual(status, 200)
             self.assertTrue(pdf.startswith(b"%PDF-"))
+        status, _ = self.request("/labels.pdf", "POST", urlencode({"ids": BOARD_A, "row": 12}).encode(),
+                                 "application/x-www-form-urlencoded")
+        self.assertEqual(status, 400)
 
 
 if __name__ == "__main__":

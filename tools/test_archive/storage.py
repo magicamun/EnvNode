@@ -169,6 +169,11 @@ CREATE TABLE IF NOT EXISTS originals (
     content BLOB NOT NULL
 );
 CREATE INDEX IF NOT EXISTS originals_run ON originals(run, captured DESC);
+CREATE TABLE IF NOT EXISTS run_counter (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    last_id INTEGER NOT NULL
+);
+INSERT OR IGNORE INTO run_counter SELECT 1, coalesce(max(id), 0) FROM runs;
 """
 
 
@@ -214,12 +219,25 @@ class Archive:
                         (uuid, *fields[3:5], *fields[6:], digest, row_id),
                     )
             else:
-                row_id = db.execute(
-                    "INSERT INTO runs (run_id, uuid, profile, name, captured, simulation, verdict, batch, serial, manufactured, current_digest)"
-                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (*fields, digest),
-                ).lastrowid
+                db.execute("UPDATE run_counter SET last_id=last_id+1")
+                row_id = db.execute("SELECT last_id FROM run_counter").fetchone()[0]
+                db.execute(
+                    "INSERT INTO runs (id, run_id, uuid, profile, name, captured, simulation, verdict,"
+                    " batch, serial, manufactured, current_digest) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (row_id, *fields, digest),
+                )
             db.execute("INSERT INTO originals VALUES (?, ?, ?, ?)", (digest, row_id, captured, raw))
         return row_id, "version" if same else "new"
+
+    def delete_run(self, row_id):
+        with self.connect() as db:
+            db.execute("PRAGMA secure_delete=ON")
+            db.execute("BEGIN IMMEDIATE")
+            run = db.execute("SELECT uuid FROM runs WHERE id=?", (row_id,)).fetchone()
+            if run is not None:
+                db.execute("DELETE FROM originals WHERE run=?", (row_id,))
+                db.execute("DELETE FROM runs WHERE id=?", (row_id,))
+            return run
 
     def search(self, filters, uuid=None, offset=0, limit=51):
         clauses, args = [], []

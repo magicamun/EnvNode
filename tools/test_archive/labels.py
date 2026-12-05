@@ -8,40 +8,50 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
 
+LABEL_WIDTH = 30 * mm
+LABEL_HEIGHT = 20 * mm
+SHEET_ROWS = 11
+SHEET_COLUMNS = 5
+# Avery Zweckform 30x20-R calibration sheet, measured from the top left.
+SHEET_LEFT = 20 * mm
+SHEET_TOP = 13.5 * mm
+COLUMN_PITCH = 35 * mm
+ROW_PITCH = 25 * mm
 
-def label_pdf(entries, single=False):
-    width, height = 66 * mm, 34 * mm
-    page_size = (width, height) if single else A4
-    columns, rows = (1, 1) if single else (3, 8)
-    left = (page_size[0] - columns * width) / 2
-    top = (page_size[1] + rows * height) / 2
+
+def draw_label(canvas, uuid, url):
+    size = 18 * mm
+    qr = QrCodeWidget(url, barLevel="M", barBorder=4, barWidth=size, barHeight=size)
+    drawing = Drawing(size, size)
+    drawing.add(qr)
+    renderPDF.draw(drawing, canvas, .5 * mm, 1 * mm)
+    canvas.setFont("Helvetica-Bold", 6)
+    canvas.drawString(19 * mm, 13 * mm, "EnvNode")
+    canvas.setFont("Helvetica", 5.5)
+    canvas.drawString(19 * mm, 10 * mm, "Platinen-ID")
+    canvas.setFont("Courier", 5.5)
+    canvas.drawString(19 * mm, 7 * mm, uuid[:8])
+
+
+def label_pdf(entries, single=False, start_slot=0):
     output = BytesIO()
-    canvas = Canvas(output, pagesize=page_size)
+    canvas = Canvas(output, pagesize=(LABEL_WIDTH, LABEL_HEIGHT) if single else A4)
     canvas.setTitle("EnvNode Platinenetiketten")
-    capacity = columns * rows
-    for index, (uuid, url) in enumerate(entries):
-        if index and index % capacity == 0:
+    capacity = SHEET_COLUMNS * SHEET_ROWS
+    previous_page = 0
+    for index, (uuid, url) in enumerate(entries, start_slot):
+        page, slot = divmod(index, capacity)
+        if page != previous_page:
             canvas.showPage()
-        row, col = divmod(index % capacity, columns)
-        x, y = left + col * width, top - (row + 1) * height
+            previous_page = page
         canvas.saveState()
-        canvas.translate(x, y)
         if not single:
-            canvas.setStrokeGray(.7)
-            canvas.setLineWidth(.3)
-            canvas.rect(0, 0, width, height)
-        size = 29 * mm
-        qr = QrCodeWidget(url, barLevel="M", barWidth=size, barHeight=size)
-        drawing = Drawing(size, size)
-        drawing.add(qr)
-        renderPDF.draw(drawing, canvas, 1.5 * mm, (height - size) / 2)
-        canvas.setFont("Helvetica-Bold", 10)
-        canvas.drawString(32 * mm, 21 * mm, "EnvNode")
-        canvas.setFont("Helvetica", 7)
-        canvas.drawString(32 * mm, 16 * mm, "Platinenhistorie")
-        canvas.setFont("Courier", 6.5)
-        canvas.drawString(32 * mm, 11 * mm, uuid[:18])
-        canvas.drawString(32 * mm, 8 * mm, uuid[18:])
+            row, col = divmod(slot, SHEET_COLUMNS)
+            canvas.translate(
+                SHEET_LEFT + col * COLUMN_PITCH,
+                A4[1] - SHEET_TOP - row * ROW_PITCH - LABEL_HEIGHT,
+            )
+        draw_label(canvas, uuid, url)
         canvas.restoreState()
     canvas.save()
     return output.getvalue()

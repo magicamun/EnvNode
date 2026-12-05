@@ -34,3 +34,26 @@ if (form) {
         }
     });
 }
+
+const deleteButton = document.querySelector('#delete-run');
+if (deleteButton) {
+    deleteButton.addEventListener('click', async () => {
+        deleteButton.disabled = true;
+        const status = document.querySelector('#delete-status');
+        status.textContent = '';
+        try {
+            const response = await fetch(deleteButton.dataset.url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({confirm: true}),
+            });
+            if (!response.redirected || !response.ok) {
+                throw new Error('Das Löschen konnte nicht bestätigt werden. Bitte lade die Seite neu.');
+            }
+            window.location.assign(response.url);
+        } catch (error) {
+            status.textContent = error.message;
+            deleteButton.disabled = false;
+        }
+    });
+}

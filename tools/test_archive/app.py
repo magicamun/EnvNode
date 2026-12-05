@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from wsgiref.simple_server import make_server
 
 import views
+from labels import SHEET_COLUMNS, SHEET_ROWS, label_pdf
 from storage import Archive, InvalidReport, MAX_BYTES, RunConflict, TOKEN, board_uuid
 
 HERE = Path(__file__).resolve().parent
@@ -18,6 +19,7 @@ IMAGE_DIR = REPO / "firmware/hardware-profiles/images"
 IMAGE_ARCHIVE = REPO / "docs/site/assets/testboard/v1"
 HASH = r"[0-9a-f]{64}"
 RUN_PATH = re.compile(r"/runs/([1-9][0-9]{0,17})(?:/original/(" + HASH + r")\.json)?")
+DELETE_PATH = re.compile(r"/runs/([1-9][0-9]{0,17})/delete")
 BOARD_PATH = re.compile(r"/boards/([0-9A-Fa-f-]{36})(/label\.pdf)?")
 ERRORS = {
     400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed", 409: "Conflict",
@@ -35,7 +37,7 @@ def respond(start, status, body, mime="text/html; charset=utf-8", headers=()):
     if isinstance(body, str):
         body = body.encode("utf-8", errors="replace")
     styles = "; style-src 'unsafe-inline'" if mime == "image/svg+xml" else ""
-    start(f"{status} {ERRORS.get(status, {200: 'OK', 201: 'Created'}.get(status))}", [
+    start(f"{status} {ERRORS.get(status, {200: 'OK', 201: 'Created', 303: 'See Other'}.get(status))}", [
         ("Content-Type", mime), ("Content-Length", str(len(body))), ("Cache-Control", "no-store"),
         ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
         ("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" + styles),
@@ -102,10 +104,8 @@ class Application:
     def history_url(self, uuid):
         return f"{self.base_url}/boards/{uuid}"
 
-    def pdf(self, start, ids, single=False):
-        from labels import label_pdf
-
-        body = label_pdf([(uuid, self.history_url(uuid)) for uuid in ids], single=single)
+    def pdf(self, start, ids, single=False, start_slot=0):
+        body = label_pdf([(uuid, self.history_url(uuid)) for uuid in ids], single=single, start_slot=start_slot)
         name = f"envnode-{ids[0]}.pdf" if single else "envnode-etiketten-a4.pdf"
         return respond(start, 200, body, "application/pdf", [("Content-Disposition", f'attachment; filename="{name}"')])
 
@@ -121,6 +121,8 @@ class Application:
 
     def dispatch(self, env, start, path):
         method = env["REQUEST_METHOD"]
+        if match := DELETE_PATH.fullmatch(path):
+            return self.delete(env, start, int(match[1]))
         if method != ("POST" if path in ("/import", "/labels.pdf") else "GET"):
             raise HTTPError(405, "Diese HTTP-Methode ist hier nicht verfügbar.")
         query = parameters(env.get("QUERY_STRING", ""))
@@ -138,14 +140,17 @@ class Application:
             return respond(start, 200, views.index(rows[:50], filters, offset, len(rows) > 50,
                                                   self.archive.search_options()))
         if path == "/labels":
-            return respond(start, 200, views.label_form(query.get("ids", "")[:40000]))
+            return respond(start, 200, views.label_form(query.get("ids", "")[:40000], SHEET_ROWS, SHEET_COLUMNS))
         if path == "/labels.pdf":
             raw = read_body(env, 120000, "application/x-www-form-urlencoded")
-            lines = parameters(raw.decode("ascii", errors="replace")).get("ids", "").splitlines()
+            form = parameters(raw.decode("ascii", errors="replace"))
+            lines = form.get("ids", "").splitlines()
             ids = [board_uuid(line.strip()) for line in lines if line.strip()]
             if not 1 <= len(ids) <= 1000:
                 raise HTTPError(400, "Bitte 1 bis 1000 Platinen-UUIDs angeben.")
-            return self.pdf(start, ids)
+            row = integer(form, "row", 1, 1, SHEET_ROWS)
+            column = integer(form, "column", 1, 1, SHEET_COLUMNS)
+            return self.pdf(start, ids, start_slot=(row - 1) * SHEET_COLUMNS + column - 1)
         if match := BOARD_PATH.fullmatch(path):
             uuid = board_uuid(match[1])
             if match[2]:
@@ -165,6 +170,22 @@ class Application:
             if name != path and re.fullmatch(pattern, name) and (root / name).is_file():
                 return respond(start, 200, (root / name).read_bytes(), "image/svg+xml")
         raise HTTPError(404, "Seite nicht gefunden.")
+
+    def delete(self, env, start, row_id):
+        if env["REQUEST_METHOD"] == "GET":
+            run, _, versions = self.archive.detail(row_id)
+            if run is None:
+                raise HTTPError(404, "Prüflauf nicht gefunden.")
+            return respond(start, 200, views.confirm_delete(run, len(versions)))
+        if env["REQUEST_METHOD"] != "POST":
+            raise HTTPError(405, "Diese HTTP-Methode ist hier nicht verfügbar.")
+        if read_body(env, 64, "application/json") != b'{"confirm":true}':
+            raise HTTPError(400, "Die Löschbestätigung fehlt.")
+        run = self.archive.delete_run(row_id)
+        if run is None:
+            raise HTTPError(404, "Prüflauf nicht gefunden.")
+        location = f'/boards/{run["uuid"]}' if run["uuid"] else "/"
+        return respond(start, 303, b"", headers=[("Location", location)])
 
     def run(self, start, row_id, download, query):
         digest = download or query.get("version")
