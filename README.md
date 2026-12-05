@@ -22,6 +22,9 @@ EnvNode is developed as a complete source-available product including:
 - documentation
 - development tooling
 
+The [EnvNode test archive](tools/test_archive/README.md) provides local import and
+inspection of tester reports, per-board histories and printable QR labels.
+
 The goal is not to build another weather dashboard.
 
 The goal is to build a reliable measurement platform.

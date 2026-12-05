@@ -1,0 +1,4 @@
+# EnvNode: see repository LICENSE.
+/data/
+/.venv/
+/__pycache__/
