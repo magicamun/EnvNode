@@ -22,6 +22,7 @@ bool TestBoardProvisioning::readProvisioningSnapshot(bool module,ModuleSlot slot
     if(!module&&ok&&out.status==ProvisioningSnapshotStatus::Valid){
         current_.identity.profileId=static_cast<BoardProfileId>(out.profileId);current_.identity.revision=out.revision;
         setBoardSerialNumber(current_.identity.serialNumber,out.serial);current_.status=validateBoardIdentityStructure(current_.identity);
+        memcpy(current_.identity.uuid,out.uuid,sizeof(out.uuid));
         strcpy(batch_,out.batch);strcpy(date_,out.date);
     }
     return ok;
@@ -102,7 +103,7 @@ BoardProvisioningResult TestBoardProvisioning::provisionBoardIdentity(const Boar
     connection_.end();
     result.rebootRequired = false; // The EEPROM belongs to an external target.
     if (result.status == BoardProvisioningStatus::Success) {
-        current_.identity = identity;
+        current_.identity = result.identity;
         current_.status = validateBoardIdentity(identity);
     }
     return result;

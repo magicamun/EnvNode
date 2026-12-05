@@ -39,7 +39,7 @@ public:
         BoardIdentityCodec::encode(identity, bytes, BoardIdentityCodec::EncodedSize);
     }
 
-    uint8_t bytes[BoardIdentityCodec::EncodedSize];
+    uint8_t bytes[0x40];
     size_t reads = 0;
     bool unavailable = false;
 };

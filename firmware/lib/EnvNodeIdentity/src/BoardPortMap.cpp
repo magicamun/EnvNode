@@ -14,7 +14,8 @@ bool text(CompactCborReader& r,char* out,size_t capacity) {
     for(size_t i=0;i<n;++i)if(static_cast<uint8_t>(p[i])<32||p[i]==127)return false;
     memcpy(out,p,n);out[n]=0;return true;
 }
-bool valid(const BoardPortMap& p) {
+}
+bool BoardPortMapCodec::validate(const BoardPortMap& p) {
     if(!memchr(p.name,0,sizeof(p.name))||!memchr(p.serial.value,0,sizeof(p.serial.value)))return false;
     if(!memchr(p.productionBatch,0,sizeof(p.productionBatch))||!memchr(p.productionDate,0,sizeof(p.productionDate)))return false;
     for(const char* field:{p.productionBatch,p.productionDate})
@@ -39,9 +40,8 @@ bool valid(const BoardPortMap& p) {
     return p.spiClock!=255&&p.spiMiso!=255&&p.spiMosi!=255
         &&p.spiClock!=p.spiMiso&&p.spiClock!=p.spiMosi&&p.spiMiso!=p.spiMosi;
 }
-}
 bool BoardPortMapCodec::encode(const BoardPortMap& p,uint8_t* bytes,size_t capacity,size_t& size) {
-    size=0;if(!valid(p))return false;
+    size=0;if(!validate(p))return false;
     const bool manufacturing=p.productionBatch[0]||p.productionDate[0];
     CompactCborWriter w(bytes,capacity);w.beginArray(manufacturing?11:10);w.writeUnsigned(manufacturing?2:1);w.writeUnsigned(p.profileId);
     w.beginArray(2);w.writeUnsigned(p.revision.major);w.writeUnsigned(p.revision.minor);
@@ -75,6 +75,6 @@ bool BoardPortMapCodec::decode(const uint8_t* bytes,size_t size,BoardPortMap& p)
     for(size_t i=0;i<p.slotCount;++i){auto& s=p.slots[i];if(!array(r,6)||!number(r,s.slot)||!number(r,s.address)||!number(r,s.aux1)||!number(r,s.aux2)||!number(r,s.cs)||!r.readBoolean(s.fiveVolt))return false;}
     if(!array(r,3)||!number(r,p.spiClock)||!number(r,p.spiMiso)||!number(r,p.spiMosi))return false;
     if(version==2&&(!array(r,2)||!text(r,p.productionBatch,sizeof(p.productionBatch))||!text(r,p.productionDate,sizeof(p.productionDate))))return false;
-    return !r.remaining()&&valid(p);
+    return !r.remaining()&&validate(p);
 }
 }

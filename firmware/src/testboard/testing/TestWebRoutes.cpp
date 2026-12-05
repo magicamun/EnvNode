@@ -101,6 +101,14 @@ void TestWebRoutes::state() {
     json+=",\"controllerProfile\":";appendJsonString(json,selection_?selection_->controller().id:"controller-0.1");
     json+=",\"adapterProfile\":";appendJsonString(json,selection_?selection_->adapter().id:"input-0.1");
     json+=",\"fixtureSelectable\":";json+=selection_?"true":"false";
+    json += ",\"runId\":";
+    appendJsonString(json, runner_.runId());
+    json += ",\"boardIdentity\":";
+    if (runner_.boardUuid()[0]) {
+        json += "{\"uuid\":";
+        appendJsonString(json, runner_.boardUuid());
+        json += '}';
+    } else json += "null";
     json+=",\"board\":";
     appendJsonString(json, runner_.board() ? runner_.board()->id : "");
     json += String(",\"generation\":") + runner_.generation()
@@ -138,6 +146,48 @@ void TestWebRoutes::state() {
     host_.server().send(200, "application/json; charset=utf-8", json);
 }
 #include "TestReport.inc"
+void TestWebRoutes::boardIdentity(bool confirm) {
+    auto& server = host_.server();
+    if (!runner_.board() || runner_.phase() == Phase::Running || !measurement_
+        || measurement_->simulated() || !boardReader_ || server.arg("runId") != runner_.runId()
+        || server.arg("confirm") != "yes"
+        || (runner_.boardUuid()[0] && server.arg("uuid") != runner_.boardUuid())) {
+        server.send(409, "application/json", "{\"error\":\"Board identity action unavailable for this run\"}");
+        return;
+    }
+    ProvisioningSnapshot board;
+    if (!boardReader_(board)) {
+        server.send(503, "application/json", "{\"error\":\"EEPROM unavailable\"}");
+        return;
+    }
+    if (board.status != ProvisioningSnapshotStatus::Valid || !InstanceUuid::assigned(board.uuid)) {
+        String error = "{\"error\":";
+        appendJsonString(error, board.status == ProvisioningSnapshotStatus::Valid
+            ? "Legacy identity without UUID. Provision the board to add a UUID."
+            : provisioningSnapshotStatusName(board.status));
+        server.send(409, "application/json", error + "}");
+        return;
+    }
+    char uuid[37];
+    InstanceUuid::format(board.uuid, uuid);
+    if (confirm) {
+        if (server.arg("uuid") != uuid || !runner_.confirmBoardUuid(uuid)) {
+            server.send(409, "application/json", "{\"error\":\"Board changed or run already bound\"}");
+            return;
+        }
+        state();
+        return;
+    }
+    String json = "{\"uuid\":";
+    appendJsonString(json, uuid);
+    json += ",\"name\":";
+    appendJsonString(json, board.name);
+    json += ",\"serial\":";
+    appendJsonString(json, board.serial);
+    server.sendHeader("Cache-Control", "no-store");
+    server.send(200, "application/json", json + "}");
+}
+
 void TestWebRoutes::action() {
     auto& server = host_.server(); uint32_t generation;
     if (!unsignedValue(server.arg("generation"), generation) || generation != runner_.generation()) {
@@ -147,6 +197,10 @@ void TestWebRoutes::action() {
         server.send(409, "application/json", "{\"error\":\"Hardwarediagnose zuerst abschalten\"}"); return;
     }
     const String command = server.arg("action");
+    if (command == "read-identity" || command == "confirm-identity") {
+        boardIdentity(command == "confirm-identity");
+        return;
+    }
     bool ok = false;
     if(command=="fixture"&&selection_&&runner_.phase()!=Phase::Running) {
         // Validate first. A rejected profile cannot disturb the current session.

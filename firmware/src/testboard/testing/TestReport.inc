@@ -4,7 +4,7 @@ void TestWebRoutes::reportContact() {
     auto& server=host_.server();uint32_t generation,c,p=0,offset=0;
     const bool whole=server.arg("contact").isEmpty();
     const auto* board=runner_.board();
-    if(!board||runner_.phase()==Phase::Running||!unsignedValue(server.arg("generation"),generation)||generation!=runner_.generation()) {
+    if(!board||(server.hasArg("runId")&&server.arg("runId")!=runner_.runId())||runner_.phase()==Phase::Running||!unsignedValue(server.arg("generation"),generation)||generation!=runner_.generation()) {
         server.send(409,"application/json","{\"error\":\"No stable session; finish measurement and retry export\"}");return;
     }
     if(!unsignedValue(server.arg("connector"),c)||c>=board->count||

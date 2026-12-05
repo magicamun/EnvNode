@@ -16,10 +16,9 @@ struct ProvisioningWebOptions {
 class HardwareProvisioningWebRoutes : public IWebRoutes {
 public:
     using Overview = std::function<String()>;
-    using Random = std::function<void(uint8_t*, size_t)>;
     HardwareProvisioningWebRoutes(WebServer& server, IWebPagePresenter& pages,
         ILogger& logger, IProvisioningAdministration& administration,
-        Overview overview, Random random, ProvisioningWebOptions options = {});
+        Overview overview, ProvisioningWebOptions options = {});
     bool enableRemoteProfiles();
     void registerRoutes(WebServer& server) override;
 private:
@@ -35,7 +34,6 @@ private:
     ILogger& logger_;
     IProvisioningAdministration& administration_;
     Overview overview_;
-    Random random_;
     ProvisioningWebOptions options_;
     bool operationAllowed();
     String remoteProfilesSection();

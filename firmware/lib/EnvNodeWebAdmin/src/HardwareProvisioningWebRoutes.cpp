@@ -3,7 +3,6 @@
 #include "WebResult.h"
 #include "HtmlEscaping.h"
 #include "InstanceUuidWebText.h"
-#include "InstanceUuid.h"
 #include "DuoRelayDescriptor.h"
 #include "BoardIdentityProfiles.h"
 #include <cstring>
@@ -13,9 +12,9 @@
 namespace EnvNode {
 HardwareProvisioningWebRoutes::HardwareProvisioningWebRoutes(WebServer& server,
     IWebPagePresenter& pages, ILogger& logger, IProvisioningAdministration& administration,
-    Overview overview, Random random, ProvisioningWebOptions options)
+    Overview overview, ProvisioningWebOptions options)
     : server_(server), pages_(pages), logger_(logger), administration_(administration),
-      overview_(overview), random_(random), options_(options) {}
+      overview_(overview), options_(options) {}
 void HardwareProvisioningWebRoutes::registerRoutes(WebServer& server) {
     if(remoteProfilesEnabled_) {
         server.on("/hardware/profile/state", HTTP_GET, [this]() { handleProfileState(); });
@@ -176,8 +175,6 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
             false);
         return;
     }
-    random_(manufacturing.instanceId, sizeof(manufacturing.instanceId));
-    InstanceUuid::makeVersion4(manufacturing.instanceId);
     manufacturing.serialNumber = serialNumber.c_str();
     manufacturing.productionBatch = productionBatch.c_str();
     manufacturing.productionDate = productionDate.c_str();
@@ -208,7 +205,7 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
     logger_.infof(
         "Module descriptor provisioning result=%s slot=%s uuid=%s bytes=%u bank=%u generation=%lu decode=%s compatibility=%s",
         moduleDescriptorProvisioningStatusName(result.status), moduleSlotName(slot),
-        descriptorUuid(manufacturing.instanceId).c_str(),
+        descriptorUuid(result.uuid).c_str(),
         static_cast<unsigned int>(payloadSize),
         static_cast<unsigned int>(result.bank),
         static_cast<unsigned long>(result.generation),
@@ -220,7 +217,7 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
         String message = (String(uiText(TextId::TheDuoRelayDescriptorWasEncodedValidatedWrittenTo)) + " ");
         message += bank;
         message += (String(uiText(TextId::VerifiedAndRediscoveredWithInstanceUuid)) + " ");
-        message += descriptorUuid(manufacturing.instanceId);
+        message += descriptorUuid(result.uuid);
         message += uiText(TextId::NoRestartRequired);
         sendResult(uiText(TextId::ModuleDescriptorProvisioned), "/hardware", message.c_str(), true);
         return;

@@ -31,7 +31,6 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_netif.h>
-#include <esp_system.h>
 #include <climits>
 #include <cmath>
 #include <cstdlib>
@@ -510,8 +509,7 @@ void WebService::begin() {
     if (!provisioningRoutes_) {
         provisioningRoutes_.reset(new (std::nothrow) HardwareProvisioningWebRoutes(
             server_, *this, logger_, *this,
-            [this]() { return renderHardwareOverview(); },
-            [](uint8_t* bytes, size_t size) { esp_fill_random(bytes, size); }));
+            [this]() { return renderHardwareOverview(); }));
     }
     if (provisioningRoutes_) {
         provisioningRoutes_->enableRemoteProfiles();

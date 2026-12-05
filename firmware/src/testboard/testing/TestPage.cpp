@@ -25,7 +25,9 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += de ? "Remote-Profile aktualisieren" : "Refresh remote profiles";
     html += "</button><button id='test-export' disabled>";
     html += de ? "Prüfprotokoll herunterladen (JSON)" : "Download test report (JSON)";
-    html += "</button><p id='test-profile-status' role='status'></p><p id='test-reference' class='help'></p><p id='test-directed' class='help'></p><details><summary>";
+    html += "</button><p id='test-run-id'></p><div id='test-identity-wrap'><p id='test-identity'></p><button id='test-bind' type='button'>";
+    html += de ? "EEPROM lesen und Platine zuordnen" : "Read EEPROM and link board";
+    html += "</button></div><p id='test-profile-status' role='status'></p><p id='test-reference' class='help'></p><p id='test-directed' class='help'></p><details><summary>";
     html += de ? "Quelle der Prüfdaten" : "Test data source";
     html += "</summary><p id='test-source' class='help'></p></details></section><section class='card'><h2 id='test-instruction'></h2><p id='test-summary' role='status' aria-live='polite'></p><label id='test-fault-wrap'>";
     html += de ? "Simulierter Zustand" : "Simulated condition";
@@ -36,7 +38,7 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += "</option><option value='diode-short'>";
     html += de ? "Gerichtete Sperrpfade überbrückt" : "Directed blocking paths bridged";
     html += "</option></select></label><label id='test-confirm-wrap'><input type='checkbox' id='test-confirm'>";
-    html += de ? "Prüfling ohne Versorgung und ohne ESP32; Provisioning-Kabel getrennt, richtiger Pigtail verbunden. Hardwareauswahl entspricht dem angeschlossenen Adapter." : "Target unpowered, ESP32 removed, provisioning cable disconnected, correct pigtail connected. Selected hardware matches the connected adapter.";
+    html += de ? "Prüfling ohne Versorgung und ohne ESP32; Provisioning-Kabel getrennt, richtiger Pigtail verbunden. Hardwareauswahl entspricht dem angeschlossenen Adapter. Es ist dieselbe Platine wie bei den bisherigen Schritten dieses Prüflaufs." : "Target unpowered, ESP32 removed, provisioning cable disconnected, correct pigtail connected. Selected hardware matches the connected adapter. This is the same board as in the previous steps of this run.";
     html += "</label><div class='actions'><button id='test-start'>";
     html += de ? "Verbunden – Prüfung starten" : "Connected – start test";
     html += "</button><button id='test-next'>";

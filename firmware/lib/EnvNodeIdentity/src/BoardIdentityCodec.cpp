@@ -77,6 +77,7 @@ BoardIdentityStatus BoardIdentityCodec::decode(
     const uint8_t* input,
     size_t inputSize,
     BoardIdentity& identity, bool requireKnownProfile) {
+    std::memset(identity.uuid, 0, sizeof(identity.uuid));
     if (input == nullptr || inputSize != EncodedSize) {
         return BoardIdentityStatus::InvalidLength;
     }

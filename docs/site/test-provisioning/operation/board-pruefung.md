@@ -198,12 +198,29 @@ Kontakte bleiben je nach Profil ausdrücklich unvollständig prüfbar. Die vier
 Steckerkontakte einfach fehlerfrei durchzulaufen, beweist ohne einen positiven
 Prüfpfad noch keinen Durchgang dieses Kontakts.
 
+## Platine dem Prüflauf zuordnen
+
+Beim Laden des Prüfprofils erzeugt der Tester eine Prüflauf-ID. Eine Platine mit
+EEPROM-UUID kann vor oder nach der passiven Anschlussprüfung zugeordnet werden.
+Dafür muss dieselbe physische Platine angeschlossen sein. Pigtail und
+Referenzkabel trennen, dann das Provisioning-Kabel anschließen. **EEPROM lesen und
+Platine zuordnen** wählen, die angezeigte UUID prüfen und die Zuordnung bestätigen.
+Für eine weitere passive Messung zunächst das Provisioning-Kabel wieder trennen.
+
+Ein Prüflauf ist auch ohne UUID möglich. Eine bestehende Altidentität erhält ihre
+UUID durch bestätigte Provisionierung mit dem vorhandenen Profil und den
+übernommenen Fertigungsdaten. Bei einem EEPROM-Tausch erhält das neue EEPROM eine
+eigene UUID. Bereits exportierte Läufe behalten ihre ursprüngliche Zuordnung.
+
 ## Prüfprotokoll herunterladen
 
 **Prüfprotokoll herunterladen (JSON)** exportiert den gesamten aktuellen Boardlauf,
 auch wenn er noch nicht vollständig ist oder abgebrochen wurde. Während einer
 laufenden Anschlussmessung ist der Download gesperrt. Die Ausgabe enthält:
 
+- `runId` als stabile ID des Laufs und `boardIdentity.uuid` als bestätigte
+  EEPROM-UUID. Ohne Bestätigung ist `boardIdentity` gleich `null`. In älteren
+  Dateien können diese Felder fehlen. `board.id` bezeichnet weiterhin das Prüfprofil.
 - Firmwareversion, Build-/Commitkennung, tatsächlichen Messmodus und Fixture;
 - Boarddefinition einschließlich Revision, Profilquelle, Prüferwartungen und
   Socket-/Referenzzuordnung;

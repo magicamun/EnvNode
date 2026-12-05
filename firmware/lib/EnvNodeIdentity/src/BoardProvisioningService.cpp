@@ -27,8 +27,8 @@ BoardProvisioningResult BoardProvisioningService::provision(
         return result;
     }
 
+    std::unique_ptr<BoardPortMap> owned;
     if (maps_) {
-        std::unique_ptr<BoardPortMap> owned;
         if (!map) {
             const auto* profile = boardIdentityProfile(identity.profileId,identity.revision);
             if (!profile) { result.status = BoardProvisioningStatus::InvalidIdentity; return result; }
@@ -38,21 +38,46 @@ BoardProvisioningResult BoardProvisioningService::provision(
             }
             owned->serial=identity.serialNumber; map=owned.get();
         }
-        if (!memchr(map->serial.value,0,sizeof(map->serial.value)) || map->profileId!=encodeBoardProfileId(identity.profileId)
+        if (!BoardPortMapCodec::validate(*map) || map->profileId!=encodeBoardProfileId(identity.profileId)
             ||map->revision.major!=identity.revision.major||map->revision.minor!=identity.revision.minor
             ||strcmp(map->serial.value,identity.serialNumber.value)) {
             result.status = BoardProvisioningStatus::InvalidIdentity; return result;
         }
-        const auto write=maps_->write(*map);
-        if(write.status!=BoardPortMapStatus::Valid) {
-            result.status=write.status==BoardPortMapStatus::InvalidMap ? BoardProvisioningStatus::InvalidIdentity
-                : write.status==BoardPortMapStatus::VerificationFailed ? BoardProvisioningStatus::ReadbackFailed
-                : BoardProvisioningStatus::WriteFailed;
-            return result;
-        }
-    } else if (map) {result.status=BoardProvisioningStatus::InvalidIdentity;return result;}
+    } else if (map) {
+        result.status = BoardProvisioningStatus::InvalidIdentity;
+        return result;
+    }
 
-    switch (store_.write(identity, maps_ == nullptr)) {
+    const auto previous = store_.read(false);
+    if (previous.status == BoardIdentityStatus::StorageUnavailable) {
+        result.status = BoardProvisioningStatus::ReadbackFailed;
+        return result;
+    }
+    // A verified UUID survives an interrupted ENID write, whose first step clears its magic.
+    const bool resumableWrite = previous.status == BoardIdentityStatus::InvalidMagic
+        && store_.readUuid(result.identity.uuid) == BoardIdentityStatus::Valid;
+    if (!resumableWrite && previous.status != BoardIdentityStatus::NotProvisioned
+        && previous.status != BoardIdentityStatus::Valid && previous.status != BoardIdentityStatus::UnassignedSerial) {
+        result.status = BoardProvisioningStatus::ReadbackInvalid;
+        return result;
+    }
+
+    auto writeIdentity = [&]() {
+        const auto uuidStatus = store_.ensureUuid(result.identity.uuid);
+        if (uuidStatus != BoardIdentityWriteStatus::Success) return uuidStatus;
+        if (map) {
+            const auto write = maps_->write(*map);
+            switch (write.status) {
+                case BoardPortMapStatus::Valid: break;
+                case BoardPortMapStatus::InvalidMap: return BoardIdentityWriteStatus::InvalidIdentity;
+                case BoardPortMapStatus::VerificationFailed: return BoardIdentityWriteStatus::ReadbackFailed;
+                default: return BoardIdentityWriteStatus::WriteFailed;
+            }
+        }
+        return store_.write(result.identity, maps_ == nullptr);
+    };
+
+    switch (writeIdentity()) {
         case BoardIdentityWriteStatus::Success:
             result.status = BoardProvisioningStatus::Success;
             result.rebootRequired = true;

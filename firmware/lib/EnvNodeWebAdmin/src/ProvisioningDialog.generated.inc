@@ -53,7 +53,7 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
         currentStatus.textContent = statuses[result.status];
         token.value = result.status !== 'Unavailable' ? result.token : '';
         if (result.status === 'Valid') {
-          for (const [label,value] of [[de?'Hardware':'Hardware',result.name + ' ' + result.revision],[de?'Seriennummer':'Serial number',result.serial],[de?'Produktionscharge':'Production batch',result.batch],[de?'Fertigungsdatum':'Production date',result.date]]) {
+          for (const [label,value] of [[de?'Hardware':'Hardware',result.name + ' ' + result.revision],['EEPROM-UUID',result.uuid],[de?'Seriennummer':'Serial number',result.serial],[de?'Produktionscharge':'Production batch',result.batch],[de?'Fertigungsdatum':'Production date',result.date]]) {
             const dt = document.createElement('dt'), dd = document.createElement('dd');dt.textContent=label;dd.textContent=value || '—';currentFields.appendChild(dt);currentFields.appendChild(dd);
           }
           adopt.disabled = false;

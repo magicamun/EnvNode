@@ -13,7 +13,13 @@ void HardwareProvisioningWebRoutes::handleEepromSnapshot() {
     auto field=[&](const char* key,const char* value){if(body.length()>1)body+=',';appendJsonString(body,key);body+=':';appendJsonString(body,value);};
     field("status",provisioningSnapshotStatusName(snapshot.status));field("token",snapshot.token);field("name",snapshot.name);
     field("revision",(String(snapshot.revision.major)+"."+String(snapshot.revision.minor)).c_str());
-    field("serial",snapshot.serial);field("batch",snapshot.batch);field("date",snapshot.date);body+='}';
+    field("serial",snapshot.serial);field("batch",snapshot.batch);field("date",snapshot.date);body += ",\"uuid\":";
+    if (InstanceUuid::assigned(snapshot.uuid)) {
+        char uuid[37];
+        InstanceUuid::format(snapshot.uuid, uuid);
+        appendJsonString(body, uuid);
+    } else body += "null";
+    body += '}';
     server_.sendHeader("Cache-Control","no-store");server_.send(200,"application/json",body);
 }
 bool HardwareProvisioningWebRoutes::verifySnapshot(bool module,ModuleSlot slot) {

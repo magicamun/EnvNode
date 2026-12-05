@@ -25,6 +25,8 @@ public:
     explicit BoardIdentityStore(IBoardIdentityStorage& storage);
 
     BoardIdentityReadResult read(bool requireKnownProfile = true);
+    BoardIdentityStatus readUuid(uint8_t (&uuid)[InstanceUuid::Size]);
+    BoardIdentityWriteStatus ensureUuid(uint8_t (&uuid)[InstanceUuid::Size]);
     bool snapshot(ProvisioningSnapshot&);
     BoardIdentityWriteStatus write(const BoardIdentity& identity, bool requireKnownProfile = true);
 

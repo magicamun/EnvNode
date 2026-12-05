@@ -56,7 +56,7 @@ public:
 private:
     struct BankInspection {
         bool storageAvailable = true;
-        bool hasMagic = false;
+        bool present = false;
         bool valid = false;
         HardwareDescriptorEnvelope envelope = {};
     };

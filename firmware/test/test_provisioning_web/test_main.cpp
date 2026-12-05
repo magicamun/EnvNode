@@ -28,7 +28,7 @@ struct Pages : IWebPagePresenter {
     void sendPage(const char* t,const char*,const String& c,int s,bool) override {title=t;content=c;status=s;}
 };
 struct Storage : IIdentityStorage {
-    uint8_t data[32]={};int writes=0;bool failWrite=false;
+    uint8_t data[0x40]={};int writes=0;bool failWrite=false;
     bool read(uint16_t address,uint8_t* output,size_t size) override {std::memcpy(output,data+address,size);return true;}
     bool write(uint16_t address,const uint8_t* input,size_t size) override {
         ++writes;if(failWrite)return false;std::memcpy(data+address,input,size);return true;
@@ -56,15 +56,13 @@ struct Administration : IProvisioningAdministration {
         ++moduleCalls;moduleConfirmed=confirmed;slot=s;payload.assign(bytes,bytes+size);
         ModuleDescriptorProvisioningResult result;result.slot=s;
         if(!confirmed){result.status=ModuleDescriptorProvisioningStatus::ConfirmationRequired;return result;}
-        ++moduleWrites;result.status=moduleStatus;result.bank=HardwareDescriptorBank::B;result.generation=4;return result;
+        ++moduleWrites;result.status=moduleStatus;result.bank=HardwareDescriptorBank::B;result.generation=4;result.uuid[0]=1;InstanceUuid::makeVersion4(result.uuid);return result;
     }
 };
 struct Fixture {
     WebServer server{80};Pages pages;Logger logger;Administration administration;
-    int randomCalls=0;
     HardwareProvisioningWebRoutes routes{server,pages,logger,administration,
-        [](){return String("<section>application inventory</section>");},
-        [this](uint8_t* output,size_t size){++randomCalls;std::memset(output,0xab,size);}};
+        [](){return String("<section>application inventory</section>");}};
     Fixture(){routes.registerRoutes(server);}
     void boardForm(bool confirmed=true){server.arguments={{"boardProfileId","2"},{"serialNumber","MINI-NEW"}};if(confirmed)server.arguments["confirmProvisioning"]="1";}
     void moduleForm(bool confirmed=true){server.arguments={{"descriptorModuleSlot","B"},{"descriptorTemplate","duo-relay-0.3"},{"descriptorSerialNumber","RELAY-1"},{"descriptorProductionBatch","batch-2"},{"descriptorProductionDate","2026-10-25"}};if(confirmed)server.arguments["confirmModuleDescriptorProvisioning"]="1";}
@@ -128,12 +126,11 @@ void test_module_write_passes_valid_descriptor_manufacturing_and_uuid_v4() {
     HardwareDescriptor descriptor;
     const auto decoded=HardwareDescriptorCodec::decode(f.administration.payload.data(),f.administration.payload.size(),HardwareDescriptorObjectKind::Module,descriptor);
     TEST_ASSERT_EQUAL(static_cast<int>(HardwareDescriptorDecodeStatus::Valid),static_cast<int>(decoded));
-    TEST_ASSERT_EQUAL(4,descriptor.instanceId[6]>>4);
-    TEST_ASSERT_EQUAL(2,descriptor.instanceId[8]>>6);
+    TEST_ASSERT_FALSE(InstanceUuid::assigned(descriptor.instanceId));
     TEST_ASSERT_TRUE(descriptor.serialNumber.equals("RELAY-1"));
     TEST_ASSERT_TRUE(descriptor.productionBatch.equals("batch-2"));
     TEST_ASSERT_TRUE(descriptor.productionDate.equals("2026-10-25"));
-    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),descriptorUuid(descriptor.instanceId).c_str()));
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"01000000-0000-4000-8000-000000000000"));
 }
 void test_module_legacy_alias_requires_explicit_confirmation() {
     Fixture f;f.moduleForm(false);f.server.request("/device/module-descriptor/write",HTTP_POST);
@@ -149,7 +146,7 @@ void test_module_invalid_form_never_calls_provisioning() {
     for(size_t i=0;i<5;++i) {
         Fixture f;f.moduleForm();f.server.arguments[keys[i]]=values[i];
         f.server.request("/hardware/module-descriptor/write",HTTP_POST);
-        TEST_ASSERT_EQUAL(400,f.pages.status);TEST_ASSERT_EQUAL(0,f.randomCalls);TEST_ASSERT_EQUAL(0,f.administration.moduleCalls);
+        TEST_ASSERT_EQUAL(400,f.pages.status);TEST_ASSERT_EQUAL(0,f.administration.moduleCalls);
     }
 }
 void test_module_policy_and_storage_failures_stay_failed_http_results() {

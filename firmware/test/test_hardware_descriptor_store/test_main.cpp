@@ -122,6 +122,14 @@ void test_blank_storage_is_not_provisioned() {
         static_cast<int>(result.status));
 }
 
+void test_invalid_magic_is_distinct_from_blank_storage() {
+    MemoryStorage storage;
+    const uint8_t invalid = 0x42;
+    TEST_ASSERT_TRUE(storage.write(HardwareDescriptorStore::BankAAddress, &invalid, 1));
+    HardwareDescriptorStore store(storage);
+    TEST_ASSERT_EQUAL(HardwareDescriptorStoreStatus::NoValidBank, store.read(nullptr, 0).status);
+}
+
 void test_first_write_uses_bank_b() {
     MemoryStorage storage;
     HardwareDescriptorStore store(storage);
@@ -236,6 +244,7 @@ int main(int, char**) {
     RUN_TEST(test_incremental_crc_matches_existing_one_shot_crc);
     RUN_TEST(test_envelope_round_trips_and_rejects_corruption);
     RUN_TEST(test_blank_storage_is_not_provisioned);
+    RUN_TEST(test_invalid_magic_is_distinct_from_blank_storage);
     RUN_TEST(test_first_write_uses_bank_b);
     RUN_TEST(test_successive_writes_alternate_banks_and_generations);
     RUN_TEST(test_corrupt_newest_bank_falls_back_to_previous_valid_bank);

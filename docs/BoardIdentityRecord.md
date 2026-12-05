@@ -18,8 +18,8 @@ This document does not define an EEPROM driver, provisioning UI, authorization p
 implementation.
 
 The record starts at user-memory byte address `0x00` of the board identity EEPROM and occupies
-addresses `0x00` through `0x1F`. EEPROM addresses outside that range are not part of this record
-and must not be modified by a Board Identity writer. EnvNode Mini Revision 0.8 uses a `24LC32`;
+addresses `0x00` through `0x1F`. The current provisioning workflow also writes a separate
+instance UUID record on the 24LC32, as described below. EnvNode Mini Revision 0.8 uses a `24LC32`;
 Revision 0.2 used a `24AA025E48` whose factory-programmed EUI-48 area was likewise outside this
 record.
 
@@ -207,7 +207,7 @@ The final four bytes contain the CRC calculated for that input.
 
 ENID remains unchanged at address 0. New board provisioning additionally writes
 ENPM before updating ENID. ENPM banks occupy `0x0100..0x07ff` and
-`0x0800..0x0eff`; bytes `0x0020..0x00ff` and `0x0f00..0x0fff` are preserved.
+`0x0800..0x0eff`. The port-map writer preserves bytes outside these banks.
 Module ENHD storage is unaffected.
 
 The 24-byte little-endian header is:
@@ -273,3 +273,23 @@ bytes fail closed. Earlier ENPM readers cannot operate a v2-provisioned board;
 use EnvNode 0.8.5 or newer. Existing v1 EEPROM data needs no migration. The dual-bank
 commit and full CRC/byte readback cover manufacturing data together with the map.
 Published board templates keep all individual manufacturing fields empty.
+
+## Physical EEPROM identity
+
+On 24LC32 mainboards, the 24-byte record at `0x0020` contains four ASCII bytes
+`ENU1`, 16 UUID bytes in standard UUID order, and a little-endian CRC-32/ISO-HDLC
+over those first 20 bytes. The ENID and port-map encodings are unchanged. An
+erased or all-zero UUID record represents a legacy identity without an instance
+UUID. A mismatching CRC or magic is reported as an error.
+
+Modules carry the same physical instance identifier in the ENHD descriptor's
+`Identity.InstanceId` byte string. Legacy module descriptors may omit the field
+or use all zeros. Confirmed provisioning assigns an RFC 9562 version 4 UUID to
+a new or legacy EEPROM and verifies it by reading it back. To add a UUID to a
+legacy EEPROM, select its existing profile, adopt its manufacturing data and
+confirm provisioning. Later provisioning preserves the stored UUID. When
+replacing the EEPROM, provision a blank replacement and transfer manufacturing
+metadata through the form. A raw EEPROM clone would duplicate the old identity.
+
+Batch (manufacturer order number), serial and manufacturing date are lookup
+fields. Test reports are kept outside the EEPROM.
