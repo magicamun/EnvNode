@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), app=$('test-app'), de=app.dataset.langu
 const tr=(a,b)=>de?a:b, ns='http://www.w3.org/2000/svg';
 let seenProfilesRevision=-1;
 let board, state, catalog=[], busy=false, shown=-1, cells=[], socketLeds=[], contactLeds=[], portItems=[], activeMarker;
-const colors=['#94a3b8','#5fbea6','#35dc73','#ff4747','#ff4747','#ff4747','#ffbf42','#35dc73','#5fbea6'];
+const colors=['#94a3b8','#5fbea6','#35dc73','#ff4747','#ff4747','#ff4747','#ffbf42','#35dc73','#5fbea6','#5fbea6'];
 const verdicts=[tr('ungeprüft','pending'),tr('bestanden','passed'),tr('Fehler','failed'),tr('unvollständig','incomplete')];
 const verdictColors=['#94a3b8','#35dc73','#ff4747','#ffbf42'];
 const kind={reset:'Reset / JST-PH',gpio:'GPIO / JST-PH',i2c:'I²C / JST-SH',module:tr('Modul / 2×7','Module / 2×7')};
@@ -34,7 +34,10 @@ function matrix(c){
  c.pins.forEach(p=>{const row=document.createElement('tr'),th=document.createElement('th');const name=contactLabel(c,p);th.textContent=`${p.number} · ${name}${p.covered?'':' ⚠'}`;if(name!==p.net)th.title=p.net;row.appendChild(th);for(let n=1;n<=board.socket.length;n++){const td=document.createElement('td');td.textContent='·';td.title=`${c.id}/${p.number} → ${n}: ${p.expected.includes(n)?tr('Durchgang erwartet','continuity expected'):tr('Trennung erwartet','isolation expected')}`;row.appendChild(td);cells.push(td);}$('test-matrix').appendChild(row);});
 }
 function paint(){
- const c=board.connectors[state.step], phase=state.phase, pendingBoard=$('test-board').value!==board.id;
+ const c=board.connectors[state.step], phase=state.phase;
+ const oring=$('test-oring');
+ oring.disabled=busy||phase===2||state.simulation||!['mini-0.10-pcb0.10.0','weather-0.3-pcb0.3.0','weather-0.4-pcb0.4'].includes($('test-board').value);
+ const pendingBoard=$('test-board').value!==board.id||oring.checked!==Boolean(state.oringMounted);
  $('fixture-current').textContent=tr('Aktiv: ','Active: ')+state.fixture+tr(' · Hardwareauswahl wird gespeichert.',' · Hardware selection is saved.');
  for(const id of ['fixture-controller','fixture-adapter','fixture-confirm','fixture-apply'])$(id).disabled=busy||phase===2||!state.fixtureSelectable;
  if(!$('fixture-controller').dataset.edited){$('fixture-controller').value=state.controllerProfile;$('fixture-adapter').value=state.adapterProfile;}
@@ -66,8 +69,8 @@ function paint(){
  board.connectors.forEach((port,i)=>contactLeds[i].forEach((led,p)=>{let color=verdictColors[Number((state.contacts||'')[i*14+p])||0];if(!port.pins[p].covered&&color!==verdictColors[2])color='#ffbf42';led.setAttribute('fill',color);}));
  socketLeds.forEach(el=>el.setAttribute('fill',colors[0]));
  if(!c)return;
- const values=Array.from(state.results,Number), symbols=['·','○','●','!','×','E','D?','D','S'];
- values.forEach((v,i)=>{if(cells[i]){cells[i].textContent=symbols[v];cells[i].style.color=[3,4,5].includes(v)?'#a32828':v===6?'#9c7100':v?'#177245':'#777';cells[i].title=v<6?`${c.id}/${c.pins[Math.floor(i/board.socket.length)].number} → ${board.socket[i%board.socket.length].label||i%board.socket.length+1}: ${[tr('ungeprüft','pending'),tr('getrennt','isolated'),tr('Durchgang','continuity'),tr('unerwarteter Durchgang','unexpected continuity'),tr('Durchgang fehlt','missing continuity'),tr('Messfehler','measurement error')][v]}`:v===6?tr('Gerichteter Pfad beobachtet; positiver Anschlussnachweis oder gültige Sperr-Gegenprüfung fehlt noch.','Directed conduction observed; positive connection or valid reverse check still missing.'):v===7?tr('Vorwärts leitend, Gegenrichtung mit positivem Anschlussnachweis gesperrt.','Forward conduction; reverse blocking and positive connection verified.'):tr('Vorgeschriebene Sperrrichtung ist getrennt.','Required reverse direction is isolated.');}});
+ const values=Array.from(state.results,Number), symbols=['·','○','●','!','×','E','D?','D','S','O'];
+ values.forEach((v,i)=>{if(cells[i]){cells[i].textContent=symbols[v];cells[i].style.color=[3,4,5].includes(v)?'#a32828':v===6?'#9c7100':v?'#177245':'#777';cells[i].title=v<6?`${c.id}/${c.pins[Math.floor(i/board.socket.length)].number} → ${board.socket[i%board.socket.length].label||i%board.socket.length+1}: ${[tr('ungeprüft','pending'),tr('getrennt','isolated'),tr('Durchgang','continuity'),tr('unerwarteter Durchgang','unexpected continuity'),tr('Durchgang fehlt','missing continuity'),tr('Messfehler','measurement error')][v]}`:v===6?tr('Gerichteter Pfad beobachtet; positiver Anschlussnachweis oder gültige Sperr-Gegenprüfung fehlt noch.','Directed conduction observed; positive connection or valid reverse check still missing.'):v===7?tr('Vorwärts leitend, Gegenrichtung mit positivem Anschlussnachweis gesperrt.','Forward conduction; reverse blocking and positive connection verified.'):v===9?tr('ORing-Querpfad erkannt.','ORing coupling recognized.'):tr('Vorgeschriebene Sperrrichtung ist getrennt.','Required reverse direction is isolated.');}});
  c.pins.forEach((p,i)=>{const row=values.slice(i*board.socket.length,(i+1)*board.socket.length),done=row.every(v=>v>0),fail=row.some(v=>[3,4,5].includes(v)),waiting=row.some(v=>v===6);contactLeds[state.step][i].setAttribute('fill',fail?'#ff4747':!p.covered||waiting?'#ffbf42':done?'#35dc73':colors[0]);});
  const currentRow=Math.min(c.pins.length-1,Math.floor(Math.max(0,state.completed-(phase===2?0:1))/board.socket.length));
  for(let i=0;i<board.socket.length;i++)socketLeds[i].setAttribute('fill',colors[values[currentRow*board.socket.length+i]||0]);
@@ -75,7 +78,7 @@ function paint(){
 }
 async function command(action, extra={}){
  if(busy||!state)return;if(action==='fixture'&&!$('fixture-confirm').checked){$('test-error').textContent=tr('Hardwareauswahl und getrennten Prüfling bestätigen.','Confirm hardware selection and disconnected target.');return;}if(action==='start'&&!state.simulation&&!$('test-confirm').checked){$('test-error').textContent=tr('Bitte den spannungslosen Aufbau und die Verbindung bestätigen.','Please confirm the unpowered target and connection.');return;}busy=true;paint();$('test-error').textContent='';
- try{const response=await fetch('/test/action',{method:'POST',body:new URLSearchParams({action,generation:state.generation,board:action==='load'?$('test-board').value:board.id,confirm:$('test-confirm').checked?'yes':'no',fault:$('test-fault').value,...extra})});const body=await response.json();if(!response.ok)throw Error(body.error||response.status);if(action==='fixture'){$('fixture-controller').dataset.edited='';$('fixture-confirm').checked=false;}$('fixture-confirm').checked=false;if(['load','select','next','mode','abort','fixture'].includes(action))$('test-confirm').checked=false;if(action==='load')displayBoard(await definition(body.board));await acceptState(body);shown=-1;paint();}catch(e){$('test-error').textContent=e.message;}finally{busy=false;paint();}
+ try{const response=await fetch('/test/action',{method:'POST',body:new URLSearchParams({action,generation:state.generation,board:action==='load'?$('test-board').value:board.id,confirm:$('test-confirm').checked?'yes':'no',fault:$('test-fault').value,oring:$('test-oring').checked?'yes':'no',...extra})});const body=await response.json();if(!response.ok)throw Error(body.error||response.status);if(action==='fixture'){$('fixture-controller').dataset.edited='';$('fixture-confirm').checked=false;}$('fixture-confirm').checked=false;if(['load','select','next','mode','abort','fixture'].includes(action))$('test-confirm').checked=false;if(action==='load')displayBoard(await definition(body.board));await acceptState(body);shown=-1;paint();}catch(e){$('test-error').textContent=e.message;}finally{busy=false;paint();}
 }
 async function bindBoard(){
  if(busy||!state||!state.runId||state.simulation||state.phase===2||state.boardIdentity)return;
@@ -99,7 +102,7 @@ async function downloadReport(){
  busy=true;paint();$('test-error').textContent='';
  try{
   const report={schema:1,kind:'envnode-board-test',capturedAtBrowser:new Date().toISOString(),
-   runId,boardIdentity,board:model,state:reportState,resultCodes:['pending','isolated','connected','unexpected','open','measurement-error','directed-pending','directed-connected','directed-blocked'],
+   runId,boardIdentity,board:model,state:reportState,resultCodes:['pending','isolated','connected','unexpected','open','measurement-error','directed-pending','directed-connected','directed-blocked','oring-path'],
    reasonCodes:['none','unavailable','selection-failed','timeout','low-not-low','high-ambiguous'],
    verdictCodes:['untested','passed','failed','incomplete'],thresholds:{lowMaximum:200,connectedMinimum:800,highMaximum:3800,settleMs:100,samplesPerPhase:8,sampleIntervalMinimumMs:2},connectors:[]};
   for(let c=0;c<model.connectors.length;c++){
@@ -153,6 +156,8 @@ async function acceptState(next){
  if(state&&next.runId===state.runId&&next.generation<state.generation)return;
  if(model.id!==board.id)displayBoard(model);
  if(state&&(next.step!==state.step||next.board!==state.board||next.simulation!==state.simulation))$('test-confirm').checked=false;
+ if(!state||next.runId!==state.runId||next.simulation!==state.simulation)
+  $('test-oring').checked=Boolean(next.oringMounted);
  state=next;paint();
 }
 (async()=>{try{
@@ -163,7 +168,8 @@ async function acceptState(next){
  $('test-export').onclick=downloadReport;
  $('test-bind').onclick=bindBoard;
  $('test-mode').onchange=()=>command('mode',{mode:$('test-mode').value});
- $('test-board').onchange=()=>{if(state)paint();};
+ $('test-board').onchange=()=>{$('test-oring').checked=false;if(state)paint();};
+ $('test-oring').onchange=()=>{if(state)paint();};
  for(const [id,action]of [['test-refresh','refresh'],['test-load','load'],['test-start','start'],['test-next','next'],['test-abort','abort']])$(id).onclick=()=>command(action);
  await poll();
 }catch(e){$('test-error').textContent=e.message;}})();

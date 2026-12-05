@@ -6,9 +6,9 @@ from urllib.parse import urlencode
 VERDICTS = ("Ungeprüft", "Bestanden", "Fehler", "Unvollständig")
 RESULTS = (
     "Ungeprüft", "Getrennt", "Durchgang", "Unerwarteter Durchgang", "Durchgang fehlt",
-    "Messfehler", "Gerichteter Pfad unbestätigt", "Vorwärtsdurchgang bestätigt", "Sperrrichtung getrennt",
+    "Messfehler", "Gerichteter Pfad unbestätigt", "Vorwärtsdurchgang bestätigt", "Sperrrichtung getrennt", "ORing-Querpfad erkannt",
 )
-SYMBOLS = ("·", "○", "●", "!", "×", "E", "D?", "D", "S")
+SYMBOLS = ("·", "○", "●", "!", "×", "E", "D?", "D", "S", "O")
 REASONS = ("Keiner", "Nicht verfügbar", "Auswahl fehlgeschlagen", "Zeitüberschreitung", "LOW zu hoch", "HIGH mehrdeutig")
 
 
@@ -260,6 +260,7 @@ def detail(run, report, versions, digest, connector_index, pin_number, image):
         "Prüflauf-ID": run["run_id"], "Firmware": report.get("firmware"), "Git-Commit": report.get("gitCommit"),
         "Build": report.get("buildNumber"), "Prüfaufbau": state.get("fixture"), "Controller": state.get("controllerProfile"),
         "Adapter": state.get("adapterProfile"), "Messregeln": state.get("measurementPolicy"),
+        "ORing montiert": {True: "Ja", False: "Nein"}.get(state.get("oringMounted")),
         "Charge": board_identity.get("batch"),
         "Seriennummer": board_identity.get("serialNumber"),
         "Fertigungsdatum": board_identity.get("manufacturingDate"),

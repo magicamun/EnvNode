@@ -20,7 +20,7 @@ public:
     const char* status() const { return status_; }
     size_t count() const;
     bool entryAt(size_t index, RemoteProfileEntry& entry, bool& remote) const;
-    bool load(const char* id, TestRunner& runner);
+    bool load(const char* id, TestRunner& runner, bool oringMounted = false);
     const OwnedProfile* prepare(const char* id, bool allowed);
     const OwnedProfile* active(const char* id) const;
 private:

@@ -78,7 +78,7 @@ def validate_layout(board, reports):
             if not code(contact["verdict"], 4) or not isinstance(contact.get("diagnostics", []), list):
                 raise ValueError
             for key in ("results", "rawResults"):
-                if not isinstance(contact[key], str) or not re.fullmatch(r"[0-8]{%d}" % len(socket), contact[key]):
+                if not isinstance(contact[key], str) or not re.fullmatch(r"[0-9]{%d}" % len(socket), contact[key]):
                     raise ValueError
             if not isinstance(pin.get("expected", []), list):
                 raise ValueError

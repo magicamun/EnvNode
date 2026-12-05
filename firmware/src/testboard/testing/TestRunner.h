@@ -5,7 +5,7 @@
 #include "MeasurementPolicy.h"
 namespace EnvNode { namespace Testing {
 enum class Phase : uint8_t { Empty, AwaitingConnection, Running, Review, Complete, Aborted };
-enum class Result : uint8_t { Pending, Isolated, Connected, Unexpected, Open, Error, DirectedPending, DirectedConnected, DirectedBlocked };
+enum class Result : uint8_t { Pending, Isolated, Connected, Unexpected, Open, Error, DirectedPending, DirectedConnected, DirectedBlocked, OringPath };
 enum class Verdict : uint8_t { Untested, Passed, Failed, Incomplete };
 struct MeasurementRecord {
     uint32_t attempt=0,atMs=0;
@@ -17,7 +17,9 @@ struct MeasurementRecord {
 class TestRunner {
 public:
     explicit TestRunner(ITestFixture& fixture) : fixture_(fixture) {}
-    bool load(const BoardDefinition& board);
+    static bool supportsOring(const BoardDefinition& board);
+    bool load(const BoardDefinition& board, bool oringMounted = false);
+    bool oringMounted() const { return oringMounted_; }
     bool start(uint32_t now);
     bool resetForModeChange();
     bool next();
@@ -47,6 +49,16 @@ public:
     bool confirmBoardUuid(const char* uuid);
     uint32_t generation() const { return generation_; }
 private:
+    struct RailSamples {
+        uint16_t directGround[3] = {}, railToGround[3] = {};
+        uint16_t directRail = 0, groundToRail[MaxContacts] = {};
+        bool directGroundValid = false;
+    };
+    void collectRailSample(size_t contact, size_t input, Result result);
+    bool oringPath(size_t connector, size_t contact, size_t input) const;
+    bool complete(size_t connector) const;
+    RailSamples railSamples_[MaxConnectors] = {};
+    bool oringMounted_ = false;
     void recordDiagnostic(Result result,uint32_t now,MeasurementReason fallback);
     MeasurementRecord diagnostics_[DiagnosticCapacity];
     size_t diagnosticCount_=0,diagnosticNext_=0;

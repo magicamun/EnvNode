@@ -49,6 +49,19 @@ alle bisherigen Ergebnisse**, auch wenn dasselbe Board geladen bleibt.
 *Tester-Firmware 0.15.0 im Simulationsmodus. Geladen ist EnvNode Weather 0.2
 mit PCB 0.2.1. Die Oberfläche fordert dazu auf, den GPIO-Pigtail mit GPIO16 zu verbinden.*
 
+### Bereits bestückte Mainboards mit ORing
+
+Für Mini 0.10, Weather 0.3 und Weather 0.4 kann im realen Messmodus **ORing montiert** vor
+**Board laden / neuer Testlauf** gewählt werden. Die Auswahl gilt für diesen
+Prüflauf und erscheint im JSON unter `state.oringMounted`.
+
+**O** markiert ein erkanntes ORing-Muster zwischen GND und +5 V. Dafür prüft
+der Tester den direkten GND- und +5-V-Durchgang und vergleicht die Querpegel
+mit dem direkten HIGH-Pegel am selben Eingang. Die vorläufigen Fenster liegen
+bei 72–83 % für GND → +5 V und 43–58 % für +5 V → GND. Andere Auffälligkeiten,
+einschließlich Zwischenpegeln an SDA, SCL und TP1, werden weiter ausgewiesen.
+Der Modus ersetzt den Versorgungstest nach der Montage nicht.
+
 ## Einen Anschluss prüfen
 
 1. Anschluss in der Liste auswählen. Die Anwendung nennt den passenden GPIO-,

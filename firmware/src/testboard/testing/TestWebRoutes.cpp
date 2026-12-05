@@ -101,6 +101,7 @@ void TestWebRoutes::state() {
     json+=",\"controllerProfile\":";appendJsonString(json,selection_?selection_->controller().id:"controller-0.1");
     json+=",\"adapterProfile\":";appendJsonString(json,selection_?selection_->adapter().id:"input-0.1");
     json+=",\"fixtureSelectable\":";json+=selection_?"true":"false";
+    json += String(",\"oringMounted\":") + (runner_.oringMounted() ? "true" : "false");
     json += ",\"runId\":";
     appendJsonString(json, runner_.runId());
     json += ",\"boardIdentity\":";
@@ -219,7 +220,13 @@ void TestWebRoutes::action() {
         ok=measurement_->setSimulation(mode=="simulation")&&runner_.resetForModeChange();
     } else if (command == "load") {
         const auto* board = findBoard(server.arg("board").c_str());
-        ok = profiles_ ? profiles_->load(server.arg("board").c_str(),runner_) : board && runner_.load(*board);
+        const bool oring = server.arg("oring") == "yes";
+        if (oring && (!measurement_ || measurement_->simulated() || !board ||
+            !TestRunner::supportsOring(*board))) {
+            server.send(400, "application/json", "{\"error\":\"ORing mode requires physical Mini 0.10, Weather 0.3 or Weather 0.4\"}");
+            return;
+        }
+        ok = profiles_ ? profiles_->load(server.arg("board").c_str(),runner_,oring) : board && runner_.load(*board,oring);
     } else if (command == "start" && (runner_.phase() == Phase::AwaitingConnection || runner_.phase() == Phase::Review)) {
         const String fault = server.arg("fault");
         const bool simulation=!measurement_||measurement_->simulated();
