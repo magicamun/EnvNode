@@ -186,7 +186,13 @@ void test_generation_wraparound_selects_the_newest_committed_bank() {
 }
 void test_runtime_owns_loaded_data_after_decode_buffer_is_released() {
     auto p=mini();p.profileId=42;p.revision={0,77};p.slots[0].aux1=17;
+    // Loading an older analog-only EEPROM map must not silently add capabilities.
+    for(size_t i=0;i<p.gpioCount;++i)
+        if(p.gpios[i].pin==34)p.gpios[i].capabilities=static_cast<uint8_t>(GpioCapability::AnalogInput);
     TEST_ASSERT_TRUE(selectCurrentBoardPortMap(p));
+    const auto* adc=BoardCapabilities::current().gpio(GpioResource(34));
+    TEST_ASSERT_NOT_NULL(adc);
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(GpioCapability::AnalogInput),static_cast<uint8_t>(adc->capabilities));
     strcpy(p.name,"Overwritten");p.slots[0].aux1=4;
     TEST_ASSERT_EQUAL_STRING("EnvNode Mini",currentBoardProfile().displayName);
     TEST_ASSERT_EQUAL(17,boardModuleSlot(currentBoardProfile(),ModuleSlot::A)->auxGpio1.number);

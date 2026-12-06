@@ -148,28 +148,36 @@
         "gpio": 34,
         "name": "ADC1",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       },
       {
         "gpio": 35,
         "name": "ADC2",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       },
       {
         "gpio": 36,
         "name": "GPIO36",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       },
       {
         "gpio": 39,
         "name": "GPIO39",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       }
     ],

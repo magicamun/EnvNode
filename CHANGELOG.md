@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Allow digital frequency inputs on ADC-labelled ESP32 ports (including Mini 0.10 ADC1 / GPIO34), retaining input-only restrictions. Existing EEPROM port maps require an explicit profile update; runtime loading does not alter their capabilities.
+
 - EnvNode 0.8.15: use the full available web content width, improve sensor
   table column sizing and row spacing with minimal additional HTML, and align
   firmware restart actions with equal button sizes and responsive spacing.

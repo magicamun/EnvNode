@@ -285,3 +285,19 @@ and schema-7 JSON/record import with prevention explicitly disabled. Translation
 audit found no new uncatalogued strings in this feature; pre-existing findings
 outside this scope were left unchanged. ESP32 build, flash and physical dew-point
 validation remain pending with the user.
+
+## ADC-labelled frequency inputs (December 2026)
+
+On Mini 0.10, ADC1 is GPIO34. The ADC label does not preclude digital
+frequency acquisition: the directly exposed ESP32 ADC pins also support
+digital input and interrupts. Hardware profiles declare both input modes.
+Existing analog-only EEPROM port maps must be explicitly updated with the
+corrected profile after flashing. Runtime loading does not add capabilities
+or modify the stored description. Preserve the board serial number and
+manufacturing fields during this deliberate provisioning operation. GPIO34-39
+remain input-only, with no internal pull-ups. Exclusive GPIO occupancy
+still prevents assigning the same pin to multiple active users.
+
+This change enables the frequency input for RainDetectorController 0.5.
+It does not add the DAC7571 heater actuator: keep the rain controller and
+legacy PWM heater disabled during the first frequency-only test.

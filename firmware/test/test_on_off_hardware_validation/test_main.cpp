@@ -197,6 +197,23 @@ void test_current_board_profile_preserves_analog_capabilities() {
         GpioCapability::DigitalOutput));
 }
 
+void test_mini_adc1_accepts_frequency_input_but_not_output_or_pullups() {
+    const auto* mini=boardProfile(BoardProfileId::EnvNodeMini,{0,10});
+    TEST_ASSERT_NOT_NULL(mini);
+    const BoardGpioCapability* gpio=nullptr;
+    for(size_t i=0;i<mini->gpioCount;++i)
+        if(mini->gpios[i].resource.number==34)gpio=&mini->gpios[i];
+    TEST_ASSERT_NOT_NULL(gpio);
+    TEST_ASSERT_TRUE(hasGpioCapabilities(gpio->capabilities,GpioCapability::AnalogInput));
+    TEST_ASSERT_TRUE(hasGpioCapabilities(gpio->capabilities,GpioCapability::DigitalInput));
+    TEST_ASSERT_TRUE(hasGpioCapabilities(gpio->capabilities,GpioCapability::Interrupt));
+    TEST_ASSERT_FALSE(hasGpioCapabilities(gpio->capabilities,GpioCapability::DigitalOutput));
+    TEST_ASSERT_FALSE(hasGpioCapabilities(gpio->capabilities,GpioCapability::InternalPullup));
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(HardwareResourceValidationResult::Valid),
+        static_cast<int>(BoardCapabilities::current().validate(HardwareInterfaceKind::GPIO,
+            HardwareResourceAssignment::gpioResource(GpioResource(34)),GpioCapability::DigitalInput)));
+}
+
 void test_on_off_state_has_stable_binary_values() {
     TEST_ASSERT_EQUAL_UINT8(0, static_cast<uint8_t>(OnOffState::Off));
     TEST_ASSERT_EQUAL_UINT8(1, static_cast<uint8_t>(OnOffState::On));
@@ -727,6 +744,7 @@ int main(int, char**) {
     RUN_TEST(test_current_board_profile_describes_envnode_mainboard);
     RUN_TEST(test_current_board_profile_has_exact_gpio_and_i2c_mapping);
     RUN_TEST(test_current_board_profile_preserves_analog_capabilities);
+    RUN_TEST(test_mini_adc1_accepts_frequency_input_but_not_output_or_pullups);
     RUN_TEST(test_on_off_state_has_stable_binary_values);
     RUN_TEST(test_actuator_level_validation_and_pwm_mapping);
     RUN_TEST(test_level_capability_centrally_satisfies_on_off_but_not_inverse);
