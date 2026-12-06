@@ -75,11 +75,9 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
       if (!snapshot || snapshot.status !== 'Valid' || snapshotTarget !== target()) return;
       find('remote-profile-serial').value = snapshot.serial || '';find('remote-profile-batch').value = snapshot.batch || '';find('remote-profile-date').value = snapshot.date || '';manufacturingChanged();
     });
-    const signature = e => [e.kind, e.name, e.revision.join('.')].join('|');
-    const entries = () => {
-      const remote = new Set(online.map(signature));
-      return local.filter(e => !remote.has(signature(e))).concat(online);
-    };
+    // Equal names/revisions do not imply equal payloads. Keep both sources
+    // available, including a newer built-in profile than the published catalog.
+    const entries = () => local.concat(online);
     function manufacturingChanged() {
       confirmation.checked = false; comparison();
       const entry = entries().find(e => e.key === select.value);
@@ -110,7 +108,7 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
     }
     function render(previous) {
       if (!previous || !previous.key) previous = entries().find(e => e.key === select.value);
-      const key = previous && signature(previous);
+      const key = previous && previous.key;
       select.textContent = '';
       const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = de ? 'Profil auswählen' : 'Select profile'; select.appendChild(placeholder);
       const profiles = entries().filter(e => e.kind === Number(kind.value));
@@ -118,7 +116,7 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
       for (const entry of profiles) {
         const option = document.createElement('option'); option.value = entry.key;
         option.textContent = entry.name + ' ' + entry.revision.join('.') + ' · ' + (entry.local ? (de ? 'eingebaut' : 'built-in') : 'online');
-        select.appendChild(option); if (signature(entry) === key) select.value = entry.key;
+        select.appendChild(option); if (entry.key === key) select.value = entry.key;
       }
       selected();
     }

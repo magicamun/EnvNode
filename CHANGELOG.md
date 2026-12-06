@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep built-in and online hardware profiles separately selectable; retain the exact selected source when refreshing the online catalog.
+
 - Allow digital frequency inputs on ADC-labelled ESP32 ports (including Mini 0.10 ADC1 / GPIO34), retaining input-only restrictions. Existing EEPROM port maps require an explicit profile update; runtime loading does not alter their capabilities.
 
 - EnvNode 0.8.15: use the full available web content width, improve sensor

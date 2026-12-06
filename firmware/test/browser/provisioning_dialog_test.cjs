@@ -49,9 +49,17 @@ async function settled(){for(let i=0;i<10;i++)await new Promise(r=>setImmediate(
  kind.value='1';await kind.fire('change');await settled();assert.equal(select.options.length,2);assert.equal(items['provision-snapshot-token'].value,'A:module');assert.equal(items['remote-module-fields'].hidden,false);
  select.value='module:duo-relay-0.3';await select.fire('change');assert.equal(form.action,'/hardware/module-descriptor/write');assert.equal(items['remote-profile-serial'].maxLength,64);
  items['remote-profile-slot'].value='B';confirm.checked=true;await items['remote-profile-slot'].fire('change');await settled();assert.equal(confirm.checked,false);assert.equal(items['provision-snapshot-token'].value,'B:module');assert.ok(calls.includes('/hardware/eeprom?kind=module&slot=B'));
- root.provisioning.online([{key:'duo|123',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:'assets/images/duorelay-assembly/top.png'}]);assert.equal(select.options.length,2);assert.equal(select.value,'duo|123');assert.equal(confirm.checked,false);
+ root.provisioning.online([{key:'duo|123',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:'assets/images/duorelay-assembly/top.png'}]);
+ assert.equal(select.options.length,3);assert.equal(select.value,'module:duo-relay-0.3');assert.equal(confirm.checked,false);
+ assert.equal(form.action,'/hardware/module-descriptor/write');
+ assert.ok(select.options.some(o=>o.textContent.endsWith('eingebaut')));assert.ok(select.options.some(o=>o.textContent.endsWith('online')));
+ select.value='duo|123';await select.fire('change');assert.equal(form.action,'/hardware/profile/write');
+ root.provisioning.online([{key:'duo|123',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:''}]);assert.equal(select.value,'duo|123');
+ // Replacing an online payload must not silently select another same-revision source.
+ root.provisioning.online([{key:'duo|456',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:''}]);assert.equal(select.value,'');assert.equal(items['remote-profile-submit'].disabled,true);
+ select.value='duo|456';await select.fire('change');
  confirm.checked=true;assert.equal((await form.fire('submit')).defaultPrevented,true);root.dataset.remoteReady='1';confirm.checked=true;assert.equal((await form.fire('submit')).defaultPrevented,false);
  unavailable=true;await items['provision-read'].fire('click');await settled();assert.equal(items['provision-snapshot-token'].value,'');assert.equal(items['provision-adopt'].disabled,true);assert.equal(items['remote-profile-submit'].disabled,true);assert.equal(confirm.checked,false);
  assert.ok(items['provision-current-status'].textContent.includes('Lesen fehlgeschlagen'));
- console.log('PASS shared dialog: EEPROM display, explicit adoption, before/after comparison, stale-write refusal, reconfirmation, board/module/slot binding, offline failure and online deduplication');
+ console.log('PASS shared dialog: EEPROM display, explicit adoption, before/after comparison, stale-write refusal, reconfirmation, board/module/slot binding, offline failure and explicit local/online sources and stable source selection');
 })().catch(e=>{console.error(e);process.exitCode=1;});
