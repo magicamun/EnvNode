@@ -64,15 +64,15 @@ const OwnedProfile* ProfileRepository::prepare(const char* id, bool allowed) {
     }
     prepared_=std::move(candidate); return prepared_.get();
 }
-bool ProfileRepository::load(const char* id, TestRunner& runner, bool oringMounted) {
+bool ProfileRepository::load(const char* id, TestRunner& runner) {
     if(runner.phase()==Phase::Running) return false;
     if(const auto* profile=prepare(id,true)) {
-        if(!runner.load(profile->board, oringMounted)) return false;
+        if(!runner.load(profile->board)) return false;
         if(profile!=active_.get()) active_=std::move(prepared_);
         return true;
     }
     const auto* builtin=findBoard(id);
-    if(!builtin || !runner.load(*builtin, oringMounted)) return false;
+    if(!builtin || !runner.load(*builtin)) return false;
     active_.reset();return true;
 }
 } }

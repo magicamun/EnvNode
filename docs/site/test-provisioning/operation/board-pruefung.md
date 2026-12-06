@@ -51,16 +51,11 @@ mit PCB 0.2.1. Die Oberfläche fordert dazu auf, den GPIO-Pigtail mit GPIO16 zu 
 
 ### Bereits bestückte Mainboards mit ORing
 
-Für Mini 0.10, Weather 0.3 und Weather 0.4 kann im realen Messmodus **ORing montiert** vor
-**Board laden / neuer Testlauf** gewählt werden. Die Auswahl gilt für diesen
-Prüflauf und erscheint im JSON unter `state.oringMounted`.
-
-**O** markiert ein erkanntes ORing-Muster zwischen GND und +5 V. Dafür prüft
-der Tester den direkten GND- und +5-V-Durchgang und vergleicht die Querpegel
-mit dem direkten HIGH-Pegel am selben Eingang. Die vorläufigen Fenster liegen
-bei 72–83 % für GND → +5 V und 43–58 % für +5 V → GND. Andere Auffälligkeiten,
-einschließlich Zwischenpegeln an SDA, SCL und TP1, werden weiter ausgewiesen.
-Der Modus ersetzt den Versorgungstest nach der Montage nicht.
+Die vollständige Anschlussprüfung für die Fertigung erfolgt vor der
+ORing-Montage. Danach folgt ein Versorgungstest am bestückten Board.
+Für [ORing Power 0.2](../../mainboards/oring-power/index.md)
+sind zwei Ausgangsjumper geplant, die während der passiven Anschlussprüfung
+offen bleiben.
 
 ## Einen Anschluss prüfen
 

@@ -486,7 +486,6 @@ int main() {
     RUN_TEST(test_board_binding_requires_confirmation_and_stays_with_run);
     RUN_TEST(test_rail_path_uses_pigtail_drive_and_requires_reference_anchor);
     RUN_TEST(test_mini010_net_tie_requires_ground_continuity_and_valid_reverse_checks);
-    RUN_TEST(test_oring_paths_require_both_relative_signatures_and_intact_direct_paths);
     RUN_TEST(test_directed_paths_wait_for_valid_countercheck_and_recompute_history);
     RUN_TEST(test_directed_short_overrides_good_counterchecks_and_retest_removes_proof);
     RUN_TEST(test_missing_positive_paths_never_certify_reverse_isolation);

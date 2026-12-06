@@ -19,9 +19,7 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += de ? "Reale Messung · ausgewählte Testhardware" : "Physical measurement · selected test hardware";
     html += "</option><option value='simulation'>SIMULATION</option></select></label><label>";
     html += de ? "Zielboard und Revision" : "Target board and revision";
-    html += "<select id='test-board'></select></label><label><input type='checkbox' id='test-oring'>";
-    html += de ? "ORing montiert (beim Laden übernehmen)" : "ORing installed (apply when loading)";
-    html += "</label><button id='test-load'>";
+    html += "<select id='test-board'></select></label><button id='test-load'>";
     html += de ? "Board laden / neuer Testlauf" : "Load board / new session";
     html += "</button><button id='test-refresh'>";
     html += de ? "Remote-Profile aktualisieren" : "Refresh remote profiles";
@@ -57,7 +55,7 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += "</p><ol id='test-connectors'></ol></section></div><section class='card'><h2>";
     html += de ? "Einzelprüfungen: Kontakt gegen Prüfeingang" : "Individual checks: contact against measurement input";
     html += "</h2><p class='help'>";
-    html += de ? "● Durchgang erwartet · ○ Trennung erwartet · ! unerwarteter Durchgang · × fehlender Durchgang · E Messfehler · D? gerichteter Pfad, Gegenprüfung fehlt · D gerichteter Pfad bestätigt · S Sperrrichtung getrennt · O ORing-Querpfad erkannt. Kontakte ohne positiven Prüfpfad bleiben unvollständig." : "● Expected continuity · ○ Expected isolation · ! Unexpected continuity · × Missing continuity · E Measurement error · D? directed path awaiting reverse check · D directed path verified · S reverse direction isolated · O ORing coupling recognized. Contacts without a positive test path remain incomplete.";
+    html += de ? "● Durchgang erwartet · ○ Trennung erwartet · ! unerwarteter Durchgang · × fehlender Durchgang · E Messfehler · D? gerichteter Pfad, Gegenprüfung fehlt · D gerichteter Pfad bestätigt · S Sperrrichtung getrennt. Kontakte ohne positiven Prüfpfad bleiben unvollständig." : "● Expected continuity · ○ Expected isolation · ! Unexpected continuity · × Missing continuity · E Measurement error · D? directed path awaiting reverse check · D directed path verified · S reverse direction isolated. Contacts without a positive test path remain incomplete.";
     html += "</p><div class='table-scroll'><table id='test-matrix'></table></div></section></div><style>#test-app [hidden]{display:none!important}.test-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px}.test-layout svg{width:100%;max-height:700px;background:#17483e;border-radius:8px}.test-layout ol{padding-left:24px}.test-layout li{padding:4px}.test-layout li.current{font-weight:750;background:#fff0d7}.test-layout li button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:5px 3px;white-space:normal}.test-layout li button:hover:not(:disabled){background:#fff0d7}.test-layout li.current button{font-weight:750}#test-matrix td,#test-matrix th{padding:4px;min-width:22px;text-align:center}#test-matrix th:first-child{min-width:160px;text-align:left}button:disabled{opacity:.45;cursor:default}@media(max-width:850px){.test-layout{grid-template-columns:1fr}}</style><script src='/test/ui.js'></script>";
     return html;
 }
