@@ -50,10 +50,19 @@ function paint(){
  $('test-instruction').textContent=phase===3&&c?c.id+tr(' – Prüfung abgeschlossen',' – test complete'):active?tr(`Verbinde den ${kind[c.pigtail]}-Pigtail mit ${c.label||c.id} von ${board.name}.`,`Connect the ${kind[c.pigtail]} pigtail to ${c.label||c.id} on ${board.name}.`):phase===4?tr('Testlauf abgeschlossen','Session complete'):phase===5?tr('Testlauf abgebrochen','Session aborted'):tr('Board laden, um zu beginnen','Load a board to begin');
  $('test-refresh').disabled=busy||phase===2;
  $('test-export').disabled=busy||phase===2||!state.runId;
- $('test-run-id').textContent=state.runId?tr('Prüflauf-ID: ','Run ID: ')+state.runId:'';
- $('test-identity-wrap').hidden=state.simulation||!state.runId;
- $('test-bind').disabled=busy||phase===2||!!state.boardIdentity;
- $('test-identity').textContent=state.boardIdentity?tr('Bestätigte EEPROM-UUID: ','Confirmed EEPROM UUID: ')+state.boardIdentity.uuid:tr('Keine Platine zugeordnet','No board linked');
+ const uuid=state.boardIdentity?.uuid;
+ const identity=$('test-identity'), identityWrap=$('test-identity-wrap');
+ identityWrap.hidden=!state.runId;
+ identityWrap.dataset.bound=String(!!uuid);
+ const identityText=uuid
+  ?tr('✓ Platine bestätigt · JSON-Export mit EEPROM-UUID','✓ Board confirmed · JSON export includes EEPROM UUID')
+  :tr('○ Keine Platine zugeordnet · JSON-Export ohne EEPROM-UUID','○ No board linked · JSON export without EEPROM UUID');
+ if(identity.textContent!==identityText)identity.textContent=identityText;
+ $('test-run-id').textContent=tr('Prüflauf-ID: ','Run ID: ')+state.runId;
+ $('test-board-uuid').hidden=!uuid;
+ $('test-board-uuid').textContent=uuid?'EEPROM-UUID: '+uuid:'';
+ $('test-bind').hidden=state.simulation||!!uuid;
+ $('test-bind').disabled=busy||phase===2;
  const diodeFault=$('test-fault').querySelector('option[value="diode-short"]');
  diodeFault.disabled=!state.measurementPolicy;if(diodeFault.disabled&&$('test-fault').value==='diode-short')$('test-fault').value='none';
  $('test-directed').textContent=state.measurementPolicy?(tr('Gerichtete Board-Pfade: ','Directed board paths: ')+(state.directionChecks||[]).map(x=>x.from+' → '+(x.reverseSource||x.to)+': '+(x.reverse===1?tr('Sperrrichtung bestätigt','reverse blocking verified'):x.reverse===2?tr('FEHLER: Rückrichtung leitet','ERROR: reverse direction conducts'):tr('gültige Gegenprüfung fehlt','valid reverse check missing'))).join(' · ')):tr('Keine ergänzenden gerichteten Messregeln für dieses Profil.','No additional directed measurement rules for this profile.');

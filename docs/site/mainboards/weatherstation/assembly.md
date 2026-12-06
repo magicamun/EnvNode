@@ -8,7 +8,7 @@ pdf:
   document_version: '1.2'
   document_date: '2026-12-04'
   source_document_date: '2026-11-09'
-  status: CAD-Stand dokumentiert - physische Abnahme ausstehend
+  status: Passive Anschlussprüfung bestanden - vollständige physische Abnahme offen
 ---
 
 # Weatherstation - Aufbau und elektrische Prüfung
@@ -348,7 +348,7 @@ Module und Sensoren sicher einsetzen: Nur spannungsfrei stecken. Pin 1, Pigtail-
 
 ## 9. Abschluss und Prüfstand
 
-Die Aufbauanleitung für PCB 0.4 ist redaktionell abgeschlossen. Quellen und Renderings beziehen sich auf den gespeicherten KiCad-Stand. Der gespeicherte Prüfbericht vom 9. November 2026 nennt ERC 0, DRC 0, keine offenen Verbindungen und keine Schaltplanabweichungen. Die physische Abnahme steht aus.
+Die Aufbauanleitung für PCB 0.4 ist redaktionell abgeschlossen. Quellen und Renderings beziehen sich auf den gespeicherten KiCad-Stand. Der gespeicherte Prüfbericht vom 9. November 2026 nennt ERC 0, DRC 0, keine offenen Verbindungen und keine Schaltplanabweichungen. Die passive Anschlussprüfung mit dem Tester ist erfolgreich durchgelaufen. Die vollständige physische Abnahme steht aus.
 
 | Freigabeschritt | Eintrag |
 | --- | --- |
@@ -367,7 +367,7 @@ Tester 0.15.0 vorhanden. PCB-Revision und Identity 0.4 im Protokoll festhalten.
 Elektrische Last-, Temperatur-, EMV-, ESD- und Fertigungsprüfungen werden durch den redaktionellen Abschluss nicht ersetzt.
 
 
-**Physische Abnahme ausstehend.** Für jede aufgebaute Platine Versorgung,
+**Vollständige physische Abnahme ausstehend.** Für jede aufgebaute Platine Versorgung,
 Anschlüsse, Reset, Referenzpfade und Lastverhalten selbst prüfen und dokumentieren.
 
 Die gespeicherten ERC-/DRC-Zahlen gelten mit den im jeweiligen Prüfbericht

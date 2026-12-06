@@ -215,6 +215,9 @@ Referenzkabel trennen, dann das Provisioning-Kabel anschließen. **EEPROM lesen 
 Platine zuordnen** wählen, die angezeigte UUID prüfen und die Zuordnung bestätigen.
 Für eine weitere passive Messung zunächst das Provisioning-Kabel wieder trennen.
 
+Der Status direkt beim Download zeigt, ob die EEPROM-UUID in den JSON-Export
+übernommen wird. Bei bestätigter Zuordnung steht die UUID neben der Prüflauf-ID.
+
 Ein Prüflauf ist auch ohne UUID möglich. Eine bestehende Altidentität erhält ihre
 UUID durch bestätigte Provisionierung mit dem vorhandenen Profil und den
 übernommenen Fertigungsdaten. Bei einem EEPROM-Tausch erhält das neue EEPROM eine
