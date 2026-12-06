@@ -1797,6 +1797,19 @@ void WebService::handleActuatorEdit() {
         + options + "</select></label>";
     c += "<div id='actuatorGpioConfiguration'><label>GPIO<select name='gpio'>"
         + gpioOptions + "</select></label></div>";
+    String dacBuses;
+    for(size_t i=0;i<board.i2cBusCount();++i) {
+        const auto* bus=board.i2cBusAt(i);
+        if(!bus)continue;
+        dacBuses+="<option value='"+String(static_cast<unsigned>(bus->bus))+"'";
+        if(slot.hardware.kind==HardwareResourceKind::I2C && slot.hardware.i2c.bus==bus->bus)dacBuses+=" selected";
+        dacBuses+=">"+String(i2cBusName(bus->bus))+"</option>";
+    }
+    c+="<div id='actuatorI2cConfiguration'><label>I2C<select name='i2cBus'>"+dacBuses+"</select></label>";
+    c+="<label>Adresse<select name='i2cAddress'><option value='76'>0x4C (A0=GND)</option><option value='77'";
+    if(slot.hardware.kind==HardwareResourceKind::I2C && slot.hardware.i2c.address==0x4d)c+=" selected";
+    c+=">0x4D (A0=3V3)</option></select></label><p class='help'>"+String(uiText(TextId::Dac7571Description))+"</p></div>";
+
     c += (String("<div class='actions'><button type='submit'>") + uiText(TextId::SaveSlot) + "</button><a class='button' href='/actuators'>" + uiText(TextId::Cancel) + "</a></div></form>");
     if (canResetSlot(slot, "Actuator Slot ")) c += slotResetForm("/actuators", slot.slotId);
     c += "</section>";
@@ -1811,7 +1824,7 @@ void WebService::handleActuatorEdit() {
                 : hasActuatorCapability(selected->capabilities, ActuatorCapability::OnOff)
                     ? (uiText(TextId::OnOff)) : uiText(TextId::None)) + "</span></div></section>";
     }
-    c += "<script>function actuatorFields(reset){const s=document.getElementById('actuatorImplementation');const o=s.options[s.selectedIndex];const p=document.getElementById('actuatorGpioConfiguration');p.style.display=o.dataset.interface==='GPIO'?'block':'none';const g=document.querySelector('[name=gpio]');const r=Number(o.dataset.requires);for(const x of g.options)x.hidden=(Number(x.dataset.capabilities)&r)!==r;if(reset&&o.dataset.interface==='GPIO'&&(g.selectedOptions.length===0||g.selectedOptions[0].hidden)){const x=Array.from(g.options).find(x=>!x.hidden);if(x)g.value=x.value}}document.getElementById('actuatorImplementation').addEventListener('change',()=>actuatorFields(true));actuatorFields(false);</script>";
+    c += "<script>function actuatorFields(reset){const s=document.getElementById('actuatorImplementation');const o=s.options[s.selectedIndex];const p=document.getElementById('actuatorGpioConfiguration');p.style.display=o.dataset.interface==='GPIO'?'block':'none';document.getElementById('actuatorI2cConfiguration').style.display=o.dataset.interface==='I2C'?'block':'none';const g=document.querySelector('[name=gpio]');const r=Number(o.dataset.requires);for(const x of g.options)x.hidden=(Number(x.dataset.capabilities)&r)!==r;if(reset&&o.dataset.interface==='GPIO'&&(g.selectedOptions.length===0||g.selectedOptions[0].hidden)){const x=Array.from(g.options).find(x=>!x.hidden);if(x)g.value=x.value}}document.getElementById('actuatorImplementation').addEventListener('change',()=>actuatorFields(true));actuatorFields(false);</script>";
     sendPage(uiText(TextId::ConfigureActuatorSlot), "/actuators", std::move(c));
 }
 
@@ -2495,6 +2508,11 @@ void WebService::handleActuatorSave() {
             if (gpio < 0 || gpio > 255) ok = false;
             else slot.hardware = HardwareResourceAssignment::gpioResource(
                 GpioResource(static_cast<uint8_t>(gpio)));
+        }
+        if(metadata->interfaceKind==HardwareInterfaceKind::I2C) {
+            const long bus=server_.arg("i2cBus").toInt(),address=server_.arg("i2cAddress").toInt();
+            if(!server_.hasArg("i2cBus") || !server_.hasArg("i2cAddress") || bus<0 || bus>1 || (address!=0x4c && address!=0x4d))ok=false;
+            else slot.hardware=HardwareResourceAssignment::i2cResource(I2CResource(static_cast<I2CBus>(bus),static_cast<uint8_t>(address)));
         }
     }
     if (ok && actuatorRuntime_.moduleOwnsHardware(slot.hardware)) ok = false;

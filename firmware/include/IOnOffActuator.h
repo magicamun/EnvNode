@@ -13,6 +13,7 @@ enum class ActuatorOperationResult : uint8_t {
     Completed,
     InvalidHardwareResource,
     NotInitialized,
+    HardwareFailure,
 };
 
 class IOnOffActuator {

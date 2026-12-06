@@ -100,6 +100,7 @@ const char* webActuatorImplementationName(Locale locale, ActuatorImplementation 
         case ActuatorImplementation::None: return webText(locale, TextId::None);
         case ActuatorImplementation::GpioOnOff: return webText(locale, TextId::GPIOOnOff);
         case ActuatorImplementation::GpioPwm: return webText(locale, TextId::GPIOPWMLevel);
+        case ActuatorImplementation::Dac7571: return webText(locale, TextId::Dac7571Setpoint);
         default: {
             const auto* metadata = ActuatorImplementationRegistry::find(value);
             return metadata ? metadata->displayType : webText(locale, TextId::Unknown);
@@ -139,6 +140,7 @@ const char* webActuatorDescription(Locale locale, ActuatorImplementation value) 
         case ActuatorImplementation::None: return webText(locale, TextId::NoRuntimeActuator2);
         case ActuatorImplementation::GpioOnOff: return webText(locale, TextId::DigitalOutput);
         case ActuatorImplementation::GpioPwm: return webText(locale, TextId::PWMOutput);
+        case ActuatorImplementation::Dac7571: return webText(locale, TextId::Dac7571Description);
         default: {
             const auto* metadata = ActuatorImplementationRegistry::find(value);
             return metadata ? metadata->protocolDescription : webText(locale, TextId::Unknown);

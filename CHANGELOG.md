@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a manual DAC7571 I2C current-setpoint actuator for RainDetectorController 0.5, with zero initialization, bus/address persistence, write diagnostics and broadcast-address conflict protection. Levels describe DAC scale, not heater power.
+
 - Keep built-in and online hardware profiles separately selectable; retain the exact selected source when refreshing the online catalog.
 
 - Allow digital frequency inputs on ADC-labelled ESP32 ports (including Mini 0.10 ADC1 / GPIO34), retaining input-only restrictions. Existing EEPROM port maps require an explicit profile update; runtime loading does not alter their capabilities.

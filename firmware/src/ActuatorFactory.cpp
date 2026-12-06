@@ -4,8 +4,8 @@
 
 namespace EnvNode {
 
-ActuatorFactory::ActuatorFactory(ILogger& logger)
-    : logger_(logger) {
+ActuatorFactory::ActuatorFactory(ILogger& logger, II2CBusProvider* buses)
+    : logger_(logger), buses_(buses) {
     for (size_t index = 0; index < MaxActuatorSlotCount; ++index) {
         constructed_[index] = ActuatorImplementation::None;
     }
@@ -58,6 +58,14 @@ ActuatorFactoryInstance ActuatorFactory::create(
                 slot.hardware, static_cast<uint8_t>(storageIndex), logger_, slot.slotId);
             instance.onOff = instance.level;
             break;
+        case ActuatorImplementation::Dac7571:
+            if(!buses_ || !dac7571ResourceSupported(slot.hardware)) {
+                result=ActuatorFactoryResult::InvalidResource;
+                return instance;
+            }
+            instance.level=new(target) Dac7571Actuator(slot.hardware,*buses_,logger_,slot.slotId);
+            instance.onOff=instance.level;
+            break;
         case ActuatorImplementation::None:
         default:
             result = ActuatorFactoryResult::UnknownImplementation;
@@ -76,6 +84,9 @@ void ActuatorFactory::destroy(size_t storageIndex) {
     } else if (constructed_[storageIndex] == ActuatorImplementation::GpioPwm) {
         static_cast<GpioPwmActuator*>(
             static_cast<void*>(&storage_[storageIndex]))->~GpioPwmActuator();
+    }
+    if (constructed_[storageIndex] == ActuatorImplementation::Dac7571) {
+        static_cast<Dac7571Actuator*>(static_cast<void*>(&storage_[storageIndex]))->~Dac7571Actuator();
     }
     constructed_[storageIndex] = ActuatorImplementation::None;
 }

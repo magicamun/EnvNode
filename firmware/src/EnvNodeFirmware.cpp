@@ -69,9 +69,9 @@ public:
 };
 static SystemLogOutputs systemLogOutputs;
 static StructuredLogger logger(recentLogStore, logTimeProvider, systemLogOutputs);
-static ActuatorFactory actuatorFactory(logger);
-static ActuatorRuntime actuatorRuntime(actuatorFactory, logger);
 static I2CBusManager i2cBusManager(logger, EnvNodeIdentityI2C);
+static ActuatorFactory actuatorFactory(logger, &i2cBusManager);
+static ActuatorRuntime actuatorRuntime(actuatorFactory, logger);
 static IdentityEeprom24LC32 boardIdentityEeprom(i2cBusManager, 0x50, EnvNodeIdentityI2C.bus);
 static BoardIdentityStore boardIdentityStore(boardIdentityEeprom);
 static BoardPortMapStore boardPortMapStore(boardIdentityEeprom);

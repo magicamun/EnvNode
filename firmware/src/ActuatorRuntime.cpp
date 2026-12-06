@@ -8,7 +8,7 @@ namespace EnvNode {
 ActuatorRuntime::ActuatorRuntime(ActuatorFactory& factory, ILogger& logger)
     : activeFactory_(&factory)
     , inactiveFactory_(&secondaryFactory_)
-    , secondaryFactory_(logger)
+    , secondaryFactory_(logger,factory.buses())
     , logger_(logger) {
     automaticActuators_ = new (std::nothrow)
         AutomaticActuatorDefinition[MaxActuatorSlotCount];
@@ -201,7 +201,9 @@ bool ActuatorRuntime::composeEffectiveSlots(const ActuatorSlotConfiguration* slo
 
 bool ActuatorRuntime::validateComposition(const ActuatorSlotConfiguration* slots) const {
     if (slots == nullptr) return false;
-    HardwareResourceClaim claims[MaxActuatorSlotCount];
+    HardwareResourceClaim claims[MaxActuatorSlotCount+2];
+    bool dacBroadcastClaimed[2]={false,false};
+    size_t claimCount=MaxActuatorSlotCount;
     for (size_t index = 0; index < MaxActuatorSlotCount; ++index) {
         const ActuatorSlotConfiguration& slot = slots[index];
         if (slot.slotId != index + 1
@@ -224,9 +226,19 @@ bool ActuatorRuntime::validateComposition(const ActuatorSlotConfiguration* slots
         const bool active = slot.enabled
             && slot.implementation != ActuatorImplementation::None;
         claims[index] = {active, slot.hardware};
+        if(slot.implementation==ActuatorImplementation::Dac7571) {
+            if(!dac7571ResourceSupported(slot.hardware))return false;
+            const auto bus=static_cast<unsigned>(slot.hardware.i2c.bus);
+            if(bus>1)return false;
+            const auto broadcast=HardwareResourceAssignment::i2cResource(I2CResource(slot.hardware.i2c.bus,0x48));
+            if(active && moduleOwnsHardware(broadcast))return false;
+            if(active && !dacBroadcastClaimed[bus]) {
+                claims[claimCount++]={true,broadcast};dacBroadcastClaimed[bus]=true;
+            }
+        }
     }
     return validateExclusiveHardwareResourceOccupancy(
-        claims, MaxActuatorSlotCount);
+        claims, claimCount);
 }
 
 bool ActuatorRuntime::constructComposition(

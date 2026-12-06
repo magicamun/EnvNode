@@ -8,6 +8,7 @@
 #include "BaseConfigurationValidation.h"
 #include "SensorImplementationRegistry.h"
 #include "ActuatorImplementationRegistry.h"
+#include "Dac7571Protocol.h"
 #include "ControllerImplementationRegistry.h"
 #include "HardwareResources.h"
 #include "BoardProfile.h"
@@ -386,6 +387,13 @@ void ConfigurationService::loadActuatorSlots(bool checkOccupancy) {
                 && metadata->interfaceKind == HardwareInterfaceKind::GPIO
             ? HardwareResourceAssignment::gpioResource(GpioResource(gpio))
             : HardwareResourceAssignment::none();
+        if(metadata && metadata->interfaceKind==HardwareInterfaceKind::I2C) {
+            const auto bus=storage_.preferences().getUInt(actuatorKey(expectedId,"bus").c_str(),0);
+            const auto address=storage_.preferences().getUInt(actuatorKey(expectedId,"addr").c_str(),0);
+            if(bus>1 || address>127)return;
+            loaded[index].hardware=HardwareResourceAssignment::i2cResource(
+                I2CResource(static_cast<I2CBus>(bus),static_cast<uint8_t>(address)));
+        }
         loaded[index].moduleTarget = ModuleActuatorReference{};
         if (storage_.preferences().getUInt(actuatorKey(expectedId, "mkind").c_str(), 0) == 1) {
             if (!parseHex(storage_.preferences().getString(actuatorKey(expectedId, "muuid").c_str(), ""),
@@ -813,6 +821,7 @@ bool ConfigurationService::validateActuatorSlot(
     if (slot.implementation == ActuatorImplementation::None) {
         return slot.hardware.kind == HardwareResourceKind::None;
     }
+    if(slot.implementation==ActuatorImplementation::Dac7571 && !dac7571ResourceSupported(slot.hardware))return false;
     return BoardCapabilities::current().validate(
         metadata->interfaceKind,
         slot.hardware,
@@ -1004,7 +1013,8 @@ bool ConfigurationService::validateHardwareOccupancy(
     const SensorSlotConfiguration* sensorSlots,
     const ActuatorSlotConfiguration* actuatorSlots,
     const DisplayConfiguration* display) const {
-    HardwareResourceClaim claims[MaxSensorSlotCount + MaxActuatorSlotCount + 2];
+    HardwareResourceClaim claims[MaxSensorSlotCount + MaxActuatorSlotCount + 4];
+    bool dacBroadcastClaimed[2]={false,false};
     size_t claimIndex = 0;
     for (size_t index = 0; index < MaxSensorSlotCount; ++index) {
         claims[claimIndex].active = sensorSlots[index].enabled
@@ -1017,6 +1027,17 @@ bool ConfigurationService::validateHardwareOccupancy(
             && actuatorSlots[index].implementation != ActuatorImplementation::None;
         claims[claimIndex].assignment = actuatorSlots[index].hardware;
         ++claimIndex;
+        if(actuatorSlots[index].enabled && actuatorSlots[index].implementation==ActuatorImplementation::Dac7571) {
+            const auto bus=static_cast<unsigned>(actuatorSlots[index].hardware.i2c.bus);
+            if(bus>1)return false;
+            if(!dacBroadcastClaimed[bus]) {
+                // The DAC ACKs 0x48 as well. A different device's writes there
+                // could change the heater, so reserve that address per bus.
+                claims[claimIndex++]={true,HardwareResourceAssignment::i2cResource(
+                    I2CResource(static_cast<I2CBus>(bus),0x48))};
+                dacBroadcastClaimed[bus]=true;
+            }
+        }
     }
     const auto& displays = display == nullptr ? configuration_.display : *display;
     for (size_t index = 0; index < 2; ++index) {
@@ -1117,7 +1138,9 @@ bool ConfigurationService::persistActuatorSlot(const ActuatorSlotConfiguration& 
         && persistString(actuatorKey(id, "mdev").c_str(),
             bytesHex(slot.moduleTarget.deviceIdHash, 4))
         && persistUInt(actuatorKey(id, "gpio").c_str(),
-            slot.hardware.kind == HardwareResourceKind::GPIO ? slot.hardware.gpio.number : 0);
+            slot.hardware.kind == HardwareResourceKind::GPIO ? slot.hardware.gpio.number : 0)
+        && persistUInt(actuatorKey(id,"bus").c_str(),static_cast<unsigned>(slot.hardware.i2c.bus))
+        && persistUInt(actuatorKey(id,"addr").c_str(),slot.hardware.i2c.address);
 }
 
 bool ConfigurationService::setActuatorSlotConfiguration(

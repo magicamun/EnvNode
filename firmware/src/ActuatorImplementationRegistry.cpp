@@ -5,7 +5,7 @@
 namespace EnvNode {
 namespace {
 
-constexpr size_t ImplementationCount = 3;
+constexpr size_t ImplementationCount = 4;
 
 const ActuatorImplementationMetadata* implementations() {
     static const ActuatorImplementationMetadata registeredImplementations[ImplementationCount] = {
@@ -17,6 +17,9 @@ const ActuatorImplementationMetadata* implementations() {
         {ActuatorImplementation::GpioPwm, "gpio_pwm", "GPIO PWM Level",
             ActuatorCapability::Level, HardwareInterfaceKind::GPIO,
             GpioCapability::DigitalOutput, "PWM output"},
+        {ActuatorImplementation::Dac7571, "dac7571", "DAC7571 Setpoint",
+            ActuatorCapability::Level, HardwareInterfaceKind::I2C,
+            GpioCapability::None, "12-bit DAC voltage/current setpoint (not heater power)"},
     };
     return registeredImplementations;
 }

@@ -846,3 +846,6 @@ ENVNODE_WEB_TEXT(SensorResetControllerDependency, "This sensor is used by contro
 ENVNODE_WEB_TEXT(SensorResetChangeController, "Change the source or disable the controller in its configuration first.", "Ändere zuerst die Quelle oder deaktiviere den Controller in seiner Konfiguration.")
 ENVNODE_WEB_TEXT(SensorResetStorageFailure, "The configuration could not be written to device storage.", "Die Konfiguration konnte nicht im Gerätespeicher abgelegt werden.")
 ENVNODE_WEB_TEXT(SensorResetInvalidConfiguration, "The remaining sensor, actuator, or controller configuration failed validation.", "Die verbleibende Sensor-, Aktor- oder Controller-Konfiguration konnte nicht validiert werden.")
+
+ENVNODE_WEB_TEXT(Dac7571Setpoint, "DAC7571 Setpoint", "DAC7571 Sollwert")
+ENVNODE_WEB_TEXT(Dac7571Description, "DAC voltage/current setpoint: 0-100% of DAC range, not heater power. Starts at zero. Output is a commanded value, not measured feedback.", "Spannungs-/Stromsollwert: 0-100% des DAC-Bereichs, keine Heizleistung. Start mit null. Angezeigt wird der Sollwert, kein gemessener Istwert.")

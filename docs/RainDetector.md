@@ -301,3 +301,51 @@ still prevents assigning the same pin to multiple active users.
 This change enables the frequency input for RainDetectorController 0.5.
 It does not add the DAC7571 heater actuator: keep the rain controller and
 legacy PWM heater disabled during the first frequency-only test.
+
+## Controller 0.5: manual DAC current-setpoint bring-up
+
+Use the new `dac7571` level actuator with a selected I2C bus and address
+0x4C (A0=GND, Rev.0.5) or 0x4D (A0=3V3). Do not use the legacy GPIO/PWM
+actuator for this board. Keep the rain controller disabled for initial testing.
+The DAC actor starts and shuts down with an explicit code-zero write. Its
+level is linear DAC voltage/current-setpoint percentage, **not heater power**.
+The displayed value is the last acknowledged command, not measured output.
+No nonzero level is restored after boot or runtime rebuild. Communication
+failures return a hardware error and do not claim a successful off command.
+On/Off On requests full DAC scale. Use explicit low manual levels for bring-up.
+
+Configuration: Actuators -> DAC7571 Sollwert -> I2C0 -> 0x4C, enable extended
+diagnostics, save, then apply actuator configuration. Merely saving does not
+activate it. Addresses 0x48 and 0x49 cannot be selected as DAC targets. Because
+the DAC also accepts broadcasts on 0x48, that address is reserved on its bus;
+another device (e.g. ADS1115) must use a different address or bus. Two DACs
+with distinct primary addresses may share the same broadcast reservation.
+
+### No-load measurements
+
+With Head disconnected and 5 V off (3.3 V and I2C remain powered), measure
+VOUT and U3.3 relative to TP1.4 GND. Do not interpret R7.1 as a regulated
+current without a load. Use a meter in DC-voltage mode, never current mode
+across two test pins. Values below assume measured DAC supply 3.300 V:
+
+| Manual level | DAC code | VOUT (TP1.1) | U3.3 (TP1.2) |
+| --- | --- | --- | --- |
+| 0 % | 0 | near 0 V | near 0 mV |
+| 25 % | 1024 | 0.825 V | 22.00 mV |
+| 50 % | 2048 | 1.650 V | 44.00 mV |
+| 75 % | 3071 | 2.474 V | 65.98 mV |
+
+Set zero again before reconnecting the Head; keep 5 V off while reconnecting.
+With a load and 5 V on, R7.1 (TP1.3) should approximately follow U3.3.
+Shunt current = V(TP1.3)/0.22 ohm; this includes transistor base current and
+the small base-emitter resistor current, so is not exactly Head current.
+Actual Head power can be estimated from measured voltage across its known
+12-ohm array: P=V^2/12. Full 400-mA setpoint is not guaranteed by the 5-V
+compliance voltage; keep the first loaded series at or below 85% (~340 mA).
+The DAC can retain its value on ESP-only reset or bus loss; failed shutdown
+requires cutting the 5-V supply, not assuming that software turned it off.
+
+Diagnostics use `actuator_output` events with `requested_percent`,
+`output_percent` (last acknowledged), `requested_code`, `i2c_result`,
+`action`, and `i2c_address`. A nonzero I2C result means the physical output
+is unconfirmed; a system error supplies bus/address and failure details.

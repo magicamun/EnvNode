@@ -11,6 +11,7 @@ enum class ActuatorImplementation : uint8_t {
     None = 0,
     GpioOnOff = 1,
     GpioPwm = 2,
+    Dac7571 = 3,
 };
 
 enum class ActuatorCapability : uint8_t {
