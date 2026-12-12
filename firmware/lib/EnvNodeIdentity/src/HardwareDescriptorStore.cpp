@@ -33,7 +33,12 @@ HardwareDescriptorStore::BankInspection HardwareDescriptorStore::inspect(
         return result;
     }
 
-    result.hasMagic = std::memcmp(encoded, "ENHD", 4) == 0;
+    bool erased = true, zero = true;
+    for (const auto byte : encoded) {
+        erased &= byte == 0xff;
+        zero &= byte == 0;
+    }
+    result.present = !erased && !zero;
     if (HardwareDescriptorEnvelopeCodec::decode(
             encoded, sizeof(encoded), MaximumPayloadSize, result.envelope)
         != HardwareDescriptorEnvelopeStatus::Valid) {
@@ -70,7 +75,7 @@ HardwareDescriptorReadResult HardwareDescriptorStore::read(
         return result;
     }
     if (!a.valid && !b.valid) {
-        result.status = (!a.hasMagic && !b.hasMagic)
+        result.status = (!a.present && !b.present)
             ? HardwareDescriptorStoreStatus::NotProvisioned
             : HardwareDescriptorStoreStatus::NoValidBank;
         return result;

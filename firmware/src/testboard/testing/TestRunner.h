@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE.
 #pragma once
 #include "TestModel.h"
+#include "InstanceUuid.h"
 #include "MeasurementPolicy.h"
 namespace EnvNode { namespace Testing {
 enum class Phase : uint8_t { Empty, AwaitingConnection, Running, Review, Complete, Aborted };
@@ -41,6 +42,9 @@ public:
     Verdict contactVerdict(size_t step, size_t contact) const;
     const MeasurementPolicy* policy() const { return policy_; }
     uint8_t reverseEvidence(size_t rule) const { return rule<MaxDirectedRules?reverseEvidence_[rule]:0; }
+    const char* runId() const { return runId_; }
+    const char* boardUuid() const { return boardUuid_; }
+    bool confirmBoardUuid(const char* uuid);
     uint32_t generation() const { return generation_; }
 private:
     void recordDiagnostic(Result result,uint32_t now,MeasurementReason fallback);
@@ -60,6 +64,7 @@ private:
     Phase phase_ = Phase::Empty;
     size_t step_ = 0, completed_ = 0;
     uint32_t lastSample_ = 0, generation_ = 0;
+    char runId_[37] = {}, boardUuid_[37] = {};
     bool pathReady_ = false;
     size_t inputCount() const { return board_ ? board_->inputCount : 0; }
     Result results_[MaxConnectors][MaxContacts * MaxInputs] = {};

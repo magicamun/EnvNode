@@ -30,7 +30,7 @@ public:
         std::memcpy(bytes + address, data, size);
         return true;
     }
-    uint8_t bytes[BoardIdentityCodec::EncodedSize];
+    uint8_t bytes[0x40];
     size_t writes = 0;
     bool failRead = false;
     bool failWrite = false;
@@ -78,6 +78,29 @@ void test_success_requires_verified_store_write_and_requests_reboot() {
         static_cast<int>(BoardIdentityStatus::Valid),
         static_cast<int>(readback.status));
     TEST_ASSERT_EQUAL_STRING("MB-12", readback.identity.serialNumber.value);
+}
+
+void test_legacy_board_gets_uuid_once_and_replacement_gets_new_uuid() {
+    MemoryStorage storage, replacement;
+    BoardIdentityStore store(storage), replacementStore(replacement);
+    BoardProvisioningService service(store), replacementService(replacementStore);
+    TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success, store.write(Identity));
+    TEST_ASSERT_FALSE(InstanceUuid::assigned(store.read().identity.uuid));
+    const auto first = service.provision(Identity, true);
+    TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, first.status);
+    TEST_ASSERT_EQUAL(4, first.identity.uuid[6] >> 4);
+    TEST_ASSERT_EQUAL(2, first.identity.uuid[8] >> 6);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(first.identity.uuid, store.read().identity.uuid, 16);
+
+    auto changed = first.identity;
+    setBoardSerialNumber(changed.serialNumber, "MB-13");
+    changed.uuid[0] ^= 0xff;
+    const auto repeated = service.provision(changed, true);
+    TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, repeated.status);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(first.identity.uuid, repeated.identity.uuid, 16);
+    const auto different = replacementService.provision(first.identity, true);
+    TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, different.status);
+    TEST_ASSERT_NOT_EQUAL(0, std::memcmp(first.identity.uuid, different.identity.uuid, 16));
 }
 
 void test_missing_hardware_is_a_controlled_write_failure() {
@@ -192,6 +215,7 @@ int main(int, char**) {
     RUN_TEST(test_confirmation_is_required_before_any_write);
     RUN_TEST(test_invalid_identity_is_rejected_before_storage);
     RUN_TEST(test_success_requires_verified_store_write_and_requests_reboot);
+    RUN_TEST(test_legacy_board_gets_uuid_once_and_replacement_gets_new_uuid);
     RUN_TEST(test_missing_hardware_is_a_controlled_write_failure);
     RUN_TEST(test_readback_failure_does_not_request_reboot);
     RUN_TEST(test_weather_provisioning_round_trip_and_profile);

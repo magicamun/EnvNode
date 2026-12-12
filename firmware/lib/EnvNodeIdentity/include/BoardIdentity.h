@@ -4,6 +4,7 @@
 #include <cstdint>
 
 #include "BoardIdentityTypes.h"
+#include "InstanceUuid.h"
 
 namespace EnvNode {
 
@@ -17,6 +18,7 @@ struct BoardIdentity {
     BoardProfileId profileId;
     BoardRevision revision;
     BoardSerialNumber serialNumber;
+    uint8_t uuid[InstanceUuid::Size];
 };
 
 enum class BoardIdentityStatus : uint8_t {

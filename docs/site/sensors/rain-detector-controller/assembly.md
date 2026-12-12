@@ -5,8 +5,8 @@ pdf:
   title: RainDetectorController
   subtitle: Bestückungs- und Bring-up-Anleitung
   hardware_revision: '0.4'
-  document_version: '1.1'
-  document_date: '2026-10-28'
+  document_version: '1.2'
+  document_date: '2026-11-21'
   source_document_date: '2026-10-28'
   status: Dokumentation abgeschlossen - Hardwareprüfstand siehe Anleitung
 ---
@@ -45,9 +45,9 @@ Vorderseite (F.Cu) und bestückte Rückseite (B.Cu). Nicht hinterlegte 3D-Modell
 | U1 | 1 | ICM7555IBAZ, CMOS-Timer | ENP-00020 | SOIC-8 |
 | PCB | 1 | RainDetectorController PCB Rev. 0.4 | ENP-00138 | 62,12 × 54,52 mm |
 
-Die Tabelle nennt den Bedarf pro Platine. Die bisherige Kitnummer bestätigt keine auf den neuen PCB-Artikel umgestellte Kit-BOM.
+Die Tabelle nennt den Bedarf pro Platine. Der Lötbausatz **ENK-00006** enthält die Controller-Platine **ENP-00138**.
 
-J3/J4 bleiben DNP: Die beiden 1x4-Anschlusspositionen werden in dieser Bestückungsvariante nicht als Stecker bestückt. Anschlussvariante und zugentlastete Kontaktierung separat festlegen. Pigtails und Montagematerial sind hier nicht enthalten.
+J3/J4 bleiben DNP: Die beiden 1x4-Anschlusspositionen werden in dieser Bestückungsvariante nicht als Stecker bestückt. Anschlussvariante und zugentlastete Kontaktierung separat festlegen. Der Lötbausatz **ENK-00006** enthält zwei vierpolige JST-PH-kompatible Pigtails **ENP-00127** (je 100 mm) für Heizung und Messung. Montagematerial ist separat erforderlich.
 
 R2 und R4 sind als zwei Stück desselben Artikels zusammengefasst. J1/J2 sind konkrete BKL-2x2-Buchsen; Steckhöhe und mechanische Paarung mit dem Head separat prüfen.
 
@@ -116,7 +116,15 @@ Die Versorgungspins von J3 und J4 sind direkt gemeinsam verbunden. Eine eindeuti
 | J2.1 | SENSE / Elektrode 1 | J2.1 |
 | J2.4 | HEATER- | J2.4 |
 
-Elektrische Zuordnung nach den aktuellen PCB-Padnetzen beider Projekte. Tatsächliche Kontaktachsen, Orientierung und Steckhöhe an den gewählten 2x2-Steckverbindern vor Montage prüfen; die Tabelle ersetzt keine mechanische Passprobe.
+Die Tabelle zeigt eine der beiden Steckrichtungen. Der Head darf auch **um 180°
+gedreht** aufgesteckt werden: Die Belegung verbindet Sensorfläche und Heizung in
+beiden Richtungen funktional richtig. Diese Verdrehsicherheit ist bewusst zur
+Vermeidung von Falschanschlüssen vorgesehen.
+
+Beide Steckverbinder vollständig und ohne Versatz zusammenstecken; Kontaktachsen,
+Steckhöhe und Montageabstand am Aufbau prüfen. Die
+[Head-Anleitung](../rain-detector-head/assembly.md#head-auf-den-controller-stecken)
+erklärt die beiden Steckrichtungen.
 
 ### Signale
 

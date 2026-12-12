@@ -1,0 +1,23 @@
+# EnvNode: see repository LICENSE.
+**
+!LICENSE
+!tools/
+!tools/test_archive/
+!tools/test_archive/Dockerfile
+!tools/test_archive/*.py
+!tools/test_archive/archive.css
+!tools/test_archive/import.js
+!tools/test_archive/requirements.txt
+!firmware/
+!firmware/testboard/
+!firmware/testboard/boards/
+!firmware/testboard/boards/*.json
+!firmware/hardware-profiles/
+!firmware/hardware-profiles/images/
+!firmware/hardware-profiles/images/*.svg
+!docs/
+!docs/site/
+!docs/site/assets/
+!docs/site/assets/testboard/
+!docs/site/assets/testboard/v1/
+!docs/site/assets/testboard/v1/*.svg

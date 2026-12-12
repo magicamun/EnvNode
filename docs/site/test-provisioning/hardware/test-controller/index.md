@@ -1,0 +1,18 @@
+# Test-Controller
+
+Aktuelle dokumentierte Revision: **0.2**. Die Baugruppe gehört zur separaten
+Testhardware und wird mit der Test-/Provisioning-Firmware verwendet.
+
+## Was möchtest du tun?
+
+| Dein Ausgangspunkt | Hier geht es weiter |
+| --- | --- |
+| Selbst aufbauen, verdrahten oder elektrisch prüfen | [Aufbau und elektrische Prüfung 0.2](assembly.md) |
+| Geprüften Tester mit Software einrichten | [Tester in Betrieb nehmen](../../commissioning/index.md) |
+| Controller und Adapter zuordnen | [Testhardware auswählen](../../commissioning/hardwareprofile.md) |
+| Einen vorhandenen älteren Aufbau verwenden | [Test-Controller 0.1](revisions/0.1.md) |
+
+Die Anleitung dokumentiert den gespeicherten CAD-Stand. Die physische Abnahme
+der neuen Revision ist noch durchzuführen.
+
+[Testhardware im Überblick](../index.md) · [Alte Revisionen](old-revisions.md)

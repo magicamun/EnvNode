@@ -485,56 +485,6 @@
     ],
     "connectors": [
       {
-        "id": "ADC1",
-        "label": "ADC1",
-        "pigtail": "gpio",
-        "pins": [
-          {
-            "number": 1,
-            "net": "GND",
-            "x": 188.51,
-            "y": 116.332,
-            "expected": [
-              14,
-              32,
-              38,
-              40
-            ],
-            "covered": true
-          },
-          {
-            "number": 2,
-            "net": "+5V",
-            "x": 188.51,
-            "y": 118.332,
-            "expected": [
-              19
-            ],
-            "covered": true
-          },
-          {
-            "number": 3,
-            "net": "/ADC/ADC1",
-            "x": 188.51,
-            "y": 120.332,
-            "expected": [
-              5
-            ],
-            "covered": true
-          },
-          {
-            "number": 4,
-            "net": "+3V3_SYS",
-            "x": 188.51,
-            "y": 122.332,
-            "expected": [
-              39
-            ],
-            "covered": true
-          }
-        ]
-      },
-      {
         "id": "ADC2",
         "label": "ADC2",
         "pigtail": "gpio",
@@ -585,15 +535,15 @@
         ]
       },
       {
-        "id": "J7",
-        "label": "I2C0 · J7",
-        "pigtail": "i2c",
+        "id": "ADC1",
+        "label": "ADC1",
+        "pigtail": "gpio",
         "pins": [
           {
             "number": 1,
             "net": "GND",
-            "x": 186.46,
-            "y": 106.325,
+            "x": 188.51,
+            "y": 116.332,
             "expected": [
               14,
               32,
@@ -604,31 +554,31 @@
           },
           {
             "number": 2,
-            "net": "+3V3_SYS",
-            "x": 187.46,
-            "y": 106.325,
+            "net": "+5V",
+            "x": 188.51,
+            "y": 118.332,
             "expected": [
-              39
+              19
             ],
             "covered": true
           },
           {
             "number": 3,
-            "net": "I2C0_SDA",
-            "x": 188.46,
-            "y": 106.325,
+            "net": "/ADC/ADC1",
+            "x": 188.51,
+            "y": 120.332,
             "expected": [
-              33
+              5
             ],
             "covered": true
           },
           {
             "number": 4,
-            "net": "I2C0_SCL",
-            "x": 189.46,
-            "y": 106.325,
+            "net": "+3V3_SYS",
+            "x": 188.51,
+            "y": 122.332,
             "expected": [
-              36
+              39
             ],
             "covered": true
           }
@@ -677,6 +627,56 @@
             "net": "I2C0_SCL",
             "x": 189.46,
             "y": 96.325,
+            "expected": [
+              36
+            ],
+            "covered": true
+          }
+        ]
+      },
+      {
+        "id": "J7",
+        "label": "I2C0 · J7",
+        "pigtail": "i2c",
+        "pins": [
+          {
+            "number": 1,
+            "net": "GND",
+            "x": 186.46,
+            "y": 106.325,
+            "expected": [
+              14,
+              32,
+              38,
+              40
+            ],
+            "covered": true
+          },
+          {
+            "number": 2,
+            "net": "+3V3_SYS",
+            "x": 187.46,
+            "y": 106.325,
+            "expected": [
+              39
+            ],
+            "covered": true
+          },
+          {
+            "number": 3,
+            "net": "I2C0_SDA",
+            "x": 188.46,
+            "y": 106.325,
+            "expected": [
+              33
+            ],
+            "covered": true
+          },
+          {
+            "number": 4,
+            "net": "I2C0_SCL",
+            "x": 189.46,
+            "y": 106.325,
             "expected": [
               36
             ],
@@ -779,6 +779,156 @@
             "y": 106.325,
             "expected": [
               10
+            ],
+            "covered": true
+          }
+        ]
+      },
+      {
+        "id": "J2",
+        "label": "Slot B · J2",
+        "pigtail": "module",
+        "pins": [
+          {
+            "number": 1,
+            "net": "GND",
+            "x": 81.076,
+            "y": 77.47,
+            "expected": [
+              14,
+              32,
+              38,
+              40
+            ],
+            "covered": true
+          },
+          {
+            "number": 2,
+            "net": "+3V3_SYS",
+            "x": 81.076,
+            "y": 80.01,
+            "expected": [
+              39
+            ],
+            "covered": true
+          },
+          {
+            "number": 3,
+            "net": "EEPROM_A0_B",
+            "x": 83.616,
+            "y": 77.47,
+            "expected": [
+              39
+            ],
+            "covered": true
+          },
+          {
+            "number": 4,
+            "net": "+5V",
+            "x": 83.616,
+            "y": 80.01,
+            "expected": [
+              19
+            ],
+            "covered": true
+          },
+          {
+            "number": 5,
+            "net": "I2C0_SDA",
+            "x": 86.156,
+            "y": 77.47,
+            "expected": [
+              33
+            ],
+            "covered": true
+          },
+          {
+            "number": 6,
+            "net": "I2C0_SCL",
+            "x": 86.156,
+            "y": 80.01,
+            "expected": [
+              36
+            ],
+            "covered": true
+          },
+          {
+            "number": 7,
+            "net": "I2C1_SDA",
+            "x": 88.696,
+            "y": 77.47,
+            "expected": [
+              9
+            ],
+            "covered": true
+          },
+          {
+            "number": 8,
+            "net": "I2C1_SCL",
+            "x": 88.696,
+            "y": 80.01,
+            "expected": [
+              10
+            ],
+            "covered": true
+          },
+          {
+            "number": 9,
+            "net": "/ESP32Core/GPIO32",
+            "x": 91.236,
+            "y": 77.47,
+            "expected": [
+              7
+            ],
+            "covered": true
+          },
+          {
+            "number": 10,
+            "net": "/ESP32Core/GPIO14",
+            "x": 91.236,
+            "y": 80.01,
+            "expected": [
+              12
+            ],
+            "covered": true
+          },
+          {
+            "number": 11,
+            "net": "/ESP32Core/MOSI",
+            "x": 93.776,
+            "y": 77.47,
+            "expected": [
+              37
+            ],
+            "covered": true
+          },
+          {
+            "number": 12,
+            "net": "/ESP32Core/MISO",
+            "x": 93.776,
+            "y": 80.01,
+            "expected": [
+              31
+            ],
+            "covered": true
+          },
+          {
+            "number": 13,
+            "net": "/ESP32Core/SCK",
+            "x": 96.316,
+            "y": 77.47,
+            "expected": [
+              30
+            ],
+            "covered": true
+          },
+          {
+            "number": 14,
+            "net": "/ESP32Core/GPIO27",
+            "x": 96.316,
+            "y": 80.01,
+            "expected": [
+              11
             ],
             "covered": true
           }
@@ -938,156 +1088,6 @@
         ]
       },
       {
-        "id": "J2",
-        "label": "Slot B · J2",
-        "pigtail": "module",
-        "pins": [
-          {
-            "number": 1,
-            "net": "GND",
-            "x": 81.076,
-            "y": 77.47,
-            "expected": [
-              14,
-              32,
-              38,
-              40
-            ],
-            "covered": true
-          },
-          {
-            "number": 2,
-            "net": "+3V3_SYS",
-            "x": 81.076,
-            "y": 80.01,
-            "expected": [
-              39
-            ],
-            "covered": true
-          },
-          {
-            "number": 3,
-            "net": "EEPROM_A0_B",
-            "x": 83.616,
-            "y": 77.47,
-            "expected": [
-              39
-            ],
-            "covered": true
-          },
-          {
-            "number": 4,
-            "net": "+5V",
-            "x": 83.616,
-            "y": 80.01,
-            "expected": [
-              19
-            ],
-            "covered": true
-          },
-          {
-            "number": 5,
-            "net": "I2C0_SDA",
-            "x": 86.156,
-            "y": 77.47,
-            "expected": [
-              33
-            ],
-            "covered": true
-          },
-          {
-            "number": 6,
-            "net": "I2C0_SCL",
-            "x": 86.156,
-            "y": 80.01,
-            "expected": [
-              36
-            ],
-            "covered": true
-          },
-          {
-            "number": 7,
-            "net": "I2C1_SDA",
-            "x": 88.696,
-            "y": 77.47,
-            "expected": [
-              9
-            ],
-            "covered": true
-          },
-          {
-            "number": 8,
-            "net": "I2C1_SCL",
-            "x": 88.696,
-            "y": 80.01,
-            "expected": [
-              10
-            ],
-            "covered": true
-          },
-          {
-            "number": 9,
-            "net": "/ESP32Core/GPIO32",
-            "x": 91.236,
-            "y": 77.47,
-            "expected": [
-              7
-            ],
-            "covered": true
-          },
-          {
-            "number": 10,
-            "net": "/ESP32Core/GPIO14",
-            "x": 91.236,
-            "y": 80.01,
-            "expected": [
-              12
-            ],
-            "covered": true
-          },
-          {
-            "number": 11,
-            "net": "/ESP32Core/MOSI",
-            "x": 93.776,
-            "y": 77.47,
-            "expected": [
-              37
-            ],
-            "covered": true
-          },
-          {
-            "number": 12,
-            "net": "/ESP32Core/MISO",
-            "x": 93.776,
-            "y": 80.01,
-            "expected": [
-              31
-            ],
-            "covered": true
-          },
-          {
-            "number": 13,
-            "net": "/ESP32Core/SCK",
-            "x": 96.316,
-            "y": 77.47,
-            "expected": [
-              30
-            ],
-            "covered": true
-          },
-          {
-            "number": 14,
-            "net": "/ESP32Core/GPIO27",
-            "x": 96.316,
-            "y": 80.01,
-            "expected": [
-              11
-            ],
-            "covered": true
-          }
-        ]
-      },
-      {
         "id": "RST1",
         "label": "Reset · RST1 (GND / EN)",
         "pigtail": "reset",
@@ -1149,14 +1149,14 @@
     "source": "hardware/kicad/MainBoards/EnvNode Mini/EnvNode Mini.kicad_pcb",
     "commit": "6461144",
     "refs": [
-      "ADC1",
       "ADC2",
-      "J7",
+      "ADC1",
       "J8",
+      "J7",
       "J9",
       "J10",
-      "J1",
       "J2",
+      "J1",
       "RST1"
     ],
     "modules": [

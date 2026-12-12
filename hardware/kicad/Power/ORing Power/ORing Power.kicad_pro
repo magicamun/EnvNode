@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 3.0,
-          "width": 1.6
+          "height": 5.5,
+          "width": 1.0
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -72,59 +72,39 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "silk_edge_clearance|109082000|103898000|fb314266-d74d-493d-959c-77f469a4900c|1a360c25-9105-49b2-8630-9e8f2756cb9b",
+          "lib_footprint_mismatch|128582000|100898000|0ef258c1-fa09-46be-9d8b-aa9896ab8747|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "silk_edge_clearance|109082000|105898000|fb314266-d74d-493d-959c-77f469a4900c|a5d1d7d9-1445-487a-b514-983a4497638d",
+          "silk_edge_clearance|109082000|105144500|fb314266-d74d-493d-959c-77f469a4900c|0a093fe7-7f40-4f14-aade-53a3da997466",
           ""
         ],
         [
-          "silk_edge_clearance|109082000|95898000|fb314266-d74d-493d-959c-77f469a4900c|2ca23d53-e85e-43f7-880e-671844b48858",
+          "silk_edge_clearance|109082000|108391000|fb314266-d74d-493d-959c-77f469a4900c|64d1f858-aa38-4f10-97e1-aaeada27c2d6",
           ""
         ],
         [
-          "silk_edge_clearance|109082000|97023000|fb314266-d74d-493d-959c-77f469a4900c|161eabf8-f120-4859-b8cd-aa5e31311b73",
+          "silk_edge_clearance|109082000|93405000|fb314266-d74d-493d-959c-77f469a4900c|2ca23d53-e85e-43f7-880e-671844b48858",
           ""
         ],
         [
-          "silk_edge_clearance|148082000|105773000|fb314266-d74d-493d-959c-77f469a4900c|cd8d4f6c-9640-47a2-8810-5f58a4bd6b05",
+          "silk_edge_clearance|109082000|94728300|fb314266-d74d-493d-959c-77f469a4900c|161eabf8-f120-4859-b8cd-aa5e31311b73",
           ""
         ],
         [
-          "silk_edge_clearance|148082000|105898000|fb314266-d74d-493d-959c-77f469a4900c|64d1f858-aa38-4f10-97e1-aaeada27c2d6",
+          "silk_edge_clearance|148082000|107019500|fb314266-d74d-493d-959c-77f469a4900c|31f13ba5-1405-40f7-9f2e-b78977dbcd80",
           ""
         ],
         [
-          "silk_edge_clearance|148082000|95898000|fb314266-d74d-493d-959c-77f469a4900c|b9337e11-48ca-4ab4-a8d5-b94b3e84aa6b",
+          "silk_edge_clearance|148082000|108391000|fb314266-d74d-493d-959c-77f469a4900c|b9337e11-48ca-4ab4-a8d5-b94b3e84aa6b",
           ""
         ],
         [
-          "silk_edge_clearance|148082000|96023000|fb314266-d74d-493d-959c-77f469a4900c|0a093fe7-7f40-4f14-aade-53a3da997466",
+          "silk_edge_clearance|148082000|93405000|fb314266-d74d-493d-959c-77f469a4900c|cd8d4f6c-9640-47a2-8810-5f58a4bd6b05",
           ""
         ],
         [
-          "silk_over_copper|109082000|97998000|161eabf8-f120-4859-b8cd-aa5e31311b73|9374cea3-65f1-4640-89b1-25e8573335ff",
-          ""
-        ],
-        [
-          "silk_over_copper|111082000|105898000|a5d1d7d9-1445-487a-b514-983a4497638d|570d2f12-bb33-4f43-bdbb-4accc2d36402",
-          ""
-        ],
-        [
-          "silk_over_copper|146082000|105898000|64d1f858-aa38-4f10-97e1-aaeada27c2d6|4d59757a-1b20-442b-a1b8-b8f988094392",
-          ""
-        ],
-        [
-          "silk_over_copper|146082000|95898000|b9337e11-48ca-4ab4-a8d5-b94b3e84aa6b|361347a7-cc4b-4cf3-9d7d-232feca25cf6",
-          ""
-        ],
-        [
-          "silk_overlap|146840000|105898000|64d1f858-aa38-4f10-97e1-aaeada27c2d6|ccbf1509-a30c-4ece-9116-bcdbcfe25c6c",
-          ""
-        ],
-        [
-          "silk_overlap|146840000|95898000|005903c2-779b-45eb-9a78-d6728edc45b3|b9337e11-48ca-4ab4-a8d5-b94b3e84aa6b",
+          "silk_edge_clearance|148082000|93410000|fb314266-d74d-493d-959c-77f469a4900c|1a360c25-9105-49b2-8630-9e8f2756cb9b",
           ""
         ]
       ],
@@ -753,7 +733,7 @@
         "uuid": "e571be00-b136-4c9a-822d-18ef685b812c"
       }
     ],
-    "used_designators": "#FLG1-4,U1-3,#PWR1-11,#PWR14-16,D1-2,C1-6,R1-2,R5-6,J1-9",
+    "used_designators": "#FLG1-6,U1-3,#PWR1-12,#PWR14-16,D1-2,C1-6,R1-2,R5-6,J1-9",
     "variants": []
   },
   "sheets": [

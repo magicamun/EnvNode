@@ -1,20 +1,29 @@
 # Dokumentationsstand
 
-Stand: **3. November 2026**. „Abgeschlossen“ bezeichnet die redaktionell vollständige Aufbau- und Bring-up-Anleitung. Der reale Fertigungs-/Prüfstand steht jeweils in der Anleitung.
+Stand: **15. November 2026**. „Abgeschlossen“ bezeichnet die redaktionell vollständige Aufbau- und Bring-up-Anleitung. Der reale Fertigungs-/Prüfstand steht jeweils in der Anleitung.
 
 ## Abgeschlossen
 
-- EnvNode Mini 0.9.0 und Weatherstation 0.3.0
-- ORing Power 0.1.1 und DuoRelay 0.3
+- EnvNode Mini 0.10.0 und Weatherstation 0.4
+- ORing Power 0.1.2 und DuoRelay 0.3
 - AnalogHydroPressure 0.6
 - RainDetectorController 0.4 und RainDetectorHead 0.2
-- Test-Controller, Input-Adapter und Modul-Adapter, jeweils 0.1
+- Test-Controller 0.2, ESP32 DevKitC Adapter 0.3 und Modul-Adapter 0.2
 
 [Zu den Anleitungen](index.md).
 
+## Revisionsbindung und Abnahme
+
+Die aktuellen Anleitungen und PDF-Ausgaben dokumentieren den jeweiligen
+CAD-Stand. Die bisherigen Anleitungen bleiben unter „Alte Revisionen“ erhalten.
+Für Mini 0.10.0, Weather 0.4, Test-Controller 0.2, DevKitC Adapter 0.3 und
+Modul-Adapter 0.2 steht die physische Abnahme am gefertigten Aufbau aus.
+Die PCB- und Kit-Artikel sind anhand des abgeschlossenen InvenTree-Abgleichs vom
+15. November 2026 zugeordnet und in den aktuellen Anleitungen ausgewiesen.
+
 ## Teilumfang
 
-- SCT013Head 0.2: korrigierter Lumberg-Anschluss dokumentiert; Abbildungen und Nullmessungsprotokolle zeigen noch Rev. 0.1. Die Firmware-Einrichtung ist auf der Sensorseite beschrieben.
+- SCT013Head 0.2: korrigierter Lumberg-Anschluss dokumentiert; Abbildungen zeigen Rev. 0.2; die historischen Nullmessungsprotokolle stammen aus dem früheren Prüfaufbau. Die Firmware-Einrichtung ist auf der Sensorseite beschrieben.
 - I²C Carrier HalfSize 0.1: Montage und Jumper beschrieben; vollständiger Bring-up fehlt.
 
 ## Noch zu erstellen

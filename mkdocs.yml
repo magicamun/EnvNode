@@ -13,6 +13,8 @@ exclude_docs: |
 copyright: '© 2026 Lutz Thielemann · <a href="https://github.com/magicamun/EnvNode/blob/main/LICENSE">Lizenz und Nutzung</a>'
 theme:
   name: material
+  custom_dir: docs/overrides
+  favicon: favicon.png
   language: de
   features:
     - navigation.sections
@@ -39,14 +41,16 @@ nav:
   - Start: index.md
   - Dein erstes EnvNode: getting-started/index.md
   - Anwendungen:
+      - WeatherStation einrichten: firmware/example-weatherstation.md
       - Ich möchte messen: applications/measurements.md
       - Benetzung beobachten: applications/rain-detector.md
       - Relais schalten: firmware/example-relay.md
   - Inbetriebnahme:
       - Übersicht: commissioning/index.md
-      - Gerät und Netzwerk: firmware/configuration.md
+      - Erste Verbindung und Grundeinrichtung: firmware/configuration.md
       - I²C-Sensoren: commissioning/i2c-sensors.md
       - Regenwippe: commissioning/rain-gauge.md
+      - SCT013: sensors/sct013/commissioning.md
       - RainDetector: commissioning/rain-detector.md
       - Displays: firmware/values-displays.md
       - DuoRelay einrichten: modules/duo-relay/commissioning.md
@@ -58,12 +62,10 @@ nav:
           - Übersicht: mainboards/index.md
           - Mini:
               - Übersicht: mainboards/mini/index.md
-              - Revision 0.10.0: mainboards/mini/revisions/0.10.0.md
-              - Aufbau und Prüfung 0.9.0: mainboards/mini/assembly.md
+              - Aufbau und Prüfung 0.10.0: mainboards/mini/assembly.md
           - Weather:
               - Übersicht: mainboards/weatherstation/index.md
-              - Revision 0.4: mainboards/weatherstation/revisions/0.4.md
-              - Aufbau und Prüfung 0.3.0: mainboards/weatherstation/assembly.md
+              - Aufbau und Prüfung 0.4: mainboards/weatherstation/assembly.md
           - ORing Power:
               - Übersicht: mainboards/oring-power/index.md
               - Aufbau und elektrische Prüfung: mainboards/oring-power/assembly.md
@@ -94,11 +96,6 @@ nav:
           - Übersicht & Pinouts: interfaces/index.md
           - Modulschnittstelle im Detail: concepts/module-interface.md
       - Kompatibilität: compatibility.md
-      - Testhardware:
-          - Übersicht: hardware/testhardware/index.md
-          - Test-Controller: mainboards/test-controller/index.md
-          - Input-Adapter: mainboards/input-adapter/index.md
-          - Modul-Adapter: mainboards/module-adapter/index.md
   - Firmware:
       - Übersicht: firmware/overview.md
       - Downloads: firmware/downloads.md
@@ -106,24 +103,44 @@ nav:
           - Bedienungsanleitung: firmware/index.md
           - Begriffe und Oberfläche: firmware/basics.md
           - Bauen und Aufspielen: firmware/installation.md
-          - Erste Inbetriebnahme: firmware/configuration.md
-          - GeoPosition und Meereshöhendruck: firmware/geo-position-pressure.md
-          - Hardware und Provisioning: firmware/provisioning.md
+          - Gerät einrichten:
+              - Erste Verbindung und Grundeinrichtung: firmware/configuration.md
+              - Netzwerk: firmware/network.md
+              - Sprache und Zeit: firmware/language-time.md
+              - Gerät und Standort: firmware/device.md
+              - Einheiten: firmware/units.md
+              - Hardwareerkennung und Provisioning: firmware/provisioning.md
           - Sensoren und Messwerte: firmware/sensors.md
+          - Luftdruck auf Meereshöhe: firmware/geo-position-pressure.md
           - Ausgänge schalten: firmware/actuators.md
           - Lokale Controller: firmware/controllers.md
-          - Values und Anzeigen: firmware/values-displays.md
+          - Values: firmware/values.md
+          - Displays und Inhaltsseiten: firmware/values-displays.md
           - MQTT und Home Assistant: firmware/mqtt.md
           - Wartung und Diagnose: firmware/maintenance.md
           - Beispiele:
+              - WeatherStation: firmware/example-weatherstation.md
               - Mini mit SHT4x: firmware/example-measurement.md
-      - Test/Provisioning:
-          - Übersicht und Stand: firmware/test-provisioning/index.md
-          - Firmware und Inbetriebnahme: firmware/test-provisioning/inbetriebnahme.md
-          - Controller und Adapter: firmware/test-provisioning/hardwareprofile.md
-          - Hardware-Selbsttests: firmware/test-provisioning/selbsttests.md
-          - Mainboards prüfen: firmware/test-provisioning/board-pruefung.md
-          - Provisioning und Profile: firmware/test-provisioning/provisioning-profile.md
+  - Test/Provisioning:
+      - Übersicht: test-provisioning/index.md
+      - Hardware und Aufbau:
+          - Übersicht: test-provisioning/hardware/index.md
+          - Test-Controller:
+              - Übersicht: test-provisioning/hardware/test-controller/index.md
+              - Aufbau und elektrische Prüfung: test-provisioning/hardware/test-controller/assembly.md
+          - ESP32 DevKitC Adapter:
+              - Übersicht: test-provisioning/hardware/input-adapter/index.md
+              - Aufbau und elektrische Prüfung: test-provisioning/hardware/input-adapter/assembly.md
+          - Modul-Adapter:
+              - Übersicht: test-provisioning/hardware/module-adapter/index.md
+              - Aufbau und elektrische Prüfung: test-provisioning/hardware/module-adapter/assembly.md
+      - Inbetriebnahme:
+          - Firmware und Versorgung: test-provisioning/commissioning/index.md
+          - Controller und Adapter auswählen: test-provisioning/commissioning/hardwareprofile.md
+          - Hardware-Selbsttests: test-provisioning/commissioning/selbsttests.md
+      - Bedienung:
+          - Mainboards prüfen: test-provisioning/operation/board-pruefung.md
+          - Provisioning und Profile: test-provisioning/operation/provisioning-profile.md
   - Aufbauanleitungen:
       - Übersicht: guides/index.md
       - Dokumentationsstand: guides/status.md

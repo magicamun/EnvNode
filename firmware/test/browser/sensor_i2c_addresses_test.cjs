@@ -40,15 +40,15 @@ gpio.selectedOptions = [gpio.options[0]];
 context.sensorFields(true);
 assert.equal(element('sensorPortKind').textContent, 'ADC-Port');
 assert.equal(element('ctFields').disabled, false);
-assert.equal(element('gpioConfiguration').style.display, 'block');
-assert.equal(element('i2cConfiguration').style.display, 'none');
+assert.equal(element('gpioConfiguration').hidden, false);
+assert.equal(element('i2cConfiguration').hidden, true);
 assert.equal(gpio.value, 'sct-adc');
 assert.deepEqual(gpio.options.filter(o=>!o.hidden).map(o=>o.value), ['sct-adc']);
 
 impl.options[0].dataset = {kind:'ads1115', interface:'I2C', requires:'0', interval:'1000'};
 context.sensorFields(true);
 assert.equal(element('ctFields').disabled, true);
-assert.equal(element('gpioConfiguration').style.display, 'none');
-assert.equal(element('i2cConfiguration').style.display, 'block');
+assert.equal(element('gpioConfiguration').hidden, true);
+assert.equal(element('i2cConfiguration').hidden, false);
 
 console.log('PASS I2C sensor form: all ADS1115 addresses and transitions to existing sensors');

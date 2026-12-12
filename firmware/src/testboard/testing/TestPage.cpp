@@ -23,9 +23,11 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += de ? "Board laden / neuer Testlauf" : "Load board / new session";
     html += "</button><button id='test-refresh'>";
     html += de ? "Remote-Profile aktualisieren" : "Refresh remote profiles";
-    html += "</button><button id='test-export' disabled>";
+    html += "</button><div id='test-identity-wrap' class='test-export-status' hidden><strong id='test-identity' role='status'></strong><p id='test-run-id'></p><p id='test-board-uuid' hidden></p><button id='test-bind' type='button'>";
+    html += de ? "EEPROM lesen und Platine zuordnen" : "Read EEPROM and link board";
+    html += "</button><button id='test-export' aria-describedby='test-identity' disabled>";
     html += de ? "Prüfprotokoll herunterladen (JSON)" : "Download test report (JSON)";
-    html += "</button><p id='test-profile-status' role='status'></p><p id='test-reference' class='help'></p><p id='test-directed' class='help'></p><details><summary>";
+    html += "</button></div><p id='test-profile-status' role='status'></p><p id='test-reference' class='help'></p><p id='test-directed' class='help'></p><details><summary>";
     html += de ? "Quelle der Prüfdaten" : "Test data source";
     html += "</summary><p id='test-source' class='help'></p></details></section><section class='card'><h2 id='test-instruction'></h2><p id='test-summary' role='status' aria-live='polite'></p><label id='test-fault-wrap'>";
     html += de ? "Simulierter Zustand" : "Simulated condition";
@@ -36,7 +38,7 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += "</option><option value='diode-short'>";
     html += de ? "Gerichtete Sperrpfade überbrückt" : "Directed blocking paths bridged";
     html += "</option></select></label><label id='test-confirm-wrap'><input type='checkbox' id='test-confirm'>";
-    html += de ? "Prüfling ohne Versorgung und ohne ESP32; Provisioning-Kabel getrennt, richtiger Pigtail verbunden. Hardwareauswahl entspricht dem angeschlossenen Adapter." : "Target unpowered, ESP32 removed, provisioning cable disconnected, correct pigtail connected. Selected hardware matches the connected adapter.";
+    html += de ? "Prüfling ohne Versorgung und ohne ESP32; Provisioning-Kabel getrennt, richtiger Pigtail verbunden. Hardwareauswahl entspricht dem angeschlossenen Adapter. Es ist dieselbe Platine wie bei den bisherigen Schritten dieses Prüflaufs." : "Target unpowered, ESP32 removed, provisioning cable disconnected, correct pigtail connected. Selected hardware matches the connected adapter. This is the same board as in the previous steps of this run.";
     html += "</label><div class='actions'><button id='test-start'>";
     html += de ? "Verbunden – Prüfung starten" : "Connected – start test";
     html += "</button><button id='test-next'>";
@@ -54,7 +56,7 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += de ? "Einzelprüfungen: Kontakt gegen Prüfeingang" : "Individual checks: contact against measurement input";
     html += "</h2><p class='help'>";
     html += de ? "● Durchgang erwartet · ○ Trennung erwartet · ! unerwarteter Durchgang · × fehlender Durchgang · E Messfehler · D? gerichteter Pfad, Gegenprüfung fehlt · D gerichteter Pfad bestätigt · S Sperrrichtung getrennt. Kontakte ohne positiven Prüfpfad bleiben unvollständig." : "● Expected continuity · ○ Expected isolation · ! Unexpected continuity · × Missing continuity · E Measurement error · D? directed path awaiting reverse check · D directed path verified · S reverse direction isolated. Contacts without a positive test path remain incomplete.";
-    html += "</p><div class='table-scroll'><table id='test-matrix'></table></div></section></div><style>#test-app [hidden]{display:none!important}.test-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px}.test-layout svg{width:100%;max-height:700px;background:#17483e;border-radius:8px}.test-layout ol{padding-left:24px}.test-layout li{padding:4px}.test-layout li.current{font-weight:750;background:#fff0d7}.test-layout li button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:5px 3px;white-space:normal}.test-layout li button:hover:not(:disabled){background:#fff0d7}.test-layout li.current button{font-weight:750}#test-matrix td,#test-matrix th{padding:4px;min-width:22px;text-align:center}#test-matrix th:first-child{min-width:160px;text-align:left}button:disabled{opacity:.45;cursor:default}@media(max-width:850px){.test-layout{grid-template-columns:1fr}}</style><script src='/test/ui.js'></script>";
+    html += "</p><div class='table-scroll'><table id='test-matrix'></table></div></section></div><style>#test-app [hidden]{display:none!important}.test-export-status{margin:16px 0;padding:12px 16px;border:1px solid var(--ink);border-inline-start:5px solid #a36314;border-radius:6px}.test-export-status[data-bound=true]{border-inline-start-color:#20805c}.test-export-status p{margin:6px 0;overflow-wrap:anywhere}.test-export-status button{margin-top:8px}.test-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px}.test-layout svg{width:100%;max-height:700px;background:#17483e;border-radius:8px}.test-layout ol{padding-left:24px}.test-layout li{padding:4px}.test-layout li.current{font-weight:750;background:#fff0d7}.test-layout li button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:5px 3px;white-space:normal}.test-layout li button:hover:not(:disabled){background:#fff0d7}.test-layout li.current button{font-weight:750}#test-matrix td,#test-matrix th{padding:4px;min-width:22px;text-align:center}#test-matrix th:first-child{min-width:160px;text-align:left}button:disabled{opacity:.45;cursor:default}@media(max-width:850px){.test-layout{grid-template-columns:1fr}}</style><script src='/test/ui.js'></script>";
     return html;
 }
 } }

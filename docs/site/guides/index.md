@@ -8,15 +8,15 @@ zur Einrichtung mit der Software. Wähle die Aufbauanleitung passend zur tatsäc
 | --- | --- | --- |
 | DuoRelay | 0.3 | [Aufbau und elektrische Prüfung](../modules/duo-relay/assembly.md) |
 | ORing Power | 0.1.2 | [Web](../mainboards/oring-power/assembly.md) |
-| EnvNode Mini | 0.9.0 | [Web](../mainboards/mini/assembly.md) |
-| Weatherstation | 0.3.0 | [Web](../mainboards/weatherstation/assembly.md) |
+| EnvNode Mini | 0.10.0 | [Web](../mainboards/mini/assembly.md) |
+| Weatherstation | 0.4 | [Web](../mainboards/weatherstation/assembly.md) |
 | AnalogHydroPressure | 0.6 | [Web](../modules/analog-hydro-pressure/assembly.md) |
 | AnalogHydroPressure | 0.8 | [Web](../modules/analog-hydro-pressure/revisions/0.8.md) |
 | RainDetectorController | 0.4 | [Web](../sensors/rain-detector-controller/assembly.md) |
 | RainDetectorHead | 0.2 | [Web](../sensors/rain-detector-head/assembly.md) |
-| Test-Controller | 0.1 | [Web](../mainboards/test-controller/index.md) |
-| Input-Adapter | 0.1 | [Web](../mainboards/input-adapter/index.md) |
-| Modul-Adapter | 0.1 | [Web](../mainboards/module-adapter/index.md) |
+
+Die Aufbauanleitungen der Prüfvorrichtung stehen gesammelt unter
+[Test/Provisioning: Hardware und Aufbau](../test-provisioning/hardware/index.md).
 
 ## Teilanleitungen
 

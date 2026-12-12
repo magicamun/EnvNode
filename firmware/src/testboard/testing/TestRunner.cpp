@@ -39,8 +39,20 @@ bool TestRunner::load(const BoardDefinition& board) {
     for (size_t i = 0; i < MaxConnectors; ++i) std::fill_n(results_[i], MaxContacts * MaxInputs, Result::Pending);
     std::fill_n(completedByConnector_, MaxConnectors, 0);
     std::fill_n(verdicts_, MaxConnectors, Verdict::Untested);
+    uint8_t uuid[InstanceUuid::Size];
+    InstanceUuid::generate(uuid);
+    InstanceUuid::format(uuid, runId_);
+    boardUuid_[0] = 0;
     phase_ = Phase::AwaitingConnection; ++generation_; return true;
 }
+bool TestRunner::confirmBoardUuid(const char* uuid) {
+    if (!board_ || phase_ == Phase::Running || !uuid || std::strlen(uuid) != sizeof(boardUuid_) - 1) return false;
+    if (boardUuid_[0]) return std::strcmp(boardUuid_, uuid) == 0;
+    std::memcpy(boardUuid_, uuid, sizeof(boardUuid_));
+    ++generation_;
+    return true;
+}
+
 bool TestRunner::resetForModeChange() {
     if(phase_==Phase::Running)return false;
     if(board_)return load(*board_);

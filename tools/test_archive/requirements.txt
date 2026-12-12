@@ -1,0 +1,2 @@
+# EnvNode: see repository LICENSE.
+reportlab>=4.2,<5

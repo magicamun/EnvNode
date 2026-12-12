@@ -11,6 +11,12 @@ thermischen Eigenschaften des eigenen Aufbaus.
 [Controller](../sensors/rain-detector-controller/assembly.md) und
 [Head](../sensors/rain-detector-head/assembly.md) müssen elektrisch geprüft sein.
 Dort stehen Kontaktbelegung, Versorgung, Heizlast und separate Funktionstests.
+**Verdrehsichere Steckverbindung:** Der Head kann auch um 180° gedreht auf den
+Controller gesteckt werden. Die Belegung ist absichtlich so ausgeführt, dass
+Sensorfläche und Heizung in beiden Steckrichtungen passend verbunden sind.
+Beide Steckverbinder spannungsfrei vollständig und ohne Versatz zusammenstecken.
+[Montage und Steckrichtungen](../sensors/rain-detector-head/assembly.md#head-auf-den-controller-stecken).
+
 Benötigt werden ein geeigneter Frequenzeingang für RAIN_FREQ und ein freier
 Digitalausgang für HEATER_EN. Wähle die Ressourcen nach tatsächlicher Verdrahtung
 und aktivem Boardprofil. Die 5-V-Versorgung muss die Heizlast mittragen.
@@ -51,6 +57,67 @@ Das Sensor-Ausgabeintervall (voreingestellt 5000 ms) bestimmt die Veröffentlich
 Die lokale Frequenzmessung arbeitet unabhängig davon in ungefähr 250-ms-Fenstern.
 Die Automatik verwendet Heizung aus oder 100 %, auch bei einem PWM-Aktor.
 
+### Bedeutung der Erkennungsparameter
+
+**Benetzung:** Die Firmware sucht einen ausreichend schnellen Frequenzabfall.
+Das Flankenfenster begrenzt den Vergleichszeitraum. Sowohl der absolute Abfall
+in Hz als auch der relative Abfall in Promille müssen erreicht werden.
+5 ‰ entsprechen 0,5 %, nicht 5 %. Eine Veränderung dieser Werte verändert die
+Empfindlichkeit gegenüber neuer Benetzung, nicht die Niederschlagsmenge in mm.
+
+**Regenende:** Die Ruhezeit beginnt mit der letzten erkannten neuen Benetzung.
+Ihr Ablauf bedeutet, dass keine neue Benetzung erkannt wurde; die Fläche kann
+weiterhin nass sein. Deshalb wird Trockenheit getrennt bestätigt.
+
+**Trockenschwelle:** Die steigende Frequenz muss die Schwelle erreichen, damit
+die Trockenbestätigung beginnen kann. Fällt sie anschließend unter
+`Trockenschwelle − Trockenhysterese`, wird diese Bestätigung zurückgesetzt.
+Die Hysterese muss größer null und kleiner als die Trockenschwelle sein.
+Die Bestätigungsdauer verhindert, dass ein kurzer hoher Frequenzwert bereits
+als verlässlich trocken gilt.
+
+### Trockenschwelle am eigenen Aufbau bestimmen
+
+1. Head in vorgesehener mechanischer Ausführung, mit finaler Beschichtung und
+   Verkabelung trocken betreiben. Automatische Heizanforderungen zunächst
+   stoppen; kontrollieren, dass die Heizung wirklich aus ist.
+2. Trockene Frequenz über mehrere Messungen beobachten und deren Schwankungsbereich
+   notieren. Eine einzelne Messung ist noch kein Referenzbereich.
+3. Die Sensorfläche kontrolliert benetzen und Frequenzabfall sowie anschließende
+   Erholung beim Trocknen beobachten. Andere Teile trocken halten.
+4. Die Trockenschwelle so wählen, dass der tatsächlich trockene Head sie
+   zuverlässig erreicht und eine noch benetzte Fläche nicht voreilig trocken
+   bestätigt wird. Die Trockenhysterese anhand der beobachteten Schwankungen
+   wählen; die Bestätigungsdauer ergänzt die Frequenzgrenze.
+5. Parameter speichern und Controlleränderungen anwenden. Startprüfung,
+   Benetzung und vollständiges Trocknen erneut durchlaufen lassen.
+6. Erst anschließend Empfindlichkeit und Regenende-Ruhezeit anhand der beobachteten
+   Ereignisse nachführen und im vorgesehenen Außenbetrieb überprüfen.
+
+Die trockene Grundfrequenz, Montagebedingungen und verwendeten Parameter notieren.
+Sind trockener und benetzter Bereich nicht ausreichend unterscheidbar, zuerst
+Aufbau und Signal untersuchen. Die Voreinstellung 32000 Hz ist kein universeller
+Kalibrierwert. Einen am Versuchsaufbau bestimmten Wert nach Änderung von Head,
+Beschichtung, Kabel oder Montage erneut prüfen.
+
+## Optional: vorbeugend nach Taupunktabstand heizen
+
+Ab Firmware 0.8.12 kann im RainDetector-Controller eine lokale Klimaquelle
+gewählt werden, die Temperatur und Taupunkt liefert. Mit leerer Auswahl bleibt
+vorbeugendes Heizen aus. Als Klimaquelle den Sensor wählen, der die Außenbedingungen am Head möglichst
+gut beschreibt; ein Sensor im warmen Gehäuse ist dafür nicht automatisch geeignet.
+Ein- und Ausschaltschwelle beziehen sich auf den Abstand
+**Temperatur minus Taupunkt** in °C; die Einschaltschwelle muss kleiner als die
+Ausschaltschwelle sein. Werte passend zum vorgesehenen Aufbau wählen.
+
+Die Zusatzanforderung gilt nur bei gültiger Frequenz und bestätigtem trockenen
+Head. Ungültige oder über 120 Sekunden alte Klimawerte unterdrücken sie.
+Die Heizung bleibt eine 0-/100-%-Ansteuerung; der Entscheidungsgrund
+`dew_prevention` unterscheidet die Anforderung von der Benetzungstrocknung.
+Die Implementierung ist vorhanden, der dokumentierte Praxistest mit
+angeschlossener Klimaquelle steht noch aus. Zunächst den Grundablauf unten mit
+deaktiviertem Taupunktheizen prüfen und die Zusatzfunktion anschließend separat testen.
+
 ## Funktion und Abschaltung prüfen
 
 Aktivierte Sensoren und Controller starten nach Boot oder Laufzeitübernahme
@@ -68,7 +135,8 @@ Regenende und trocken sind verschiedene Zustände.
 die Automatik; für erneuten Automatikbetrieb ist **Start** erforderlich.
 Ungültige oder fehlende Frequenz muss die Heizung abschalten und den Regenzustand
 auf unbekannt setzen. Signalwiederkehr allein ist nach verbrauchter Startprüfung
-kein automatischer neuer Heizauftrag; danach ist neue Benetzung erforderlich.
+kein automatischer neuer Heizauftrag; für die Benetzungstrocknung ist danach neue Benetzung erforderlich.
+Optionales Taupunktheizen hat eine eigene Anforderung gemäß dem Abschnitt oben.
 Verdrahtungsänderungen für Prüfungen nur spannungsfrei vornehmen.
 
 Nach Neustart Zuordnungen und Parameter kontrollieren. Für dauerhaft abgeschaltete

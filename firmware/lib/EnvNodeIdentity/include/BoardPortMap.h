@@ -23,6 +23,7 @@ struct BoardPortMap {
 class BoardPortMapCodec {
 public:
     static constexpr size_t MaximumBytes = 1024;
+    static bool validate(const BoardPortMap&);
     static bool encode(const BoardPortMap&, uint8_t*, size_t, size_t&);
     static bool decode(const uint8_t*, size_t, BoardPortMap&);
 };

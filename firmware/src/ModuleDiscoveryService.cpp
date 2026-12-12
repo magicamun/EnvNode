@@ -1,3 +1,4 @@
+#include "InstanceUuid.h"
 #include "ModuleDiscoveryService.h"
 
 #include <new>
@@ -85,7 +86,7 @@ void ModuleDiscoveryService::scan() {
                     results_[index].descriptorInstanceId[byte] =
                         descriptorScratch_.instanceId[byte];
                 }
-                results_[index].descriptorHasInstanceId = true;
+                results_[index].descriptorHasInstanceId = InstanceUuid::assigned(descriptorScratch_.instanceId);
                 results_[index].descriptorSerialNumber = descriptorScratch_.serialNumber;
                 results_[index].descriptorProductionBatch = descriptorScratch_.productionBatch;
                 results_[index].descriptorProductionDate = descriptorScratch_.productionDate;

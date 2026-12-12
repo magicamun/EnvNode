@@ -7,6 +7,7 @@
 #include "SimulatedFixture.h"
 #include "PhysicalFixture.h"
 #include "../profiles/ProfileRepository.h"
+#include "ProvisioningSnapshot.h"
 namespace EnvNode { namespace Testing {
 class TestWebRoutes : public IWebRoutes {
 public:
@@ -15,6 +16,7 @@ public:
     void setBuildIdentity(const char* commit,const char* build) {gitCommit_=commit;buildNumber_=build;}
     void attachMeasurement(SelectableFixture& fixture) { measurement_ = &fixture; }
     void attachProfiles(ProfileRepository& profiles) { profiles_ = &profiles; }
+    void attachBoardReader(std::function<bool(ProvisioningSnapshot&)> reader) { boardReader_ = reader; }
     void setHardwareBusy(std::function<bool()> busy) { hardwareBusy_ = busy; }
     void registerRoutes(WebServer& server) override;
     void tick(uint32_t now) { runner_.tick(now); }
@@ -23,6 +25,7 @@ private:
     void page();
     void state();
     void action();
+    void boardIdentity(bool confirm);
     void reportContact();
     FixtureSelection* selection_=nullptr;
     std::function<void()> selectionChanged_;
@@ -34,6 +37,7 @@ private:
     SimulatedFixture& fixture_;
     TestRunner& runner_;
     std::function<bool()> hardwareBusy_;
+    std::function<bool(ProvisioningSnapshot&)> boardReader_;
     SelectableFixture* measurement_ = nullptr;
     ProfileRepository* profiles_ = nullptr;
 };

@@ -1,7 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "HardwareProvisioningWebRoutes.h"
 #include "ModuleProfileTemplate.h"
-#include "InstanceUuid.h"
 #include "HtmlEscaping.h"
 #include <cstring>
 #include <new>
@@ -129,7 +128,7 @@ void HardwareProvisioningWebRoutes::handleRemoteProfileWrite(){
     }else{
         const String slot=server_.arg("remoteSlot"),batch=server_.arg("remoteBatch"),date=server_.arg("remoteDate");
         if(!options_.modules||(slot!="A"&&slot!="B")||serial.length()>64||batch.length()>64||date.length()>10){fail("InvalidModuleData");return;}
-        ModuleManufacturingData m;random_(m.instanceId,sizeof(m.instanceId));InstanceUuid::makeVersion4(m.instanceId);
+        ModuleManufacturingData m;
         m.serialNumber=serial.c_str();m.productionBatch=batch.c_str();m.productionDate=date.c_str();
         std::unique_ptr<uint8_t[]> payload(new(std::nothrow) uint8_t[HardwareDescriptorStore::MaximumPayloadSize]);size_t payloadSize=0;
         if(!payload||!instantiateModuleProfile(data.get(),size,m,payload.get(),HardwareDescriptorStore::MaximumPayloadSize,payloadSize)){fail("InvalidModuleTemplate");return;}

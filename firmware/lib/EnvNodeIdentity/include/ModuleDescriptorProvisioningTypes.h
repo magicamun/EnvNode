@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE.
 #pragma once
 #include "ModuleSlot.h"
+#include "InstanceUuid.h"
 #include "HardwareDescriptorCodec.h"
 #include "HardwareDescriptorStore.h"
 #include "HardwareDescriptorCompatibilityTypes.h"
@@ -27,6 +28,7 @@ struct ModuleDescriptorProvisioningResult {
         HardwareDescriptorCompatibilityStatus::UnsupportedPlatform;
     HardwareDescriptorBank bank = HardwareDescriptorBank::None;
     uint32_t generation = 0;
+    uint8_t uuid[InstanceUuid::Size] = {};
 };
 
 const char* moduleDescriptorProvisioningStatusName(ModuleDescriptorProvisioningStatus status);

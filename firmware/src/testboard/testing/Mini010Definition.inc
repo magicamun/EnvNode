@@ -42,28 +42,28 @@ static const SocketContact Mini010Socket[] = {
     {40, "Net-(D1-K)", 189.795f, 86.43f},
 };
 static const Contact Mini010Contacts0[] = {
-    {1, "GND", 188.51f, 116.332f, 689342259200ULL},
-    {2, "+5V", 188.51f, 118.332f, 262144ULL},
-    {3, "/ADC/ADC1", 188.51f, 120.332f, 16ULL},
-    {4, "+3V3_SYS", 188.51f, 122.332f, 274877906944ULL},
-};
-static const Contact Mini010Contacts1[] = {
     {1, "GND", 66.234f, 122.322f, 689342259200ULL},
     {2, "+5V", 66.234f, 120.322f, 262144ULL},
     {3, "/ADC/ADC2", 66.234f, 118.322f, 32ULL},
     {4, "+3V3_SYS", 66.234f, 116.322f, 274877906944ULL},
 };
-static const Contact Mini010Contacts2[] = {
-    {1, "GND", 186.46f, 106.325f, 689342259200ULL},
-    {2, "+3V3_SYS", 187.46f, 106.325f, 274877906944ULL},
-    {3, "I2C0_SDA", 188.46f, 106.325f, 4294967296ULL},
-    {4, "I2C0_SCL", 189.46f, 106.325f, 34359738368ULL},
+static const Contact Mini010Contacts1[] = {
+    {1, "GND", 188.51f, 116.332f, 689342259200ULL},
+    {2, "+5V", 188.51f, 118.332f, 262144ULL},
+    {3, "/ADC/ADC1", 188.51f, 120.332f, 16ULL},
+    {4, "+3V3_SYS", 188.51f, 122.332f, 274877906944ULL},
 };
-static const Contact Mini010Contacts3[] = {
+static const Contact Mini010Contacts2[] = {
     {1, "GND", 186.46f, 96.325f, 689342259200ULL},
     {2, "+3V3_SYS", 187.46f, 96.325f, 274877906944ULL},
     {3, "I2C0_SDA", 188.46f, 96.325f, 4294967296ULL},
     {4, "I2C0_SCL", 189.46f, 96.325f, 34359738368ULL},
+};
+static const Contact Mini010Contacts3[] = {
+    {1, "GND", 186.46f, 106.325f, 689342259200ULL},
+    {2, "+3V3_SYS", 187.46f, 106.325f, 274877906944ULL},
+    {3, "I2C0_SDA", 188.46f, 106.325f, 4294967296ULL},
+    {4, "I2C0_SCL", 189.46f, 106.325f, 34359738368ULL},
 };
 static const Contact Mini010Contacts4[] = {
     {1, "GND", 65.284f, 96.325f, 689342259200ULL},
@@ -78,22 +78,6 @@ static const Contact Mini010Contacts5[] = {
     {4, "I2C1_SCL", 68.284f, 106.325f, 512ULL},
 };
 static const Contact Mini010Contacts6[] = {
-    {1, "GND", 158.428f, 77.47f, 689342259200ULL},
-    {2, "+3V3_SYS", 158.428f, 80.01f, 274877906944ULL},
-    {3, "EEPROM_A0_A", 160.968f, 77.47f, 689342259200ULL},
-    {4, "+5V", 160.968f, 80.01f, 262144ULL},
-    {5, "I2C0_SDA", 163.508f, 77.47f, 4294967296ULL},
-    {6, "I2C0_SCL", 163.508f, 80.01f, 34359738368ULL},
-    {7, "I2C1_SDA", 166.048f, 77.47f, 256ULL},
-    {8, "I2C1_SCL", 166.048f, 80.01f, 512ULL},
-    {9, "/ESP32Core/GPIO33", 168.588f, 77.47f, 128ULL},
-    {10, "/ESP32Core/GPIO13", 168.588f, 80.01f, 16384ULL},
-    {11, "/ESP32Core/MOSI", 171.128f, 77.47f, 68719476736ULL},
-    {12, "/ESP32Core/MISO", 171.128f, 80.01f, 1073741824ULL},
-    {13, "/ESP32Core/SCK", 173.668f, 77.47f, 536870912ULL},
-    {14, "/ESP32Core/CS", 173.668f, 80.01f, 268435456ULL},
-};
-static const Contact Mini010Contacts7[] = {
     {1, "GND", 81.076f, 77.47f, 689342259200ULL},
     {2, "+3V3_SYS", 81.076f, 80.01f, 274877906944ULL},
     {3, "EEPROM_A0_B", 83.616f, 77.47f, 274877906944ULL},
@@ -109,19 +93,35 @@ static const Contact Mini010Contacts7[] = {
     {13, "/ESP32Core/SCK", 96.316f, 77.47f, 536870912ULL},
     {14, "/ESP32Core/GPIO27", 96.316f, 80.01f, 1024ULL},
 };
+static const Contact Mini010Contacts7[] = {
+    {1, "GND", 158.428f, 77.47f, 689342259200ULL},
+    {2, "+3V3_SYS", 158.428f, 80.01f, 274877906944ULL},
+    {3, "EEPROM_A0_A", 160.968f, 77.47f, 689342259200ULL},
+    {4, "+5V", 160.968f, 80.01f, 262144ULL},
+    {5, "I2C0_SDA", 163.508f, 77.47f, 4294967296ULL},
+    {6, "I2C0_SCL", 163.508f, 80.01f, 34359738368ULL},
+    {7, "I2C1_SDA", 166.048f, 77.47f, 256ULL},
+    {8, "I2C1_SCL", 166.048f, 80.01f, 512ULL},
+    {9, "/ESP32Core/GPIO33", 168.588f, 77.47f, 128ULL},
+    {10, "/ESP32Core/GPIO13", 168.588f, 80.01f, 16384ULL},
+    {11, "/ESP32Core/MOSI", 171.128f, 77.47f, 68719476736ULL},
+    {12, "/ESP32Core/MISO", 171.128f, 80.01f, 1073741824ULL},
+    {13, "/ESP32Core/SCK", 173.668f, 77.47f, 536870912ULL},
+    {14, "/ESP32Core/CS", 173.668f, 80.01f, 268435456ULL},
+};
 static const Contact Mini010Contacts8[] = {
     {1, "GND", 65.334f, 85.73f, 689342259200ULL},
     {2, "Net-(RST1-Pin_2)", 67.334f, 85.73f, 2ULL},
 };
 static const Connector Mini010Connectors[] = {
-    {"ADC1", Pigtail::Gpio, 4, Mini010Contacts0},
-    {"ADC2", Pigtail::Gpio, 4, Mini010Contacts1},
-    {"J7", Pigtail::I2c, 4, Mini010Contacts2},
-    {"J8", Pigtail::I2c, 4, Mini010Contacts3},
+    {"ADC2", Pigtail::Gpio, 4, Mini010Contacts0},
+    {"ADC1", Pigtail::Gpio, 4, Mini010Contacts1},
+    {"J8", Pigtail::I2c, 4, Mini010Contacts2},
+    {"J7", Pigtail::I2c, 4, Mini010Contacts3},
     {"J9", Pigtail::I2c, 4, Mini010Contacts4},
     {"J10", Pigtail::I2c, 4, Mini010Contacts5},
-    {"J1", Pigtail::Module, 14, Mini010Contacts6},
-    {"J2", Pigtail::Module, 14, Mini010Contacts7},
+    {"J2", Pigtail::Module, 14, Mini010Contacts6},
+    {"J1", Pigtail::Module, 14, Mini010Contacts7},
     {"RST1", Pigtail::Reset, 2, Mini010Contacts8},
 };
 static const BoardDefinition Mini010Board{"mini-0.10-pcb0.10.0", "EnvNode Mini", "0.10", "0.10.0", Mini010Socket, Mini010Connectors, sizeof(Mini010Connectors) / sizeof(Mini010Connectors[0]), 40};

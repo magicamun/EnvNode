@@ -1,0 +1,31 @@
+# EnvNode: see repository LICENSE.
+name: envnode-test-archive
+
+services:
+  archive:
+    build:
+      context: ../..
+      dockerfile: tools/test_archive/Dockerfile
+    environment:
+      ARCHIVE_BASE_URL: ${ARCHIVE_BASE_URL:-http://127.0.0.1:8088}
+    ports:
+      - "${ARCHIVE_BIND:-127.0.0.1}:${ARCHIVE_PORT:-8088}:8088"
+    volumes:
+      - archive-data:/var/lib/envnode-test-archive
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8088/', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  archive-data:

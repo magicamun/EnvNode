@@ -222,8 +222,8 @@ private:
             else if (key == static_cast<uint8_t>(Key::HardwareRevision)) parseRevision(descriptor.hardwareRevision);
             else skip();
         }
-        const uint64_t required = bit(Key::TypeId) | bit(Key::InstanceId)
-            | bit(Key::Manufacturer) | bit(Key::HardwareRevision);
+        const uint64_t required = bit(Key::TypeId) | bit(Key::Manufacturer) | bit(Key::HardwareRevision)
+            | (descriptor.objectKind == HardwareDescriptorObjectKind::Module ? 0 : bit(Key::InstanceId));
         if (ok() && (seen & required) != required) status_ = HardwareDescriptorDecodeStatus::MissingRequiredField;
     }
 

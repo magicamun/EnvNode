@@ -21,6 +21,11 @@ public:
     bool write(uint16_t,const uint8_t*,size_t) override {return false;}
 private: const uint8_t* data_;
 };
+bool isBlank(const uint8_t* bytes) {
+    if (bytes[0] != 0xff && bytes[0] != 0) return false;
+    for (size_t i = 1; i < EepromBytes; ++i) if (bytes[i] != bytes[0]) return false;
+    return true;
+}
 bool capture(IIdentityStorage& storage,uint8_t* bytes,ProvisioningSnapshot& out,char target) {
     out={};uint64_t hash=UINT64_C(14695981039346656037);
     for(size_t offset=0;offset<EepromBytes;offset+=32){
@@ -41,7 +46,10 @@ bool BoardIdentityStore::snapshot(ProvisioningSnapshot& out) {
     ReadOnlyImage image(bytes.get());BoardIdentityStore identities(image);BoardPortMapStore maps(image);BoardPortMap map;
     const auto identity=identities.read(false);const auto portmap=maps.read(map);
     out.status=ProvisioningSnapshotStatus::Corrupt;
-    if(identity.status==BoardIdentityStatus::NotProvisioned&&portmap.status==BoardPortMapStatus::NotProvisioned){out.status=ProvisioningSnapshotStatus::Empty;return true;}
+    if (identity.status == BoardIdentityStatus::NotProvisioned && portmap.status == BoardPortMapStatus::NotProvisioned) {
+        if (isBlank(bytes.get())) out.status = ProvisioningSnapshotStatus::Empty;
+        return true;
+    }
     if(identity.status!=BoardIdentityStatus::Valid&&identity.status!=BoardIdentityStatus::UnassignedSerial)return true;
     if(portmap.status==BoardPortMapStatus::Valid){
         if(map.profileId!=encodeBoardProfileId(identity.identity.profileId)||map.revision.major!=identity.identity.revision.major||map.revision.minor!=identity.identity.revision.minor||strcmp(map.serial.value,identity.identity.serialNumber.value))return true;
@@ -51,6 +59,7 @@ bool BoardIdentityStore::snapshot(ProvisioningSnapshot& out) {
         const auto* profile=boardIdentityProfile(identity.identity.profileId,identity.identity.revision);if(!profile)return true;
         snprintf(out.name,sizeof(out.name),"%s",profile->displayName);
     }
+    memcpy(out.uuid,identity.identity.uuid,sizeof(out.uuid));
     out.profileId=encodeBoardProfileId(identity.identity.profileId);out.revision=identity.identity.revision;strcpy(out.serial,identity.identity.serialNumber.value);out.status=ProvisioningSnapshotStatus::Valid;return true;
 }
 bool HardwareDescriptorStore::snapshot(ProvisioningSnapshot& out,ModuleSlot slot) {
@@ -62,12 +71,13 @@ bool HardwareDescriptorStore::snapshot(ProvisioningSnapshot& out,ModuleSlot slot
     if(!payload||!descriptor){out={};return false;}
     const auto read=store.read(payload.get(),MaximumPayloadSize);out.status=ProvisioningSnapshotStatus::Corrupt;
     if(read.status==HardwareDescriptorStoreStatus::NotProvisioned){
-        bool ff=true,zero=true;for(size_t i=0;i<EepromBytes;++i){ff&=bytes[i]==255;zero&=bytes[i]==0;}
-        if(ff||zero)out.status=ProvisioningSnapshotStatus::Empty;
+        if(isBlank(bytes.get()))out.status=ProvisioningSnapshotStatus::Empty;
         return true;
     }
-    if(read.status!=HardwareDescriptorStoreStatus::Valid||HardwareDescriptorCodec::decode(payload.get(),read.envelope.payloadLength,HardwareDescriptorObjectKind::Module,*descriptor)!=HardwareDescriptorDecodeStatus::Valid)return true;
+    if(read.status!=HardwareDescriptorStoreStatus::Valid||read.envelope.objectKind!=HardwareDescriptorObjectKind::Module
+        ||HardwareDescriptorCodec::decode(payload.get(),read.envelope.payloadLength,HardwareDescriptorObjectKind::Module,*descriptor)!=HardwareDescriptorDecodeStatus::Valid)return true;
     if(!copy(out.name,descriptor->name)||!copy(out.serial,descriptor->serialNumber)||!copy(out.batch,descriptor->productionBatch)||!copy(out.date,descriptor->productionDate))return true;
+    memcpy(out.uuid,descriptor->instanceId,sizeof(out.uuid));
     out.revision={descriptor->hardwareRevision.major,descriptor->hardwareRevision.minor};out.status=ProvisioningSnapshotStatus::Valid;return true;
 }
 const char* provisioningSnapshotStatusName(ProvisioningSnapshotStatus s){

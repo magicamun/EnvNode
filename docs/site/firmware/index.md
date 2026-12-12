@@ -1,6 +1,6 @@
 # EnvNode-Firmware bedienen
 
-Die separate Prüfanwendung ist unter [Test/Provisioning](test-provisioning/index.md) dokumentiert.
+Die separate Prüfanwendung ist unter [Test/Provisioning](../test-provisioning/index.md) dokumentiert.
 
 Diese Anleitung führt von der ersten Verbindung mit EnvNode bis zu Messung,
 Schalten, Anzeige und MQTT. Die einzelnen Kapitel nennen bei Bedarf ihren
@@ -19,8 +19,9 @@ begleitet die Einrichtung von Sensoren, Aktoren, Controllern und Displays.
 
 ![Weboberfläche mit Navigation und Konfigurationsseite](../assets/images/firmware/interface-overview.jpg)
 
-Aufnahme von Firmware 0.5.0 auf Mini 0.3 mit DuoRelay 0.3. Die Hardwarebelegung
-ist aufbauspezifisch; die Aufnahme dient der Orientierung in der Bedienoberfläche.
+Aufnahme vom 21.11.2026 mit Firmware **0.8.15** und deutscher Oberfläche.
+Der gezeigte Aufbau verwendet das Mini-Boardprofil 0.8 und DuoRelay 0.3; die
+Hardwarebelegung ist aufbauspezifisch. Die Aufnahme dient der Orientierung.
 
 Welche Sensoren passen zu deiner Messaufgabe? Die
 [Sensorwahl nach Messgröße](../applications/measurements.md) führt zur passenden
@@ -31,32 +32,42 @@ Einrichtung; dieses Kapitel erklärt die Bedienung der Oberfläche.
 | Schritt | Ziel |
 | --- | --- |
 | [1. Begriffe und Oberfläche](basics.md) | Verstehen, welche Aufgabe jede Komponente hat |
-| [2. Erste Inbetriebnahme](configuration.md) | Gerät erreichen und Netzwerk einrichten |
-| [3. Hardware und Provisioning](provisioning.md) | Board und Module richtig zuordnen |
+| [2. Gerät einrichten](configuration.md) | Erste Verbindung, Netzwerk und Grundeinstellungen |
+| [3. Hardwareerkennung und Provisioning](provisioning.md) | Board und Module richtig zuordnen |
 | [4. Erste Messung](sensors.md) | Sensor konfigurieren und Werte prüfen |
 | [5. Ausgänge schalten](actuators.md) | Aktoren sicher einrichten und bedienen |
 | [6. Lokal automatisch steuern](controllers.md) | Controller mit einem Zielaktor verbinden |
-| [7. Values und Anzeigen](values-displays.md) | Eigene Werte und Displayinhalte einrichten |
+| [7. Values](values.md) und [Displays](values-displays.md) | Eigene Auswahlwerte definieren und Inhalte anzeigen |
 | [8. MQTT und Home Assistant](mqtt.md) | Messungen und Zustände extern verwenden |
 | [9. Wartung und Diagnose](maintenance.md) | Sichern, aktualisieren und Fehler eingrenzen |
 
 Wenn das ESP32 noch keine passende Firmware hat, beginne mit
 [Bauen und Aufspielen](installation.md).
 
-## Standort und Luftdruck
+## Grundeinstellungen gezielt nachschlagen
 
-[GeoPosition und Meereshöhendruck](geo-position-pressure.md) beschreibt die
-optionalen Koordinaten, die tatsächliche Sensorhöhe, die lokale Temperaturauswahl
-und den getrennten abgeleiteten Druckwert einschließlich Qualität und Rückfallverhalten.
-Die Funktion steht ab Firmware 0.6.0 zur Verfügung.
+Unter **Gerät einrichten** sind die allgemeinen Einstellungen zusammengefasst:
+[Netzwerk](network.md), [Sprache und Zeit](language-time.md),
+[Gerät und Standort](device.md), [Einheiten](units.md) sowie
+[Hardwareerkennung und Provisioning](provisioning.md).
+Die [erste Verbindung und Grundeinrichtung](configuration.md) führt durch die Reihenfolge.
+
+## Luftdruck als Messfunktion
+
+[Luftdruck auf Meereshöhe](geo-position-pressure.md) erklärt die lokale
+Temperaturauswahl und den getrennten abgeleiteten Druckwert einschließlich
+Qualität und Rückfallverhalten. Die dafür benötigte Sensorhöhe wird unter
+[Gerät und Standort](device.md#standort-eingeben) eingegeben.
 
 ## Diagnoseaufzeichnung
 
-[Netzwerklogging](network-logging.md) beschreibt den rsyslog-Empfänger,
-Diagnoseauswahl, Verlustzähler und Rotation.
+[Netzwerklogging](network-logging.md) erklärt, wie die Firmware Meldungen und
+erweiterte Diagnosen an einen bereits eingerichteten externen rsyslogd sendet
+und wie du den Empfang kontrollierst.
 
-## Zwei durchgehende Beispiele
+## Beispiele
 
+- [WeatherStation: Gehäuse- und Außenklima, Regenwippe und RainDetector](example-weatherstation.md)
 - [Mini mit SHT4x: von der Verdrahtung zur MQTT-Messung](example-measurement.md)
 - [DuoRelay: Relais bedienen und mit Blink betreiben](example-relay.md)
 

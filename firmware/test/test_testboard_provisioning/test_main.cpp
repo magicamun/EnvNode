@@ -43,7 +43,7 @@ struct Fixture {
     TestBoardProvisioning administration{bus, store, [this]() { return tests.phase() != Testing::Phase::Running; }, &moduleA, &moduleB, mapWrites ? &maps : nullptr};
     HardwareProvisioningWebRoutes routes{server, pages, logger, administration,
         [this]() { return buildProvisioningOverview(administration, pages.locale); },
-        [](uint8_t* bytes, size_t size) { std::fill_n(bytes, size, 42); }, options()};
+        options()};
     ProvisioningWebOptions options() {
         ProvisioningWebOptions o; o.modules = moduleRoutes; o.externalTarget = true;
         o.available = [this]() { return administration.available(); }; return o;
@@ -101,7 +101,7 @@ void test_confirmation_and_invalid_identity_cannot_touch_i2c() {
 }
 void test_external_write_is_verified_and_preserves_rest_of_eeprom_without_restart() {
     Fixture f;
-    auto& data = Wire.storage(0x50); std::fill(data.begin(), data.end(), 0xa5);
+    auto& data = Wire.storage(0x50); std::fill(data.begin() + 0x38, data.end(), 0xa5);
     f.form(); f.server.request("/hardware/board-identity/write", HTTP_POST);
     TEST_ASSERT_EQUAL(200, f.pages.status);
     TEST_ASSERT_EQUAL(1, Wire.begins); TEST_ASSERT_EQUAL(1, Wire.ends);
@@ -111,7 +111,10 @@ void test_external_write_is_verified_and_preserves_rest_of_eeprom_without_restar
     BoardIdentity decoded{};
     TEST_ASSERT_EQUAL(BoardIdentityStatus::Valid, BoardIdentityCodec::decode(data.data(), 32, decoded));
     TEST_ASSERT_EQUAL_STRING("MINI-EXTERNAL", decoded.serialNumber.value);
-    for (size_t i = 32; i < data.size(); ++i) TEST_ASSERT_EQUAL_HEX8(0xa5, data[i]);
+    const auto stored = f.administration.provisioningBoardIdentity();
+    TEST_ASSERT_TRUE(InstanceUuid::assigned(stored.uuid));
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(stored.uuid, data.data() + 0x24, sizeof(stored.uuid));
+    for (size_t i = 0x38; i < data.size(); ++i) TEST_ASSERT_EQUAL_HEX8(0xa5, data[i]);
     TEST_ASSERT_EQUAL_STRING("MINI-EXTERNAL", f.administration.provisioningBoardIdentity().serialNumber.value);
     const auto result = f.administration.provisionBoardIdentity(f.identity(), true);
     TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, result.status);

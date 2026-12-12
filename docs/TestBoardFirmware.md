@@ -200,13 +200,17 @@ and R9 (2.2 kΩ) divide the HIGH voltage to approximately 2.27 V before multiple
 resistance; a full-scale ADC count is not expected. This is a manual commissioning
 tool, not an automatic continuity certification or a validated physical test result.
 
-## Browser response delivery (0.7.2)
+## Browser response delivery
 
-The tester uses the same bounded nonblocking HTTP response pump and idle-client
-gate as main. Page delivery yields between writes, and browser preconnections
-without request data cannot monopolize request parsing. Firmware diagnostics
-continue between response steps. Remote HTTPS profile downloads remain synchronous
-and may still briefly delay requests when refreshing or loading a remote profile.
+The tester and main firmware share an idle-client gate, so browser preconnections
+without request data cannot monopolize request parsing. While idle, the tester
+sends pages and shared assets through Arduino's HTTP sender. In a hardware A/B
+comparison, the same connector page arrived in 69–87 ms through Arduino.
+The nonblocking sender took 0.88–1.78 s for complete transfers and one stalled
+at 7,196 of 7,427 body bytes. During a connector measurement or hardware
+diagnostics, the tester uses the bounded nonblocking sender so measurement
+steps can continue between writes. Remote HTTPS profile downloads remain
+synchronous and may briefly delay requests.
 
 ## Guided physical fixture self-test (0.8.0)
 
@@ -324,15 +328,19 @@ missing/aborted proof, missing positive anchors, reverse shorts across connector
 retesting/history invalidation, remote binding and non-exempt faults. The ESP32
 build and simulation are checked; full physical DUT acceptance is still required.
 
-## Weather SYS rail reverse excitation (0.10.1)
+## SYS rail reverse excitation
 
-Weather 0.3 uses `weather-ground-clamps-v2`, extending the two EEPROM rules with
+Weather 0.3 and 0.4 use `weather-ground-clamps-v2`. Mini 0.10 / PCB 0.10.0 uses
+`mini010-ground-clamps-v3` after confirming the rail path on hardware. Both
+policies extend the two EEPROM rules with
 GND → `Net-(D2-K)` (reference input 39). `DirectedRule.reverseSource` decouples the
 forward sensed node behind D2 from reverse excitation at a `+3V3_SYS` pigtail pin.
 Reverse isolation is measured against normal socket GND. Positive GND paths and
 SYS-to-reference continuity are mandatory. A disconnected reference cannot prove
 blocking; reverse conduction fails. Reference-diode reverse protection itself is
-not certified. Other revisions retain their original policy until measured.
+not certified. Mini 0.10 J1/3 (`EEPROM_A0_A`) shares the forward GND rules
+via net tie NT1 and still requires its own direct GND continuity. On Weather 0.4,
+J5/3 is already GND and uses the same forward rules directly.
 The web state exposes `reverseSource`; the UI names the actual rail. Physical
 thresholds, settling, GPIO roles and published profile bytes remain unchanged.
 

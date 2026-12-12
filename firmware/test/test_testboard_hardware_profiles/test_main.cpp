@@ -77,10 +77,9 @@ struct Fixture {
     ProvisioningI2C bus{16,5};IdentityEeprom24LC32 eeprom{bus,0x50},ea{bus,0x52},eb{bus,0x53};
     BoardIdentityStore enid{eeprom};BoardPortMapStore maps{eeprom};HardwareDescriptorStore a{ea},b{eb};
     TestBoardProvisioning admin{bus,enid,[this](){return !locked;},&a,&b,&maps};
-    uint8_t nonce=0;
     HardwareProvisioningWebRoutes routes{server,pages,logger,admin,
         [this](){return String(external?"<section>Tester-Provisioning</section>":"<section>EnvNode-Hardwareverwaltung</section>");},
-        [this](uint8_t* bytes,size_t size){memset(bytes,++nonce,size);},options()};
+        options()};
     ProvisioningWebOptions options(){ProvisioningWebOptions o;o.externalTarget=external;o.available=[this](){return !locked;};return o;}
     explicit Fixture(bool tester=true):external(tester){routes.enableRemoteProfiles();routes.registerRoutes(server);}
     void form(const HardwareProfileEntry& e,bool confirmed=true){
@@ -154,7 +153,7 @@ void test_unknown_remote_board_with_higher_minimum_firmware_is_provisioned(){
     TEST_ASSERT_EQUAL(42,written.profileId);TEST_ASSERT_EQUAL(9,written.minimumFirmware.major);TEST_ASSERT_EQUAL_STRING("PROFILE-TEST",written.serial.value);
     const auto refreshed=f.admin.refresh();TEST_ASSERT_EQUAL(BoardIdentityStatus::Valid,refreshed.status);TEST_ASSERT_EQUAL(42,encodeBoardProfileId(refreshed.identity.profileId));
 }
-void test_remote_module_template_generates_unique_instances_and_writes_selected_slot(){
+void test_remote_module_template_preserves_instance_and_writes_selected_slot(){
     Fixture f;TEST_ASSERT_TRUE(f.repo.refresh());HardwareProfileEntry module;
     for(size_t i=0;i<f.repo.count();++i)if(!strcmp(f.repo.at(i)->id,"duo-relay-0.3"))module=*f.repo.at(i);
     uint8_t previous[16]={};
@@ -165,7 +164,8 @@ void test_remote_module_template_generates_unique_instances_and_writes_selected_
         HardwareDescriptor d;TEST_ASSERT_EQUAL(HardwareDescriptorDecodeStatus::Valid,HardwareDescriptorCodec::decode(payload,read.envelope.payloadLength,HardwareDescriptorObjectKind::Module,d));
         TEST_ASSERT_TRUE(d.serialNumber.equals("PROFILE-TEST"));TEST_ASSERT_TRUE(d.productionBatch.equals("BATCH"));
         TEST_ASSERT_EQUAL(0x40,d.instanceId[6]&0xf0);TEST_ASSERT_EQUAL(0x80,d.instanceId[8]&0xc0);
-        TEST_ASSERT_NOT_EQUAL(0,memcmp(previous,d.instanceId,16));memcpy(previous,d.instanceId,16);
+        if (pass == 0) memcpy(previous,d.instanceId,16);
+        else TEST_ASSERT_EQUAL_UINT8_ARRAY(previous,d.instanceId,16);
     }
 }
 void test_invalid_upload_and_invalid_serial_do_not_connect_eeprom(){
@@ -331,6 +331,6 @@ int main(){UNITY_BEGIN();
     RUN_TEST(test_remote_selection_preserves_both_existing_ui_contexts_and_shows_images);
     RUN_TEST(test_confirmation_stale_selection_and_test_lock_never_write_or_download);
     RUN_TEST(test_unknown_remote_board_with_higher_minimum_firmware_is_provisioned);
-    RUN_TEST(test_remote_module_template_generates_unique_instances_and_writes_selected_slot);
+    RUN_TEST(test_remote_module_template_preserves_instance_and_writes_selected_slot);
     RUN_TEST(test_invalid_upload_and_invalid_serial_do_not_connect_eeprom);
     return UNITY_END();}

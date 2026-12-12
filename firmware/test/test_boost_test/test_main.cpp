@@ -70,7 +70,15 @@ void test_slot_b_wraparound_output_failure_and_identity_change(){
     f.clock.now+=30000;f.controller.service();TEST_ASSERT_FALSE(f.controller.active());TEST_ASSERT_FALSE(writes.back().high);
     outputWorks=false;TEST_ASSERT_FALSE(f.controller.start(ModuleSlot::B,token.c_str()));TEST_ASSERT_FALSE(writes.back().high);
     outputWorks=true;TEST_ASSERT_TRUE(f.controller.start(ModuleSlot::B,token.c_str()));
-    f.provision(ModuleSlot::B,true,2);f.controller.service();TEST_ASSERT_FALSE(f.controller.active());TEST_ASSERT_FALSE(writes.back().high);
+    f.provision(ModuleSlot::B, true, 2, AnalogHydroPressureDescriptor::Revision::Rev08);
+    TEST_ASSERT_EQUAL_STRING(token.c_str(), f.token(ModuleSlot::B).c_str());
+
+    // Reprovisioning preserves the EEPROM identity; a replacement module has a new one.
+    std::memset(f.b.bytes, 0xFF, sizeof(f.b.bytes));
+    f.provision(ModuleSlot::B, true, 2, AnalogHydroPressureDescriptor::Revision::Rev08);
+    f.controller.service();
+    TEST_ASSERT_FALSE(f.controller.active());
+    TEST_ASSERT_FALSE(writes.back().high);
 }
 void test_http_get_never_enables_post_is_validated_and_off_works(){
     Fixture f;f.provision();auto token=f.token();

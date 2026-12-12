@@ -166,7 +166,7 @@ void test_first_descriptor_write_uses_bank_b_and_is_rediscovered() {
         static_cast<int>(discovered->descriptorCompatibility));
     TEST_ASSERT_TRUE(discovered->descriptorHasInstanceId);
     TEST_ASSERT_EQUAL_UINT8_ARRAY(
-        InstanceId, discovered->descriptorInstanceId, sizeof(InstanceId));
+        result.uuid, discovered->descriptorInstanceId, sizeof(InstanceId));
     TEST_ASSERT_TRUE(discovered->descriptorSerialNumber.equals("DR-0001"));
     TEST_ASSERT_TRUE(discovered->descriptorProductionBatch.equals("2026-09"));
     TEST_ASSERT_TRUE(discovered->descriptorProductionDate.equals("2026-09-19"));
@@ -198,7 +198,7 @@ void test_invalid_descriptor_is_rejected_before_write() {
     TEST_ASSERT_EQUAL_UINT32(0, fixture.slotBStorage.writeCalls);
 }
 
-void test_unassigned_instance_uuid_is_rejected_before_write() {
+void test_missing_module_uuid_is_added_once() {
     Fixture fixture;
     DuoRelayDescriptorManufacturingData data;
     uint8_t payload[1024];
@@ -207,12 +207,43 @@ void test_unassigned_instance_uuid_is_rejected_before_write() {
         static_cast<int>(CompactCborStatus::Success),
         static_cast<int>(DuoRelayDescriptor::encode(
             data, payload, sizeof(payload), size)));
-    const ModuleDescriptorProvisioningResult result = fixture.provisioning.provision(
-        ModuleSlot::A, payload, size, true);
-    TEST_ASSERT_EQUAL_INT(
-        static_cast<int>(ModuleDescriptorProvisioningStatus::InvalidDescriptor),
-        static_cast<int>(result.status));
-    TEST_ASSERT_EQUAL_UINT32(0, fixture.slotAStorage.writeCalls);
+    CompactCborReader reader(payload, size);
+    size_t pairs;
+    uint64_t key;
+    TEST_ASSERT_TRUE(reader.enterMap(pairs));
+    for (unsigned i = 0; i < 2; ++i) {
+        TEST_ASSERT_TRUE(reader.readUnsigned(key));
+        TEST_ASSERT_TRUE(reader.skip());
+    }
+    TEST_ASSERT_TRUE(reader.readUnsigned(key));
+    TEST_ASSERT_EQUAL(2, key); // Identity
+    const size_t identity = reader.consumed();
+    TEST_ASSERT_TRUE(reader.enterMap(pairs));
+    TEST_ASSERT_EQUAL_HEX8(0xa4, payload[identity]);
+    TEST_ASSERT_TRUE(reader.readUnsigned(key));
+    TEST_ASSERT_TRUE(reader.skip());
+    const size_t uuidStart = reader.consumed();
+    TEST_ASSERT_TRUE(reader.readUnsigned(key));
+    TEST_ASSERT_EQUAL(9, key); // InstanceId
+    TEST_ASSERT_TRUE(reader.skip());
+    const size_t uuidEnd = reader.consumed();
+    payload[identity] = 0xa3;
+    std::memmove(payload + uuidStart, payload + uuidEnd, size - uuidEnd);
+    size -= uuidEnd - uuidStart;
+
+    TEST_ASSERT_EQUAL(HardwareDescriptorStoreStatus::Valid,
+        fixture.slotADescriptor.write(HardwareDescriptorObjectKind::Module, payload, size).status);
+    const auto first = fixture.provisioning.provision(ModuleSlot::A, payload, size, true);
+    TEST_ASSERT_EQUAL(ModuleDescriptorProvisioningStatus::Success, first.status);
+    TEST_ASSERT_EQUAL(4, first.uuid[6] >> 4);
+    TEST_ASSERT_EQUAL(2, first.uuid[8] >> 6);
+    const auto again = fixture.provisioning.provision(ModuleSlot::A, payload, size, true);
+    TEST_ASSERT_EQUAL(ModuleDescriptorProvisioningStatus::Success, again.status);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(first.uuid, again.uuid, sizeof(first.uuid));
+    Fixture replacement;
+    const auto fresh = replacement.provisioning.provision(ModuleSlot::A, payload, size, true);
+    TEST_ASSERT_EQUAL(ModuleDescriptorProvisioningStatus::Success, fresh.status);
+    TEST_ASSERT_NOT_EQUAL(0, std::memcmp(first.uuid, fresh.uuid, sizeof(first.uuid)));
 }
 
 void test_storage_failure_is_reported() {
@@ -320,7 +351,7 @@ int main(int, char**) {
     RUN_TEST(test_first_descriptor_write_uses_bank_b_and_is_rediscovered);
     RUN_TEST(test_unavailable_slot_is_not_reported_as_invalid_descriptor);
     RUN_TEST(test_invalid_descriptor_is_rejected_before_write);
-    RUN_TEST(test_unassigned_instance_uuid_is_rejected_before_write);
+    RUN_TEST(test_missing_module_uuid_is_added_once);
     RUN_TEST(test_storage_failure_is_reported);
     return UNITY_END();
 }

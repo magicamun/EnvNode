@@ -93,8 +93,11 @@ void test_policy_is_bound_to_exact_known_electrical_revision() {
     board=weatherBoard();SocketContact socket[38];std::copy_n(board.socket,38,socket);
     socket[32].net="OTHER";board.socket=socket;TEST_ASSERT_NULL(measurementPolicy(board));
     board=weatherBoard();Connector connectors[MaxConnectors];std::copy_n(board.connectors,board.count,connectors);
+    board.connectors=connectors;
+    std::swap(connectors[0],connectors[1]);
+    TEST_ASSERT_EQUAL_PTR(measurementPolicy(weatherBoard()),measurementPolicy(board));
     Contact contacts[4];std::copy_n(connectors[0].contacts,4,contacts);contacts[0].expected^=1;
-    connectors[0].contacts=contacts;board.connectors=connectors;TEST_ASSERT_NULL(measurementPolicy(board));
+    connectors[0].contacts=contacts;TEST_ASSERT_NULL(measurementPolicy(board));
 }
 void test_directed_rules_do_not_hide_other_shorts_or_measurement_errors() {
     DirectedProbe fixture;TestRunner runner(fixture);uint32_t now=0;runner.load(weatherBoard());
@@ -118,7 +121,7 @@ void test_direction_policy_and_evidence_are_exposed_by_web_api() {
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"to\":\"Net-(D2-K)\",\"reverse\":1,\"reverseSource\":\"+3V3_SYS\""));
 }
 
-void test_weather_rail_path_uses_pigtail_drive_and_requires_reference_anchor() {
+static void assertRailPath(const char* boardId,size_t i2c0) {
     struct RailProbe : SimulatedFixture {
         uint8_t contact=0,input=0;bool openReference=false,railShort=false;
         bool select(Pigtail p,uint8_t c,uint8_t i) override {contact=c;input=i;return SimulatedFixture::select(p,c,i);}
@@ -129,7 +132,7 @@ void test_weather_rail_path_uses_pigtail_drive_and_requires_reference_anchor() {
             return status;
         }
     } fixture;
-    TestRunner runner(fixture);uint32_t now=0;const auto& board=*findBoard("weather-0.3-pcb0.3.0");
+    TestRunner runner(fixture);uint32_t now=0;const auto& board=*findBoard(boardId);
     TEST_ASSERT_TRUE(runner.load(board));TEST_ASSERT_EQUAL(3,runner.policy()->count);
     runDirected(runner,fixture,0,now);
     TEST_ASSERT_EQUAL(1,runner.reverseEvidence(2));
@@ -142,10 +145,59 @@ void test_weather_rail_path_uses_pigtail_drive_and_requires_reference_anchor() {
     fixture.openReference=false;fixture.railShort=true;runDirected(runner,fixture,0,now);
     TEST_ASSERT_EQUAL(2,runner.reverseEvidence(2));TEST_ASSERT_EQUAL(Result::Unexpected,runner.result(38));
     TEST_ASSERT_EQUAL(Result::Unexpected,runner.result(3*40+13));
-    fixture.railShort=false;runDirected(runner,fixture,0,now);runDirected(runner,fixture,10,now);
+    fixture.railShort=false;runDirected(runner,fixture,0,now);runDirected(runner,fixture,i2c0,now);
     runner.selectConnector(0);TEST_ASSERT_EQUAL(Verdict::Passed,runner.verdict(0));
     TEST_ASSERT_EQUAL(Result::DirectedConnected,runner.result(38));
     // An unmeasured board revision must not inherit the new rail exception.
     TEST_ASSERT_TRUE(runner.load(*findBoard("mini-0.9-pcb0.9.0")));
     TEST_ASSERT_EQUAL(2,runner.policy()->count);
+}
+
+void test_rail_path_uses_pigtail_drive_and_requires_reference_anchor() {
+    assertRailPath("weather-0.3-pcb0.3.0",10);
+    assertRailPath("weather-0.4-pcb0.4",10);
+    assertRailPath("mini-0.10-pcb0.10.0",3);
+
+    SimulatedFixture fixture;
+    TestRunner runner(fixture);
+    uint32_t now=0;
+    TEST_ASSERT_TRUE(runner.load(*findBoard("weather-0.4-pcb0.4")));
+    const size_t j5=18;
+    TEST_ASSERT_EQUAL_STRING("J5",runner.board()->connectors[j5].id);
+    runDirected(runner,fixture,j5,now);
+    for(size_t input : {33,36,39})
+        TEST_ASSERT_EQUAL(Result::DirectedConnected,runner.result(2*40+input-1));
+    TEST_ASSERT_EQUAL(Verdict::Passed,runner.verdict(j5));
+}
+
+void test_mini010_net_tie_requires_ground_continuity_and_valid_reverse_checks() {
+    struct NetTieProbe : SimulatedFixture {
+        uint8_t contact=0,input=0;
+        bool openGround=false;
+        bool select(Pigtail p,uint8_t c,uint8_t i) override {contact=c;input=i;return SimulatedFixture::select(p,c,i);}
+        Sample read(bool& connected) override {
+            const auto status=SimulatedFixture::read(connected);
+            if(openGround&&contact==3&&input==14)connected=false;
+            return status;
+        }
+    } fixture;
+    TestRunner runner(fixture);
+    uint32_t now=0;
+    TEST_ASSERT_TRUE(runner.load(*findBoard("mini-0.10-pcb0.10.0")));
+    size_t j1=0;
+    while(j1<runner.board()->count&&strcmp(runner.board()->connectors[j1].id,"J1"))++j1;
+    TEST_ASSERT_LESS_THAN(runner.board()->count,j1);
+    const size_t a0=2*40;
+    runDirected(runner,fixture,j1,now);
+    for(size_t input : {33,36,39})TEST_ASSERT_EQUAL(Result::DirectedConnected,runner.result(a0+input-1));
+    TEST_ASSERT_EQUAL(Verdict::Passed,runner.verdict(j1));
+    fixture.openGround=true;
+    runDirected(runner,fixture,j1,now);
+    TEST_ASSERT_EQUAL(Result::Open,runner.result(a0+13));
+    TEST_ASSERT_EQUAL(Result::DirectedPending,runner.result(a0+38));
+    TEST_ASSERT_EQUAL(Verdict::Failed,runner.verdict(j1));
+    fixture.openGround=false;
+    runDirected(runner,fixture,j1,now,SimulatedFault::DirectedShort);
+    for(size_t input : {33,36,39})TEST_ASSERT_EQUAL(Result::Unexpected,runner.result(a0+input-1));
+    TEST_ASSERT_EQUAL(Verdict::Failed,runner.verdict(j1));
 }

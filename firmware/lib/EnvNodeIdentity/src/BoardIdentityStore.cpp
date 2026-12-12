@@ -1,12 +1,27 @@
 #include "BoardIdentityStore.h"
 
 #include <cstring>
+#include "IdentityRecordCrc.h"
 
 namespace EnvNode {
 namespace {
 
 const uint8_t RecordAddress = 0x00;
 const size_t MagicSize = 4;
+// Separate immutable record keeps legacy ENID readers and writers compatible.
+constexpr uint16_t UuidAddress = 0x20;
+constexpr size_t UuidCrcOffset = 4 + InstanceUuid::Size;
+constexpr size_t UuidRecordSize = UuidCrcOffset + 4;
+
+bool uniform(const uint8_t* bytes, size_t size, uint8_t value) {
+    for (size_t i = 0; i < size; ++i) if (bytes[i] != value) return false;
+    return true;
+}
+
+void setUuidCrc(uint8_t (&record)[UuidRecordSize]) {
+    const uint32_t crc = calculateIdentityRecordCrc32(record, UuidCrcOffset);
+    for (size_t i = 0; i < 4; ++i) record[UuidCrcOffset + i] = crc >> (8 * i);
+}
 
 bool identitiesEqual(const BoardIdentity& left, const BoardIdentity& right) {
     return left.profileId == right.profileId
@@ -29,7 +44,47 @@ BoardIdentityReadResult BoardIdentityStore::read(bool requireKnownProfile) {
     }
 
     result.status = BoardIdentityCodec::decode(encoded, sizeof(encoded), result.identity, requireKnownProfile);
+    if (result.status == BoardIdentityStatus::Valid || result.status == BoardIdentityStatus::UnassignedSerial) {
+        const auto uuidStatus = readUuid(result.identity.uuid);
+        if (uuidStatus != BoardIdentityStatus::Valid && uuidStatus != BoardIdentityStatus::NotProvisioned)
+            result.status = uuidStatus;
+    }
     return result;
+}
+
+BoardIdentityStatus BoardIdentityStore::readUuid(uint8_t (&uuid)[InstanceUuid::Size]) {
+    std::memset(uuid, 0, sizeof(uuid));
+    uint8_t record[UuidRecordSize];
+    if (!storage_.read(UuidAddress, record, sizeof(record))) return BoardIdentityStatus::StorageUnavailable;
+    if (uniform(record, sizeof(record), 0xff) || uniform(record, sizeof(record), 0))
+        return BoardIdentityStatus::NotProvisioned;
+    if (std::memcmp(record, "ENU1", MagicSize)) return BoardIdentityStatus::InvalidMagic;
+    uint8_t expected[UuidRecordSize];
+    std::memcpy(expected, record, sizeof(record));
+    setUuidCrc(expected);
+    if (std::memcmp(expected, record, sizeof(record))) return BoardIdentityStatus::InvalidCRC;
+    std::memcpy(uuid, record + MagicSize, sizeof(uuid));
+    return InstanceUuid::assigned(uuid) ? BoardIdentityStatus::Valid : BoardIdentityStatus::InvalidCRC;
+}
+
+BoardIdentityWriteStatus BoardIdentityStore::ensureUuid(uint8_t (&uuid)[InstanceUuid::Size]) {
+    const auto status = readUuid(uuid);
+    if (status == BoardIdentityStatus::Valid) return BoardIdentityWriteStatus::Success;
+    if (status == BoardIdentityStatus::StorageUnavailable) return BoardIdentityWriteStatus::ReadbackFailed;
+    if (status != BoardIdentityStatus::NotProvisioned) return BoardIdentityWriteStatus::ReadbackInvalid;
+
+    uint8_t record[UuidRecordSize];
+    std::memcpy(record, "ENU1", MagicSize);
+    InstanceUuid::generate(uuid);
+    std::memcpy(record + MagicSize, uuid, sizeof(uuid));
+    setUuidCrc(record);
+    if (!storage_.write(UuidAddress, record, sizeof(record))) return BoardIdentityWriteStatus::WriteFailed;
+    uint8_t verified[InstanceUuid::Size];
+    const auto readback = readUuid(verified);
+    if (readback == BoardIdentityStatus::StorageUnavailable) return BoardIdentityWriteStatus::ReadbackFailed;
+    if (readback != BoardIdentityStatus::Valid) return BoardIdentityWriteStatus::ReadbackInvalid;
+    return std::memcmp(uuid, verified, sizeof(uuid)) ? BoardIdentityWriteStatus::ReadbackMismatch
+                                                   : BoardIdentityWriteStatus::Success;
 }
 
 BoardIdentityWriteStatus BoardIdentityStore::write(const BoardIdentity& identity, bool requireKnownProfile) {

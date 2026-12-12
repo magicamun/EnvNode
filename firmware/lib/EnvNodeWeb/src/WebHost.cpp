@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "WebHost.h"
+#include "WebFavicon.h"
 #include "WebPageFrame.h"
 #include "WebStyle.h"
 #include <cstring>
@@ -13,9 +14,19 @@ WebHost::WebHost(ILogger& logger, IWiFiService& wifi, uint16_t port)
 WebServer& WebHost::server() { return server_; }
 void WebHost::registerRoutes(IWebRoutes& routes) { routes.registerRoutes(server_); }
 void WebHost::begin() {
+    server_.on("/favicon.png", HTTP_GET, [this]() {
+        server_.sendHeader("Cache-Control", "public, max-age=86400");
+        server_.send_P(200, PSTR("image/png"), reinterpret_cast<const char*>(WebFaviconPng),
+                       sizeof(WebFaviconPng));
+    });
+    server_.on("/apple-touch-icon.png", HTTP_GET, [this]() {
+        server_.sendHeader("Cache-Control", "public, max-age=86400");
+        server_.send_P(200, PSTR("image/png"), reinterpret_cast<const char*>(WebTouchIconPng),
+                       sizeof(WebTouchIconPng));
+    });
     server_.on("/style.css", HTTP_GET, [this]() {
         server_.sendHeader("Cache-Control", "public, max-age=86400");
-        queuePage(String(),String(),200,"text/css",sharedWebStyle());
+        sendResponse(String(),String(),200,"text/css",sharedWebStyle());
     });
     server_.begin();
     logger_.info("Web administration started");
@@ -25,10 +36,11 @@ void WebHost::sendStaticContent(const char* type,const char* bytes) {
         server_.send(503,"text/plain","Static content unavailable");return;
     }
     server_.sendHeader("Cache-Control","no-cache");
-    queuePage(String(),String(),200,type,bytes);
+    sendResponse(String(),String(),200,type,bytes);
 }
 void WebHost::afterResponse(std::function<void()> action) {
-    if(!response_.active()) {action();return;}
+    if(!response_.active() && !arduinoResponseSent_) {action();return;}
+    if(arduinoResponseSent_)afterResponseAt_=millis();
     afterResponse_=std::move(action);
 }
 void WebHost::loop() {
@@ -37,7 +49,7 @@ void WebHost::loop() {
         return;
     }
     if(response_.active()) {serviceResponse();return;}
-    server_.beginMeasurement();headerRenderMs_=0;
+    server_.beginMeasurement();headerRenderMs_=0;arduinoResponseSent_=false;
     const uint32_t started=millis();
     server_.handleClient();
     const uint32_t elapsed=millis()-started;
@@ -70,18 +82,39 @@ void WebHost::sendPage(const std::function<String()>& renderHeader,
         server_.send(503, "text/plain", renderFailureMessage);
         return;
     }
-    queuePage(std::move(header),std::move(content),status,"text/html; charset=utf-8",footer);
+    sendResponse(std::move(header),std::move(content),status,"text/html; charset=utf-8",footer);
 }
-void WebHost::queuePage(String header,String content,int status,const char* type,const char* footer) {
+void WebHost::sendResponse(String header,String content,int status,const char* type,const char* footer) {
     if(response_.active()) {logger_.error("HTTP response already active");return;}
+    const size_t footerSize = strlen(footer);
+    String wireHeader;
+    server_.prepareDeferredHeader(wireHeader, status, type,
+        header.length() + content.length() + footerSize);
+    if (arduinoResponsesReady_ && arduinoResponsesReady_()) {
+        arduinoResponseSent_ = true;
+        const size_t expected = wireHeader.length() + header.length() + content.length() + footerSize;
+        const size_t before = server_.writtenBytes();
+        const struct { const char* data; size_t length; } segments[] = {
+            {wireHeader.c_str(), wireHeader.length()}, {header.c_str(), header.length()},
+            {content.c_str(), content.length()}, {footer, footerSize},
+        };
+        for (const auto& segment : segments) {
+            if (!segment.length) continue;
+            const size_t sent = server_.writtenBytes();
+            server_.sendContent(segment.data, segment.length);
+            if (server_.writtenBytes() - sent != segment.length) break;
+        }
+        const size_t written = server_.writtenBytes() - before;
+        if (written != expected)
+            logger_.warnf("HTTP Arduino response incomplete: route=%s sent=%u expected=%u",
+                server_.uri().c_str(), static_cast<unsigned>(written), static_cast<unsigned>(expected));
+        return;
+    }
     responseClient_=server_.client();responseRoute_=server_.uri();
     responseSteps_=responseBlocked_=responseMaxGapMs_=responseMaxStepMs_=0;
     responseLastStepMs_=millis();
-    server_.setContentLength(header.length()+content.length()+strlen(footer));
-    server_.captureResponseHeaders();
-    server_.send(status,type,String());
-    String wireHeader;
-    if(!server_.finishHeaderCapture(wireHeader)
+    responseWriteErrno_=0;
+    if(wireHeader.length()>2048 || !wireHeader.endsWith("\r\n\r\n")
         || !response_.begin(std::move(wireHeader),std::move(header),std::move(content),footer,millis())) {
         logger_.warnf("HTTP response aborted: route=%s reason=buffer_limit_or_allocation",responseRoute_.c_str());
         responseClient_.stop();
@@ -91,7 +124,9 @@ bool WebHost::connected() {return responseClient_.connected();}
 int WebHost::send(const char* data,size_t size) {
 #if defined(ARDUINO_ARCH_ESP32)
     const int result=::send(responseClient_.fd(),data,size,MSG_DONTWAIT);
-    if(result<0 && (errno==EAGAIN || errno==EWOULDBLOCK || errno==EINTR))return 0;
+    responseWriteErrno_ = result < 0 ? errno : 0;
+    if(result<0 && (responseWriteErrno_==EAGAIN || responseWriteErrno_==EWOULDBLOCK
+        || responseWriteErrno_==EINTR))return 0;
     return result;
 #else
     return responseClient_.sendNonblocking(data,size);
@@ -113,13 +148,14 @@ void WebHost::serviceResponse() {
     if(state!=HttpResponseState::Complete || elapsed>=1000) {
         char message[256];
         snprintf(message,sizeof(message),
-            "HTTP response %s: route=%.40s elapsed_ms=%lu sent=%u expected=%u state=%u steps=%lu blocked_steps=%lu max_gap_ms=%lu max_step_ms=%lu heap=%u largest=%u",
+            "HTTP response %s: route=%.40s elapsed_ms=%lu sent=%u expected=%u state=%u steps=%lu blocked_steps=%lu max_gap_ms=%lu max_step_ms=%lu heap=%u largest=%u errno=%d",
             state==HttpResponseState::Complete?"complete":"aborted",responseRoute_.c_str(),
             static_cast<unsigned long>(elapsed),static_cast<unsigned>(response_.sent()),
             static_cast<unsigned>(response_.expected()),static_cast<unsigned>(state),
             static_cast<unsigned long>(responseSteps_),static_cast<unsigned long>(responseBlocked_),
             static_cast<unsigned long>(responseMaxGapMs_),static_cast<unsigned long>(responseMaxStepMs_),
-            static_cast<unsigned>(ESP.getFreeHeap()),static_cast<unsigned>(ESP.getMaxAllocHeap()));
+            static_cast<unsigned>(ESP.getFreeHeap()),static_cast<unsigned>(ESP.getMaxAllocHeap()),
+            responseWriteErrno_);
         logger_.log(state==HttpResponseState::Complete?LogLevel::Info:LogLevel::Warn,message);
     }
     responseClient_.stop();responseRoute_=String();afterResponseAt_=now;

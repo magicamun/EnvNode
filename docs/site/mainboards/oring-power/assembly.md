@@ -32,7 +32,7 @@ Board Identity und Modulzuordnung beschreibt zentral
 
 ## 3D-Ansicht
 
-![oring-power-0.1.1: 3D-Vorderseite](../../assets/board-views/oring-power-0.1.1/3d-front.png){ .hero-board-view }
+![ORing Power 0.1.2: 3D-Vorderseite](../../assets/product-boards/oring-power-0.1.2/3d-assembled-front.png){ .hero-board-view }
 
 Vorderseite (F.Cu); die Rückseite trägt keine separat zu bestückenden Bauteile. Nicht hinterlegte 3D-Modelle bleiben ausgespart. Die Bestückungspläne folgen im Abschnitt zur Bestückungsübersicht.
 
@@ -49,6 +49,8 @@ J1 und USB-C J3 liegen direkt parallel auf +5 V. Sie sind keine gegeneinander en
 ## 1. Teile und Vorbereitung
 
 ### 1.1 Elektronische Bestückung
+
+Der Lötbausatz für diese Revision ist **ENK-00054**. Er enthält die Leiterplatte **ENP-00118** und die losen Bauteile aus der folgenden Tabelle.
 
 | Ref. | Anz. | Wert / Funktion | EnvNode-Part | Gehäuse / Footprint |
 | --- | --- | --- | --- | --- |
