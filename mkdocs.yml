@@ -76,7 +76,7 @@ nav:
               - Aufbau und elektrische Prüfung: modules/duo-relay/assembly.md
           - AnalogHydroPressure:
               - Übersicht: modules/analog-hydro-pressure/index.md
-              - Aufbau und elektrische Prüfung: modules/analog-hydro-pressure/assembly.md
+              - Aufbau und elektrische Prüfung Rev. 0.6: modules/analog-hydro-pressure/assembly.md
               - Bring-up Rev. 0.8: modules/analog-hydro-pressure/revisions/0.8.md
           - I²C Carrier HalfSize:
               - Übersicht: modules/i2c-carrier/index.md

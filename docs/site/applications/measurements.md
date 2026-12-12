@@ -86,10 +86,14 @@ beispielsweise für Home Assistant. Die Sensorwahl bleibt dabei dieselbe.
 
 ## Druck und Füllstand mit einer 4–20-mA-Sonde
 
-[AnalogHydroPressure](../modules/analog-hydro-pressure/index.md) ist ein eigenes
-Hardwareprojekt. Der Messpfad ist noch nicht als fertige Auswahl in der gemeinsamen
-Firmware integriert. Der technische Aufbau ist dokumentiert; eine Software-
-Inbetriebnahme folgt mit der Unterstützung.
+Mit [AnalogHydroPressure Rev. 0.8](../modules/analog-hydro-pressure/revisions/0.8.md)
+erfasst ein ADS1115-Sensorplatz die Spannung der 4–20-mA-Sonde. Ein zweiter
+Sensorplatz berechnet daraus Zisternenvolumen und Füllstand. Die vier
+Kalibrierwerte werden auf EnvNode eingestellt und gespeichert. Das berechnete
+Volumen in Litern kann als Eingang für den lokalen Hysterese-Controller dienen.
+
+Die [Einrichtung der Sensorplätze und Kalibrierung](../firmware/derived-measurements.md#zisternenvolumen-und-fullstand)
+beschreibt die Softwarekonfiguration.
 
 Die [Sensorhardware](../sensors/index.md) enthält technische Details;
 die [Kompatibilitätsübersicht](../compatibility.md) ordnet die Kombinationen ein.

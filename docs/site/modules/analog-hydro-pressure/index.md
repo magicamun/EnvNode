@@ -9,17 +9,17 @@ Druck und – mit passender Sonde und Umrechnung – Füllstand erfassen.
 | Dein Ausgangspunkt | Hier geht es weiter |
 | --- | --- |
 | Modul selbst aufbauen oder elektrisch prüfen | [Rev. 0.6](assembly.md) · [Rev. 0.8](revisions/0.8.md) |
-| Bus, Adresse oder Sondenanschluss nachsehen | [Anschlüsse und Konfiguration](assembly.md#4-anschlusse-und-konfiguration) |
-| Das Modul in der EnvNode-Firmware einrichten | Siehe Firmwareunterstützung unten |
+| Bus, Adresse oder Sondenanschluss nachsehen | [Rev. 0.6](assembly.md#4-anschlusse-und-konfiguration) · [Rev. 0.8](revisions/0.8.md) |
+| Rev. 0.8 in EnvNode einrichten | [ADS1115, Füllstand und lokale Kalibrierung](../../firmware/derived-measurements.md#zisternenvolumen-und-fullstand) |
 | Eine andere Messaufgabe umsetzen | [Unterstützte Sensoren auswählen](../../applications/measurements.md) |
 
 ## Firmwareunterstützung
 
-Die Firmware kann den ADS1115 als I²C-Sensor konfigurieren und die Spannung
-an AIN0 erfassen. Eine erkannte I²C-Adresse oder ein gültiger Modul-Deskriptor
-bestätigt noch keine Druckmessung.
-Buswahl und Adressjumper sind in der technischen Anleitung revisionsbezogen
-beschrieben. Die Messkette muss mit einer geeigneten Stromquelle und anschließend
-mit der konkreten Sonde geprüft werden.
+Für Rev. 0.8 wählst du im ADS1115-Sensorplatz den Bus und die Adresse passend
+zur Jumperstellung. Das Modulprofil des belegten Steckplatzes legt AIN0 fest.
+In einem zweiten Sensorplatz berechnet **Zisternenvolumen (berechnet)** aus
+der gemessenen Spannung das Volumen in Litern und den Füllstand in Prozent.
+Die vier Kalibrierwerte werden lokal auf EnvNode gespeichert. Der lokale
+Hysterese-Controller kann das Volumen in Litern als Eingang verwenden.
 
 [Kompatibilität und Firmwarezuordnung](../../compatibility.md) · [Alte Revisionen](old-revisions.md)

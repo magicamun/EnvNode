@@ -1,12 +1,12 @@
 # Dokumentationsstand
 
-Stand: **15. November 2026**. „Abgeschlossen“ bezeichnet die redaktionell vollständige Aufbau- und Bring-up-Anleitung. Der reale Fertigungs-/Prüfstand steht jeweils in der Anleitung.
+Stand **12. Dezember 2026**. „Abgeschlossen“ bezeichnet die redaktionell vollständige Aufbau- und Bring-up-Anleitung. Der reale Fertigungs-/Prüfstand steht jeweils in der Anleitung.
 
 ## Abgeschlossen
 
 - EnvNode Mini 0.10.0 und Weatherstation 0.4
 - ORing Power 0.1.2 und DuoRelay 0.3
-- AnalogHydroPressure 0.6
+- AnalogHydroPressure 0.6 und [Rev. 0.8](../modules/analog-hydro-pressure/revisions/0.8.md)
 - RainDetectorController 0.4 und RainDetectorHead 0.2
 - Test-Controller 0.2, ESP32 DevKitC Adapter 0.3 und Modul-Adapter 0.2
 
