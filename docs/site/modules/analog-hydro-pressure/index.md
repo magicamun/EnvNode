@@ -8,8 +8,8 @@ Druck und – mit passender Sonde und Umrechnung – Füllstand erfassen.
 
 | Dein Ausgangspunkt | Hier geht es weiter |
 | --- | --- |
-| Modul selbst aufbauen oder elektrisch prüfen | [Rev. 0.6](assembly.md) · [Rev. 0.8](revisions/0.8.md) |
-| Bus, Adresse oder Sondenanschluss nachsehen | [Rev. 0.6](assembly.md#4-anschlusse-und-konfiguration) · [Rev. 0.8](revisions/0.8.md) |
+| Modul selbst aufbauen oder elektrisch prüfen | [Bring-up Rev. 0.8](revisions/0.8.md) |
+| Bus, Adresse oder Sondenanschluss nachsehen | [Anschlüsse und Konfiguration Rev. 0.8](revisions/0.8.md#2-modul-und-adc-am-mainboard-in-betrieb-nehmen) |
 | Rev. 0.8 in EnvNode einrichten | [ADS1115, Füllstand und lokale Kalibrierung](../../firmware/derived-measurements.md#zisternenvolumen-und-fullstand) |
 | Eine andere Messaufgabe umsetzen | [Unterstützte Sensoren auswählen](../../applications/measurements.md) |
 

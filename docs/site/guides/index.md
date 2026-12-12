@@ -10,7 +10,6 @@ zur Einrichtung mit der Software. Wähle die Aufbauanleitung passend zur tatsäc
 | ORing Power | 0.1.2 | [Web](../mainboards/oring-power/assembly.md) |
 | EnvNode Mini | 0.10.0 | [Web](../mainboards/mini/assembly.md) |
 | Weatherstation | 0.4 | [Web](../mainboards/weatherstation/assembly.md) |
-| AnalogHydroPressure | 0.6 | [Web](../modules/analog-hydro-pressure/assembly.md) |
 | AnalogHydroPressure | 0.8 | [Web](../modules/analog-hydro-pressure/revisions/0.8.md) |
 | RainDetectorController | 0.4 | [Web](../sensors/rain-detector-controller/assembly.md) |
 | RainDetectorHead | 0.2 | [Web](../sensors/rain-detector-head/assembly.md) |
