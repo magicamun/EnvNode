@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "oring-power-0.1.2",
   "guide": "mainboards/oring-power/index.md",
-  "pcb_source": "main/hardware/kicad/Power/ORing Power/ORing Power.kicad_pcb",
+  "pcb_source": "b4c9de707ed1ab01e37cf9cb6c9107fc7af586a1:hardware/kicad/Power/ORing Power/ORing Power.kicad_pcb",
   "pcb_sha256": "4cc12ad1c7d0cb9f83dedcff0fc64d6451444c06a07408fc750f458ed5170f4b",
   "repository_commit": "b4c9de707ed1ab01e37cf9cb6c9107fc7af586a1",
   "generator": "tools/product_assets.py",
