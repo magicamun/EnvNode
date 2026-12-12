@@ -95,6 +95,13 @@ envnode/<device>/controller/<ControllerId>/cmd/parameter/off_threshold
 envnode/<device>/controller/<ControllerId>/cmd/parameter/max_measurement_age_ms
 ```
 
+Home Assistant Discovery exposes the on and off thresholds of each enabled Threshold
+controller as two `number` entities, including decision-only controllers. The entities
+use the source measurement's canonical unit (for example litres for tank volume).
+They publish commands without retain and display the persisted value returned by the
+state topic. The configured measurement source determines how EnvNode interprets the
+entered number.
+
 Blink durations and Threshold maximum age use decimal milliseconds. Threshold values use finite, locale-independent decimal floating-point syntax. Complete candidate validation enforces threshold ordering, freshness range, source compatibility, target capability and exclusive enabled-Controller target ownership.
 
 The mutation path is:
@@ -190,6 +197,11 @@ After reconnect, the adapter resubscribes and the publisher resends current stat
 and definitions. Subscription/publication failures are retried. A retained command
 would be replayed by the broker after subscription and treated as a new command;
 therefore publish commands without retain.
+
+Home Assistant Discovery exposes enum Values as `select` entities. They display
+the configured labels and translate them to the MQTT option codes. If labels are
+duplicated, the entity displays the unique option codes. Commands use no retain
+and the selection follows the confirmed state topic.
 
 Example description (topic device `RainControl`, Value 1):
 

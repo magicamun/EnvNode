@@ -124,6 +124,15 @@
   - '0x4B'
   - 0,600 V
   - SDR1005-R68ML
+- source: modules/analog-hydro-pressure/revisions/0.8.md
+  target: assets/downloads/AnalogHydroPressure_Rev0.8_Anleitung.pdf
+  preview: site/assets/downloads/AnalogHydroPressure_Rev0.8_Anleitung.pdf
+  images: docs/site/assets/board-views/analog-0.8
+  required_text:
+  - '0.8'
+  - LM2577S-ADJ/NOPB
+  - AUX_GPIO2
+  - '0x4B'
 - source: sensors/rain-detector-controller/assembly.md
   target: assets/downloads/RainDetectorController_Rev0.4_Anleitung.pdf
   preview: docs/pdf/reference/RainDetectorController_Rev0.4_Anleitung.pdf

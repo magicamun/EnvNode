@@ -8,7 +8,7 @@ Druck und – mit passender Sonde und Umrechnung – Füllstand erfassen.
 
 | Dein Ausgangspunkt | Hier geht es weiter |
 | --- | --- |
-| Modul selbst aufbauen oder elektrisch prüfen | [Aufbau und elektrische Prüfung, Revision 0.6](assembly.md) |
+| Modul selbst aufbauen oder elektrisch prüfen | [Rev. 0.6](assembly.md) · [Rev. 0.8](revisions/0.8.md) |
 | Bus, Adresse oder Sondenanschluss nachsehen | [Anschlüsse und Konfiguration](assembly.md#4-anschlusse-und-konfiguration) |
 | Das Modul in der EnvNode-Firmware einrichten | Siehe Firmwareunterstützung unten |
 | Eine andere Messaufgabe umsetzen | [Unterstützte Sensoren auswählen](../../applications/measurements.md) |
