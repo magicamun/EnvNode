@@ -1,26 +1,13 @@
-# EnvNode AnalogHydroPressure - Revision 0.6
+# EnvNode AnalogHydroPressure
 
-## Rev 0.8 · LM2577-Boost in Entwicklung
+## Rev 0.8 · LM2577-Boost
 
-Der Schaltplan verwendet den LM2577T-ADJ/LF03 (TO-220-5) für nominal 24 V
-bei bis zu 35 mA Gesamtlast als Entwurfsziel. Der Boost läuft, sobald +5 V
-anliegen. Der bisherige EN-Pfad über AUX_GPIO2 ist im Rev-0.8-Schaltplan
-entfernt. Die GPIO-Abschaltung folgt nach Prüfung der Boost-Stufe.
+U3 (LM2577S-ADJ/NOPB) erzeugt nominal 24 V. U4 (TPS22918DBVT)
+schaltet die 5-V-Zufuhr des Boosts über AUX_GPIO2. Bestückung,
+Tischtest, Firmware-Provisioning und Einschaltmessung stehen in der
+[Bring-up-Anleitung für Rev. 0.8](../../../../../docs/site/modules/analog-hydro-pressure/revisions/0.8.md).
 
-Die PCB-Datei enthält als Basis das Layout von Rev 0.7. In KiCad das PCB aus
-dem Schaltplan aktualisieren, dann die Boost-Bauteile platzieren und neu
-routen. Die Leistungsschleife U3–D2–C7 möglichst kurz halten, C5 direkt an
-VIN und GND setzen und FB vom SW-Knoten fernhalten. Vor der Fertigung
-müssen Abschaltung, Layout und DRC abgeschlossen sein.
-
-Für die erste Messung den Boost strombegrenzt speisen und bei Leerlauf,
-etwa 4 mA, 19,4 mA und knapp 35 mA prüfen. Beim Einschalten und bei
-Lastwechseln die lokale 5-V-Schiene und den 24-V-Ausgang beobachten.
-
-J7 schaltet den übernommenen 1,2-kΩ-Prüfwiderstand R7 zu. Bei 24 V zieht er
-rund 20 mA und setzt rund 0,48 W um. J7 für den Sondenbetrieb offen lassen.
-Für Dauertests die Belastbarkeit des konkret bestückten R7 prüfen oder
-einen externen Lastwiderstand mit mindestens 1 W verwenden.
+## Rev 0.6 · Historischer Stand
 
 EnvNode-owned documentation follows the root LICENSE.
 
