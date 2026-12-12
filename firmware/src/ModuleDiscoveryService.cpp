@@ -16,6 +16,27 @@ bool ModuleDiscoveryResult::identified() const {
         && descriptorStatus == HardwareDescriptorDecodeStatus::Valid;
 }
 
+bool ModuleDiscoveryService::ads1115Channel(ModuleSlot slot, uint8_t& channel) const {
+    const auto* module = result(slot);
+    if (!module || !module->identified()
+        || module->descriptorCompatibility != HardwareDescriptorCompatibilityStatus::Compatible) return false;
+
+    const DescriptorDevice* adc = nullptr;
+    for (size_t i = 0; i < module->descriptor.deviceCount; ++i) {
+        const auto& device = module->descriptor.devices[i];
+        const auto& id = device.driver.id;
+        const bool ads1115 = id.coded
+            ? id.code == static_cast<uint16_t>(HardwareDescriptorDriverCode::Ads1115)
+            : id.text.equals("org.envnode.driver.ads1115");
+        if (!ads1115 || device.driver.apiVersion != 1) continue;
+        if (adc || device.ads1115Channel > 3) return false;
+        adc = &device;
+    }
+    if (!adc) return false;
+    channel = adc->ads1115Channel;
+    return true;
+}
+
 ModuleDiscoveryService::ModuleDiscoveryService(
     HardwareDescriptorStore& slotADescriptorStore,
     HardwareDescriptorStore& slotBDescriptorStore)

@@ -276,6 +276,7 @@ private:
     size_t recordPosition_ = 0;
 };
 void configurationFields(Fields& f, Configuration& c, bool passwords, const String& version) {
+    const bool hasDewFields = version == "8" || version == "9" || version == "10" || version == "11";
     // Reserved schema 4-7 fields are consumed for backwards compatibility only.
     // New exports cannot enable SD; selections are mirrored for old importers.
     bool legacyEnabled=false,legacySystemLog=!f.reading() && c.networkLogging.systemLog;
@@ -292,7 +293,7 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         for(auto& slot:c.actuatorSlots) slot.extendedDiagnostics=false;
         for(auto& slot:c.controllerSlots) slot.extendedDiagnostics=false;
         c.networkLogging = NetworkLoggingConfiguration{}; c.geoPosition = GeoPosition{}; c.pressureReduction = PressureReductionConfiguration{}; }
-    if (version == "2" || version == "3" || (version == "4" || version == "5" || version == "6" || (version == "7" || version == "8"))) {
+    if (version == "2" || version == "3" || (version == "4" || version == "5" || version == "6" || (version == "7" || hasDewFields))) {
         f.boolean("geo.latitude.configured", c.geoPosition.latitude.configured);
         f.floating("geo.latitude.value", c.geoPosition.latitude.value);
         f.boolean("geo.longitude.configured", c.geoPosition.longitude.configured);
@@ -301,12 +302,12 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         f.floating("geo.altitude.value", c.geoPosition.altitude.value);
         if (!validGeoPosition(c.geoPosition)) f.ok = false;
     }
-    if (version == "3" || (version == "4" || version == "5" || version == "6" || (version == "7" || version == "8"))) {
+    if (version == "3" || (version == "4" || version == "5" || version == "6" || (version == "7" || hasDewFields))) {
         f.number("pressure.temperatureSensorId", c.pressureReduction.temperatureSensorId, MaxSensorSlotCount);
         f.number("pressure.maxTemperatureAgeMs", c.pressureReduction.maxTemperatureAgeMs, INT32_MAX);
         if (c.pressureReduction.maxTemperatureAgeMs == 0) f.ok = false;
     }
-    if(version=="4" || version=="5" || version=="6" || (version=="7" || version=="8")) {
+    if(version=="4" || version=="5" || version=="6" || (version=="7" || hasDewFields)) {
         f.boolean("sd.enabled",legacyEnabled);
         f.number("sd.slot",legacySlot,1);
         f.boolean("sd.systemLog",legacySystemLog);
@@ -421,15 +422,15 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         if (!decodeDisplayConfiguration(display, c.display) || !decodeValueConfiguration(values, c.values)) f.ok = false;
         c.display.configured = configured;
     }
-    if(version=="5" || version=="6" || (version=="7" || version=="8")) {
+    if(version=="5" || version=="6" || (version=="7" || hasDewFields)) {
         f.boolean("sd.systemDiagnostics",legacySystemDiagnostics);
         for(size_t i=0;i<MaxSensorSlotCount;++i) f.boolean("diagnostic.sensor."+String(static_cast<unsigned>(i+1)),c.sensorSlots[i].extendedDiagnostics);
         for(size_t i=0;i<MaxActuatorSlotCount;++i) f.boolean("diagnostic.actuator."+String(static_cast<unsigned>(i+1)),c.actuatorSlots[i].extendedDiagnostics);
         for(size_t i=0;i<MaxControllerSlotCount;++i) f.boolean("diagnostic.controller."+String(static_cast<unsigned>(i+1)),c.controllerSlots[i].extendedDiagnostics);
     }
 
-    if (version == "6" || (version == "7" || version == "8")) f.number("presentation.rainDetectorFrequency", c.presentation.rainDetectorFrequency, 255);
-    if((version=="7" || version=="8")) {
+    if (version == "6" || (version == "7" || hasDewFields)) f.number("presentation.rainDetectorFrequency", c.presentation.rainDetectorFrequency, 255);
+    if((version=="7" || hasDewFields)) {
         f.boolean("logging.enabled",c.networkLogging.enabled);
         f.text("logging.address",c.networkLogging.address);
         f.number("logging.port",c.networkLogging.port,65535);
@@ -441,7 +442,7 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         c.networkLogging.systemDiagnostics=legacySystemDiagnostics;
     }
 
-    if (version=="8") {
+    if (hasDewFields) {
         for (size_t i=0;i<MaxControllerSlotCount;++i) {
             auto& rain=c.controllerSlots[i].implementationConfiguration.rainDetector;
             const String p="controller."+String(static_cast<unsigned>(i+1))+".rain.dew";
@@ -451,6 +452,51 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         }
     }
 
+    for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
+        auto& supply = c.sensorSlots[i].probeSupply;
+        if (version == "9" || version == "10" || version == "11") {
+            f.number("sensor." + String(static_cast<unsigned>(i + 1)) + ".probeSupply", supply, 2);
+        } else if (f.reading()) {
+            supply = ProbeSupply::Off;
+        }
+    }
+    if (version == "10" || version == "11") {
+        for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
+            auto& slot = c.sensorSlots[i];
+            if (slot.implementation != SensorImplementation::CisternVolume) continue;
+            const String key = "sensor." + String(static_cast<unsigned>(i + 1)) + ".cistern.";
+            auto& cal = slot.cistern;
+            f.number(key + "source", cal.source, MaxSensorSlotCount);
+            f.floating(key + "emptyMv", cal.emptyMv);
+            f.floating(key + "fullMv", cal.fullMv);
+            f.floating(key + "emptyLitres", cal.emptyLitres);
+            f.floating(key + "fullLitres", cal.fullLitres);
+            if (!cal.valid()) f.ok = false;
+        }
+    }
+
+    for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
+        auto& slot = c.sensorSlots[i];
+        if (version == "11" && slot.implementation == SensorImplementation::Ads1115) {
+            const String key = "sensor." + String(static_cast<unsigned>(i + 1)) + ".ads1115.";
+            f.number(key + "channel", slot.ads1115.channel, 3);
+            f.number(key + "module", slot.ads1115.module, 2);
+        } else if (f.reading()) {
+            slot.ads1115 = {};
+        }
+    }
+
+}
+const char* backupVersion(const Configuration& configuration) {
+    bool hasProbeSupply = false;
+    bool hasCistern = false;
+    for (const auto& sensor : configuration.sensorSlots) {
+        if (sensor.implementation == SensorImplementation::Ads1115
+            && (sensor.ads1115.channel != 0 || sensor.ads1115.module != Ads1115Module::Unbound)) return "11";
+        hasCistern = hasCistern || sensor.implementation == SensorImplementation::CisternVolume;
+        hasProbeSupply = hasProbeSupply || sensor.probeSupply != ProbeSupply::Off;
+    }
+    return hasCistern ? "10" : hasProbeSupply ? "9" : "8";
 }
 void header(Fields& f, bool& passwords, String& firmware, String& version) {
     String format("EnvNode-configuration");
@@ -458,7 +504,7 @@ void header(Fields& f, bool& passwords, String& firmware, String& version) {
     unsigned int profile = static_cast<unsigned int>(currentBoardProfile().id);
     f.text("format", format); f.text("version", version); f.text("license", license);
     f.text("firmware", firmware); f.number("boardProfile", profile, 255); f.boolean("includesPasswords", passwords);
-    if (format != "EnvNode-configuration" || (version != "1" && version != "2" && version != "3" && version != "4" && version != "5" && version != "6" && version != "7" && version != "8")
+    if (format != "EnvNode-configuration" || (version != "1" && version != "2" && version != "3" && version != "4" && version != "5" && version != "6" && version != "7" && version != "8" && version != "9" && version != "10" && version != "11")
         || profile != static_cast<unsigned int>(currentBoardProfile().id)) f.ok = false;
 }
 }
@@ -467,7 +513,7 @@ bool encodeConfigurationBackup(const Configuration& configuration, bool includeP
     std::unique_ptr<Configuration> copy(new (std::nothrow) Configuration(configuration));
     if (!copy) return false;
     String result("{\n"), firmware(firmwareVersion);
-    Fields f(result); String version("8"); header(f, includePasswords, firmware, version); configurationFields(f, *copy, includePasswords, version);
+    Fields f(result); String version(backupVersion(configuration)); header(f, includePasswords, firmware, version); configurationFields(f, *copy, includePasswords, version);
     const size_t expected = result.length() + 3;
     result += "\n}\n";
     if (!f.ok || result.length() != expected || result.length() > MaxConfigurationBackupLength) return false;
@@ -498,7 +544,7 @@ bool encodeConfigurationRecordBuffer(const Configuration& configuration,
     std::unique_ptr<uint8_t[]>& output, size_t& size) {
     std::unique_ptr<Configuration> copy(new (std::nothrow) Configuration(configuration));
     if (!copy) return false;
-    bool passwords = true; String firmware, version("8");
+    bool passwords = true; String firmware, version(backupVersion(configuration));
     Fields count(nullptr, 0);
     header(count, passwords, firmware, version); configurationFields(count, *copy, true, version);
     if (!count.ok) return false;
@@ -515,7 +561,7 @@ bool encodeConfigurationRecord(const Configuration& configuration, std::vector<u
     if (!copy) return false;
     std::vector<uint8_t> result;
     Fields f(result, true); bool passwords = true; String firmware;
-    String version("8"); header(f, passwords, firmware, version); configurationFields(f, *copy, true, version);
+    String version(backupVersion(configuration)); header(f, passwords, firmware, version); configurationFields(f, *copy, true, version);
     if (!f.ok || result.size() > MaxConfigurationBackupLength) return false;
     output.swap(result); return true;
 }

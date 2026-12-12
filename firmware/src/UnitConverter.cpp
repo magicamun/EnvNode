@@ -64,6 +64,7 @@ bool UnitConverter::convert(
         case PresentationUnit::Metre:
         case PresentationUnit::Ampere:
         case PresentationUnit::Hertz:
+        case PresentationUnit::Litre:
         case PresentationUnit::Volt:
             presentationValue = canonicalValue;
             return true;
@@ -78,6 +79,7 @@ const char* UnitConverter::symbol(PresentationUnit unit) {
         case PresentationUnit::GramPerCubicMetre: return "g/m\xC2\xB3";
         case PresentationUnit::Degree: return "\xC2\xB0";
 
+        case PresentationUnit::Litre: return "L";
         case PresentationUnit::Volt: return "V";
         case PresentationUnit::Kilohertz: return "kHz";
         case PresentationUnit::Ampere: return "A";
@@ -104,6 +106,7 @@ const char* UnitConverter::displayName(PresentationUnit unit) {
         case PresentationUnit::GramPerCubicMetre: return "Gram per cubic metre";
         case PresentationUnit::Degree: return "Degree";
 
+        case PresentationUnit::Litre: return "Litre";
         case PresentationUnit::Volt: return "Volt";
         case PresentationUnit::Kilohertz: return "Kilohertz";
         case PresentationUnit::Ampere: return "Ampere";
@@ -130,6 +133,7 @@ const char* UnitConverter::stableKey(PresentationUnit unit) {
         case PresentationUnit::GramPerCubicMetre: return "gram_per_cubic_metre";
         case PresentationUnit::Degree: return "degree";
 
+        case PresentationUnit::Litre: return "litre";
         case PresentationUnit::Volt: return "voltage";
         case PresentationUnit::Kilohertz: return "kilohertz";
         case PresentationUnit::Ampere: return "ampere";
@@ -156,7 +160,7 @@ bool UnitConverter::parseStableKey(const char* key, PresentationUnit& unit) {
         return false;
     }
     for (uint8_t value = static_cast<uint8_t>(PresentationUnit::None);
-         value <= static_cast<uint8_t>(PresentationUnit::Volt);
+         value <= static_cast<uint8_t>(PresentationUnit::Litre);
          ++value) {
         const PresentationUnit candidate = static_cast<PresentationUnit>(value);
         const char* candidateKey = stableKey(candidate);

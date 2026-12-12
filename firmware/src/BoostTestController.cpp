@@ -8,8 +8,9 @@ bool BoostTestController::eligible(ModuleSlot slot, GpioResource& gpio) const {
     if (!module || !physical || !module->identified() || !module->descriptorHasInstanceId
         || module->descriptorCompatibility != HardwareDescriptorCompatibilityStatus::Compatible
         || !module->descriptor.typeId.equals("org.envnode.module.analog-hydro-pressure")
-        || module->descriptor.hardwareRevision.major != 0 || module->descriptor.hardwareRevision.minor != 6) return false;
+        || module->descriptor.hardwareRevision.major != 0) return false;
     const auto& d = module->descriptor;
+    if (d.hardwareRevision.minor != 6 && d.hardwareRevision.minor != 8) return false;
     for (size_t i=0; i<d.deviceCount; ++i) {
         const auto& device=d.devices[i];
         if (device.kind!=HardwareDescriptorDeviceKind::Infrastructure || !device.hasSafeLevel || device.safeLevelHigh) continue;
@@ -40,7 +41,7 @@ bool BoostTestController::identity(ModuleSlot slot, char (&token)[33]) const {
 bool BoostTestController::start(ModuleSlot slot, const char* token) {
     service();
     char expected[33];GpioResource gpio;
-    if (active_ || !output_ || !token || !identity(slot,expected)
+    if (active_ || continuousActive(slot) || !output_ || !token || !identity(slot,expected)
         || std::strcmp(token,expected) || !eligible(slot,gpio)) return false;
     slot_=slot;gpio_=gpio;startedMs_=clock_.nowMs();
     std::memcpy(identity_,modules_.result(slot)->descriptorInstanceId,sizeof(identity_));
@@ -55,6 +56,38 @@ void BoostTestController::stop() {
     if (!active_) return;
     output_(gpio_,false);active_=false;
     logger_.infof("Boost bench test OFF slot=%s",moduleSlotName(slot_));
+}
+void BoostTestController::updateContinuousSupply(const SensorSlotConfiguration* slots) {
+    if (!continuousOutput_) return;
+    bool requested[ModuleDiscoveryService::SlotCount] = {};
+    if (slots) {
+        for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
+            const auto& sensor = slots[i];
+            if (!sensor.enabled || sensor.implementation != SensorImplementation::Ads1115) continue;
+            if (sensor.probeSupply == ProbeSupply::SlotA) requested[static_cast<size_t>(ModuleSlot::A)] = true;
+            if (sensor.probeSupply == ProbeSupply::SlotB) requested[static_cast<size_t>(ModuleSlot::B)] = true;
+        }
+    }
+    for (size_t i = 0; i < ModuleDiscoveryService::SlotCount; ++i) {
+        auto& current = continuous_[i];
+        const auto slot = static_cast<ModuleSlot>(i);
+        GpioResource gpio;
+        const bool enable = requested[i] && eligible(slot, gpio)
+            && modules_.result(slot)->descriptor.hardwareRevision.minor == 8;
+        if (current.active && (!enable || current.gpio.number != gpio.number)) {
+            continuousOutput_(current.gpio, false);
+            current.active = false;
+            logger_.infof("Probe supply OFF slot=%s", moduleSlotName(slot));
+        }
+        if (enable && !current.active) {
+            if (active_ && slot_ == slot) stop();
+            if (continuousOutput_(gpio, true)) {
+                current.gpio = gpio;
+                current.active = true;
+                logger_.infof("Probe supply ON slot=%s", moduleSlotName(slot));
+            }
+        }
+    }
 }
 uint32_t BoostTestController::remainingMs() const {
     if (!active_) return 0;

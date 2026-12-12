@@ -161,8 +161,8 @@ void test_module_policy_and_storage_failures_stay_failed_http_results() {
         TEST_ASSERT_EQUAL_STRING(webText(f.pages.locale,TextId::ModuleDescriptorProvisioningFailed),f.pages.title.c_str());
     }
 }
-void test_hydro_profile_is_available_and_can_be_provisioned() {
-    Fixture f;f.moduleForm();f.server.arguments["descriptorTemplate"]="analog-hydro-pressure-0.6";
+void assert_hydro_profile_can_be_provisioned(const char* templateId, uint8_t expectedRevision) {
+    Fixture f;f.moduleForm();f.server.arguments["descriptorTemplate"]=templateId;
     f.server.request("/hardware/module-descriptor/write",HTTP_POST);
     TEST_ASSERT_EQUAL_UINT(1,f.administration.moduleCalls);
     HardwareDescriptor descriptor;
@@ -172,7 +172,11 @@ void test_hydro_profile_is_available_and_can_be_provisioned() {
     TEST_ASSERT_TRUE(descriptor.typeId.equals("org.envnode.module.analog-hydro-pressure"));
     TEST_ASSERT_NULL(strstr(f.pages.content.c_str(), "DuoRelay"));
     TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(), "module descriptor"));
-    TEST_ASSERT_EQUAL_UINT8(6,descriptor.hardwareRevision.minor);
+    TEST_ASSERT_EQUAL_UINT8(expectedRevision,descriptor.hardwareRevision.minor);
+}
+void test_hydro_profile_is_available_and_can_be_provisioned() {
+    assert_hydro_profile_can_be_provisioned("analog-hydro-pressure-0.6", 6);
+    assert_hydro_profile_can_be_provisioned("analog-hydro-pressure-0.8", 8);
 }
 int main() {
     UNITY_BEGIN();

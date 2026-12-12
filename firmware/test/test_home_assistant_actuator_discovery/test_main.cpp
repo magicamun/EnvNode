@@ -290,6 +290,62 @@ void test_solar_discovery_last_bit_and_removal() {
     TEST_ASSERT_EQUAL_UINT32(0,fixture.publisher.lastEntityCount());
 }
 
+void test_threshold_parameters_are_discovered_as_confirmed_numbers() {
+    Fixture fixture;
+    fixture.actuators.initialize(fixture.configuration.configuration.actuatorSlots);
+    auto& controller = fixture.configuration.configuration.controllerSlots[0];
+    controller.enabled = true;
+    controller.name = "Cistern hysteresis";
+    controller.implementation = ControllerImplementation::Threshold;
+    auto& threshold = controller.implementationConfiguration.threshold;
+    threshold.decisionOnly = true;
+    threshold.source = {7, MeasurementType::TankVolume};
+    const std::string payload = fixture.publish();
+    assertContains(payload, "_controller_1_on_threshold\":{\"p\":\"number\"");
+    assertContains(payload, "_controller_1_off_threshold\":{\"p\":\"number\"");
+    assertContains(payload, "\"command_topic\":\"envnode/Weather_Station/controller/1/cmd/parameter/on_threshold\"");
+    assertContains(payload, "\"state_topic\":\"envnode/Weather_Station/controller/1/parameter/on_threshold\"");
+    assertContains(payload, "\"command_topic\":\"envnode/Weather_Station/controller/1/cmd/parameter/off_threshold\"");
+    assertContains(payload, "\"state_topic\":\"envnode/Weather_Station/controller/1/parameter/off_threshold\"");
+    assertContains(payload, "\"retain\":false,\"mode\":\"box\"");
+    assertContains(payload, "\"unit_of_measurement\":\"L\"");
+    TEST_ASSERT_EQUAL_UINT32(2, fixture.publisher.lastEntityCount());
+
+    fixture.mqtt.messages.clear();
+    controller.enabled = false;
+    fixture.publish();
+    TEST_ASSERT_EQUAL_UINT32(2, fixture.mqtt.messages.size());
+    assertContains(fixture.mqtt.messages[0].payload, "_controller_1_on_threshold\":{\"p\":\"number\"}");
+    assertContains(fixture.mqtt.messages[0].payload, "_controller_1_off_threshold\":{\"p\":\"number\"}");
+    TEST_ASSERT_EQUAL_UINT32(0, fixture.publisher.lastEntityCount());
+}
+
+void test_enum_value_discovery_uses_labels_and_protocol_codes() {
+    Fixture fixture;
+    fixture.actuators.initialize(fixture.configuration.configuration.actuatorSlots);
+    StoredEnumValue value;
+    value.definition.id = 42;
+    value.definition.name = "Modus";
+    value.definition.defaultCode = "auto";
+    value.definition.options = {{"auto", "Automatik"}, {"hauswasser", "Hauswasser"}, {"zisterne", "Zisterne"}};
+    fixture.configuration.configuration.values.push_back(value);
+    const std::string payload = fixture.publish();
+    assertContains(payload, R"(_value_42":{"p":"select")");
+    assertContains(payload, R"("command_topic":"envnode/Weather_Station/value/42/cmd/state")");
+    assertContains(payload, R"("state_topic":"envnode/Weather_Station/value/42/status/state")");
+    assertContains(payload, R"("options":["Automatik","Hauswasser","Zisterne"])");
+    assertContains(payload, R"(\"Automatik\":\"auto\")");
+    assertContains(payload, R"(\"auto\":\"Automatik\")");
+    TEST_ASSERT_EQUAL_UINT32(1, fixture.publisher.lastEntityCount());
+
+    fixture.configuration.configuration.values.clear();
+    fixture.mqtt.messages.clear();
+    fixture.publish();
+    TEST_ASSERT_EQUAL_UINT32(2, fixture.mqtt.messages.size());
+    assertContains(fixture.mqtt.messages[0].payload, R"(_value_42":{"p":"select"})");
+    TEST_ASSERT_EQUAL_UINT32(0, fixture.publisher.lastEntityCount());
+}
+
 } // namespace
 
 void setUp() {}
@@ -297,6 +353,8 @@ void tearDown() {}
 
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_threshold_parameters_are_discovered_as_confirmed_numbers);
+    RUN_TEST(test_enum_value_discovery_uses_labels_and_protocol_codes);
     RUN_TEST(test_humidity_derived_discovery_and_presentation);
     RUN_TEST(test_solar_discovery_last_bit_and_removal);
     RUN_TEST(test_barometer_discovery_contains_separate_derived_pressure);

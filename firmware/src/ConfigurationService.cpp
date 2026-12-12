@@ -302,6 +302,25 @@ void ConfigurationService::loadSensorSlots(bool checkOccupancy) {
             SensorImplementationRegistry::findByStableId(stableImplementation.c_str());
         loaded[index].implementation = metadata == nullptr
             ? static_cast<SensorImplementation>(255) : metadata->implementation;
+        const auto supply = storage_.preferences().getUInt(sensorKey(expectedId, "probe").c_str(), 0);
+        loaded[index].probeSupply = loaded[index].implementation == SensorImplementation::Ads1115 && supply <= 2
+            ? static_cast<ProbeSupply>(supply) : ProbeSupply::Off;
+        if (loaded[index].implementation == SensorImplementation::CisternVolume) {
+            auto& c = loaded[index].cistern;
+            const auto source = storage_.preferences().getUInt(sensorKey(expectedId, "cisSrc").c_str(), 0);
+            c.source = source <= MaxSensorSlotCount ? static_cast<SensorId>(source) : InvalidSensorId;
+            c.emptyMv = storage_.preferences().getFloat(sensorKey(expectedId, "cisEMv").c_str(), c.emptyMv);
+            c.fullMv = storage_.preferences().getFloat(sensorKey(expectedId, "cisFMv").c_str(), c.fullMv);
+            c.emptyLitres = storage_.preferences().getFloat(sensorKey(expectedId, "cisEL").c_str(), c.emptyLitres);
+            c.fullLitres = storage_.preferences().getFloat(sensorKey(expectedId, "cisFL").c_str(), c.fullLitres);
+        }
+        loaded[index].ads1115 = {};
+        if (loaded[index].implementation == SensorImplementation::Ads1115) {
+            const auto channel = storage_.preferences().getUInt(sensorKey(expectedId, "adcChan").c_str(), 0);
+            const auto module = storage_.preferences().getUInt(sensorKey(expectedId, "adcMod").c_str(), 0);
+            loaded[index].ads1115.channel = channel <= 3 ? static_cast<uint8_t>(channel) : 0;
+            loaded[index].ads1115.module = module <= 2 ? static_cast<Ads1115Module>(module) : Ads1115Module::Unbound;
+        }
         const uint32_t mode = storage_.preferences().getUInt(sensorKey(expectedId, "mode").c_str(), 0);
         loaded[index].schedule.acquisitionMode = mode == 1
             ? AcquisitionMode::Periodic : AcquisitionMode::EventOnly;
@@ -723,6 +742,8 @@ bool ConfigurationService::validateSensorSlot(const SensorSlotConfiguration& slo
         || slot.name.isEmpty() || slot.name.length() > MaxSensorSlotNameLength) {
         return false;
     }
+    if (slot.probeSupply != ProbeSupply::Off && (slot.implementation != SensorImplementation::Ads1115
+        || (slot.probeSupply != ProbeSupply::SlotA && slot.probeSupply != ProbeSupply::SlotB))) return false;
     const SensorImplementationMetadata* metadata =
         SensorImplementationRegistry::find(slot.implementation);
     if (metadata == nullptr) return false;
@@ -735,6 +756,10 @@ bool ConfigurationService::validateSensorSlot(const SensorSlotConfiguration& slo
         if (slot.schedule.sampleIntervalMs != 0) return false;
     } else {
         return false;
+    }
+    if (slot.implementation == SensorImplementation::CisternVolume) {
+        return slot.hardware.kind == HardwareResourceKind::None && slot.cistern.valid()
+            && slot.cistern.source <= MaxSensorSlotCount && slot.cistern.source != slot.slotId;
     }
     if (slot.implementation == SensorImplementation::None) {
         return slot.hardware.kind == HardwareResourceKind::None;
@@ -778,8 +803,14 @@ bool ConfigurationService::validateSensorSlot(const SensorSlotConfiguration& slo
             && slot.hardware.i2c.address == 0x44;
     }
     if (slot.implementation == SensorImplementation::Ads1115) {
+        const auto binding = slot.ads1115.module;
         return slot.hardware.kind == HardwareResourceKind::I2C
-            && slot.hardware.i2c.address >= 0x48 && slot.hardware.i2c.address <= 0x4B;
+            && slot.hardware.i2c.address >= 0x48 && slot.hardware.i2c.address <= 0x4B
+            && slot.ads1115.channel <= 3
+            && (binding == Ads1115Module::Unbound || binding == Ads1115Module::SlotA || binding == Ads1115Module::SlotB)
+            && (binding == Ads1115Module::Unbound || slot.probeSupply == ProbeSupply::Off
+                || (binding == Ads1115Module::SlotA && slot.probeSupply == ProbeSupply::SlotA)
+                || (binding == Ads1115Module::SlotB && slot.probeSupply == ProbeSupply::SlotB));
     }
     if (slot.implementation == SensorImplementation::SHTC3) {
         return slot.hardware.kind == HardwareResourceKind::I2C
@@ -797,7 +828,10 @@ bool ConfigurationService::validateSensorSlots(const SensorSlotConfiguration* sl
             if (adcDmaClaimed) return false;
             adcDmaClaimed = true;
         }
-        if (slots[index].slotId != index + 1 || !validateSensorSlot(slots[index])) return false;
+        const auto& slot = slots[index];
+        if (slot.slotId != index + 1 || !validateSensorSlot(slot)) return false;
+        if (slot.implementation == SensorImplementation::CisternVolume
+            && slots[slot.cistern.source - 1].implementation != SensorImplementation::Ads1115) return false;
     }
     return true;
 }
@@ -1049,9 +1083,21 @@ bool ConfigurationService::persistSensorSlot(const SensorSlotConfiguration& slot
               && persistUInt(sensorKey(id, "offMa").c_str(), c.offMa)
               && persistUInt(sensorKey(id, "onMa").c_str(), c.onMa))) return false;
     }
+    if (slot.implementation == SensorImplementation::CisternVolume) {
+        const auto& c = slot.cistern;
+        if (!persistUInt(sensorKey(id, "cisSrc").c_str(), c.source)
+            || !persistFloat(sensorKey(id, "cisEMv").c_str(), c.emptyMv)
+            || !persistFloat(sensorKey(id, "cisFMv").c_str(), c.fullMv)
+            || !persistFloat(sensorKey(id, "cisEL").c_str(), c.emptyLitres)
+            || !persistFloat(sensorKey(id, "cisFL").c_str(), c.fullLitres)) return false;
+    }
+    if (slot.implementation == SensorImplementation::Ads1115
+        && (!persistUInt(sensorKey(id, "adcChan").c_str(), slot.ads1115.channel)
+            || !persistUInt(sensorKey(id, "adcMod").c_str(), static_cast<uint32_t>(slot.ads1115.module)))) return false;
     return persistUInt(sensorKey(id, "id").c_str(), id)
         && persistUInt(sensorKey(id, "en").c_str(), slot.enabled ? 1 : 0)
         && persistUInt(sensorKey(id,"diag").c_str(),slot.extendedDiagnostics ? 1 : 0)
+        && persistUInt(sensorKey(id, "probe").c_str(), static_cast<uint32_t>(slot.probeSupply))
         && persistString(sensorKey(id, "name").c_str(), slot.name)
         && persistString(sensorKey(id, "impl").c_str(), metadata->stableId)
         && persistUInt(sensorKey(id, "mode").c_str(),

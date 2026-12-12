@@ -51,6 +51,8 @@ const char* mqttMeasurementTypeTopic(MeasurementType type) {
         case MeasurementType::SolarCellTemperature: return "solar_cell_temperature";
         case MeasurementType::ElectricCurrent: return "electric_current";
         case MeasurementType::InputVoltage: return "input_voltage";
+        case MeasurementType::TankVolume: return "tank_volume";
+        case MeasurementType::TankFillPercent: return "tank_fill_percent";
         case MeasurementType::RainDetectorFrequency: return "rain_detector_frequency";
         case MeasurementType::RainDetectorLevel: return "rain_detector_level";
         case MeasurementType::RainDetectorWet: return "rain_detector_wet";

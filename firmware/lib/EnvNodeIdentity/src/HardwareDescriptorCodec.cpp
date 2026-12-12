@@ -462,6 +462,15 @@ private:
         for (size_t index = 0; index < pairs && ok(); ++index) {
             DescriptorTextView name;
             if (!readText(name)) return;
+            const auto& driver = device.driver.id;
+            const bool ads1115 = driver.coded
+                ? driver.code == static_cast<uint16_t>(HardwareDescriptorDriverCode::Ads1115)
+                : driver.text.equals("org.envnode.driver.ads1115");
+            if (ads1115 && name.equals("channel")) {
+                uint64_t channel = 0;
+                if (readUnsigned(channel, 3)) device.ads1115Channel = static_cast<uint8_t>(channel);
+                continue;
+            }
             if (!name.equals("activeLevel") && !name.equals("safeLevel")) {
                 skip();
                 continue;

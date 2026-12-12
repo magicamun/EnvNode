@@ -16,8 +16,9 @@ bool Ads1115Sensor::readRegister(uint8_t reg, uint16_t& value) {
 bool Ads1115Sensor::startConversion() {
     TwoWire* wire = buses_.wire(resource_.bus);
     if (!wire) return false;
-    const uint8_t bytes[] = {1, static_cast<uint8_t>((Configuration | 0x8000) >> 8),
-        static_cast<uint8_t>(Configuration)};
+    const uint16_t config = configuration();
+    const uint8_t bytes[] = {1, static_cast<uint8_t>((config | 0x8000) >> 8),
+        static_cast<uint8_t>(config)};
     wire->beginTransmission(resource_.address);
     const bool wrote = wire->write(bytes, sizeof(bytes)) == sizeof(bytes);
     if (wire->endTransmission() != 0 || !wrote) return false;
@@ -31,6 +32,7 @@ void Ads1115Sensor::begin() {
 SensorOperationResult Ads1115Sensor::sample(IMeasurementSink& output) {
     if (state_ == SensorState::Failed || state_ == SensorState::Unknown)
         return SensorOperationResult::NoData;
+    if (channel_ > 3) return finish(output, "module_channel_unavailable");
     if (pending_) return SensorOperationResult::NoData;
     if (!startConversion()) return finish(output, "write_failed");
     return SensorOperationResult::NoData;
@@ -42,7 +44,7 @@ SensorOperationResult Ads1115Sensor::service(IMeasurementSink& output) {
     uint16_t config = 0, conversion = 0;
     if (!readRegister(1, config)) return finish(output, "config_read_failed");
     lastConfig_ = config;
-    if ((config & 0x7FFF) != Configuration) return finish(output, "config_mismatch");
+    if ((config & 0x7FFF) != configuration()) return finish(output, "config_mismatch");
     if (!(config & 0x8000)) return elapsed >= 100
         ? finish(output, "conversion_timeout") : SensorOperationResult::NoData;
     if (!readRegister(0, conversion)) return finish(output, "conversion_read_failed");
@@ -66,7 +68,8 @@ SensorOperationResult Ads1115Sensor::finish(IMeasurementSink& output, const char
         event.integer("address", resource_.address);
         event.integer("raw", raw); event.integer("config", lastConfig_);
         if (valid) event.number("voltage_v", voltage);
-        event.text("fault", fault); (void)diagnostics_.record(source, event);
+        event.text("fault", fault);
+        (void)diagnostics_.record(source, event);
     }
     return valid ? SensorOperationResult::Completed : SensorOperationResult::HardwareFailure;
 }

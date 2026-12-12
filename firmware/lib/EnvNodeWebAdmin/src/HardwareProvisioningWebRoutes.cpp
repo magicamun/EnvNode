@@ -161,8 +161,10 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
     ModuleSlot slot = ModuleSlot::A;
     const bool slotValid = slotText == "A" || slotText == "B";
     if (slotText == "B") slot = ModuleSlot::B;
-    const bool hydro = server_.arg("descriptorTemplate") == "analog-hydro-pressure-0.6";
-    const bool templateValid = hydro || server_.arg("descriptorTemplate") == "duo-relay-0.3";
+    const String templateId = server_.arg("descriptorTemplate");
+    const bool hydroRev08 = templateId == "analog-hydro-pressure-0.8";
+    const bool hydro = hydroRev08 || templateId == "analog-hydro-pressure-0.6";
+    const bool templateValid = hydro || templateId == "duo-relay-0.3";
 
     DuoRelayDescriptorManufacturingData manufacturing;
     const String serialNumber = (server_.hasArg("remoteSerial")?server_.arg("remoteSerial"):server_.arg("descriptorSerialNumber"));
@@ -190,7 +192,8 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
     }
     size_t payloadSize = 0;
     const CompactCborStatus encodeStatus = hydro
-        ? AnalogHydroPressureDescriptor::encode(manufacturing, payload.get(), AnalogHydroPressureDescriptor::MaximumEncodedSize, payloadSize)
+        ? AnalogHydroPressureDescriptor::encode(manufacturing, payload.get(), AnalogHydroPressureDescriptor::MaximumEncodedSize, payloadSize,
+            hydroRev08 ? AnalogHydroPressureDescriptor::Revision::Rev08 : AnalogHydroPressureDescriptor::Revision::Rev06)
         : DuoRelayDescriptor::encode(manufacturing, payload.get(), AnalogHydroPressureDescriptor::MaximumEncodedSize, payloadSize);
     if (encodeStatus != CompactCborStatus::Success) {
         logger_.errorf("Module descriptor encoding failed status=%s",

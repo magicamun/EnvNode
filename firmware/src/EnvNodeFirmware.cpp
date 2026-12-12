@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "EnvNodeFirmware.h"
+#include <esp_system.h>
 #include "FirmwareBuildInfo.h"
 #include "Application.h"
 #include "DisplayService.h"
@@ -107,9 +108,15 @@ static BoostTestController boostTestController(moduleDiscoveryService,monotonicC
         }
         if (esp_timer_start_once(timeout,static_cast<uint64_t>(BoostTestController::DurationMs)*1000) != ESP_OK) return false;
         digitalWrite(gpio.number,HIGH);pinMode(gpio.number,OUTPUT);return true;
+    },
+    [](GpioResource gpio, bool enabled) -> bool {
+        digitalWrite(gpio.number, enabled ? HIGH : LOW);
+        pinMode(gpio.number, OUTPUT);
+        return true;
     });
 static void applySafeModuleOutputs(const ModuleDiscoveryService& discovery) {
     boostTestController.stop();
+    boostTestController.updateContinuousSupply(nullptr);
     applyModuleSafeOutputs(discovery, currentBoardProfile(), [](GpioResource gpio) {
         digitalWrite(gpio.number, LOW); // Set latch before enabling output.
         pinMode(gpio.number, OUTPUT);
@@ -138,8 +145,8 @@ static SensorManager sensorManager(
 static ControllerFactory controllerFactory(
     measurementSnapshotCache, actuatorRuntime, monotonicClock, logger, &valueRuntime, &sensorManager);
 static ControllerRuntime controllerRuntime(controllerFactory, logger, &timeService);
-static SensorFactory firstSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService);
-static SensorFactory secondSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService);
+static SensorFactory firstSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService, &measurementSnapshotCache, &moduleDiscoveryService);
+static SensorFactory secondSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService, &measurementSnapshotCache, &moduleDiscoveryService);
 static SensorRuntime sensorRuntime(
     configurationService,
     firstSensorFactory,
@@ -275,12 +282,18 @@ void setupEnvNodeFirmware() {
             sensorFailureReason == nullptr ? "unknown failure" : sensorFailureReason);
     }
 
+    if (esp_reset_reason() == ESP_RST_BROWNOUT) {
+        logger.warn("Automatic probe supply inhibited after brownout");
+    }
     normalRuntimeStarted = true;
 }
 
 void loopEnvNodeFirmware() {
     if (normalRuntimeStarted) {
         const uint32_t applicationStartUs=micros();
+        static const bool allowProbeSupply = esp_reset_reason() != ESP_RST_BROWNOUT;
+        boostTestController.updateContinuousSupply(allowProbeSupply && !otaService.busy() && !otaService.firmwareStaged()
+            ? configurationService.getConfiguration().sensorSlots : nullptr);
         boostTestController.service();
         app.loop();
         boostTestController.service();

@@ -117,6 +117,8 @@ struct DescriptorDevice {
     DescriptorCapabilitySet capabilities = {};
     bool hasActiveLevel = false;
     bool activeLevelHigh = false;
+    static constexpr uint8_t NoAds1115Channel = 0xFF;
+    uint8_t ads1115Channel = NoAds1115Channel;
     bool hasSafeLevel = false;
     bool safeLevelHigh = false;
 };

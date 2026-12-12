@@ -196,6 +196,8 @@ bool SensorManager::runtimeInfo(size_t index, SensorRuntimeInfo& info) const {
     info.supportsSolarCellTemperature = entry.sensor->supports(MeasurementType::SolarCellTemperature);
     info.supportsElectricCurrent = entry.sensor->supports(MeasurementType::ElectricCurrent);
     info.supportsInputVoltage = entry.sensor->supports(MeasurementType::InputVoltage);
+    info.supportsTankVolume = entry.sensor->supports(MeasurementType::TankVolume);
+    info.supportsTankFillPercent = entry.sensor->supports(MeasurementType::TankFillPercent);
     info.supportsRainDetectorFrequency = entry.sensor->supports(MeasurementType::RainDetectorFrequency);
     info.supportsRainDetectorLevel = entry.sensor->supports(MeasurementType::RainDetectorLevel);
     info.supportsRainDetectorWet = entry.sensor->supports(MeasurementType::RainDetectorWet);

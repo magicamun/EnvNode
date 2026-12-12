@@ -31,7 +31,9 @@ bool sameSensor(const SensorSlotConfiguration& a,const SensorSlotConfiguration& 
         case SensorImplementation::AM2302:return x.am2302.gpio.number==y.am2302.gpio.number;
         case SensorImplementation::BME280:return x.bme280.i2c.bus==y.bme280.i2c.bus && x.bme280.i2c.address==y.bme280.i2c.address;
         case SensorImplementation::SHT4x:return x.sht4x.i2c.bus==y.sht4x.i2c.bus && x.sht4x.i2c.address==y.sht4x.i2c.address;
-        case SensorImplementation::Ads1115:return true; // route is compared by sameHardware
+        case SensorImplementation::CisternVolume: return a.cistern == b.cistern;
+        case SensorImplementation::Ads1115: return a.ads1115.channel == b.ads1115.channel
+            && a.ads1115Module() == b.ads1115Module();
         case SensorImplementation::SHTC3:return x.shtc3.i2c.bus==y.shtc3.i2c.bus && x.shtc3.i2c.address==y.shtc3.i2c.address;
         case SensorImplementation::None:case SensorImplementation::SimulatedTemperature:
         case SensorImplementation::SimulatedHumidity:case SensorImplementation::SimulatedPressure:

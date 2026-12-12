@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
+#include <vector>
 
 #include "IConfigurationService.h"
 #include "IMqttService.h"
@@ -32,10 +33,12 @@ private:
     String discoveryTopic() const;
     uint32_t discoverySignature(
         uint32_t* sensorComponentMasks,
-        uint8_t* actuatorPlatforms) const;
+        uint8_t* actuatorPlatforms,
+        uint32_t& thresholdMask) const;
     bool publishDiscovery(
         const uint32_t* sensorComponentMasks,
         const uint8_t* actuatorPlatforms,
+        uint32_t thresholdMask,
         bool logPublication = true);
     bool publishPayload(const String& payload);
     String buildPayload(
@@ -43,6 +46,9 @@ private:
         const uint32_t* sensorRemovalMasks,
         const uint8_t* actuatorPlatforms,
         const uint8_t* actuatorRemovalPlatforms,
+        uint32_t thresholdMask,
+        uint32_t thresholdRemovalMask,
+        const std::vector<ValueId>& removedValues,
         size_t& entityCount) const;
 
     ILogger& logger_;
@@ -56,6 +62,8 @@ private:
     uint32_t lastAttemptMs_ = 0;
     uint32_t publishedComponentMasks_[MaxSensorCount] = {};
     uint8_t publishedActuatorPlatforms_[MaxActuatorSlotCount] = {};
+    uint32_t publishedThresholdMask_ = 0;
+    std::vector<ValueId> publishedValues_;
     size_t lastPayloadSize_ = 0;
     size_t lastEntityCount_ = 0;
     bool publicationFailureReported_ = false;

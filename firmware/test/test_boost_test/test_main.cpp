@@ -31,13 +31,14 @@ struct Pages : IWebPagePresenter {
 };
 struct Fixture {
     Storage a,b;HardwareDescriptorStore sa{a},sb{b};ModuleDiscoveryService modules{sa,sb};
-    Clock clock;Log log;BoostTestController controller{modules,clock,log,output};
+    Clock clock;Log log;BoostTestController controller{modules,clock,log,output,output};
     ModuleDescriptorProvisioningService provisioning{sa,sb,modules};
     WebServer server{80};Pages pages;BoostTestWebRoutes routes{server,pages,controller};
     Fixture(){writes.clear();outputWorks=true;routes.registerRoutes(server);}
-    void provision(ModuleSlot slot=ModuleSlot::A,bool hydro=true,uint8_t instance=1){
+    void provision(ModuleSlot slot=ModuleSlot::A,bool hydro=true,uint8_t instance=1,
+        AnalogHydroPressureDescriptor::Revision revision=AnalogHydroPressureDescriptor::Revision::Rev06){
         uint8_t payload[1536];size_t size=0;ModuleManufacturingData m;m.instanceId[0]=instance;
-        auto encoded=hydro?AnalogHydroPressureDescriptor::encode(m,payload,sizeof(payload),size):DuoRelayDescriptor::encode(m,payload,sizeof(payload),size);
+        auto encoded=hydro?AnalogHydroPressureDescriptor::encode(m,payload,sizeof(payload),size,revision):DuoRelayDescriptor::encode(m,payload,sizeof(payload),size);
         TEST_ASSERT_EQUAL(CompactCborStatus::Success,encoded);
         TEST_ASSERT_EQUAL(ModuleDescriptorProvisioningStatus::Success,provisioning.provision(slot,payload,size,true).status);
     }
@@ -63,7 +64,7 @@ void test_bounded_run_no_extension_and_explicit_off(){
     TEST_ASSERT_FALSE(f.controller.active());TEST_ASSERT_FALSE(writes.back().high);
 }
 void test_slot_b_wraparound_output_failure_and_identity_change(){
-    Fixture f;f.provision(ModuleSlot::B);auto token=f.token(ModuleSlot::B);f.clock.now=UINT32_MAX-100;
+    Fixture f;f.provision(ModuleSlot::B,true,1,AnalogHydroPressureDescriptor::Revision::Rev08);auto token=f.token(ModuleSlot::B);f.clock.now=UINT32_MAX-100;
     TEST_ASSERT_TRUE(f.controller.start(ModuleSlot::B,token.c_str()));
     TEST_ASSERT_EQUAL_UINT(boardModuleSlot(currentBoardProfile(),ModuleSlot::B)->auxGpio2.number,writes.back().pin);
     f.clock.now+=30000;f.controller.service();TEST_ASSERT_FALSE(f.controller.active());TEST_ASSERT_FALSE(writes.back().high);
@@ -86,4 +87,38 @@ void test_http_get_never_enables_post_is_validated_and_off_works(){
     f.server.arguments.clear();f.server.request("/diagnostics/boost/off",HTTP_POST);
     TEST_ASSERT_EQUAL(200,f.pages.status);TEST_ASSERT_FALSE(f.controller.active());TEST_ASSERT_FALSE(writes.back().high);
 }
-int main(int,char**){UNITY_BEGIN();RUN_TEST(test_off_by_default_and_reject_wrong_module_slot_or_token);RUN_TEST(test_bounded_run_no_extension_and_explicit_off);RUN_TEST(test_slot_b_wraparound_output_failure_and_identity_change);RUN_TEST(test_http_get_never_enables_post_is_validated_and_off_works);return UNITY_END();}
+void test_continuous_supply_requires_enabled_ads1115_and_rev08() {
+    Fixture f;
+    SensorSlotConfiguration sensors[MaxSensorSlotCount];
+    auto& sensor = sensors[4];
+    sensor.implementation = SensorImplementation::Ads1115;
+    sensor.probeSupply = ProbeSupply::SlotA;
+    f.provision();
+    sensor.enabled = true;
+    f.controller.updateContinuousSupply(sensors);
+    TEST_ASSERT_EQUAL_UINT(0, writes.size()); // Rev. 0.6 remains bench-only.
+
+    f.provision(ModuleSlot::A, true, 2, AnalogHydroPressureDescriptor::Revision::Rev08);
+    uint8_t channel = 0xFF;
+    TEST_ASSERT_TRUE(f.modules.ads1115Channel(ModuleSlot::A, channel));
+    TEST_ASSERT_EQUAL_UINT8(0, channel);
+    sensor.enabled = false;
+    f.controller.updateContinuousSupply(sensors);
+    TEST_ASSERT_EQUAL_UINT(0, writes.size());
+    sensor.enabled = true;
+    f.controller.updateContinuousSupply(sensors);
+    TEST_ASSERT_TRUE(f.controller.continuousActive(ModuleSlot::A));
+    TEST_ASSERT_EQUAL_UINT(boardModuleSlot(currentBoardProfile(), ModuleSlot::A)->auxGpio2.number, writes.back().pin);
+    TEST_ASSERT_TRUE(writes.back().high);
+    TEST_ASSERT_FALSE(f.controller.start(ModuleSlot::A, f.token().c_str()));
+    f.clock.now += 60000;
+    f.controller.service();
+    f.controller.updateContinuousSupply(sensors);
+    TEST_ASSERT_EQUAL_UINT(1, writes.size());
+
+    sensor.enabled = false;
+    f.controller.updateContinuousSupply(sensors);
+    TEST_ASSERT_FALSE(f.controller.continuousActive(ModuleSlot::A));
+    TEST_ASSERT_FALSE(writes.back().high);
+}
+int main(int,char**){UNITY_BEGIN();RUN_TEST(test_off_by_default_and_reject_wrong_module_slot_or_token);RUN_TEST(test_bounded_run_no_extension_and_explicit_off);RUN_TEST(test_slot_b_wraparound_output_failure_and_identity_change);RUN_TEST(test_http_get_never_enables_post_is_validated_and_off_works);RUN_TEST(test_continuous_supply_requires_enabled_ads1115_and_rev08);return UNITY_END();}

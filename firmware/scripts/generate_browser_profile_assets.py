@@ -24,7 +24,7 @@ def generate():
     outputs[web/'src/ProvisioningDialog.generated.inc'] = '// EnvNode: see repository LICENSE. Generated; do not edit.\nstatic const char ProvisioningDialogScript[] = R"ENUI('+local+')ENUI";\n'
     option=''
     for path in sorted((root/'hardware-profiles/modules').glob('*.json')):
-        if path.stem not in ('duo-relay-0.3','analog-hydro-pressure-0.6'): continue
+        if path.stem not in ('duo-relay-0.3','analog-hydro-pressure-0.6','analog-hydro-pressure-0.8'): continue
         module=json.loads(path.read_text())
         d=module['provisioning'];revision=d['identity']['hardwareRevision'];revision=str(revision['major'])+'.'+str(revision['minor'])
         escape=lambda text: html.escape(str(text),quote=True)

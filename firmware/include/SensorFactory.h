@@ -9,6 +9,7 @@
 #include "SHT4xSensor.h"
 #include "SHTC3Sensor.h"
 #include "Ads1115Sensor.h"
+#include "CisternVolumeSensor.h"
 #include "SolarPositionSensor.h"
 #include "HardwareResources.h"
 #include "Logger.h"
@@ -21,6 +22,7 @@
 #include "Sct013Sensor.h"
 #include "Esp32RainFrequencyInput.h"
 #include "I2CBusManager.h"
+#include "ModuleDiscoveryService.h"
 
 namespace EnvNode {
 
@@ -37,7 +39,9 @@ enum class SensorFactoryResult {
 class SensorFactory {
 public:
     SensorFactory(IMonotonicClock& monotonicClock, I2CBusManager& i2cBusManager, ILogger& logger,
-        const IConfigurationService* configuration = nullptr, const ITimeService* time = nullptr);
+        const IConfigurationService* configuration = nullptr, const ITimeService* time = nullptr,
+        const IMeasurementResolver* measurements = nullptr,
+        const ModuleDiscoveryService* modules = nullptr);
     ~SensorFactory();
 
     ISensor* create(
@@ -69,6 +73,7 @@ private:
         SHTC3Sensor,
         Ads1115Sensor,
         SolarPositionSensor,
+        CisternVolumeSensor,
         RainGaugeSensor, SctInstance, RainDetectorInstance>::type;
 
     void destroy(size_t storageIndex);
@@ -78,6 +83,8 @@ private:
     ILogger& logger_;
     const IConfigurationService* configuration_;
     const ITimeService* time_;
+    const IMeasurementResolver* measurements_;
+    const ModuleDiscoveryService* modules_;
     std::unique_ptr<SensorStorage[]> storage_;
     SensorImplementation constructed_[MaxSensorSlotCount];
 };

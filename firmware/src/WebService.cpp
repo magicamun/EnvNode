@@ -233,6 +233,8 @@ String measurementTypes(const SensorRuntimeInfo& info, Locale locale) {
     appendType(info.supportsSolarCellTemperature, MeasurementType::SolarCellTemperature);
     appendType(info.supportsElectricCurrent, MeasurementType::ElectricCurrent);
     appendType(info.supportsInputVoltage, MeasurementType::InputVoltage);
+    appendType(info.supportsTankVolume, MeasurementType::TankVolume);
+    appendType(info.supportsTankFillPercent, MeasurementType::TankFillPercent);
     appendType(info.supportsRainDetectorFrequency, MeasurementType::RainDetectorFrequency);
     appendType(info.supportsRainDetectorLevel, MeasurementType::RainDetectorLevel);
     appendType(info.supportsRainDetectorWet, MeasurementType::RainDetectorWet);
@@ -353,6 +355,8 @@ bool runtimeSupportsMeasurement(const SensorRuntimeInfo& info, MeasurementType t
         case MeasurementType::SolarCellTemperature: return info.supportsSolarCellTemperature;
         case MeasurementType::ElectricCurrent: return info.supportsElectricCurrent;
         case MeasurementType::InputVoltage: return info.supportsInputVoltage;
+        case MeasurementType::TankVolume: return info.supportsTankVolume;
+        case MeasurementType::TankFillPercent: return info.supportsTankFillPercent;
         case MeasurementType::RainDetectorFrequency: return info.supportsRainDetectorFrequency;
         case MeasurementType::RainDetectorLevel: return info.supportsRainDetectorLevel;
         case MeasurementType::RainDetectorWet: return info.supportsRainDetectorWet;
@@ -1624,6 +1628,71 @@ void WebService::handleSensorEdit() {
         adsAddressOptions += ">0x" + String(address, HEX) + "</option>";
     }
     c += (String("<div id='i2cConfiguration'><label>") + uiText(TextId::Bus) + "<select name='i2cBus'>") + i2cBusOptions + (String("</select></label><label>") + uiText(TextId::ICAddress) + "<select id='i2cAddress' name='i2cAddress'>") + adsAddressOptions + String("<option value='68'") + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x44 ? " selected" : "") + ">0x44</option><option value='112'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x70 ? " selected" : "") + ">0x70</option><option value='118'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x76 ? " selected" : "") + ">0x76</option><option value='119'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x77 ? " selected" : "") + ">0x77</option></select></label></div>";
+    const bool de = configurationService_.getLocale() == Locale::GermanGermany;
+    const auto binding = slot.ads1115Module();
+    String channelOptions;
+    for (uint8_t channel = 0; channel < 4; ++channel) {
+        channelOptions += "<option value='" + String(channel) + "'"
+            + (binding == Ads1115Module::Unbound && channel == slot.ads1115.channel ? " selected" : "")
+            + ">AIN" + String(channel) + "</option>";
+    }
+    for (const auto physicalSlot : {ModuleSlot::A, ModuleSlot::B}) {
+        const auto candidate = physicalSlot == ModuleSlot::A ? Ads1115Module::SlotA : Ads1115Module::SlotB;
+        uint8_t channel = 0;
+        const bool available = moduleDiscoveryService_.ads1115Channel(physicalSlot, channel);
+        channelOptions += String("<option value='") + moduleSlotName(physicalSlot) + "'"
+            + (binding == candidate ? " selected" : "") + ">"
+            + (de ? "Modulprofil Steckplatz " : "Module profile slot ") + moduleSlotName(physicalSlot)
+            + (available ? " · AIN" + String(channel) : (de ? " · nicht verfügbar" : " · unavailable")) + "</option>";
+    }
+    c += String("<fieldset id='probeSupplyFields'><label>") + (de ? "ADS1115-Eingang" : "ADS1115 input")
+        + "<select id='ads1115Input' name='ads1115Input'>" + channelOptions + "</select></label><p class='help'>"
+        + (de ? "Beim Modulprofil ist der Kanal fest vorgegeben. Bus und Adresse müssen zu den Jumpern passen."
+              : "The module profile fixes the channel. Configure the bus and address to match the jumpers.")
+        + "</p><label>" + (de ? "Sondenversorgung" : "Probe supply")
+        + "<select id='probeSupply' name='probeSupply'><option value='off'>" + (de ? "Aus / extern versorgt" : "Off / externally powered")
+        + "</option><option value='A'" + (slot.probeSupply == ProbeSupply::SlotA ? " selected" : "")
+        + ">" + (de ? "Automatisch · Modulsteckplatz A" : "Automatic · module slot A")
+        + "</option><option value='B'" + (slot.probeSupply == ProbeSupply::SlotB ? " selected" : "")
+        + ">" + (de ? "Automatisch · Modulsteckplatz B" : "Automatic · module slot B")
+        + "</option></select></label><p class='help'>"
+        + (de ? "Für AnalogHydroPressure Rev. 0.8. Die Sonde bleibt bei aktiviertem Sensor eingeschaltet."
+              : "For AnalogHydroPressure Rev. 0.8. The probe stays powered while this sensor is enabled.")
+        + "</p></fieldset>";
+    c += "<script>const ps=document.getElementById('probeSupplyFields'), si=document.getElementById('sensorImplementation');"
+         "function probeSupplyFields(){ps.hidden=ps.disabled=si.value!=='ads1115'}"
+         "const adcInput=document.getElementById('ads1115Input'), probeSupply=document.getElementById('probeSupply');"
+         "probeSupply.addEventListener('change',()=>{if(probeSupply.value!=='off')adcInput.value=probeSupply.value});"
+         "adcInput.addEventListener('change',()=>{if(probeSupply.value!==adcInput.value)probeSupply.value='off'});"
+         "si.addEventListener('change',probeSupplyFields);probeSupplyFields();</script>";
+    const auto& calibration = slot.cistern;
+    c += String("<fieldset id='cisternFields'><legend>") + (de ? "Zisternenkalibrierung" : "Cistern calibration")
+        + "</legend><label>" + (de ? "ADS1115-Quelle" : "ADS1115 source")
+        + "<select name='cisternSource'><option value='0'>"
+        + (de ? "Sensor-Slot auswählen" : "Select sensor slot") + "</option>";
+    for (const auto& source : configuration.sensorSlots) {
+        if (source.slotId == slot.slotId || source.implementation != SensorImplementation::Ads1115) continue;
+        c += "<option value='" + String(source.slotId) + "'"
+            + (source.slotId == calibration.source ? " selected" : "") + ">"
+            + escapeHtml(source.name) + " (Slot " + String(source.slotId) + ")</option>";
+    }
+    c += "</select></label>";
+    auto calibrationField = [&](const char* key, const char* label, float value, bool voltage) {
+        c += String("<label>") + label + "<input type='number' step='any' name='" + key
+            + "' min='" + String(voltage ? CisternCalibration::MinimumSignalMv : 0.0F, 0) + "'";
+        if (voltage) c += " max='" + String(CisternCalibration::MaximumSignalMv, 0) + "'";
+        c += String(" required value='") + (voltage && value == 0 ? "" : String(value, 3)) + "'></label>";
+    };
+    calibrationField("cisternEmptyMv", de ? "Leer (mV)" : "Empty (mV)", calibration.emptyMv, true);
+    calibrationField("cisternFullMv", de ? "Voll (mV)" : "Full (mV)", calibration.fullMv, true);
+    calibrationField("cisternEmptyLitres", de ? "Leer (Liter)" : "Empty (litres)", calibration.emptyLitres, false);
+    calibrationField("cisternFullLitres", de ? "Voll (Liter)" : "Full (litres)", calibration.fullLitres, false);
+    c += String("<p class='help'>") + (de
+        ? "Die Leer- und Vollspannung bei eingeschalteter Sonde messen. Unter 300 mV gilt das Signal als Sondenfehler. Eine 4-mA-Sonde liefert am 150-Ω-Shunt etwa 600 mV."
+        : "Measure empty and full with the probe powered. Signals below 300 mV are treated as probe faults. A 4 mA probe produces about 600 mV across the 150 Ω shunt.")
+        + "</p></fieldset><script>const cf=document.getElementById('cisternFields'),ci=document.getElementById('sensorImplementation');"
+         "function cisternFields(){cf.hidden=cf.disabled=ci.value!=='cistern_volume'}"
+         "ci.addEventListener('change',cisternFields);cisternFields();</script>";
     const auto& ct = slot.implementationConfiguration.sct013;
     c += "<fieldset id='ctFields'><legend>SCT013</legend>";
     auto field = [&](const char* name, const char* label, String value, const char* step) {
@@ -2226,6 +2295,7 @@ void WebService::handleSensorSave() {
     bool ok = requestedSlot >= 1
         && requestedSlot <= static_cast<long>(MaxSensorSlotCount)
         && metadata != nullptr;
+    const char* calibrationError = nullptr;
     SensorSlotConfiguration slot;
     if (ok) {
         slot = configurationService_.getConfiguration().sensorSlots[requestedSlot - 1];
@@ -2233,6 +2303,49 @@ void WebService::handleSensorSave() {
         slot.extendedDiagnostics=extendedDiagnosticsChoice(slot.extendedDiagnostics,extendedDiagnosticsAvailable(),server_.arg("extendedDiagnosticsEditable")=="1",server_.hasArg("extendedDiagnostics"));
         slot.name = server_.arg("name");
         slot.implementation = metadata->implementation;
+        slot.probeSupply = ProbeSupply::Off;
+        if (slot.implementation != SensorImplementation::Ads1115) slot.ads1115 = {};
+        if (slot.implementation == SensorImplementation::Ads1115) {
+            const String input = server_.arg("ads1115Input");
+            if (input == "A" || input == "B") {
+                slot.ads1115 = {};
+                slot.ads1115.module = input == "A" ? Ads1115Module::SlotA : Ads1115Module::SlotB;
+            } else if (input.length() == 1 && input[0] >= '0' && input[0] <= '3') {
+                slot.ads1115 = {};
+                slot.ads1115.channel = static_cast<uint8_t>(input[0] - '0');
+            } else if (server_.hasArg("ads1115Input")) {
+                ok = false;
+            }
+            const String supply = server_.arg("probeSupply");
+            if (supply == "A") slot.probeSupply = ProbeSupply::SlotA;
+            else if (supply == "B") slot.probeSupply = ProbeSupply::SlotB;
+            else if (!supply.isEmpty() && supply != "off") ok = false;
+        }
+        if (slot.implementation == SensorImplementation::CisternVolume) {
+            const String source = server_.arg("cisternSource");
+            char* end = nullptr;
+            const long id = strtol(source.c_str(), &end, 10);
+            auto decimal = [&](const char* key, float& out) {
+                const String value = server_.arg(key);
+                char* last = nullptr;
+                out = strtof(value.c_str(), &last);
+                return last != value.c_str() && !*last && std::isfinite(out);
+            };
+            auto& cal = slot.cistern;
+            if (end == source.c_str() || *end || id < 1 || id > static_cast<long>(MaxSensorSlotCount)
+                || !decimal("cisternEmptyMv", cal.emptyMv) || !decimal("cisternFullMv", cal.fullMv)
+                || !decimal("cisternEmptyLitres", cal.emptyLitres) || !decimal("cisternFullLitres", cal.fullLitres)) {
+                ok = false;
+            } else {
+                cal.source = static_cast<SensorId>(id);
+                if (!cal.valid()) {
+                    ok = false;
+                    calibrationError = configurationService_.getLocale() == Locale::GermanGermany
+                        ? "Zisternenkalibrierung: Leer- und Vollspannung müssen zwischen 300 und 3300 mV liegen. Voll muss bei Spannung und Litern über Leer liegen."
+                        : "Cistern calibration: empty and full voltage must be between 300 and 3300 mV. Full must exceed empty for both voltage and volume.";
+                }
+            }
+        }
         slot.schedule = metadata->defaultSchedule;
         slot.schedule.enabled = slot.enabled;
         slot.hardware = HardwareResourceAssignment::none();
@@ -2329,7 +2442,7 @@ void WebService::handleSensorSave() {
         uiText(TextId::SensorSlotSaved),
         uiText(TextId::SensorSlotSaveFailed),
         "/sensors",
-        uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
+        calibrationError ? calibrationError : uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
 }
 void WebService::handleSensorApply() {
     if (runtimeManager_.pendingAction() != RuntimeAction::RestartSensorManager) {

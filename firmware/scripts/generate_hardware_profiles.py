@@ -118,6 +118,8 @@ def generate():
         outputs['docs/site/assets/hardware/v1/'+filename]=data
         if module['id']=='analog-hydro-pressure-0.6':
             outputs['firmware/lib/EnvNodeIdentity/src/AnalogHydroPressureProfile.generated.inc']=HEADER+'const uint8_t AnalogHydroPressureProfileTemplate[] = {'+','.join(str(b) for b in data)+'};\n'
+        if module['id']=='analog-hydro-pressure-0.8':
+            outputs['firmware/lib/EnvNodeIdentity/src/AnalogHydroPressureRev08Profile.generated.inc']=HEADER+'const uint8_t AnalogHydroPressureRev08ProfileTemplate[] = {'+','.join(str(b) for b in data)+'};\n'
         if module['id']=='duo-relay-0.3':
             outputs['firmware/lib/EnvNodeIdentity/src/DuoRelayProfile.generated.inc']=HEADER+'const uint8_t DuoRelayProfileTemplate[] = {'+','.join(str(b) for b in data)+'};\n'
         provisioning_catalog.append([module['id'],module['name'],1,[d['identity']['hardwareRevision'][k] for k in ('major','minor')],
