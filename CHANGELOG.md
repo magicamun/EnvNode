@@ -1,5 +1,12 @@
 # Changelog
 
+## EnvNode 0.9.0
+
+- Add Flex Duo PCB 0.11.0 and Sense Uno PCB 0.5 with revision-specific
+  port maps and board images. Existing Mini and Weather EEPROM family IDs
+  and earlier revisions remain supported. Physical acceptance of the two
+  new revisions is pending.
+
 ## Tester 0.19.0
 
 - Tester 0.19.0 embeds the latest revision per board family (Sense Uno 0.5

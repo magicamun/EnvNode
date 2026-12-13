@@ -56,6 +56,22 @@
       "portMap": "weather-0.4-pcb0.4.105f821aed1f033b6f0b59262e34ed8e02a062dca6ba1d8acd62d1d5399627d1.portmap.cbor",
       "portMapSha256": "105f821aed1f033b6f0b59262e34ed8e02a062dca6ba1d8acd62d1d5399627d1",
       "portMapBytes": 110
+    },
+    {
+      "id": "flex-duo-0.11-pcb0.11.0",
+      "filename": "flex-duo-0.11-pcb0.11.0.141b940500121ad5f8f68af235302eed5321b30439efc03e566f47883ba4a657.json",
+      "sha256": "141b940500121ad5f8f68af235302eed5321b30439efc03e566f47883ba4a657",
+      "portMap": "flex-duo-0.11-pcb0.11.0.0d72276af8f784385ab6c71548c7c52b0d34c28f0f642611ee8fdba832a9967e.portmap.cbor",
+      "portMapSha256": "0d72276af8f784385ab6c71548c7c52b0d34c28f0f642611ee8fdba832a9967e",
+      "portMapBytes": 124
+    },
+    {
+      "id": "sense-uno-0.5-pcb0.5",
+      "filename": "sense-uno-0.5-pcb0.5.9d0c9c3afe87bf0e8b9351acb518f122f1b100e4f436be74c816160034fbf630.json",
+      "sha256": "9d0c9c3afe87bf0e8b9351acb518f122f1b100e4f436be74c816160034fbf630",
+      "portMap": "sense-uno-0.5-pcb0.5.c2445d763e88767b56a0628f2224e886f94d81897efeee0257d299aec51a2cdb.portmap.cbor",
+      "portMapSha256": "c2445d763e88767b56a0628f2224e886f94d81897efeee0257d299aec51a2cdb",
+      "portMapBytes": 112
     }
   ]
 }
