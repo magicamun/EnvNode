@@ -40,7 +40,13 @@
   - Provisioniert am / durch
   archive: true
   preview: docs/pdf/reference/Weatherstation_Rev0.2.1_Anleitung.pdf
+- source: mainboards/oring-power/bringup-0.2.md
+  target: assets/downloads/ORing_Power_Rev0.2_Anleitung.pdf
+  preview: docs/pdf/reference/ORing_Power_Rev0.2_Anleitung.pdf
+  images: docs/site/assets/images/oring-0.2
+  required_text: [ENK-00058, ENP-00204, J2, J3]
 - source: mainboards/oring-power/assembly.md
+  archive: true
   target: assets/downloads/ORing_Power_Rev0.1.2_Anleitung.pdf
   original: hardware/kicad/Power/ORing Power/Documentation/ORing_Power_Bestueckungs_und_Bringup_Rev0.1.pdf
   images: docs/site/assets/images/oring-assembly
@@ -184,7 +190,20 @@
   - Bottom-Mount
   - '1:1'
   archive: true
+- source: mainboards/flex-duo/assembly.md
+  target: assets/downloads/EnvNode_Flex_Duo_Rev0.11.0_Anleitung.pdf
+  preview: docs/pdf/reference/EnvNode_Flex_Duo_Rev0.11.0_Anleitung.pdf
+  images: docs/site/assets/board-views/flex-duo-0.11
+  required_text:
+  - Flex Duo
+  - ENP-00205
+  - ENP-00012
+  - ENK-00058
+  - RST1
+  - TP1
+  - GPIO34
 - source: mainboards/mini/assembly.md
+  archive: true
   target: assets/downloads/EnvNode_Mini_Rev0.10.0_Anleitung.pdf
   preview: docs/pdf/reference/EnvNode_Mini_Rev0.10.0_Anleitung.pdf
   images: docs/site/assets/board-views/mini-0.10.0
@@ -194,7 +213,19 @@
   - GPIO34
   - BoardProfileId
   - J3-J6
+- source: mainboards/sense-uno/assembly.md
+  target: assets/downloads/EnvNode_Sense_Uno_Rev0.5_Anleitung.pdf
+  preview: docs/pdf/reference/EnvNode_Sense_Uno_Rev0.5_Anleitung.pdf
+  images: docs/site/assets/board-views/sense-uno-0.5
+  required_text:
+  - Sense Uno
+  - RST1
+  - TP1
+  - B2B-PH-K
+  - GPIO33
+  - J1-J4
 - source: mainboards/weatherstation/assembly.md
+  archive: true
   target: assets/downloads/Weatherstation_Rev0.4_Anleitung.pdf
   preview: docs/pdf/reference/Weatherstation_Rev0.4_Anleitung.pdf
   images: docs/site/assets/board-views/weatherstation-0.4

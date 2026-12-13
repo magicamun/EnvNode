@@ -4,7 +4,9 @@ Die folgenden senkrechten Vorderseitenpläne werden in den Aufbauanleitungen ver
 
 | Board / Revision | Vorderseite PNG |
 | --- | --- |
+| [Flex Duo 0.11.0](../mainboards/flex-duo/assembly.md) | [PNG](../assets/board-views/flex-duo-0.11/assembly-front.png) |
 | [Mini 0.10.0](../mainboards/mini/revisions/0.10.0.md) | [PNG](../assets/board-views/mini-0.10.0/assembly-front.png) |
+| [Sense Uno 0.5](../mainboards/sense-uno/assembly.md) | [PNG](../assets/board-views/sense-uno-0.5/assembly-front.png) |
 | [Weather 0.4](../mainboards/weatherstation/revisions/0.4.md) | [PNG](../assets/board-views/weatherstation-0.4/assembly-front.png) |
 | [mini-0.9.0](../mainboards/mini/revisions/0.9.0.md) | [PNG](../assets/board-views/mini-0.9.0/assembly-front.png) |
 | [weatherstation-0.3.0](../mainboards/weatherstation/revisions/0.3.0.md) | [PNG](../assets/board-views/weatherstation-0.3.0/assembly-front.png) |

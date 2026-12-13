@@ -11,7 +11,8 @@
 - id: mini-0.10.0
   guide: mainboards/mini/revisions/0.10.0.md
   shop_assets: true
-  pcb: main/hardware/kicad/MainBoards/EnvNode Mini/EnvNode Mini.kicad_pcb
+  git_ref: b4c9de707ed1ab01e37cf9cb6c9107fc7af586a1
+  git_path: hardware/kicad/MainBoards/EnvNode Mini/EnvNode Mini.kicad_pcb
   sha256: a657ca7299b3a378bb97124c3a773754381c2ba82500a89fd2545546ee006945
 - id: weatherstation-0.3.0
   guide: mainboards/weatherstation/revisions/0.3.0.md
@@ -24,7 +25,8 @@
 - id: weatherstation-0.4
   guide: mainboards/weatherstation/revisions/0.4.md
   shop_assets: true
-  pcb: main/hardware/kicad/MainBoards/Weatherstation/Weatherstation.kicad_pcb
+  git_ref: b4c9de707ed1ab01e37cf9cb6c9107fc7af586a1
+  git_path: hardware/kicad/MainBoards/Weatherstation/Weatherstation.kicad_pcb
   sha256: 5ec59d12355b7919784f93e1e9eab6ca204348302f3427887a15db16a4bdc322
 - id: analog-0.6
   guide: modules/analog-hydro-pressure/index.md
@@ -172,3 +174,15 @@
   git_ref: a245919334f2c747489a1f075857e04b6326a6b4
   git_path: hardware/kicad/Adapter/Module-Adapter/Module-Adapter.kicad_pcb
   sha256: 569a30064ae7300ef6752b4cecf7e8ecb0eb2f52f3bc74a066fd05888c14cd4b
+- id: sense-uno-0.5
+  documentation_snapshot: true
+  guide: mainboards/sense-uno/assembly.md
+  shop_assets: true
+  pcb: main/hardware/kicad/MainBoards/EnvNode Sense Uno/EnvNode Sense Uno.kicad_pcb
+  sha256: 2108fcfae5395e54a236597f343bf48e372ed173faa88bacd904eb585fc95e7b
+- id: flex-duo-0.11
+  documentation_snapshot: true
+  guide: mainboards/flex-duo/assembly.md
+  shop_assets: true
+  pcb: main/hardware/kicad/MainBoards/EnvNode Flex Duo/EnvNode Flex Duo.kicad_pcb
+  sha256: 93dc80b0db0728fe0db9309307081d596aa148d1b61e0cdfc79103eef13b5aa7

@@ -1,6 +1,6 @@
 # Kompatibilitätsübersicht
 
-Stand: 14. November 2026. Die Tabellen unterscheiden Anschlussmöglichkeit,
+Stand: 13. Dezember 2026. Die Tabellen unterscheiden Anschlussmöglichkeit,
 vorhandene Firmware-Unterstützung und tatsächlich bestätigten Betrieb.
 **Ein passender Stecker oder eine erfolgreiche Identifikation allein bedeutet
 keine vollständige Unterstützung.**
@@ -29,14 +29,17 @@ entwickelt wurden. **0.5.0 Basis** bezeichnet den Stand ab `e449374`.
 
 | Mainboard | Hardwarestand | Firmware-Zuordnung | Betriebsnachweis | Mindeststand Firmware | Kommentar |
 | --- | --- | --- | --- | --- | --- |
-| [Mini 0.10.0](mainboards/mini/revisions/0.10.0.md) | Aktueller CAD-Stand | EnvNode Mini, Identity 0.10 | Physische Abnahme ausstehend | 0.8.11 | Zwei Modulslots und Resetanschluss RST1. Prüfprofil ab Tester 0.15.0. Anschlussprüfung und Board-Provisioning mit dem Stand für 0.16.0 praktisch bestätigt. |
-| [Weather 0.4](mainboards/weatherstation/revisions/0.4.md) | Aktueller CAD-Stand | EnvNode Weather, Identity 0.4 | Passive Anschlussprüfung bestanden | 0.8.11 | Ein Modulslot J5; Resetanschluss RST1. Prüfprofil ab Tester 0.15.0. Vollständige physische Abnahme offen. |
+| [Flex Duo 0.11.0](mainboards/flex-duo/revisions/0.11.0.md) | Aktueller CAD-Stand | ID 2, Identity 0.11 | Physische Abnahme offen | 0.9.0 geplant | Tester 0.18.0 geplant. Zwei Modulslots. TP1 und RST1 jeweils JST-PH, zweipolig. |
+| [Mini 0.10.0](mainboards/mini/revisions/0.10.0.md) | Vorgänger von Flex Duo | EnvNode Mini, Identity 0.10 | Physische Abnahme ausstehend | 0.8.11 | Zwei Modulslots und Resetanschluss RST1. Prüfprofil ab Tester 0.15.0. Anschlussprüfung und Board-Provisioning mit dem Stand für 0.16.0 praktisch bestätigt. |
+| [Sense Uno 0.5](mainboards/sense-uno/revisions/0.5.md) | Aktueller CAD-Stand | ID 1, Identity 0.5 | Physische Abnahme offen | 0.9.0 geplant | Tester 0.18.0 geplant. Ein Modulslot J5. TP1 und RST1 jeweils JST-PH, zweipolig. |
+| [Weather 0.4](mainboards/weatherstation/revisions/0.4.md) | Vorgänger von Sense Uno | EnvNode Weather, Identity 0.4 | Passive Anschlussprüfung bestanden | 0.8.11 | Ein Modulslot J5; Resetanschluss RST1. Prüfprofil ab Tester 0.15.0. Vollständige physische Abnahme offen. |
 | [Mini 0.9.0](mainboards/mini/revisions/0.9.0.md) | Vollständige Aufbauanleitung vorhanden | EnvNode Mini, Identity 0.9 | Elektrische Prüfung je Aufbau; kein zusätzlicher Betriebsnachweis hier | 0.8.2 | Steckbare Pull-ups und lokale EEPROM-Abblockung; zwei Modulslots. |
 | [Weather 0.3.0](mainboards/weatherstation/revisions/0.3.0.md) | Vollständige Aufbauanleitung vorhanden | EnvNode Weather, Identity 0.3 | Prüf-/Provisioningbetrieb dokumentiert; kein pauschaler Nachweis jeder Sensorbestückung | 0.8.2 | Ein Modulslot; steckbare Pull-ups und lokale EEPROM-Abblockung. |
 | Mini 0.3 | Bestehender historischer Aufbau | EnvNode Mainboard, Identity 0.3 | Nutzeraufbau mit Firmware 0.5.0+329 bestätigt | 0.8.2 für den aktuellen Profilkatalog | Im damaligen Aufbau DuoRelay 0.3, zwei SSD1309 und BME280; SHTC3 deaktiviert. |
 | [Mini 0.8.1](mainboards/mini/revisions/0.8.1.md) | Historischer dokumentierter Stand | EnvNode Mini, Identity 0.8 | Nutzeraufbau von Mini 0.8 technisch und funktional bestätigt | 0.8.2 für den aktuellen Profilkatalog | Alle PCB-Patchstände 0.8.x verwenden Identity 0.8. |
 | [Weather 0.2.1](mainboards/weatherstation/revisions/0.2.1.md) | Historischer dokumentierter Stand | EnvNode Weather, Identity 0.2 | Hier nicht bestätigt | 0.8.2 für den aktuellen Profilkatalog | Ein realer Modulslot. |
-| [ORing Power 0.1.2](mainboards/oring-power/index.md) | Versorgungsbaustein | Kein Firmware-Treiber erforderlich | Elektrische Prüfung je Aufbau | Keine eigene Firmware erforderlich | USB-C liefert nur Strom; 5-V-Eingänge sind parallel, nicht gegeneinander entkoppelt. |
+| [ORing Power Classic 0.2](mainboards/oring-power/bringup-0.2.md) | Versorgungsmodul | Kein eigenes Profil | Praxisprüfung offen | Keine eigene Firmware | J1 als Eingang, J3 und J2 als Ausgangsbrücken. |
+| [ORing Power 0.1.2](mainboards/oring-power/assembly.md) | Versorgungsbaustein | Kein Firmware-Treiber erforderlich | Elektrische Prüfung je Aufbau | Keine eigene Firmware erforderlich | USB-C liefert nur Strom; 5-V-Eingänge sind parallel, nicht gegeneinander entkoppelt. |
 
 ### Nicht zu verwendende Hardwarestände
 

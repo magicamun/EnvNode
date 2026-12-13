@@ -2,9 +2,20 @@
 
 Lizenz: siehe LICENSE im Repository.
 
-Die Veröffentlichung läuft im Workflow `.github/workflows/docs.yml` auf `main`.
-Beide produktiven Ziele werden gebaut; erst nach erfolgreichen Builds werden die
-Downloads aus `firmware/bin/` veröffentlicht. Auch lokale Builds exportieren ihre
+Der Workflow „Publish documentation“ aktualisiert GitHub Pages und liest die
+veröffentlichten Firmware-Releases für die Downloadseite. Er erzeugt keine Releases.
+
+„Publish firmware“ wird manuell auf `main` gestartet. Wähle `envnode`, `tester`
+oder `both`. Nach erfolgreicher Veröffentlichung läuft die Dokumentation erneut.
+
+Für die Online-Profile verwendet Pages die beiden Verzeichnisse
+`docs/site/assets/hardware` und `docs/site/assets/testboard` aus dem in
+`docs/published-profiles.txt` angegebenen Commit. Für eine Profilfreigabe
+zuerst die geprüften Kataloge samt bisherigen und neuen Dateien auf main
+integrieren. Dann die vollständige Commit-ID in der Datei aktualisieren.
+Der lokale Build verwendet die Arbeitskopie für die Entwicklung.
+
+Auch lokale Builds exportieren ihre
 OTA-Images automatisch in diesen sichtbaren, von Git ignorierten Ordner. Native Tests und serielle Diagnosevarianten sind keine
 Download-Ziele.
 

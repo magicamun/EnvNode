@@ -5,7 +5,7 @@
     "title": "ORing Power Classic",
     "subtitle": "Aufbau und elektrische Prüfung",
     "hardware_revision": "0.2",
-    "document_version": "1.1",
+    "document_version": "1.2",
     "document_date": "2026-12-13",
     "source_document_date": "2026-12-13",
     "status": "Prototyp · praktische Verifikation offen"
@@ -13,7 +13,7 @@
   "pages": 5,
   "source_pdf": null,
   "source_pdf_sha256": null,
-  "markdown_sha256": "f111a8f3d8eccbda0d3e00003d74878c8e10fdcbc0e64f5bce80252a8e6613f6",
+  "markdown_sha256": "cd65d846cc88be3e0dafad3b78f1e5ab582082a0bc7b6fa325f687ba706a9bea",
   "template_sha256": "8fe14bba24cf57a0dc7500a1c5ae473f4138428c55b51d2b1ed56e62ae3cfdf7",
   "print_style_sha256": "294aa57556339003efe69b7b7382e8dca4e786db817d03fec0c912eefe58d8a6",
   "palette": {
@@ -43,5 +43,5 @@
     "DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
     "DejaVuSansMono.ttf": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
   },
-  "pdf_sha256": "2db7b0e2437fe0e427dbbf605d818f90a92818142342a9a03ce403317895b2bd"
+  "pdf_sha256": "241c1faccc71fcdccdf410361508723b6e746afd6df6825bd7b3781ac155d81f"
 }

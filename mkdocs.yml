@@ -8,9 +8,6 @@ site_dir: site
 strict: true
 # Keep unsupported SD documentation in the repository, outside the published site.
 exclude_docs: |
-  # ORing Classic 0.2 remains a local prototype until release.
-  mainboards/oring-power/bringup-0.2.md
-  assets/images/oring-0.2/**
   modules/sd-card/**
   firmware/sd-card.md
 copyright: '© 2026 Lutz Thielemann · <a href="https://github.com/magicamun/EnvNode/blob/main/LICENSE">Lizenz und Nutzung</a>'
@@ -63,15 +60,20 @@ nav:
       - Übersicht: hardware/index.md
       - Mainboards:
           - Übersicht: mainboards/index.md
-          - Mini:
-              - Übersicht: mainboards/mini/index.md
-              - Aufbau und Prüfung 0.10.0: mainboards/mini/assembly.md
-          - Weather:
-              - Übersicht: mainboards/weatherstation/index.md
-              - Aufbau und Prüfung 0.4: mainboards/weatherstation/assembly.md
+          - Flex Duo:
+              - Übersicht: mainboards/flex-duo/index.md
+              - Aufbau und Prüfung 0.11.0: mainboards/flex-duo/assembly.md
+              - Revision 0.11.0: mainboards/flex-duo/revisions/0.11.0.md
+              - Frühere Revisionen: mainboards/mini/old-revisions.md
+          - Sense Uno:
+              - Übersicht: mainboards/sense-uno/index.md
+              - Aufbau und Prüfung 0.5: mainboards/sense-uno/assembly.md
+              - Revision 0.5: mainboards/sense-uno/revisions/0.5.md
+              - Frühere Revisionen: mainboards/weatherstation/old-revisions.md
           - ORing Power:
               - Übersicht: mainboards/oring-power/index.md
-              - Aufbau und elektrische Prüfung: mainboards/oring-power/assembly.md
+              - Aufbau und Prüfung 0.2: mainboards/oring-power/bringup-0.2.md
+              - Frühere Revisionen: mainboards/oring-power/old-revisions.md
       - Module:
           - Übersicht: modules/index.md
           - DuoRelay:

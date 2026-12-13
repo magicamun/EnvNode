@@ -5,7 +5,7 @@ pdf:
   title: ORing Power Classic
   subtitle: Aufbau und elektrische Prüfung
   hardware_revision: '0.2'
-  document_version: '1.1'
+  document_version: '1.2'
   document_date: '2026-12-13'
   source_document_date: '2026-12-13'
   status: Prototyp · praktische Verifikation offen
@@ -110,11 +110,15 @@ Für das unbelastete Einzelmodul zunächst etwa 100 mA Strombegrenzung einstelle
 
 Ein offener Ausgang kann am hochohmigen Messgerät eine Restspannung zeigen. Bei Verdacht auf Rückspeisung die Spannung mit einer bekannten Prüflast erneut messen und Last sowie Strom dokumentieren. Keinen Ausgang mit dem Strommessgerät kurzschließen.
 
-## 4. Montage und Prüfung am Mini 0.10.0
+## 4. Montage und Prüfung am Mainboard
+
+Der Carrier heißt auf Mini 0.10.0 und [Flex Duo 0.11.0](../flex-duo/assembly.md)
+U2, auf [Sense Uno 0.5](../sense-uno/assembly.md) U1. Die Angaben U2.1 bis U2.5
+in dieser Anleitung bezeichnen die Kontakte des ORing-Moduls.
 
 ### Passive Anschlussprüfung
 
-1. Vor der Montage den [Anschlusstest](../../test-provisioning/operation/board-pruefung.md) mit passendem Mini-Profil durchführen und das Ergebnis als Vergleich sichern. DevKit entfernen, alle Betriebsversorgungen trennen.
+1. Vor der Montage den [Anschlusstest](../../test-provisioning/operation/board-pruefung.md) mit dem Profil der jeweiligen Platine durchführen und das Ergebnis als Vergleich sichern. DevKit entfernen, alle Betriebsversorgungen trennen.
 2. Tester abziehen. Beide Brücken entfernen. Modul probeweise auflegen und alle fünf Pads mit dem Carrier abgleichen. Nur bei freier Unterseite und korrekter Ausrichtung verlöten. Lötstellen und benachbarte Pads auf Kurzschluss prüfen.
 3. DevKit-Adapter und TP1-Referenzkabel wieder anschließen. TP1.1 führt zu Eingang 40 (GND-Referenz), TP1.2 zu Eingang 39 (Systemreferenz). Beide sind Messeingänge. Über die Pigtails einspeisen.
 4. Mit identischem Profil und denselben Anschlüssen erneut messen. Zusätzliche, fehlende oder unklare Pfade mit Quelle, Richtung und Eingang dokumentieren. Bei Abweichungen zuerst Jumperstellung und Lötstellen prüfen.

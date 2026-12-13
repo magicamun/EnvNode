@@ -19,7 +19,7 @@ ESP32-Mainboard mit zwei Modulslots und zwei direkten ADC-Eingängen. C1 blockt 
 
 [Anleitung als PDF](../../assets/downloads/EnvNode_Mini_Rev0.10.0_Anleitung.pdf){ .md-button }
 
-[Übersicht und nächste Schritte](index.md){ .md-button }
+[Übersicht und nächste Schritte](../flex-duo/index.md){ .md-button }
 [Alte Revisionen](old-revisions.md){ .md-button }
 
 ### Artikel

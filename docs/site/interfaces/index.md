@@ -15,7 +15,7 @@ Anzahl, Einbaulage und GPIO-Zuordnung des jeweiligen Boards.
 Die Renderings zeigen die Mainboard-Bestückungsseite, nicht die Kontaktansicht
 eines Kabelsteckers oder die Unterseite eines Moduls. Pin 1 ist als GND markiert.
 Referenzabbildungen stammen vom Mini; ihre Pinfolge gilt für die entsprechenden
-Anschlusstypen auf Mini und Weather. Drehrichtung, Anschlussname und Signalzuordnung
+vierpoligen Anschlüsse auf Mini, Weather, Flex Duo und Sense Uno. Drehrichtung, Anschlussname und Signalzuordnung
 immer an der realen Platine kontrollieren. Virtuelle Schnittkanten stellen keine
 vollständige Platinenkontur dar.
 
@@ -74,8 +74,8 @@ slotabhängig. Die Schnittstelle führt keine 24 V.
 
 ## Boardbezogene Zuordnung
 
-- [Mini: Stecker und GPIO-Zuordnung](../mainboards/mini/index.md)
-- [Weather: Stecker und GPIO-Zuordnung](../mainboards/weatherstation/index.md)
+- [Flex Duo: Stecker und GPIO-Zuordnung](../mainboards/flex-duo/assembly.md#4-anschluss-und-adressbelegung)
+- [Sense Uno – Stecker und GPIO-Zuordnung](../mainboards/sense-uno/assembly.md#4-anschluss-und-adressbelegung)
 - [Kompatibilitätsübersicht](../compatibility.md)
 
 Die Anschlussform definiert weder ein pauschales Strombudget noch eine
