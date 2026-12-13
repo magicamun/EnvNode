@@ -969,7 +969,7 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/a050e99e-b00d-4afc-833b-44ff53194a3e"
 					(reference "H1")
 					(unit 1)
@@ -1091,7 +1091,7 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/a050e99e-b00d-4afc-833b-44ff53194a3e"
 					(reference "J1")
 					(unit 1)
@@ -1176,7 +1176,7 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/a050e99e-b00d-4afc-833b-44ff53194a3e"
 					(reference "#PWR08")
 					(unit 1)
@@ -1258,7 +1258,7 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/a050e99e-b00d-4afc-833b-44ff53194a3e"
 					(reference "H2")
 					(unit 1)

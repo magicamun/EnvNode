@@ -514,7 +514,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Weatherstation.kicad_pro",
+    "filename": "EnvNode Sense Uno.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -710,8 +710,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Weatherstation.kicad_sch",
-        "name": "Weatherstation",
+        "filename": "EnvNode Sense Uno.kicad_sch",
+        "name": "EnvNode Sense Uno",
         "uuid": "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
       }
     ],
@@ -721,7 +721,7 @@
   "sheets": [
     [
       "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1",
-      "Weatherstation"
+      "EnvNode Sense Uno"
     ],
     [
       "a050e99e-b00d-4afc-833b-44ff53194a3e",

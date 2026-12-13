@@ -4,6 +4,9 @@
 	(generator_version "10.0")
 	(uuid "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1")
 	(paper "A4")
+	(title_block
+		(date "2026-12-13")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Pin"
 			(pin_names
@@ -2120,7 +2123,7 @@
 			(uuid "71d19ed1-0c91-4be1-8c5b-4da235de46f9")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J2")
 					(unit 1)
@@ -2200,7 +2203,7 @@
 			(uuid "f9c39e69-f6bb-4de1-be9d-6d47cc4f99b2")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R4")
 					(unit 1)
@@ -2301,7 +2304,7 @@
 			(uuid "a1b8a68c-fb02-4784-aba8-f405a2d3f44d")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "D1")
 					(unit 1)
@@ -2381,7 +2384,7 @@
 			(uuid "45b7f392-600b-4b19-adf1-8815c63557d4")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR01")
 					(unit 1)
@@ -2482,7 +2485,7 @@
 			(uuid "5d69cb0c-5c4e-4fdc-8791-995f1bfa63e5")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "D2")
 					(unit 1)
@@ -2562,7 +2565,7 @@
 			(uuid "8cf1b66c-eb67-4df0-b8ec-d0ab84dcab48")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R3")
 					(unit 1)
@@ -2641,7 +2644,7 @@
 			(uuid "23cf0061-6ec2-486c-8597-29a65e08b82f")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R2")
 					(unit 1)
@@ -2723,7 +2726,7 @@
 			(uuid "049b41d3-676b-46ec-aafe-db7d40a01c4a")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J3")
 					(unit 1)
@@ -2803,7 +2806,7 @@
 			(uuid "ef839f7f-7385-4229-8376-ba0f03519cf0")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R1")
 					(unit 1)
@@ -2885,7 +2888,7 @@
 			(uuid "d666fc66-fefd-4b58-9313-2b45cc8068c7")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J1")
 					(unit 1)
@@ -2967,7 +2970,7 @@
 			(uuid "ac036dac-67a5-4cde-89ac-ba8285e91065")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J4")
 					(unit 1)
@@ -3007,7 +3010,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 29.21 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3047,7 +3050,7 @@
 			(uuid "3f603236-dca8-4d71-89d1-fe3c1adda622")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "TP1")
 					(unit 1)
@@ -3294,7 +3297,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "7")
 				)
@@ -3440,7 +3443,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "4")
 				)
@@ -3486,7 +3489,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "3")
 				)
@@ -3642,7 +3645,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "2")
 				)
@@ -3728,7 +3731,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "5")
 				)
@@ -3774,7 +3777,7 @@
 			)
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "6")
 				)

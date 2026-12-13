@@ -1421,7 +1421,7 @@
 			(uuid "393323d1-56f8-4c03-8369-56c366858192")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "ADC2")
 					(unit 1)
@@ -1507,7 +1507,7 @@
 			(uuid "b668eb98-bf5f-495b-8d1b-7b959694d0a4")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO4")
 					(unit 1)
@@ -1593,7 +1593,7 @@
 			(uuid "c6589db2-3def-4765-ae42-775a1ebf100c")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO3")
 					(unit 1)
@@ -1679,7 +1679,7 @@
 			(uuid "fc83e0ba-8990-41db-bc03-fe4bb02282d2")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO1")
 					(unit 1)
@@ -1765,7 +1765,7 @@
 			(uuid "2b1fde5d-1d6f-4e99-8616-f2c5f20fb304")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "ADC1")
 					(unit 1)
@@ -1851,7 +1851,7 @@
 			(uuid "47e8e5b4-f58e-4f9a-9189-5d7e68c3ee05")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO2")
 					(unit 1)
@@ -1937,7 +1937,7 @@
 			(uuid "c8bd1d1a-ed50-4f35-8aa2-9b4879b3150f")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "ADC4")
 					(unit 1)
@@ -2023,7 +2023,7 @@
 			(uuid "89323c9b-6ccd-4008-8974-a9a94bf2e6c5")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO6")
 					(unit 1)
@@ -2109,7 +2109,7 @@
 			(uuid "3b7c34a5-28ef-4df7-a085-000e3ee8d977")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "ADC3")
 					(unit 1)
@@ -2195,7 +2195,7 @@
 			(uuid "a50ce4f5-84b1-4a25-a60b-41988c35c7b5")
 		)
 		(instances
-			(project "Weatherstation"
+			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/52d09e00-3392-4a75-97d4-fe6c18a37b92"
 					(reference "GPIO5")
 					(unit 1)

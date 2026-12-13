@@ -138,6 +138,14 @@
           ""
         ],
         [
+          "silk_overlap|185048000|83620000|2895038a-28c3-41db-abdb-60388f030851|efaf46be-b87d-4c71-a57b-195c46ba114c",
+          ""
+        ],
+        [
+          "silk_overlap|185048000|83620000|2895038a-28c3-41db-abdb-60388f030851|fafbbb96-730b-4ae6-9a77-598301141b25",
+          ""
+        ],
+        [
           "silk_overlap|185048000|96110000|065d24f0-0058-4cf7-89d8-78e907250cf8|2895038a-28c3-41db-abdb-60388f030851",
           ""
         ],
@@ -574,7 +582,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "EnvNode Mini.kicad_pro",
+    "filename": "EnvNode Flex Duo.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -770,18 +778,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "EnvNode Mini.kicad_sch",
-        "name": "EnvNode Mini",
+        "filename": "EnvNode Flex Duo.kicad_sch",
+        "name": "EnvNode Flex Duo",
         "uuid": "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
       }
     ],
-    "used_designators": "TP2,ADC1-2,C1-2,C5-12,U1-5,D1-4,#PWR1-28,NT1-2,J1-4,J6-14,#FLG1-8,I2C0_1-2,JP1-4,H1-10,R1-8,JP_I2C0_SCL1,JP_I2C0_SDA1,JP_I2C1_SCL1,JP_I2C1_SDA1",
+    "used_designators": "TP2,U1-5,C1-2,C5-12,ADC1-2,#PWR1-28,D1-4,NT1-2,J1-4,J6-14,#FLG1-8,I2C0_1-2,JP1-4,H1-10,R1-8,JP_I2C0_SCL1,JP_I2C0_SDA1,JP_I2C1_SCL1,JP_I2C1_SDA1",
     "variants": []
   },
   "sheets": [
     [
       "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1",
-      "EnvNode Mini"
+      "EnvNode Flex Duo"
     ],
     [
       "a050e99e-b00d-4afc-833b-44ff53194a3e",

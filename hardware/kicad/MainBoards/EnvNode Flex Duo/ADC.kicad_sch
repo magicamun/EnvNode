@@ -553,7 +553,7 @@
 			(uuid "f1d00a6a-3092-4a23-a5c8-70cd189848c7")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/d8b840bf-2e06-478c-966e-4dc6ef4f170a"
 					(reference "ADC2")
 					(unit 1)
@@ -639,7 +639,7 @@
 			(uuid "6b12d35d-3d95-4a16-9bf6-56e4ad0040ef")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/d8b840bf-2e06-478c-966e-4dc6ef4f170a"
 					(reference "ADC1")
 					(unit 1)

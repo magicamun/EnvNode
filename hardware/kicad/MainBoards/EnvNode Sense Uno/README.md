@@ -1,40 +1,44 @@
-# EnvNode Weather
+# EnvNode Sense Uno
 
-`EnvNode Weather` is the EnvNode mainboard for a fixed weather-station installation. It combines an ESP32-DevKitC, one EnvNode module slot, two externally accessible I2C buses, and dedicated GPIO/ADC sensor connectors. This directory contains the KiCad design for hardware Revision 0.4.
+EnvNode Sense Uno is an ESP32-DevKitC mainboard with one module slot, eight I²C connectors, four ADC inputs and six GPIO connectors.
 
-## Current revision 0.4
+## Current revision 0.5
+
+PCB **ENP-00206** is supplied in kit **ENK-00059** with ORing Power Classic 0.2.
+See the [assembly and test guide](https://docs.envnode.de/mainboards/sense-uno/assembly/).
+Physical acceptance of this revision is pending.
+
+This revision follows Weatherstation 0.4. TP1 now uses a vertical two-pin
+JST-PH connector (2.00 mm pitch). Pin 1 is the diode-protected MB_GND
+reference and pin 2 is MB_3V3_SYS. RST1 accepts the same plug.
+Check the silkscreen before connecting either cable.
 
 - **RST1**, two-pin JST-PH: **pin 1 GND, pin 2 ESP32 EN/CHIP_PU** (U3 pin 2).
   A normally open pushbutton between these contacts resets the fitted DevKit.
-- **TP1** retains the diode-protected MB_GND/MB_3V3_SYS reference contacts.
 - **C2**, 100 nF, decouples the EEPROM supply. I²C pull-ups use removable jumpers.
 - JST-SH MP mounting pads are explicitly tied to GND.
 - For passive testing, remove the ESP32 and disconnect all power and provisioning.
   The reset pigtail tests both contacts; the 38-pin socket plus two references
   still use 40 input-adapter channels.
 
-The module slot is now **J5**. GPIO1–GPIO6 expose GPIO14, GPIO16, GPIO17,
+The module slot is **J5**. GPIO1–GPIO6 expose GPIO14, GPIO16, GPIO17,
 GPIO27, GPIO32 and GPIO4 respectively; ADC1–ADC4 and I2C0_1–4/I2C1_1–4
-retain their signal assignments. Connector references changed; existing 0.3
-profiles must not be relabeled as 0.4.
+retain their signal assignments.
 
-KiCad 10.0.5 checks on 2026-11-09: ERC 0, DRC 0, no unconnected items or
-schematic/PCB mismatches. The report in `Documentation/Validation-0.4.json`
-binds the check to the saved PCB and all schematic sheets. Physical bring-up
-of this revision remains open. The older assembly guides and revision notes
-below retain their historical scope.
+The archived check report in `Documentation/Validation-0.4.json` applies only to Weatherstation 0.4.
 
 ## Project Files
 
-- `Weatherstation.kicad_pro`
-- `Weatherstation.kicad_sch`
+- `EnvNode Sense Uno.kicad_pcb`
+- `EnvNode Sense Uno.kicad_pro`
+- `EnvNode Sense Uno.kicad_sch`
 - `ESP32.kicad_sch`
 - `gpio.kicad_sch`
 - `PCB.kicad_sch`
 - `Power.kicad_sch`
 - `qwiic.kicad_sch`
 - `SlotA.kicad_sch`
-- `Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf` - current assembly and bring-up guide
+- `Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf` (historical)
 
 KiCad lock, backup, autosave, and local preference files are working files and must not be committed.
 

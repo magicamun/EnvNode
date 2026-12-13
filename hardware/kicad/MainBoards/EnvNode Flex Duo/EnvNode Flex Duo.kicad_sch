@@ -4,6 +4,9 @@
 	(generator_version "10.0")
 	(uuid "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1")
 	(paper "A4")
+	(title_block
+		(date "2026-12-13")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Pin"
 			(pin_names
@@ -2604,7 +2607,7 @@
 			(uuid "cc64e646-ee2a-4d5f-b8c3-5af47e870dd2")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J6")
 					(unit 1)
@@ -2686,7 +2689,7 @@
 			(uuid "3da70066-5ebb-426e-8f88-0c3aeabd0dd3")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J3")
 					(unit 1)
@@ -2775,7 +2778,7 @@
 			(uuid "3c076bde-4dfe-4034-820d-0efba22896b2")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J9")
 					(unit 1)
@@ -2852,7 +2855,7 @@
 			(uuid "bd889081-24f4-4038-ae6d-cd0a537feb14")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR012")
 					(unit 1)
@@ -2892,7 +2895,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 187.96 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -2932,7 +2935,7 @@
 			(uuid "a1eea65f-dd02-4525-aa50-7a99f43053ed")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "TP1")
 					(unit 1)
@@ -3009,7 +3012,7 @@
 			(uuid "f6396637-b89b-4290-b295-45136c941baa")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR018")
 					(unit 1)
@@ -3110,7 +3113,7 @@
 			(uuid "136ebff0-c3f0-4f60-917d-6c3528ad3c21")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "D1")
 					(unit 1)
@@ -3190,7 +3193,7 @@
 			(uuid "ac5f8596-15e3-400d-9f6e-b0792ee0c286")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R1")
 					(unit 1)
@@ -3267,7 +3270,7 @@
 			(uuid "63454b1d-e9be-44ee-b649-a94509b382d1")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR017")
 					(unit 1)
@@ -3356,7 +3359,7 @@
 			(uuid "57e48566-4cfe-4e42-a8f0-59952ad27c71")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J7")
 					(unit 1)
@@ -3436,7 +3439,7 @@
 			(uuid "4246c4db-331c-4b29-a680-7d025676ac4a")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R4")
 					(unit 1)
@@ -3537,7 +3540,7 @@
 			(uuid "7f92aa1b-1a12-4657-b04c-091cf08c46a2")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "D2")
 					(unit 1)
@@ -3617,7 +3620,7 @@
 			(uuid "39624717-1a01-4e46-abb7-ff541c0988b2")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R3")
 					(unit 1)
@@ -3697,7 +3700,7 @@
 			(uuid "37534be2-570a-4cb3-9b44-4dd8208388ea")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "NT1")
 					(unit 1)
@@ -3777,7 +3780,7 @@
 			(uuid "3d7f9b19-ba38-4ec0-8480-399398f97a03")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "R2")
 					(unit 1)
@@ -3854,7 +3857,7 @@
 			(uuid "a191817b-1521-443d-960f-62f15dee7ff1")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR016")
 					(unit 1)
@@ -3936,7 +3939,7 @@
 			(uuid "dc870467-f473-48f1-976d-c0739d911304")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J4")
 					(unit 1)
@@ -4013,7 +4016,7 @@
 			(uuid "58407ccf-3f49-40ba-b06f-c6bc4248dc87")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR014")
 					(unit 1)
@@ -4093,7 +4096,7 @@
 			(uuid "aa05ca92-8ad9-4eec-9bc5-495cbd64e9ee")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR010")
 					(unit 1)
@@ -4182,7 +4185,7 @@
 			(uuid "0677858e-385f-46e1-994c-734a3422833d")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J10")
 					(unit 1)
@@ -4259,7 +4262,7 @@
 			(uuid "3d30e408-ed84-4dd3-9e39-5ced846713dd")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR019")
 					(unit 1)
@@ -4341,7 +4344,7 @@
 			(uuid "7dff25b8-8628-4db1-a9a3-ecbc6479684c")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J5")
 					(unit 1)
@@ -4418,7 +4421,7 @@
 			(uuid "3e768041-90a3-48a5-9911-9783317ddb3a")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR015")
 					(unit 1)
@@ -4495,7 +4498,7 @@
 			(uuid "ba64a06b-5fea-4615-aa27-bb641c6edbbb")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR020")
 					(unit 1)
@@ -4575,7 +4578,7 @@
 			(uuid "18203983-2f54-4b07-adfc-16c21975d3ea")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "NT2")
 					(unit 1)
@@ -4652,7 +4655,7 @@
 			(uuid "443dc0a7-b70a-4544-b18c-d51cec0d09a7")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR013")
 					(unit 1)
@@ -4741,7 +4744,7 @@
 			(uuid "510fc014-d88c-48b1-bde6-9321c7848472")
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "J8")
 					(unit 1)
@@ -4788,7 +4791,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "6")
 				)
@@ -5034,7 +5037,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "4")
 				)
@@ -5190,7 +5193,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "3")
 				)
@@ -5346,7 +5349,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "2")
 				)
@@ -5392,7 +5395,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "5")
 				)
@@ -5458,7 +5461,7 @@
 			)
 		)
 		(instances
-			(project "EnvNode Mini"
+			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(page "7")
 				)
