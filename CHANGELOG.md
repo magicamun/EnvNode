@@ -1,5 +1,15 @@
 # Changelog
 
+## Tester 0.19.0
+
+- Tester 0.19.0 embeds the latest revision per board family (Sense Uno 0.5
+  and Flex Duo 0.11). Earlier revisions load their wiring and directed
+  measurement rules from the v2 catalog. Missing coverage or reverse evidence
+  prevents a pass. Existing v1 assets remain available for older clients.
+  The local Weather 0.3 bench build (PCB 0.3.0) worked on hardware.
+  Weather 0.3 also passed the remote profile test with Tester 0.19.0.
+  Physical tests of Flex Duo and Sense Uno remain pending.
+
 ## Unreleased
 
 - EnvNode 0.8.15: use the full available web content width, improve sensor

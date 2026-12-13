@@ -1,19 +1,22 @@
 // EnvNode: see repository LICENSE.
 #pragma once
-#include "testing/TestModel.h"
+#include "testing/MeasurementPolicy.h"
 #include "CompactCborCodec.h"
 #include <Arduino.h>
 namespace EnvNode { namespace Testing {
 constexpr size_t MaximumProfileBytes = 20000, MaximumCatalogBytes = 8192;
 constexpr size_t MaximumRemoteProfiles = 8, MaximumProfileContacts = 160;
-constexpr const char* ProfileBaseUrl = "https://docs.envnode.de/assets/testboard/v1/";
+constexpr const char* ProfileBaseUrl = "https://docs.envnode.de/assets/testboard/v2/";
 struct RemoteProfileEntry {
     char id[96], name[96], identity[24], pcb[24], filename[176], sha256[65];
     size_t bytes;
+    size_t schema;
 };
 struct RemoteCatalog { size_t count = 0; RemoteProfileEntry entries[MaximumRemoteProfiles]; };
 struct OwnedProfile {
     BoardDefinition board{};
+    MeasurementPolicy plan{};
+    DirectedRule rules[MaxDirectedRules];
     SocketContact inputs[MaxInputs];
     Connector connectors[MaxConnectors];
     Contact contacts[MaximumProfileContacts];

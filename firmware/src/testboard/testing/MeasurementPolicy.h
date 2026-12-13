@@ -10,10 +10,10 @@ struct MeasurementPolicy {
     const char* id;
     const DirectedRule* rules;
     size_t count;
-    const char* groundedSourceNet;
+    const char* sourceAlias;
+    const char* boardId;
 };
-// Reviewed measurement interpretation, separate from immutable schema-1 profile bytes.
-// Match the full electrical interface to the canonical built-in definition.
+bool validPlan(const BoardDefinition& board);
 const MeasurementPolicy* measurementPolicy(const BoardDefinition& board);
 int forwardRule(const MeasurementPolicy* policy,const char* source,const char* target);
 int reverseRule(const MeasurementPolicy* policy,const char* source,const char* target);

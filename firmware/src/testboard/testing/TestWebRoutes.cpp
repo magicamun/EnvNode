@@ -12,7 +12,7 @@ namespace EnvNode { namespace Testing {
 namespace {
 const BoardAsset* requestedAsset(WebServer& server, const TestRunner& runner) {
     String id = server.arg("board");
-    if (id.isEmpty()) id = runner.board() ? runner.board()->id : weatherBoard().id;
+    if (id.isEmpty()) id = runner.board() ? runner.board()->id : boardAt(0)->id;
     for (const auto& asset : BoardAssets) if (id == asset.id) return &asset;
     return nullptr;
 }
@@ -54,7 +54,7 @@ void TestWebRoutes::registerRoutes(WebServer& server) {
     });
     server.on("/test/definition", HTTP_GET, [this]() {
         String id=host_.server().arg("board");
-        if(id.isEmpty()) id=runner_.board()?runner_.board()->id:weatherBoard().id;
+        if(id.isEmpty()) id=runner_.board()?runner_.board()->id:boardAt(0)->id;
         const bool builtinActive=runner_.board() && runner_.board()==findBoard(id.c_str());
         if(profiles_ && !builtinActive) {
             const auto* p=profiles_->prepare(id.c_str(),runner_.phase()!=Phase::Running && !(hardwareBusy_ && hardwareBusy_()));
@@ -68,7 +68,8 @@ void TestWebRoutes::registerRoutes(WebServer& server) {
         const auto* asset = requestedAsset(host_.server(), runner_);
         if (!asset) { host_.server().send(404, "application/json", "{\"error\":\"Unknown board\"}"); return; }
         host_.server().sendHeader("Cache-Control", "no-store");
-        host_.server().send_P(200, "application/json; charset=utf-8", asset->json, asset->jsonSize);
+        host_.server().sendHeader("Content-Encoding", "gzip");
+        host_.server().send_P(200, "application/json; charset=utf-8", reinterpret_cast<const char*>(asset->json), asset->jsonSize);
     });
     server.on("/test/board.svg", HTTP_GET, [this]() {
         const auto* asset = requestedAsset(host_.server(), runner_);

@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "description": "Documentation of compiled measurement rules; not a downloaded board-profile file. See src/testboard/testing/MeasurementPolicy.cpp.",
+  "schema": 2,
+  "description": "Rule version 1 requires all expected connections at both drive contacts and isolation in reverse.",
   "policies": [
     {
       "id": "eeprom-ground-clamp-v1",
@@ -9,7 +9,6 @@
         "mini-0.8-pcb0.8.1",
         "mini-0.9-pcb0.9.0"
       ],
-      "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
       "rules": [
         {
           "from": "GND",
@@ -22,15 +21,16 @@
           "reverseSource": "I2C0_SCL"
         }
       ],
-      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence."
+      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence.",
+      "sourceAlias": ""
     },
     {
       "id": "weather-ground-clamps-v2",
       "profiles": [
         "weather-0.3-pcb0.3.0",
-        "weather-0.4-pcb0.4"
+        "weather-0.4-pcb0.4",
+        "sense-uno-0.5-pcb0.5"
       ],
-      "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
       "rules": [
         {
           "from": "GND",
@@ -49,15 +49,15 @@
           "note": "Forward via D2 to reference input 39; reverse drive is the unprotected SYS rail on the current pigtail, sensed at socket GND. Requires SYS-to-input39 and GND positive connections."
         }
       ],
-      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence."
+      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence.",
+      "sourceAlias": ""
     },
     {
       "id": "mini010-ground-clamps-v3",
       "profiles": [
-        "mini-0.10-pcb0.10.0"
+        "mini-0.10-pcb0.10.0",
+        "flex-duo-0.11-pcb0.11.0"
       ],
-      "groundedSourceNet": "EEPROM_A0_A (J1/3, tied to GND by NT1)",
-      "binding": "Exact built-in ID, hardware/PCB revision, input numbers/nets and connector IDs/types/contact numbers/nets/expected masks. Unknown or changed electrical profiles have no exceptions.",
       "rules": [
         {
           "from": "GND",
@@ -76,7 +76,8 @@
           "note": "Forward via D2 to reference input 39; reverse drive is the unprotected SYS rail on the current pigtail, sensed at socket GND. Requires SYS-to-input39 and GND positive connections."
         }
       ],
-      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence."
+      "acceptance": "Forward conduction plus reverse isolation with verified direct positive paths at both source contacts. Completed connectors only; any reverse conduction overrides positive evidence.",
+      "sourceAlias": "EEPROM_A0_A"
     }
   ]
 }

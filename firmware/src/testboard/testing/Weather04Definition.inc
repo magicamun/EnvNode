@@ -1,4 +1,6 @@
 // EnvNode: see repository LICENSE. Generated; do not edit.
+static const DirectedRule Weather04Rules[] = {{"GND", "I2C0_SDA", "I2C0_SDA"}, {"GND", "I2C0_SCL", "I2C0_SCL"}, {"GND", "Net-(D2-K)", "+3V3_SYS"}};
+static const MeasurementPolicy Weather04Policy = {"weather-ground-clamps-v2", Weather04Rules, 3, "", "weather-0.4-pcb0.4"};
 static const SocketContact Weather04Socket[] = {
     {1, "+3V3_DEVKIT", 79.248f, 60.706f},
     {2, "Net-(RST1-Pin_2)", 79.248f, 63.246f},
@@ -191,4 +193,4 @@ static const Connector Weather04Connectors[] = {
     {"J5", Pigtail::Module, 14, Weather04Contacts18},
     {"RST1", Pigtail::Reset, 2, Weather04Contacts19},
 };
-static const BoardDefinition Weather04Board{"weather-0.4-pcb0.4", "EnvNode Weather", "0.4", "0.4", Weather04Socket, Weather04Connectors, sizeof(Weather04Connectors) / sizeof(Weather04Connectors[0]), 40};
+static const BoardDefinition Weather04Board{"weather-0.4-pcb0.4", "EnvNode Weather", "0.4", "0.4", Weather04Socket, Weather04Connectors, sizeof(Weather04Connectors) / sizeof(Weather04Connectors[0]), 40, &Weather04Policy};

@@ -1,4 +1,6 @@
 // EnvNode: see repository LICENSE. Generated; do not edit.
+static const DirectedRule MiniRules[] = {{"GND", "I2C0_SDA", "I2C0_SDA"}, {"GND", "I2C0_SCL", "I2C0_SCL"}};
+static const MeasurementPolicy MiniPolicy = {"eeprom-ground-clamp-v1", MiniRules, 2, "", "mini-0.8-pcb0.8.1"};
 static const SocketContact MiniSocket[] = {
     {1, "+3V3_DEVKIT", 114.672f, 76.40574f},
     {2, "unconnected-(U3-CHIP_PU-Pad2)", 114.672f, 78.94574f},
@@ -117,4 +119,4 @@ static const Connector MiniConnectors[] = {
     {"J2", Pigtail::Module, 14, MiniContacts6},
     {"J1", Pigtail::Module, 14, MiniContacts7},
 };
-static const BoardDefinition MiniBoard{"mini-0.8-pcb0.8.1", "EnvNode Mini", "0.8", "0.8.1", MiniSocket, MiniConnectors, sizeof(MiniConnectors) / sizeof(MiniConnectors[0]), SocketPins};
+static const BoardDefinition MiniBoard{"mini-0.8-pcb0.8.1", "EnvNode Mini", "0.8", "0.8.1", MiniSocket, MiniConnectors, sizeof(MiniConnectors) / sizeof(MiniConnectors[0]), SocketPins, &MiniPolicy};

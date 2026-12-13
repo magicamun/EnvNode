@@ -139,9 +139,9 @@ void TestRunner::refreshVerdicts() {
         if(completedByConnector_[c]!=connector.count*inputCount()) {
             verdicts_[c]=Verdict::Untested;std::fill_n(contactVerdicts_[c],MaxContacts,Verdict::Untested);continue;
         }
-        bool failed=false,incomplete=false;
+        bool failed=false,incomplete=!policy_;
         for(size_t p=0;p<connector.count;++p) {
-            bool rowFailed=false,rowIncomplete=!connector.contacts[p].expected;
+            bool rowFailed=false,rowIncomplete=!policy_||!connector.contacts[p].expected;
             for(size_t i=0;i<inputCount();++i) {
                 const auto r=evaluated(c,p*inputCount()+i);
                 rowFailed|=failure(r);rowIncomplete|=r==Result::DirectedPending;
@@ -177,7 +177,7 @@ Verdict TestRunner::contactVerdict(size_t step, size_t contact) const {
 }
 Verdict TestRunner::overall() const {
     if (!board_) return Verdict::Untested;
-    bool incomplete = phase_ == Phase::Aborted;
+    bool incomplete = !policy_ || phase_ == Phase::Aborted;
     for (size_t i = 0; i < board_->count; ++i) {
         if (verdicts_[i] == Verdict::Failed) return Verdict::Failed;
         incomplete |= verdicts_[i] != Verdict::Passed;

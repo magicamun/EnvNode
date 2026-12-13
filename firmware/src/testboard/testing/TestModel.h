@@ -9,13 +9,13 @@ enum class Pigtail : uint8_t { Gpio, I2c, Module, Reset };
 struct Contact { uint8_t number; const char* net; float x, y; uint64_t expected; };
 struct SocketContact { uint8_t number; const char* net; float x, y; };
 struct Connector { const char* id; Pigtail pigtail; uint8_t count; const Contact* contacts; };
+struct MeasurementPolicy;
 struct BoardDefinition {
     const char* id; const char* name; const char* identityRevision; const char* pcbRevision;
     const SocketContact* socket; const Connector* connectors; size_t count;
-    size_t inputCount; // 38 socket contacts; newer profiles may add reference inputs 39/40.
+    size_t inputCount; // 38 socket contacts, optionally reference inputs 39/40.
+    const MeasurementPolicy* plan;
 };
-const BoardDefinition& weatherBoard();
-const BoardDefinition& miniBoard();
 size_t boardCount();
 const BoardDefinition* boardAt(size_t index);
 const BoardDefinition* findBoard(const char* id);
