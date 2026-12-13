@@ -20,9 +20,9 @@ DOWNLOADS = {
     "assets/images/oring-power/ORing-Power-testpoints.png":
         "images/oring-power/testpoints/ORing-Power-testpoints.png",
     "assets/downloads/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf":
-        "hardware/kicad/MainBoards/EnvNode Mini/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf",
+        "hardware/kicad/MainBoards/EnvNode Flex Duo/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf",
     "assets/downloads/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf":
-        "hardware/kicad/MainBoards/Weatherstation/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf",
+        "hardware/kicad/MainBoards/EnvNode Sense Uno/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf",
     "assets/downloads/ORing_Power_Bestueckungs_und_Bringup_Rev0.1.pdf":
         "hardware/kicad/Power/ORing Power/Documentation/ORing_Power_Bestueckungs_und_Bringup_Rev0.1.pdf",
     "assets/downloads/DuoRelay_Bestueckungs_und_Bringup_Rev0.3.pdf":
@@ -41,13 +41,13 @@ DOWNLOADS.update({
     "assets/downloads/old-revisions/ORing_Power_Rev0.1.1_Anleitung.pdf":
         "docs/pdf/reference/ORing_Power_Rev0.1.1_Anleitung.pdf",
     'assets/downloads/old-revisions/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.6.pdf':
-        'hardware/kicad/MainBoards/EnvNode Mini/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.6.pdf',
+        'hardware/kicad/MainBoards/EnvNode Flex Duo/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.6.pdf',
     'assets/downloads/old-revisions/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.3.pdf':
-        'hardware/kicad/MainBoards/EnvNode Mini/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.3.pdf',
+        'hardware/kicad/MainBoards/EnvNode Flex Duo/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.3.pdf',
     'assets/downloads/old-revisions/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.2.pdf':
-        'hardware/kicad/MainBoards/EnvNode Mini/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.2.pdf',
+        'hardware/kicad/MainBoards/EnvNode Flex Duo/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.2.pdf',
     'assets/downloads/old-revisions/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.1.pdf':
-        'hardware/kicad/MainBoards/Weatherstation/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.1.pdf',
+        'hardware/kicad/MainBoards/EnvNode Sense Uno/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.1.pdf',
     'assets/downloads/old-revisions/DuoRelay_Bestueckungs_und_Bringup_Rev0.2.pdf':
         'hardware/kicad/Modules/FullSize/DuoRelay/Documentation/DuoRelay_Bestueckungs_und_Bringup_Rev0.2.pdf',
     'assets/downloads/old-revisions/AnalogHydroPressure_Bestueckungs_und_Bringup_Rev0.4.pdf':

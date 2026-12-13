@@ -14,7 +14,7 @@
   preview: docs/pdf/reference/DuoRelay_Rev0.3_Anleitung.pdf
 - source: mainboards/mini/revisions/0.8.1.md
   target: assets/downloads/EnvNode_Mini_Rev0.8.1_Anleitung.pdf
-  original: hardware/kicad/MainBoards/EnvNode Mini/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf
+  original: hardware/kicad/MainBoards/EnvNode Flex Duo/Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf
   images: docs/site/assets/images/mini-assembly
   required_text:
   - ENP-00102
@@ -28,7 +28,7 @@
   preview: docs/pdf/reference/EnvNode_Mini_Rev0.8.1_Anleitung.pdf
 - source: mainboards/weatherstation/revisions/0.2.1.md
   target: assets/downloads/Weatherstation_Rev0.2.1_Anleitung.pdf
-  original: hardware/kicad/MainBoards/Weatherstation/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf
+  original: hardware/kicad/MainBoards/EnvNode Sense Uno/Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf
   images: docs/site/assets/images/weather-assembly
   required_text:
   - ENP-00102
