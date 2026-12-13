@@ -178,7 +178,7 @@ def write_redirects(config):
             '<meta http-equiv="refresh" content="0; url=' + escaped + '">'
             '<script>' + script + '</script></head><body>'
             '<p>Diese Anleitung findest du unter <a href="' + escaped + '">'
-            'Test/Provisioning</a>.</p></body></html>'
+            'der neuen Adresse</a>.</p></body></html>'
         )
 
 

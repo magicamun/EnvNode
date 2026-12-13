@@ -1,0 +1,48 @@
+name: Publish firmware
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Release target
+        type: choice
+        required: true
+        options: [envnode, tester, both]
+permissions:
+  contents: read
+concurrency:
+  group: firmware-releases
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install platformio==6.1.18
+      - name: Build selected firmware before publishing
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          case "$TARGET" in
+            envnode) pio run -d firmware -e esp32dev ;;
+            tester) pio run -d firmware -e testboard ;;
+            both) pio run -d firmware -e esp32dev -e testboard ;;
+            *) exit 1 ;;
+          esac
+      - name: Publish selected firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          for item in envnode tester; do
+            if [[ "$TARGET" == "$item" || "$TARGET" == both ]]; then
+              python tools/firmware_downloads.py publish --target "$item"
+            fi
+          done

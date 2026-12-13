@@ -847,6 +847,68 @@
       "back_components": [
         "J1"
       ]
+    },
+    {
+      "id": "sense-uno-0.5",
+      "guide": "mainboards/sense-uno/assembly.md",
+      "archive": false,
+      "metadata": "assets/board-views/sense-uno-0.5/views.json",
+      "front": {
+        "png": "assets/board-views/sense-uno-0.5/assembly-front.png",
+        "png_size_px": [
+          2213,
+          1841
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
+    },
+    {
+      "id": "flex-duo-0.11",
+      "guide": "mainboards/flex-duo/assembly.md",
+      "archive": false,
+      "metadata": "assets/board-views/flex-duo-0.11/views.json",
+      "front": {
+        "png": "assets/board-views/flex-duo-0.11/assembly-front.png",
+        "png_size_px": [
+          2207,
+          1203
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
     }
   ]
 }

@@ -59,7 +59,7 @@ Aufbau sind die tatsächliche Platinenrevision und das zugehörige Boardprofil m
 
 ## 1. Hardware aufbauen und prüfen
 
-Beginne mit der [Mini-Aufbauanleitung](../mainboards/mini/index.md) für deine
+Beginne mit der [Mini-Aufbauanleitung](../mainboards/mini/old-revisions.md) für deine
 Platinenrevision. Sie verweist auf die Versorgung mit
 [ORing Power](../mainboards/oring-power/index.md) und führt durch Bestückung,
 Orientierung und elektrische Prüfungen.
@@ -74,7 +74,7 @@ hat und die Versorgung korrekt arbeitet.
 
 Ist noch keine passende Firmware installiert, folge
 [Bauen und Aufspielen](../firmware/installation.md). Zum Programmieren verwendest du
-den USB-Datenanschluss des ESP32-DevKit. USB-C an ORing Power dient der Stromversorgung.
+den USB-Datenanschluss des ESP32-DevKit. Nur ältere ORing-Platinen bis 0.1.2 besitzen USB-C zur Versorgung. Classic 0.2 wird über J1 versorgt.
 
 Ein noch nicht eingerichtetes Gerät stellt ein WLAN mit dem Namen
 `<Hostname>-Setup` bereit. Verbinde dich damit und öffne **http://192.168.4.1/**.

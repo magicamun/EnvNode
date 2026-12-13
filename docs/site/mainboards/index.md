@@ -2,32 +2,31 @@
 
 | Baustein | Einordnung | Dokumentierter Stand |
 | --- | --- | --- |
-| [EnvNode Mini](mini/index.md) | Kompaktes Mainboard mit zwei Modulslots | PCB 0.10.0; Reset, TP1 und steckbare Pull-ups |
-| [EnvNode Weather / Weatherstation](weatherstation/index.md) | Mainboard mit einem Modulslot und zusätzlichen direkten Anschlüssen | PCB 0.4; Reset, TP1 und steckbare Pull-ups |
-| [ORing Power](oring-power/index.md) | Aufgelöteter Versorgungsbaustein für Mainboards | Bestückung 0.1.2; C2 mit 47 µF |
+| [EnvNode Flex Duo](flex-duo/index.md) | Kompaktes Mainboard mit zwei Modulslots | PCB 0.11.0 mit JST-PH an TP1 und RST1 |
+| [EnvNode Sense Uno](sense-uno/index.md) | Mainboard mit einem Modulslot und zusätzlichen direkten Anschlüssen | PCB 0.5 mit JST-PH an TP1 und RST1 |
+| [ORing Power](oring-power/index.md) | Aufgelöteter Versorgungsbaustein für Mainboards | Classic 0.2 mit zwei Ausgangsbrücken |
 
 Die Produktseiten enthalten Anschlüsse, Versorgung, Bestückung und erste Inbetriebnahme
 sowie die zugehörigen PDF-Anleitungen. Revisionsangaben beziehen sich auf die
 vorhandenen Unterlagen; gleiche sie mit deiner eingesetzten Platine ab.
 
-## Vorgemerkt für kommende Mainboard-Subrevisionen
+## Platinen und Profile zuordnen
 
-- Diodenrichtung im Bestückungsdruck eindeutig markieren, möglichst mit
-  sichtbarer Kathodenmarkierung neben dem bestückten Bauteil. Die Markierung
-  mit Schaltplan und Footprint abgleichen.
-- TP1 als verpolungsgeschützten JST-PH-Anschluss ausführen und einen passenden
-  Pigtail für den DevKit-Adapter vorsehen. Pinbelegung an beiden Enden
-  dokumentieren und beim ersten Aufbau prüfen.
+| Bausatz | Leerplatine | Aktuelle Anleitung | Vorgänger |
+| --- | --- | --- | --- |
+| ENK-00060 | ENP-00205 | [Flex Duo 0.11.0](flex-duo/assembly.md) | [Mini 0.10.0](mini/assembly.md) |
+| ENK-00059 | ENP-00206 | [Sense Uno 0.5](sense-uno/assembly.md) | [Weatherstation 0.4](weatherstation/assembly.md) |
+| ENK-00058 | ENP-00204 | [ORing Power Classic 0.2](oring-power/bringup-0.2.md) | [ORing Power 0.1.2](oring-power/assembly.md) |
 
-Beide Punkte sind unkritische Verbesserungen für die jeweils aktuellen
-Mainboards.
+Die neuen Mainboards haben an TP1 einen zweipoligen JST-PH. Die Messleitung
+passt auch an RST1. Kontrolliere den Aufdruck vor dem Anschließen.
+Die [Boardprofile](../firmware/provisioning.md) für EnvNode 0.9.0 und Tester
+0.18.0 sind vorbereitet. Die Abnahme aller drei Baugruppen steht noch aus.
 
 ## Testhardware
 
-- [Test-Controller 0.1](../test-provisioning/hardware/test-controller/index.md)
-- [Input-Adapter 0.1](../test-provisioning/hardware/input-adapter/index.md)
-- [Modul-Adapter 0.1](../test-provisioning/hardware/module-adapter/index.md)
+- [Test-Controller 0.2](../test-provisioning/hardware/test-controller/index.md)
+- [ESP32 DevKitC Adapter 0.3](../test-provisioning/hardware/input-adapter/index.md)
+- [Modul-Adapter 0.2](../test-provisioning/hardware/module-adapter/index.md)
 
-Die drei Testboards bilden gemeinsam den passiven Tester; die reale Test-Firmware und Schaltschwellen sind separat zu validieren.
-
-[Alte Revisionen](../guides/old-revisions.md) · [Dokumentationsstand](../guides/status.md)
+[Anschlussprüfung](../test-provisioning/operation/board-pruefung.md) · [Frühere Revisionen](../guides/old-revisions.md) · [Dokumentationsstand](../guides/status.md)
