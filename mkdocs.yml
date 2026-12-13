@@ -8,6 +8,9 @@ site_dir: site
 strict: true
 # Keep unsupported SD documentation in the repository, outside the published site.
 exclude_docs: |
+  # ORing Classic 0.2 remains a local prototype until release.
+  mainboards/oring-power/bringup-0.2.md
+  assets/images/oring-0.2/**
   modules/sd-card/**
   firmware/sd-card.md
 copyright: '© 2026 Lutz Thielemann · <a href="https://github.com/magicamun/EnvNode/blob/main/LICENSE">Lizenz und Nutzung</a>'
