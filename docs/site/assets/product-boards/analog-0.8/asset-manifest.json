@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "analog-0.8",
+  "guide": "modules/analog-hydro-pressure/revisions/0.8.md",
+  "pcb_source": "5d1029abf9187f486c44f0e2cb6c3440989fefb3:hardware/kicad/Modules/FullSize/AnalogHydroPressure/AnalogHydroPressure.kicad_pcb",
+  "pcb_sha256": "165e606adcc561756825f380998a263747068a6644f37baeaab51f5a6c7cec42",
+  "repository_commit": "6a1ca3b60c936c9a723543b99bde91fbcad8e455",
+  "generator": "tools/product_assets.py",
+  "renderer": "KiCad pcb render",
+  "bare_render_policy": "Component model entries are removed from a temporary PCB copy; source copper, mask, silkscreen, footprints and pads are unchanged.",
+  "removed_component_models": 31,
+  "assets": {
+    "3d-assembled-front.png": {
+      "sha256": "d375b7177dae9d12d26f78863c7ef3bff22ceafce319e2dc185120d54b74689b",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-assembled-back.png": {
+      "sha256": "82137108019f345c43e64d880119f1f1150b01f3daeb37fb35844d14de783e0b",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-bare-front.png": {
+      "sha256": "42e67e2b755192a224602299591715ec89a700015cbf9a78b08873bd6a5d4047",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "3d-bare-back.png": {
+      "sha256": "d4d3f82ccaea1670ee08368818536f7a7fe1186b9645c077154dbb99d6e4cb81",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "2d-assembled-front.png": {
+      "sha256": "3eb6b6eda084073a944e26c4c0ce9ae87d80d41ce0728a039594ed2c46c45225",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-assembled-back.png": {
+      "sha256": "e83afe8ea0fbca594f5468fc4d2ecbddc926c6a15a1723c94b956fc8f33e034c",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-bare-front.png": {
+      "sha256": "80bb205b0a7c725c2ab48843e7392937f7a4d1664099acc48047121d9686ecd8",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": false
+    },
+    "2d-bare-back.png": {
+      "sha256": "cc6b34142b2574948f7dda78fe715f38e0f7ac9a56e707d888bf7f7a5cc12faf",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": false
+    }
+  }
+}

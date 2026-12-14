@@ -1,0 +1,397 @@
+{
+  "id": "analog-0.8",
+  "guide": "modules/analog-hydro-pressure/revisions/0.8.md",
+  "pcb_source": "5d1029abf9187f486c44f0e2cb6c3440989fefb3:hardware/kicad/Modules/FullSize/AnalogHydroPressure/AnalogHydroPressure.kicad_pcb",
+  "pcb_sha256": "165e606adcc561756825f380998a263747068a6644f37baeaab51f5a6c7cec42",
+  "back_components": [
+    "C1",
+    "J3",
+    "U1"
+  ],
+  "hero": {
+    "front": "assets/board-views/analog-0.8/3d-front.png",
+    "back": "assets/board-views/analog-0.8/3d-back.png"
+  },
+  "plans": {
+    "front": {
+      "png": "assets/board-views/analog-0.8/assembly-front.png",
+      "png_size_px": [
+        1400,
+        2256
+      ],
+      "side": "F.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": false,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    },
+    "back": {
+      "png": "assets/board-views/analog-0.8/assembly-back.png",
+      "png_size_px": [
+        1400,
+        2256
+      ],
+      "side": "B.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": true,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    }
+  },
+  "footprints": [
+    {
+      "reference": "H2",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        136.779,
+        91.262
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J6",
+      "value": "Conn_02x04_Odd_Even",
+      "side": "F.Cu",
+      "position_mm": [
+        128.26,
+        48.99
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "C3",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        129.27,
+        64.54
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "U2",
+      "value": "ADS1115IDGS",
+      "side": "F.Cu",
+      "position_mm": [
+        124.99,
+        64.54
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "J7",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        131.27,
+        90.62
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "R4",
+      "value": "1.00k",
+      "side": "F.Cu",
+      "position_mm": [
+        134.54,
+        69.15
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "C9",
+      "value": "1uF",
+      "side": "F.Cu",
+      "position_mm": [
+        146.793333,
+        44.8275
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "C5",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        134.89,
+        77.05
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "R6",
+      "value": "300R",
+      "side": "F.Cu",
+      "position_mm": [
+        134.89,
+        82.42
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "U4",
+      "value": "TPS22918DBVT",
+      "side": "F.Cu",
+      "position_mm": [
+        142.993666,
+        44.8275
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "D1",
+      "value": "BAT54S",
+      "side": "F.Cu",
+      "position_mm": [
+        127.01,
+        71.38
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "C7",
+      "value": "100uF / 50V",
+      "side": "F.Cu",
+      "position_mm": [
+        144.626349,
+        83.57
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "R5",
+      "value": "470R",
+      "side": "F.Cu",
+      "position_mm": [
+        140.234,
+        79.42
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "D2",
+      "value": "B260S1F-7",
+      "side": "F.Cu",
+      "position_mm": [
+        134.5525,
+        72.57
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C8",
+      "value": "1nF",
+      "side": "F.Cu",
+      "position_mm": [
+        136.194333,
+        44.8275
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "J1",
+      "value": "Conn_01x03_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        124.91,
+        37.342
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "R3",
+      "value": "18.2k",
+      "side": "F.Cu",
+      "position_mm": [
+        139.034,
+        83.57
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "J5",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        152.85,
+        93.17
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "U3",
+      "value": "LM2577S-ADJ/NOPB",
+      "side": "F.Cu",
+      "position_mm": [
+        148.154,
+        70.85
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C2",
+      "value": "1uF",
+      "side": "F.Cu",
+      "position_mm": [
+        127.01,
+        81.62
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "J2",
+      "value": "Conn_01x03_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        120.64,
+        37.342
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C4",
+      "value": "47uF / 16V",
+      "side": "F.Cu",
+      "position_mm": [
+        133.21762,
+        57.38
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "R2",
+      "value": "4,7kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        122.59,
+        71.38
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "R8",
+      "value": "100k",
+      "side": "F.Cu",
+      "position_mm": [
+        139.319,
+        44.8275
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "R1",
+      "value": "150Ohm, 0,1% <= 25ppm/K, >0,125W",
+      "side": "F.Cu",
+      "position_mm": [
+        122.61,
+        75.58
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "L1",
+      "value": "220uH",
+      "side": "F.Cu",
+      "position_mm": [
+        146.279,
+        57.38
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "C6",
+      "value": "10uF / 25V X7R",
+      "side": "F.Cu",
+      "position_mm": [
+        152.304,
+        79.42
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "R7",
+      "value": "1,2k",
+      "side": "F.Cu",
+      "position_mm": [
+        131.27,
+        85.88
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "J4",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        122.73,
+        92.62
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C1",
+      "value": "100nF",
+      "side": "B.Cu",
+      "position_mm": [
+        151.16,
+        34.18
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "U1",
+      "value": "24LC32",
+      "side": "B.Cu",
+      "position_mm": [
+        151.16,
+        38.6795
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "J3",
+      "value": "Conn_02x07_Odd_Even",
+      "side": "B.Cu",
+      "position_mm": [
+        129.159,
+        37.342
+      ],
+      "rotation_deg": -90
+    }
+  ],
+  "plot_policy": "Orthographic native KiCad rendering. Only model entries are removed in a temporary copy; original copper, solder mask, silkscreen, references and source files remain unchanged.",
+  "removed_model_entries": 31,
+  "asset_sha256": {
+    "assets/board-views/analog-0.8/assembly-front.png": "723939201bed1edd75a905ac73cae346b866b727d43d5e3d85d43a59afa32c33",
+    "assets/board-views/analog-0.8/assembly-back.png": "1ddf8e8b3fa9f8462393dee603c8aa4596c5dea63f05fde01c9b072f96689ee2",
+    "assets/board-views/analog-0.8/3d-front.png": "c19066c6bb60c54b77698262a423dae5c18808c4bcabb6529274f65e9149794c",
+    "assets/board-views/analog-0.8/3d-back.png": "f4705f4b9ea398465df69bbbbdf2b6d886f1d4922a80259befdc7bf4ad418f75"
+  },
+  "license": "EnvNode documentation: see root LICENSE; native KiCad model rights unchanged.",
+  "render_solder_mask": "#141414D4"
+}

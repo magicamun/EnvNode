@@ -127,6 +127,41 @@
       "back_components": []
     },
     {
+      "id": "analog-0.8",
+      "guide": "modules/analog-hydro-pressure/revisions/0.8.md",
+      "archive": false,
+      "metadata": "assets/board-views/analog-0.8/views.json",
+      "front": {
+        "png": "assets/board-views/analog-0.8/assembly-front.png",
+        "png_size_px": [
+          1400,
+          2256
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": [
+        "C1",
+        "J3",
+        "U1"
+      ]
+    },
+    {
       "id": "analog-0.6",
       "guide": "modules/analog-hydro-pressure/index.md",
       "archive": false,

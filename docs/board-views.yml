@@ -28,6 +28,13 @@
   git_ref: b4c9de707ed1ab01e37cf9cb6c9107fc7af586a1
   git_path: hardware/kicad/MainBoards/Weatherstation/Weatherstation.kicad_pcb
   sha256: 5ec59d12355b7919784f93e1e9eab6ca204348302f3427887a15db16a4bdc322
+- id: analog-0.8
+  guide: modules/analog-hydro-pressure/revisions/0.8.md
+  shop_assets: true
+  git_ref: 5d1029abf9187f486c44f0e2cb6c3440989fefb3
+  git_path: hardware/kicad/Modules/FullSize/AnalogHydroPressure/AnalogHydroPressure.kicad_pcb
+  sha256: 165e606adcc561756825f380998a263747068a6644f37baeaab51f5a6c7cec42
+  render_solder_mask: "#141414D4"
 - id: analog-0.6
   guide: modules/analog-hydro-pressure/index.md
   git_ref: 2339f915502840b24e7ee7ccdc360b79d7f68cf4
