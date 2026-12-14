@@ -36,6 +36,8 @@
 
 ## Unreleased
 
+- Updated TP1 test positions and ORing Power Classic 0.2 guide.
+
 - EnvNode 0.8.15: use the full available web content width, improve sensor
   table column sizing and row spacing with minimal additional HTML, and align
   firmware restart actions with equal button sizes and responsive spacing.
