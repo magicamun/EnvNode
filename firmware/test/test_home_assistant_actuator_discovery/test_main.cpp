@@ -309,7 +309,12 @@ void test_threshold_parameters_are_discovered_as_confirmed_numbers() {
     assertContains(payload, "\"state_topic\":\"envnode/Weather_Station/controller/1/parameter/off_threshold\"");
     assertContains(payload, "\"retain\":false,\"mode\":\"box\"");
     assertContains(payload, "\"unit_of_measurement\":\"L\"");
-    TEST_ASSERT_EQUAL_UINT32(2, fixture.publisher.lastEntityCount());
+    assertContains(payload, "_controller_1_threshold_direction\":{\"p\":\"select\"");
+    assertContains(payload, "\"options\":[\"on_above\",\"on_below\"]");
+    assertContains(payload, "_controller_1_max_measurement_age_ms");
+    assertContains(payload, "value_json.decision");
+    assertContains(payload, "value_json.reason");
+    TEST_ASSERT_EQUAL_UINT32(6, fixture.publisher.lastEntityCount());
 
     fixture.mqtt.messages.clear();
     controller.enabled = false;
@@ -318,6 +323,68 @@ void test_threshold_parameters_are_discovered_as_confirmed_numbers() {
     assertContains(fixture.mqtt.messages[0].payload, "_controller_1_on_threshold\":{\"p\":\"number\"}");
     assertContains(fixture.mqtt.messages[0].payload, "_controller_1_off_threshold\":{\"p\":\"number\"}");
     TEST_ASSERT_EQUAL_UINT32(0, fixture.publisher.lastEntityCount());
+}
+
+void test_system_uses_display_reader_and_large_discovery() {
+    struct System : IPropertyReader {
+        bool describe(const PropertyReference& ref, PropertyDescription& out) const override {
+            out = {};
+            out.displayName = ref.propertyKey;
+            return ref.componentKind == PropertyComponentKind::System && ref.componentId == 1;
+        }
+        PropertyReadResult read(const PropertyReference& ref, PropertySnapshot& out) const override {
+            out = {};
+            if (strcmp(ref.propertyKey, "hostname")) return PropertyReadResult::NoValue;
+            out.value = PropertyValue::text("Test node");
+            out.valid = true;
+            return PropertyReadResult::Available;
+        }
+    } system;
+    Fixture fixture;
+    fixture.actuators.initialize(fixture.configuration.configuration.actuatorSlots);
+    for (size_t i = 0; i < 4; ++i) {
+        auto& slot = fixture.configuration.configuration.controllerSlots[i];
+        slot.enabled = true;
+        slot.name = "Rain";
+        slot.implementation = ControllerImplementation::RainDetector;
+    }
+    HomeAssistantDiscoveryPublisher publisher(fixture.logger, fixture.configuration,
+        fixture.mqtt, fixture.sensors, fixture.actuators, &system);
+    publisher.loop();
+    TEST_ASSERT_TRUE(fixture.mqtt.messages.size() >= 2);
+    const auto& state = fixture.mqtt.messages.front();
+    TEST_ASSERT_FALSE(state.retained);
+    TEST_ASSERT_EQUAL_STRING("envnode/Weather_Station/system/1/status", state.topic.c_str());
+    assertContains(state.payload, "\"hostname\":\"Test node\"");
+    assertContains(state.payload, "\"time\":null");
+    const auto& discovery = fixture.mqtt.messages.back().payload;
+    assertContains(discovery, "value_json.hostname");
+    assertContains(discovery, "_controller_4_rain_end_detected");
+    TEST_ASSERT_TRUE(discovery.size() > 16384);
+    TEST_ASSERT_EQUAL_UINT32(83, publisher.lastEntityCount());
+}
+
+void test_controller_type_change_removes_previous_inputs() {
+    Fixture fixture;
+    fixture.actuators.initialize(fixture.configuration.configuration.actuatorSlots);
+    auto& slot = fixture.configuration.configuration.controllerSlots[0];
+    slot.enabled = true;
+    slot.name = "Test";
+    slot.implementation = ControllerImplementation::RainDetector;
+    const auto rain = fixture.publish();
+    assertContains(rain, "cmd/parameter/edge_ms");
+    assertContains(rain, "\"command_template\":\"{{ value | int }}\"");
+    assertContains(rain, "\"min\":250,\"max\":2000");
+    assertContains(rain, "value_json.rain_end_detected");
+    TEST_ASSERT_EQUAL_UINT32(18, fixture.publisher.lastEntityCount());
+    fixture.mqtt.messages.clear();
+    slot.implementation = ControllerImplementation::Blink;
+    fixture.publish();
+    TEST_ASSERT_EQUAL_UINT32(2, fixture.mqtt.messages.size());
+    assertContains(fixture.mqtt.messages.front().payload, "_controller_1_edge_ms\":{\"p\":\"number\"}");
+    assertContains(fixture.mqtt.messages.back().payload, "cmd/parameter/on_duration_ms");
+    assertContains(fixture.mqtt.messages.back().payload, "cmd/parameter/off_duration_ms");
+    TEST_ASSERT_EQUAL_UINT32(3, fixture.publisher.lastEntityCount());
 }
 
 void test_enum_value_discovery_uses_labels_and_protocol_codes() {
@@ -353,6 +420,8 @@ void tearDown() {}
 
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_system_uses_display_reader_and_large_discovery);
+    RUN_TEST(test_controller_type_change_removes_previous_inputs);
     RUN_TEST(test_threshold_parameters_are_discovered_as_confirmed_numbers);
     RUN_TEST(test_enum_value_discovery_uses_labels_and_protocol_codes);
     RUN_TEST(test_humidity_derived_discovery_and_presentation);

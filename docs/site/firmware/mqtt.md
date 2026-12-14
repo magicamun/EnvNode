@@ -51,10 +51,52 @@ und im [Downloadkatalog](downloads.md) vergleichen.
 4. Aktorbefehle zunächst ohne gefährliche oder empfindliche Last testen.
 5. Status nach Neustart und Wiederverbindung kontrollieren.
 
-Die Firmware unterstützt Sensor-Home-Assistant-Discovery.
-Discovery für generische Aktoren und Controller ist nicht gleichermaßen als
-fertiger Funktionsumfang zugesagt. Speicherung und historische Auswertung
-übernimmt das externe System.
+## Controller in Home Assistant ab EnvNode 0.10.0
+
+Bei aktivierter MQTT-Integration mit Discovery zeigt Home Assistant die
+Eingaben der konfigurierten, aktivierten Controller am EnvNode-Gerät an.
+Die Regelung und die Prüfung neuer Werte laufen auf dem Gerät weiter.
+
+| Controller | Eingaben | Zusätzliche Anzeige |
+| --- | --- | --- |
+| Schwellwert | Ein- und Ausschaltschwelle, Schaltrichtung, maximales Messwertalter in ms | Entscheidung und Grund |
+| Blink | Ein- und Ausschaltdauer in ms | Phase |
+| RainDetector | Flankendauer, absoluter und relativer Frequenzabfall, Regenende, Trockenschwelle, Hysterese, Trockenzeit | Regenstatus, Gültigkeit, Heizung, Heizanteil, Trockenstatus, Benetzungszähler, Betrieb, Zielverfügbarkeit und drei Ereigniszeiten |
+| Selector | Auswahl über den zugeordneten Value | Entscheidung |
+
+Beispiel für Controller 1 mit dem Gerätenamen `Garten`:
+
+1. `envnode/Garten/controller/1/parameter/+` und
+   `envnode/Garten/controller/1/status` abonnieren.
+2. In Home Assistant das maximale Messwertalter auf 15000 ms setzen.
+   Direkt per MQTT entspricht das der Nachricht `15000` an
+   `envnode/Garten/controller/1/cmd/parameter/max_measurement_age_ms` ohne Retain.
+3. Den übernommenen Wert auf
+   `envnode/Garten/controller/1/parameter/max_measurement_age_ms` prüfen.
+   Ein ungültiger Befehl ändert die Einstellung nicht.
+
+Schwellwerte verwenden die kanonische Einheit der Quelle. Beim Wechsel
+zwischen `on_above` und `on_below` tauscht EnvNode die beiden Schwellen,
+damit die Hysterese gültig bleibt. Deshalb beide Rückmeldungen prüfen.
+Bei veralteten Messwerten kann das Statusfeld `decision` die letzte Entscheidung
+enthalten. Home Assistant zeigt dann wie das Display `unknown` an.
+Das Feld `reason` liefert beispielsweise `stale_measurement`.
+
+## Anzeigewerte über MQTT
+
+Die Sensortopics enthalten unter anderem die Eingangsspannung des ADS1115
+(`input_voltage`), Tankinhalt (`tank_volume`) und Füllgrad
+(`tank_fill_percent`). Aktorzustände und Values verwenden ihre bisherigen
+Topics. Controller liefern die Anzeigewerte im jeweiligen Status-JSON.
+Beim RainDetector sind `rain_start`, `rain_end` und `rain_end_detected`
+UTC-Zeitpunkte im ISO-8601-Format oder `null`, solange kein Zeitstempel vorliegt.
+`heater_percent` entspricht dem angezeigten Schaltzustand mit 0 oder 100 Prozent.
+
+`envnode/<device>/system/1/status` enthält Ortsdatum, Uhrzeit, Datum mit Uhrzeit,
+Firmwareversion, Buildnummer, Git-Commit, Branch, Buildkennung, Gerätenamen,
+Hostname und IP-Adresse. Das Gerät sendet bei Verbindung und bei Änderungen
+höchstens einmal pro Sekunde ohne Retain. Fehlende Werte sind `null`.
+Home Assistant führt diese Angaben als Diagnosewerte.
 
 ## Örtlicher Druck und Meereshöhendruck
 

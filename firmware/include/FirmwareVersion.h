@@ -2,6 +2,6 @@
 
 namespace EnvNode {
 
-constexpr const char* FirmwareVersion = "0.9.1";
+constexpr const char* FirmwareVersion = "0.10.0";
 
 } // namespace EnvNode

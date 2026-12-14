@@ -22,6 +22,8 @@ private:
     struct StatusSnapshot {
         RainDetectorRainState rain = RainDetectorRainState::Unknown;
         bool heating = false, dry = false;
+        ThresholdReason reason = ThresholdReason::NotStarted;
+        time_t start = 0, end = 0, detected = 0;
         uint32_t wettingCount = 0;
         ControllerImplementation implementation = ControllerImplementation::None;
         bool running = false;
@@ -36,7 +38,7 @@ private:
     };
 
     static bool sameStatus(const StatusSnapshot& left, const StatusSnapshot& right);
-    static String statusPayload(const ControllerRuntimeInfo& info);
+    static String statusPayload(const ControllerRuntimeInfo& info, const StatusSnapshot& snapshot);
     static bool parameterValue(
         const ControllerSlotConfiguration& slot,
         ControllerParameter parameter,

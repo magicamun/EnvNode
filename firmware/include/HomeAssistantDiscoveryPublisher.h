@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <vector>
+#include <array>
 
 #include "IConfigurationService.h"
 #include "IMqttService.h"
@@ -9,6 +10,7 @@
 #include "SensorManager.h"
 #include "Logger.h"
 #include "IDiscoveryPublisher.h"
+#include "IPropertyReader.h"
 
 namespace EnvNode {
 
@@ -19,7 +21,8 @@ public:
         IConfigurationService& configurationService,
         IMqttService& mqttService,
         SensorManager& sensorManager,
-        ActuatorRuntime& actuatorRuntime);
+        ActuatorRuntime& actuatorRuntime,
+        const IPropertyReader* system = nullptr);
 
     void loop() override;
     DiscoveryRepublishResult republish() override;
@@ -27,6 +30,7 @@ public:
     size_t lastEntityCount() const;
 
 private:
+    using ControllerTypes = std::array<ControllerImplementation, MaxControllerSlotCount>;
     static constexpr uint32_t RetryIntervalMs = 10000;
 
     String stableDeviceId() const;
@@ -34,11 +38,11 @@ private:
     uint32_t discoverySignature(
         uint32_t* sensorComponentMasks,
         uint8_t* actuatorPlatforms,
-        uint32_t& thresholdMask) const;
+        ControllerTypes& controllers) const;
     bool publishDiscovery(
         const uint32_t* sensorComponentMasks,
         const uint8_t* actuatorPlatforms,
-        uint32_t thresholdMask,
+        const ControllerTypes& controllers,
         bool logPublication = true);
     bool publishPayload(const String& payload);
     String buildPayload(
@@ -46,8 +50,8 @@ private:
         const uint32_t* sensorRemovalMasks,
         const uint8_t* actuatorPlatforms,
         const uint8_t* actuatorRemovalPlatforms,
-        uint32_t thresholdMask,
-        uint32_t thresholdRemovalMask,
+        const ControllerTypes& controllers,
+        const ControllerTypes& removedControllers,
         const std::vector<ValueId>& removedValues,
         size_t& entityCount) const;
 
@@ -56,13 +60,17 @@ private:
     IMqttService& mqttService_;
     SensorManager& sensorManager_;
     ActuatorRuntime& actuatorRuntime_;
+    const IPropertyReader* system_;
+    void publishSystemStatus(bool force);
+    uint32_t lastSystemMs_ = 0;
+    String lastSystemPayload_;
     bool wasConnected_ = false;
     bool clearedAfterBoot_ = false;
     uint32_t publishedSignature_ = 0;
     uint32_t lastAttemptMs_ = 0;
     uint32_t publishedComponentMasks_[MaxSensorCount] = {};
     uint8_t publishedActuatorPlatforms_[MaxActuatorSlotCount] = {};
-    uint32_t publishedThresholdMask_ = 0;
+    ControllerTypes publishedControllers_{};
     std::vector<ValueId> publishedValues_;
     size_t lastPayloadSize_ = 0;
     size_t lastEntityCount_ = 0;

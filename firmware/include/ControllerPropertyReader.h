@@ -9,6 +9,7 @@ namespace EnvNode {
 // Borrowed binding; recreate when the runtime composition changes.
 class ControllerPropertyReader : public IPropertyReader {
 public:
+    static const char* reasonCode(ThresholdReason reason);
     ControllerPropertyReader(ControllerId id, const IThresholdReasonProvider& provider);
     bool describe(const PropertyReference& reference, PropertyDescription& result) const override;
     PropertyReadResult read(const PropertyReference& reference, PropertySnapshot& result) const override;

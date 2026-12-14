@@ -13,7 +13,12 @@ namespace EnvNode {
 namespace {
 
 static_assert(SupportedMeasurementTypeCount <= 32, "Discovery masks must cover all measurement types");
-static_assert(MaxControllerSlotCount <= 32, "Discovery mask must cover all controller slots");
+
+
+const char* const SystemKeys[] = {
+    "date", "time", "datetime", "version", "build", "git_commit", "git_branch",
+    "build_identity", "device_name", "hostname", "ip_address"
+};
 
 const MeasurementType DiscoverableMeasurementTypes[] = {
     MeasurementType::Temperature,
@@ -29,6 +34,8 @@ const MeasurementType DiscoverableMeasurementTypes[] = {
     MeasurementType::SolarCellTemperature,
     MeasurementType::ElectricCurrent,
     MeasurementType::InputVoltage,
+    MeasurementType::HydrostaticPressure,
+    MeasurementType::WaterLevel,
     MeasurementType::TankVolume,
     MeasurementType::TankFillPercent,
     MeasurementType::RainDetectorFrequency,
@@ -62,6 +69,8 @@ bool supports(const SensorRuntimeInfo& info, MeasurementType type) {
         case MeasurementType::SolarCellTemperature: return info.supportsSolarCellTemperature;
         case MeasurementType::ElectricCurrent: return info.supportsElectricCurrent;
         case MeasurementType::InputVoltage: return info.supportsInputVoltage;
+        case MeasurementType::HydrostaticPressure: return info.supportsHydrostaticPressure;
+        case MeasurementType::WaterLevel: return info.supportsWaterLevel;
         case MeasurementType::TankVolume: return info.supportsTankVolume;
         case MeasurementType::TankFillPercent: return info.supportsTankFillPercent;
         case MeasurementType::RainDetectorFrequency: return info.supportsRainDetectorFrequency;
@@ -132,12 +141,14 @@ HomeAssistantDiscoveryPublisher::HomeAssistantDiscoveryPublisher(
     IConfigurationService& configurationService,
     IMqttService& mqttService,
     SensorManager& sensorManager,
-    ActuatorRuntime& actuatorRuntime)
+    ActuatorRuntime& actuatorRuntime,
+    const IPropertyReader* system)
     : logger_(logger)
     , configurationService_(configurationService)
     , mqttService_(mqttService)
     , sensorManager_(sensorManager)
-    , actuatorRuntime_(actuatorRuntime) {
+    , actuatorRuntime_(actuatorRuntime)
+    , system_(system) {
 }
 
 String HomeAssistantDiscoveryPublisher::stableDeviceId() const {
@@ -155,8 +166,8 @@ String HomeAssistantDiscoveryPublisher::discoveryTopic() const {
 uint32_t HomeAssistantDiscoveryPublisher::discoverySignature(
     uint32_t* sensorComponentMasks,
     uint8_t* actuatorPlatforms,
-    uint32_t& thresholdMask) const {
-    thresholdMask = 0;
+    ControllerTypes& controllers) const {
+    controllers.fill(ControllerImplementation::None);
     for (size_t index = 0; index < MaxSensorCount; ++index) sensorComponentMasks[index] = 0;
     for (size_t index = 0; index < MaxActuatorSlotCount; ++index) actuatorPlatforms[index] = 0;
     uint32_t hash = 2166136261UL;
@@ -197,12 +208,13 @@ uint32_t HomeAssistantDiscoveryPublisher::discoverySignature(
     }
     for (size_t index = 0; index < MaxControllerSlotCount; ++index) {
         const auto& slot = configuration.controllerSlots[index];
-        if (!slot.enabled || slot.implementation != ControllerImplementation::Threshold) continue;
-        const auto type = slot.implementationConfiguration.threshold.source.measurementType;
-        thresholdMask |= uint32_t{1} << index;
+        if (!slot.enabled) continue;
+        controllers[index] = slot.implementation;
+        hashByte(hash, static_cast<uint8_t>(slot.implementation));
         hashByte(hash, static_cast<uint8_t>(index + 1));
         hashText(hash, slot.name.c_str());
-        hashByte(hash, static_cast<uint8_t>(type));
+        if (slot.implementation == ControllerImplementation::Threshold)
+            hashByte(hash, static_cast<uint8_t>(slot.implementationConfiguration.threshold.source.measurementType));
     }
     for (const auto& value : configuration.values) {
         const auto& definition = value.definition;
@@ -223,8 +235,8 @@ String HomeAssistantDiscoveryPublisher::buildPayload(
     const uint32_t* sensorRemovalMasks,
     const uint8_t* actuatorPlatforms,
     const uint8_t* actuatorRemovalPlatforms,
-    uint32_t thresholdMask,
-    uint32_t thresholdRemovalMask,
+    const ControllerTypes& controllers,
+    const ControllerTypes& removedControllers,
     const std::vector<ValueId>& removedValues,
     size_t& entityCount) const {
     const Configuration& configuration = configurationService_.getConfiguration();
@@ -246,6 +258,26 @@ String HomeAssistantDiscoveryPublisher::buildPayload(
 
     bool firstComponent = true;
     entityCount = 0;
+    if (system_) {
+        for (auto key : SystemKeys) {
+            PropertyDescription description;
+            if (!system_->describe({PropertyComponentKind::System, 1, key}, description)) continue;
+            if (!firstComponent) payload += ',';
+            firstComponent = false;
+            const String uid = deviceId + "_system_" + key;
+            appendJsonString(payload, uid.c_str());
+            payload += ":{\"p\":\"sensor\",\"entity_category\":\"diagnostic\",\"unique_id\":";
+            appendJsonString(payload, uid.c_str());
+            payload += ",\"name\":";
+            appendJsonString(payload, description.displayName);
+            payload += ",\"state_topic\":";
+            appendJsonString(payload, (stateRoot + "/system/1/status").c_str());
+            payload += ",\"value_template\":\"{{ value_json.";
+            payload += key;
+            payload += " }}\"}";
+            ++entityCount;
+        }
+    }
     for (size_t slotIndex = 0; slotIndex < MaxSensorCount; ++slotIndex) {
         SensorRuntimeInfo runtime;
         bool hasRuntime = false;
@@ -377,45 +409,99 @@ String HomeAssistantDiscoveryPublisher::buildPayload(
         payload += '}';
     }
     for (size_t index = 0; index < MaxControllerSlotCount; ++index) {
-        const uint32_t bit = uint32_t{1} << index;
-        if (((thresholdMask | thresholdRemovalMask) & bit) == 0) continue;
         const auto id = static_cast<ControllerId>(index + 1);
         const auto& slot = configuration.controllerSlots[index];
-        const auto type = slot.implementationConfiguration.threshold.source.measurementType;
-        const auto& metadata = measurementTypeMetadata(type);
-
-        for (const auto parameter : {ControllerParameter::OnThreshold, ControllerParameter::OffThreshold}) {
-            if (!firstComponent) payload += ',';
-            firstComponent = false;
-            const String uniqueId = deviceId + "_controller_" + String(index + 1)
-                + "_" + mqttControllerParameterName(parameter);
-            appendJsonString(payload, uniqueId.c_str());
-            payload += ":{\"p\":\"number\"";
-            if ((thresholdRemovalMask & bit) == 0) {
+        for (bool removing : {false, true}) {
+            const auto kind = removing ? removedControllers[index] : controllers[index];
+            if (kind == ControllerImplementation::None) continue;
+            const String prefix = deviceId + "_controller_" + String(index + 1) + "_";
+            auto component = [&](const char* key, const char* platform, const char* label) {
+                if (!firstComponent) payload += ',';
+                firstComponent = false;
+                const String uid = prefix + key;
+                appendJsonString(payload, uid.c_str());
+                payload += ":{\"p\":";
+                appendJsonString(payload, platform);
+                if (removing) {
+                    payload += '}';
+                    return false;
+                }
                 ++entityCount;
                 payload += ",\"unique_id\":";
-                appendJsonString(payload, uniqueId.c_str());
+                appendJsonString(payload, uid.c_str());
                 payload += ",\"name\":";
-                const String name = slot.name
-                    + (parameter == ControllerParameter::OnThreshold ? " On threshold" : " Off threshold");
-                appendJsonString(payload, name.c_str());
+                appendJsonString(payload, (slot.name + " " + label).c_str());
+                return true;
+            };
+            size_t count = 0;
+            const auto* params = controllerParameterDescriptors(kind, count);
+            for (size_t i = 0; i < count; ++i) {
+                const auto& d = params[i];
+                const bool select = d.parameter == ControllerParameter::ThresholdDirection;
+                if (!d.writable || !component(d.stableName, select ? "select" : "number", d.displayName)) continue;
                 payload += ",\"command_topic\":";
-                appendJsonString(payload, mqttControllerParameterCommandTopic(configuration.device.name, id, parameter).c_str());
+                appendJsonString(payload, mqttControllerParameterCommandTopic(configuration.device.name, id, d.parameter).c_str());
                 payload += ",\"state_topic\":";
-                appendJsonString(payload, mqttControllerParameterTopic(configuration.device.name, id, parameter).c_str());
-                payload += ",\"retain\":false,\"mode\":\"box\",\"min\":";
-                payload += metadata.canonicalUnit == PresentationUnit::Litre ? "0" : "-1000000000";
-                payload += ",\"max\":1000000000,\"step\":";
-                float step = 1.0F;
-                for (uint8_t decimal = 0; decimal < metadata.recommendedDisplayPrecision; ++decimal) step /= 10.0F;
-                payload += String(step, static_cast<unsigned int>(metadata.recommendedDisplayPrecision));
-                const char* symbol = UnitConverter::symbol(metadata.canonicalUnit);
+                appendJsonString(payload, mqttControllerParameterTopic(configuration.device.name, id, d.parameter).c_str());
+                payload += ",\"retain\":false";
+                if (select) {
+                    payload += ",\"options\":[\"on_above\",\"on_below\"]}";
+                    continue;
+                }
+                payload += ",\"mode\":\"box\",\"min\":";
+                const char* symbol = nullptr;
+                if (d.unit == ControllerParameterUnit::SourceMeasurementCanonical) {
+                    const auto& metadata = measurementTypeMetadata(slot.implementationConfiguration.threshold.source.measurementType);
+                    payload += metadata.canonicalUnit == PresentationUnit::Litre ? "0" : "-1000000000";
+                    payload += ",\"max\":1000000000,\"step\":";
+                    float step = 1.0F;
+                    for (uint8_t n = 0; n < metadata.recommendedDisplayPrecision; ++n) step /= 10.0F;
+                    payload += String(step, static_cast<unsigned int>(metadata.recommendedDisplayPrecision));
+                    symbol = UnitConverter::symbol(metadata.canonicalUnit);
+                } else {
+                    payload += String(d.minimum) + ",\"max\":" + String(d.maximum) + ",\"step\":1";
+                    // MQTT integer parameters accept digits only, including for HA float input.
+                    payload += ",\"command_template\":\"{{ value | int }}\"";
+                    switch (d.unit) {
+                        case ControllerParameterUnit::Milliseconds: symbol = "ms"; break;
+                        case ControllerParameterUnit::Seconds: symbol = "s"; break;
+                        case ControllerParameterUnit::Hertz: symbol = "Hz"; break;
+                        case ControllerParameterUnit::Permille: symbol = "‰"; break;
+                        default: break;
+                    }
+                }
                 if (symbol) {
                     payload += ",\"unit_of_measurement\":";
                     appendJsonString(payload, symbol);
                 }
+                payload += '}';
             }
-            payload += '}';
+            auto status = [&](const char* key, const char* label, const char* attributes = "") {
+                if (!component(key, "sensor", label)) return;
+                payload += ",\"state_topic\":";
+                appendJsonString(payload, mqttControllerStatusTopic(configuration.device.name, id).c_str());
+                payload += ",\"value_template\":\"{{ value_json.";
+                payload += key;
+                if (kind == ControllerImplementation::Threshold && !strcmp(key, "decision"))
+                    payload += " if value_json.running and value_json.source_available else 'unknown'";
+                payload += " }}\"";
+                payload += attributes;
+                payload += '}';
+            };
+            if (kind == ControllerImplementation::Threshold || kind == ControllerImplementation::Selector) {
+                // Both kinds share the same decision entity when a slot changes type.
+                if (!removing || (controllers[index] != ControllerImplementation::Threshold
+                        && controllers[index] != ControllerImplementation::Selector)) status("decision", "Decision");
+                if (kind == ControllerImplementation::Threshold) status("reason", "Reason");
+            } else if (kind == ControllerImplementation::RainDetector) {
+                for (auto key : {"rain", "valid", "heating", "dry", "wetting_count", "running", "target_available"})
+                    status(key, key);
+                status("heater_percent", "Heater", ",\"unit_of_measurement\":\"%\"");
+                for (auto key : {"rain_start", "rain_end", "rain_end_detected"})
+                    status(key, key, ",\"device_class\":\"timestamp\"");
+            } else if (kind == ControllerImplementation::Blink) {
+                status("phase", "Phase");
+            }
         }
     }
     for (const auto& value : configuration.values) {
@@ -490,11 +576,11 @@ bool HomeAssistantDiscoveryPublisher::publishPayload(const String& payload) {
 bool HomeAssistantDiscoveryPublisher::publishDiscovery(
     const uint32_t* sensorComponentMasks,
     const uint8_t* actuatorPlatforms,
-    uint32_t thresholdMask,
+    const ControllerTypes& controllers,
     bool logPublication) {
     uint32_t sensorRemovals[MaxSensorCount];
     uint8_t actuatorRemovals[MaxActuatorSlotCount];
-    const uint32_t thresholdRemovals = publishedThresholdMask_ & ~thresholdMask;
+    ControllerTypes removedControllers{};
     const auto& values = configurationService_.getConfiguration().values;
     std::vector<ValueId> removedValues;
     for (const auto id : publishedValues_) {
@@ -502,7 +588,13 @@ bool HomeAssistantDiscoveryPublisher::publishDiscovery(
             [id](const StoredEnumValue& value) { return value.definition.id == id; });
         if (current == values.end()) removedValues.push_back(id);
     }
-    bool hasRemovals = thresholdRemovals != 0 || !removedValues.empty();
+    bool hasRemovals = !removedValues.empty();
+    for (size_t i = 0; i < MaxControllerSlotCount; ++i) {
+        if (publishedControllers_[i] != ControllerImplementation::None && publishedControllers_[i] != controllers[i]) {
+            removedControllers[i] = publishedControllers_[i];
+            hasRemovals = true;
+        }
+    }
     for (size_t index = 0; index < MaxSensorCount; ++index) {
         sensorRemovals[index] = publishedComponentMasks_[index] & ~sensorComponentMasks[index];
         hasRemovals = hasRemovals || sensorRemovals[index] != 0;
@@ -520,12 +612,12 @@ bool HomeAssistantDiscoveryPublisher::publishDiscovery(
             sensorRemovals,
             actuatorPlatforms,
             actuatorRemovals,
-            thresholdMask, thresholdRemovals, removedValues, updateEntityCount);
+            controllers, removedControllers, removedValues, updateEntityCount);
         if (!publishPayload(removalPayload)) return false;
     }
     size_t entityCount = 0;
     const String payload = buildPayload(
-        sensorComponentMasks, nullptr, actuatorPlatforms, nullptr, thresholdMask, 0, {}, entityCount);
+        sensorComponentMasks, nullptr, actuatorPlatforms, nullptr, controllers, {}, {}, entityCount);
     if (!publishPayload(payload)) return false;
     for (size_t index = 0; index < MaxSensorCount; ++index) {
         publishedComponentMasks_[index] = sensorComponentMasks[index];
@@ -533,7 +625,7 @@ bool HomeAssistantDiscoveryPublisher::publishDiscovery(
     for (size_t index = 0; index < MaxActuatorSlotCount; ++index) {
         publishedActuatorPlatforms_[index] = actuatorPlatforms[index];
     }
-    publishedThresholdMask_ = thresholdMask;
+    publishedControllers_ = controllers;
     publishedValues_.clear();
     for (const auto& value : values) publishedValues_.push_back(value.definition.id);
     lastPayloadSize_ = payload.length();
@@ -550,13 +642,13 @@ DiscoveryRepublishResult HomeAssistantDiscoveryPublisher::republish() {
 
     uint32_t sensorComponentMasks[MaxSensorCount];
     uint8_t actuatorPlatforms[MaxActuatorSlotCount];
-    uint32_t thresholdMask = 0;
-    const uint32_t signature = discoverySignature(sensorComponentMasks, actuatorPlatforms, thresholdMask);
+    ControllerTypes controllers{};
+    const uint32_t signature = discoverySignature(sensorComponentMasks, actuatorPlatforms, controllers);
     if (!clearedAfterBoot_) {
         if (!publishPayload(String())) return DiscoveryRepublishResult::PublishFailed;
         clearedAfterBoot_ = true;
     }
-    if (!publishDiscovery(sensorComponentMasks, actuatorPlatforms, thresholdMask, false)) {
+    if (!publishDiscovery(sensorComponentMasks, actuatorPlatforms, controllers, false)) {
         return DiscoveryRepublishResult::PublishFailed;
     }
     publishedSignature_ = signature;
@@ -566,6 +658,28 @@ DiscoveryRepublishResult HomeAssistantDiscoveryPublisher::republish() {
     return DiscoveryRepublishResult::Published;
 }
 
+void HomeAssistantDiscoveryPublisher::publishSystemStatus(bool force) {
+    if (!system_) return;
+    const uint32_t now = millis();
+    if (!force && now - lastSystemMs_ < 1000) return;
+    lastSystemMs_ = now;
+    String json = "{";
+    for (auto key : SystemKeys) {
+        PropertySnapshot snapshot;
+        const char* text = nullptr;
+        if (json.length() > 1) json += ',';
+        appendJsonString(json, key);
+        json += ':';
+        if (system_->read({PropertyComponentKind::System, 1, key}, snapshot) == PropertyReadResult::Available
+                && snapshot.valid && snapshot.value.tryGetText(text)) appendJsonString(json, text);
+        else json += "null";
+    }
+    json += '}';
+    if (!force && json == lastSystemPayload_) return;
+    const auto topic = mqttDeviceTopicRoot(configurationService_.getConfiguration().device.name) + "/system/1/status";
+    if (mqttService_.publish(topic.c_str(), json.c_str(), false)) lastSystemPayload_ = json;
+}
+
 void HomeAssistantDiscoveryPublisher::loop() {
     const bool connected = mqttService_.connected();
     if (!connected) {
@@ -573,11 +687,12 @@ void HomeAssistantDiscoveryPublisher::loop() {
         return;
     }
     const bool connectionEstablished = !wasConnected_;
+    publishSystemStatus(connectionEstablished);
     wasConnected_ = true;
     uint32_t sensorComponentMasks[MaxSensorCount];
     uint8_t actuatorPlatforms[MaxActuatorSlotCount];
-    uint32_t thresholdMask = 0;
-    const uint32_t signature = discoverySignature(sensorComponentMasks, actuatorPlatforms, thresholdMask);
+    ControllerTypes controllers{};
+    const uint32_t signature = discoverySignature(sensorComponentMasks, actuatorPlatforms, controllers);
     if (!connectionEstablished && signature == publishedSignature_) return;
     const uint32_t nowMs = millis();
     if (!connectionEstablished
@@ -594,7 +709,7 @@ void HomeAssistantDiscoveryPublisher::loop() {
         }
         clearedAfterBoot_ = true;
     }
-    if (!publishDiscovery(sensorComponentMasks, actuatorPlatforms, thresholdMask)) {
+    if (!publishDiscovery(sensorComponentMasks, actuatorPlatforms, controllers)) {
         if (!publicationFailureReported_) {
             logger_.warn("Discovery publication failed; retry pending");
             publicationFailureReported_ = true;

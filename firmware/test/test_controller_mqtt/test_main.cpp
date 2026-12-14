@@ -452,7 +452,7 @@ void test_threshold_status_and_parameters_are_retained_and_unchanged_status_is_s
         "envnode/Weather_Station/controller/1/status");
     TEST_ASSERT_NOT_NULL(status);
     TEST_ASSERT_EQUAL_STRING(
-        "{\"running\":true,\"source_available\":false,\"measurement_valid\":false,\"stale\":false,\"decision\":\"unknown\",\"target_available\":false,\"output_pending\":false,\"last_result\":\"completed\"}",
+        "{\"running\":true,\"reason\":\"no_measurement\",\"source_available\":false,\"measurement_valid\":false,\"stale\":false,\"decision\":\"unknown\",\"target_available\":false,\"output_pending\":false,\"last_result\":\"completed\"}",
         status->payload.c_str());
     TEST_ASSERT_TRUE(status->retained);
     const PublishedMessage* on = lastMessageForTopic(fixture.mqtt,
@@ -503,6 +503,7 @@ void test_threshold_status_tracks_decision_stale_target_and_stop_start() {
     fixture.publisher.loop();
     status = lastMessageForTopic(fixture.mqtt,
         "envnode/Weather_Station/controller/1/status");
+    TEST_ASSERT_TRUE(status->payload.find("\"reason\":\"stale_measurement\"") != std::string::npos);
     TEST_ASSERT_TRUE(status->payload.find("\"stale\":true") != std::string::npos);
     TEST_ASSERT_TRUE(status->payload.find("\"source_available\":false") != std::string::npos);
     TEST_ASSERT_TRUE(status->payload.find("\"decision\":\"off\"") != std::string::npos);

@@ -165,13 +165,13 @@ static ControllerStatePublisher controllerStatePublisher(
     logger, configurationService, mqttService, controllerRuntime);
 static MqttDescriptionPublisher mqttDescriptionPublisher(
     logger, configurationService, mqttService, monotonicClock);
+static SystemPropertyReader timeProperties(timeService, localeFormatter, FirmwareBuildInfo::SemanticVersion, FirmwareBuildInfo::BuildNumber, FirmwareBuildInfo::GitCommit, FirmwareBuildInfo::GitBranch, FirmwareBuildInfo::CompactIdentity, &configurationService, &wifiService);
 static HomeAssistantDiscoveryPublisher homeAssistantDiscoveryPublisher(
     logger,
     configurationService,
     mqttService,
     sensorManager,
-    actuatorRuntime);
-static SystemPropertyReader timeProperties(timeService, localeFormatter, FirmwareBuildInfo::SemanticVersion, FirmwareBuildInfo::BuildNumber, FirmwareBuildInfo::GitCommit, FirmwareBuildInfo::GitBranch, FirmwareBuildInfo::CompactIdentity, &configurationService, &wifiService);
+    actuatorRuntime, &timeProperties);
 static ValuePropertyReader valueProperties(valueRuntime);
 static PropertyResolver displayProperties(sensorManager, measurementSnapshotCache, actuatorRuntime, controllerRuntime, &timeProperties, &valueProperties, &localeFormatter);
 static PropertyPresentationReader presentedDisplayProperties(displayProperties, configurationService.getConfiguration().presentation, &configurationService.getConfiguration().locale);

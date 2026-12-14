@@ -134,7 +134,22 @@ bool MqttService::publish(const char* topic, const char* payload, bool retained)
         return false;
     }
 
-    return client.publish(topic, payload, retained);
+    // Device discovery with multiple controllers can exceed the receive buffer.
+    // PubSubClient encodes the remaining length with a 16-bit intermediate.
+    const size_t length = strlen(payload);
+    const size_t variableHeader = 2 + strlen(topic);
+    if (variableHeader + MQTT_MAX_HEADER_SIZE > client.getBufferSize()
+            || length + variableHeader > UINT16_MAX) return false;
+    if (length + variableHeader + MQTT_MAX_HEADER_SIZE <= client.getBufferSize())
+        return client.publish(topic, payload, retained);
+    if (!client.beginPublish(topic, length, retained)
+            || client.write(reinterpret_cast<const uint8_t*>(payload), length) != length
+            || !client.endPublish()) {
+        // A truncated publish must not be followed by another packet on this stream.
+        espClient.stop();
+        return false;
+    }
+    return true;
 }
 
 bool MqttService::subscribe(const char* topic) {

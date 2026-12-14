@@ -1,5 +1,22 @@
 # Changelog
 
+## EnvNode 0.10.0 and Tester 0.20.0
+
+- EnvNode adds Home Assistant discovery for writable controller parameters,
+  decisions, threshold reasons, rain events and system properties. Existing
+  MQTT commands, retained parameter feedback and local control remain intact.
+- EnvNode 0.10.0 and Tester 0.20.0 prefer the strongest matching WiFi AP
+  when connecting, show BSSID, channel and RSSI, and keep power saving unchanged.
+  Multipart uploads time out after 15 seconds without file data. OTA logs
+  progress, requires explicit confirmation to switch between EnvNode and
+  Tester, rejects unknown or missing identifiers and skips the generic
+  slow-request warning for successful uploads. Older images require USB.
+  The browser displays upload progress, average speed and estimated time
+  remaining, then waits for the device to confirm verification.
+- WiFi access point selection, upload progress and both OTA switch directions
+  passed on the preceding Classic builds. Hardware acceptance of ORing Power
+  Classic 0.2, Flex Duo 0.11 and Sense Uno 0.5 awaits production with Sense Uno S3.
+
 ## EnvNode 0.9.0
 
 - Add Flex Duo PCB 0.11.0 and Sense Uno PCB 0.5 with revision-specific
@@ -18,15 +35,6 @@
   Physical tests of Flex Duo and Sense Uno remain pending.
 
 ## Unreleased
-
-- EnvNode 0.9.1 and Tester 0.19.1 prefer the strongest matching WiFi AP
-  when connecting, show BSSID, channel and RSSI, and keep power saving unchanged.
-  Multipart uploads time out after 15 seconds without file data. OTA logs
-  progress, requires explicit confirmation to switch between EnvNode and
-  Tester, rejects unknown or missing identifiers and skips the generic
-  slow-request warning for successful uploads. Older images require USB.
-  The browser displays upload progress, average speed and estimated time
-  remaining, then waits for the device to confirm verification.
 
 - EnvNode 0.8.15: use the full available web content width, improve sensor
   table column sizing and row spacing with minimal additional HTML, and align
