@@ -503,6 +503,218 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "EnvNode-Symbols:Connector_JST_PH_SMD_01x02_Pin_MP"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Connector_JST_PH_SMD_01x02_Pin_MP"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Connector JST PH 2 Pol, MP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Connector_JST_PH_SMD_01x02_Pin_MP_1_1"
+				(rectangle
+					(start 0.8636 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 2.54) (xy 0.8636 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 0.8636 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 0.8636 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "EnvNode-Symbols:ORingPower_S3_Module"
 			(pin_names
 				(offset 1.016)
@@ -602,7 +814,7 @@
 			)
 			(symbol "ORingPower_S3_Module_1_1"
 				(pin passive line
-					(at -12.7 -2.54 0)
+					(at -12.7 2.54 0)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -620,7 +832,7 @@
 					)
 				)
 				(pin passive line
-					(at -12.7 2.54 0)
+					(at -12.7 -2.54 0)
 					(length 2.54)
 					(name "+5V"
 						(effects
@@ -640,7 +852,7 @@
 				(pin passive line
 					(at 12.7 2.54 180)
 					(length 2.54)
-					(name "+3V3_EXT"
+					(name "+3V3_DEVKIT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -658,7 +870,7 @@
 				(pin passive line
 					(at 12.7 -2.54 180)
 					(length 2.54)
-					(name "+3V3_DEVKIT"
+					(name "+3V3_EXT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1306,6 +1518,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 34.29) (xy 138.43 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "095289f0-0c74-4dc7-a8dd-bf449d210756")
+	)
+	(wire
+		(pts
 			(xy 39.37 97.79) (xy 41.91 97.79)
 		)
 		(stroke
@@ -1313,6 +1535,16 @@
 			(type default)
 		)
 		(uuid "14e48064-105d-4726-b5bc-f1cdcd5da26d")
+	)
+	(wire
+		(pts
+			(xy 119.38 36.83) (xy 125.73 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1733e701-7185-46e6-b28b-bba61c9fd875")
 	)
 	(wire
 		(pts
@@ -1436,6 +1668,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 34.29) (xy 138.43 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93556cb8-6a6d-429f-9bd5-4f51d01f4294")
+	)
+	(wire
+		(pts
 			(xy 86.36 59.69) (xy 88.9 59.69)
 		)
 		(stroke
@@ -1495,7 +1737,7 @@
 		(uuid "f1f5b616-5cbd-46e8-a69a-e964a8bb7aa4")
 	)
 	(label "+5V"
-		(at 36.83 34.29 180)
+		(at 36.83 39.37 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1578,7 +1820,7 @@
 	)
 	(global_label "+3V3_EXT"
 		(shape input)
-		(at 62.23 34.29 0)
+		(at 62.23 39.37 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1588,7 +1830,7 @@
 		)
 		(uuid "5e1001a7-f0d4-4acd-96e4-c2bcc952503e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.5889 34.29 0)
+			(at 74.5889 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1650,7 +1892,7 @@
 	)
 	(global_label "+3V3_DEVKIT"
 		(shape input)
-		(at 62.23 39.37 0)
+		(at 62.23 34.29 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1660,7 +1902,7 @@
 		)
 		(uuid "9c6e5924-63b0-4dd9-a0d3-a2f4f1b6c558")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 77.6128 39.37 0)
+			(at 77.6128 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1988,95 +2230,6 @@
 		)
 	)
 	(symbol
-		(lib_id "EnvNode-Symbols:ORingPower_S3_Module")
-		(at 49.53 36.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5b2283d9-1ad1-43f4-a326-9a3882532e61")
-		(property "Reference" "U2"
-			(at 49.53 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ORingPower_Module"
-			(at 49.53 48.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EnvNode-Footprints:ORingPower_S3_Module_Castellated"
-			(at 49.53 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 49.53 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface for S3"
-			(at 49.53 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "5"
-			(uuid "73ad7f38-831b-411c-b5ec-9597831a3a99")
-		)
-		(pin "4"
-			(uuid "91cc9f2d-b245-49e9-9dd7-999466baecb2")
-		)
-		(pin "2"
-			(uuid "e3c5518f-56de-4f2c-8a41-ea5a61104544")
-		)
-		(pin "3"
-			(uuid "69fc7402-92d6-451f-a96c-245d6c1b3bee")
-		)
-		(pin "1"
-			(uuid "8cbb5647-2a62-44c3-b083-d2266abc2e5b")
-		)
-		(instances
-			(project "ORing Power S3"
-				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 76.2 69.85 0)
 		(unit 1)
@@ -2231,6 +2384,84 @@
 			(project "ORing Power S3"
 				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 59.69 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8f607358-805f-454f-97b2-b0ec976ec049")
+		(property "Reference" "#FLG04"
+			(at 59.69 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 59.69 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 59.69 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35cbfc9c-4d39-4073-bc9b-47055cff77b8")
+		)
+		(instances
+			(project "ORing Power S3"
+				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -2642,7 +2873,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 36.83 39.37 270)
+		(at 36.83 34.29 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2653,7 +2884,7 @@
 		(fields_autoplaced yes)
 		(uuid "acc28ab4-32ea-4f8d-84b0-90e371f6bd19")
 		(property "Reference" "#PWR010"
-			(at 30.48 39.37 0)
+			(at 30.48 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2664,7 +2895,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 33.02 39.3699 90)
+			(at 33.02 34.2899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2675,7 +2906,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 39.37 0)
+			(at 36.83 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2686,7 +2917,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 39.37 0)
+			(at 36.83 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2697,7 +2928,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 36.83 39.37 0)
+			(at 36.83 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2714,6 +2945,168 @@
 			(project "ORing Power S3"
 				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
 					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EnvNode-Symbols:Connector_JST_PH_SMD_01x02_Pin_MP")
+		(at 114.3 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "afcf5bbc-26d7-4111-8541-ce767ef4220a")
+		(property "Reference" "J1"
+			(at 114.935 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Connector_JST_PH_SMD_01x02_Pin_MP"
+			(at 114.935 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+			(at 114.3 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connector JST PH 2 Pol, MP"
+			(at 114.3 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "MP"
+			(uuid "c3608910-744d-4ca8-93ee-740f807297b3")
+		)
+		(pin "2"
+			(uuid "750443f7-97b4-47fc-85dd-0aaeb928b71e")
+		)
+		(pin "1"
+			(uuid "34f89d93-06ef-43b7-aed1-807201a6ecbc")
+		)
+		(instances
+			(project "ORing Power S3"
+				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 138.43 33.02 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "baf4bdb6-7984-4b07-a326-b291a48d1a2f")
+		(property "Reference" "#PWR03"
+			(at 138.43 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 140.97 31.7499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 138.43 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 138.43 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ac818ce-6378-4a5a-8458-1d99aaab0f0f")
+		)
+		(instances
+			(project "ORing Power S3"
+				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -2796,6 +3189,173 @@
 			(project "ORing Power S3"
 				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
 					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EnvNode-Symbols:ORingPower_S3_Module")
+		(at 49.53 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d580e8f1-a7b7-4f97-b18c-d67b9db8bb40")
+		(property "Reference" "U2"
+			(at 49.53 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ORingPower_Module"
+			(at 49.53 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EnvNode-Footprints:ORingPower_S3_Module_Castellated"
+			(at 49.53 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 49.53 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface for S3"
+			(at 49.53 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0d44ff27-cfd3-4dc1-a39e-9626fcbe5e5c")
+		)
+		(pin "4"
+			(uuid "bfdbc5a6-ae6d-4caf-b8de-4fd78d1ab388")
+		)
+		(pin "1"
+			(uuid "04b895ef-3ff3-464e-b9bd-7788bb475c5b")
+		)
+		(pin "3"
+			(uuid "12269475-0e17-4e0b-a8b7-c4ea06af66f6")
+		)
+		(pin "5"
+			(uuid "d2025f22-e87e-48a0-bad4-76ffe6c9cc53")
+		)
+		(instances
+			(project "ORing Power S3"
+				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 125.73 36.83 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d6321383-4ad7-4910-ac29-d5fc02a089c5")
+		(property "Reference" "#PWR02"
+			(at 125.73 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 129.032 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 125.73 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 125.73 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 125.73 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "013a74e3-4244-41d8-9fde-ab040b0d4db8")
+		)
+		(instances
+			(project "ORing Power S3"
+				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -3038,49 +3598,9 @@
 			)
 		)
 	)
-	(group ""
-		(uuid "29b62a9e-f0eb-47f6-b5cd-836f3b531353")
-		(lib_id "EnvNodeDesignBlocks:ORing Power S3")
-		(members "000452d3-7c9b-410f-bee7-c72b2f07bdf2" "020b6b81-c9fe-4f86-a0a3-aec666ad73d1"
-			"02eafbf6-5ee8-41d5-89fc-75ecb965812e" "14e48064-105d-4726-b5bc-f1cdcd5da26d"
-			"14fa456d-13a3-4a9d-8b9c-809c1c483900" "18836269-b49a-48d1-88e6-e41019070bca"
-			"1c2d1485-2dc3-4fb9-88e6-6c6f2d3e1c26" "1ddb0965-57c8-4199-b948-3112ed1fc367"
-			"23a49f06-4be1-4d4f-ba1c-f896e4dcd2ef" "268639e6-41dc-4bfb-b448-66b3032ccbb0"
-			"2a29fc1f-6be0-42ea-9e7a-dd66d8c56c29" "2cfdc091-b180-4044-8be0-db5b179475a9"
-			"2d106e7a-fb56-431c-82f1-3cd9f020c18e" "32c171c5-76f2-40b0-a3aa-0ce82030a626"
-			"37b74bc0-0b49-42db-8d58-ad9933f93fb7" "3a06d614-7c8e-4f41-b527-2d28439bf5ef"
-			"3fe5dbfd-e019-442a-a1b6-e6006f9566a6" "47eed73b-3249-42d1-87fc-b813a48d8258"
-			"489de7f6-0753-4fbe-bcd1-d3ae332ed440" "5b2283d9-1ad1-43f4-a326-9a3882532e61"
-			"5e1001a7-f0d4-4acd-96e4-c2bcc952503e" "614a9deb-e15e-463d-8949-bb784b69ebae"
-			"65952de3-8fed-476c-8cc6-648dc8fd7a9a" "68227210-3460-4b69-9517-4b85c8fc89ae"
-			"6a4b7363-cb0e-4d20-a348-4cf83b8a2d05" "70b2b681-7e56-4822-892c-7517cf3dbc44"
-			"71ccfa93-ce9b-46c2-af9f-29ec06aac494" "76a5eccd-c3b4-4928-bda6-9a36560dbca0"
-			"80f1aed0-43c4-4c65-8bb0-5894eeabba2c" "836afb2a-0969-4b3a-ba83-44717d218ce8"
-			"86283463-7e1e-418b-af2d-8904846c30ff" "87caa3b7-2c9e-462f-9e94-62421c49e71f"
-			"8bbafb67-fa97-4b08-b61b-97a0b92febcd" "924eeb76-e9b0-4ea8-9e91-5304f62aadf5"
-			"9355e989-a7e6-4cd9-9ec9-9a9338b9b4f4" "9c6e5924-63b0-4dd9-a0d3-a2f4f1b6c558"
-			"9d15a29e-cf6d-4d82-b0a9-395b50e5a173" "9e69f144-419c-457f-b128-e33d9207d276"
-			"a1c93701-fc45-4c4a-8c2f-1a500de35327" "a345a00d-2393-42ad-8c4e-ca53eb92665a"
-			"a380d2d8-c310-495f-b790-7730e3919a76" "a4cfaacd-d582-4c24-9db4-a1c4ce14bc10"
-			"a9341bae-5278-4fc4-a40c-4e7d054c4bfa" "aac29a7f-b26f-44b4-bd39-cb70e088b89b"
-			"acc28ab4-32ea-4f8d-84b0-90e371f6bd19" "b95ad58d-cbe0-4ff5-87fa-68ff0fafcd4e"
-			"ba8363db-3465-42af-9462-fe9dc703c401" "bcc351b7-a2a1-4295-a643-d88a4c908d86"
-			"c3a24c74-f488-433a-a471-1d49e1927f24" "c426c991-a672-4b2a-b81c-516c3e3f91ab"
-			"d42255f1-2b3c-494f-b623-1a73b4e7aa9b" "e113095c-b698-4acf-9c1a-924881333e65"
-			"ea93ee17-820e-4e51-b682-910b285e83fe" "ee64e7f9-58ae-4065-af18-659827914807"
-			"f1f5b616-5cbd-46e8-a69a-e964a8bb7aa4" "f864ef8f-04dc-4468-b4a0-8307c2e34c7e"
-		)
-	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
-
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 59.6900 101.6000 180)
+		(lib_id "power:GND")
+		(at 119.38 39.37 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3088,10 +3608,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8f607358-805f-454f-97b2-b0ec976ec049")
-		(property "Reference" "#FLG04"
-			(at 59.6900 103.5050 0)
+		(uuid "fabf0379-b9ec-4311-a2b3-2a7519fe5930")
+		(property "Reference" "#PWR011"
+			(at 125.73 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3101,18 +3620,19 @@
 				)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 59.6900 106.6800 0)
+		(property "Value" "GND"
+			(at 119.38 42.164 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 59.6900 101.6000 0)
+			(at 119.38 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3123,7 +3643,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.6900 101.6000 0)
+			(at 119.38 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3133,8 +3653,8 @@
 				)
 			)
 		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 59.6900 101.6000 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 119.38 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3145,15 +3665,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "35cbfc9c-4d39-4073-bc9b-47055cff77b8")
+			(uuid "70234c8c-0a85-4410-b78b-db6c5d59505d")
 		)
 		(instances
 			(project "ORing Power S3"
 				(path "/e571be00-b136-4c9a-822d-18ef685b812c"
-					(reference "#FLG04")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )
