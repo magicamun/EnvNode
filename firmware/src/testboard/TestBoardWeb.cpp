@@ -1,5 +1,7 @@
 // EnvNode: see repository LICENSE.
 #include "TestBoardWeb.h"
+#include "WiFiDiagnostics.h"
+#include <cstring>
 #include "WebPageFrame.h"
 #include "WebResult.h"
 #include "HtmlEscaping.h"
@@ -78,6 +80,8 @@ void TestBoardWeb::sendPage(const char* title, const char* active, const String&
     sendPage(title,active,String(content),status,wide);
 }
 void TestBoardWeb::sendPage(const char* title,const char* active,String&& content,int status,bool wide) {
+    if (active && !strcmp(active, "/diagnostics"))
+        content += wifiDiagnostics(wifi_, webLocale() == Locale::GermanGermany);
     host_.sendPage([this, title, active, wide]() { return renderPageHeader(title, active, wide); },
         std::move(content), status, text(TextId::AdministrationUnavailableWhileNetworkIsConnecting),
         text(TextId::PageRenderingFailedPleaseRetry));

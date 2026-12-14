@@ -44,6 +44,10 @@ void test_missing_credentials_start_setup_ap_once() {
 void test_dhcp_connection_and_station_status() {
     NetworkSettings settings; TestLogger logger; WiFiService service(logger, settings);
     service.begin(); service.begin();
+    TEST_ASSERT_EQUAL(WIFI_ALL_CHANNEL_SCAN, WiFi.scanMethod);
+    TEST_ASSERT_EQUAL(WIFI_CONNECT_AP_BY_SIGNAL, WiFi.sortMethod);
+    TEST_ASSERT_EQUAL(0, service.channel());
+    TEST_ASSERT_TRUE(service.bssid().isEmpty());
     TEST_ASSERT_EQUAL(1, WiFi.beginCalls); TEST_ASSERT_EQUAL(0, WiFi.configCalls);
     TEST_ASSERT_EQUAL(WIFI_STA, WiFi.currentMode); TEST_ASSERT_EQUAL_STRING("Lab", WiFi.connectedSsid.c_str());
     TEST_ASSERT_EQUAL_STRING("secret", WiFi.connectedPassword.c_str());
@@ -53,6 +57,8 @@ void test_dhcp_connection_and_station_status() {
     WiFi.gateway.fromString("192.168.1.1"); WiFi.firstDns.fromString("1.1.1.1");
     WiFi.secondDns.fromString("8.8.8.8"); WiFi.currentStatus = WL_CONNECTED; service.loop();
     TEST_ASSERT_TRUE(service.connected()); TEST_ASSERT_EQUAL(-42, service.rssi());
+    TEST_ASSERT_EQUAL_STRING("11:22:33:44:55:66",service.bssid().c_str());
+    TEST_ASSERT_EQUAL(6,service.channel());
     TEST_ASSERT_EQUAL_STRING("192.168.1.20", service.stationAddresses().ipAddress.c_str());
     TEST_ASSERT_EQUAL_STRING("255.255.255.0", service.stationAddresses().subnetMask.c_str());
     TEST_ASSERT_EQUAL_STRING("192.168.1.1", service.stationAddresses().gateway.c_str());
@@ -103,9 +109,12 @@ void test_disconnect_retries_after_five_seconds_using_current_settings() {
     WiFi.currentStatus = WL_CONNECTED; service.loop(); WiFi.currentStatus = WL_DISCONNECTED;
     arduinoTestMillis() = 100; service.loop(); TEST_ASSERT_EQUAL(1, WiFi.disconnectCalls);
     TEST_ASSERT_FALSE(service.connected()); TEST_ASSERT_EQUAL(0, service.rssi());
+    WiFi.scanMethod = WiFi.sortMethod = -1;
     settings.value.wifiSSID = "New-Lab"; settings.value.wifiPassword = "new-secret";
     arduinoTestMillis() = 5099; service.loop(); TEST_ASSERT_EQUAL(1, WiFi.beginCalls);
     arduinoTestMillis() = 5100; service.loop(); TEST_ASSERT_EQUAL(2, WiFi.beginCalls);
+    TEST_ASSERT_EQUAL(WIFI_ALL_CHANNEL_SCAN, WiFi.scanMethod);
+    TEST_ASSERT_EQUAL(WIFI_CONNECT_AP_BY_SIGNAL, WiFi.sortMethod);
     TEST_ASSERT_EQUAL_STRING("New-Lab", WiFi.connectedSsid.c_str());
     TEST_ASSERT_EQUAL_STRING("new-secret", WiFi.connectedPassword.c_str());
     WiFi.currentStatus = WL_CONNECTED; service.loop(); TEST_ASSERT_TRUE(service.connected());

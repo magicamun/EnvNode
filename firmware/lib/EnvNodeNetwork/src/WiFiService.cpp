@@ -80,6 +80,21 @@ int32_t WiFiService::rssi() const {
     return connected() ? WiFi.RSSI() : 0;
 }
 
+String WiFiService::bssid() const {
+    return connected() ? WiFi.BSSIDstr() : String();
+}
+
+int WiFiService::channel() const {
+    return connected() ? WiFi.channel() : 0;
+}
+
+void WiFiService::connectStation(const NetworkConfiguration& network) {
+    // Compare all matching APs on each connection. Leave power saving unchanged.
+    WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
+    WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
+    WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
+}
+
 void WiFiService::startConnection() {
     const NetworkConfiguration& network = configurationService_.getNetworkConfiguration();
 
@@ -100,7 +115,7 @@ void WiFiService::startConnection() {
         return;
     }
 
-    WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
+    connectStation(network);
     connectionStartTimeMs_ = millis();
     state_ = State::Connecting;
 }
@@ -141,6 +156,8 @@ void WiFiService::logStateTransition(State nextState) {
             break;
         case State::Connected:
             logger_.info("WiFi connected");
+            logger_.infof("WiFi BSSID=%s channel=%d RSSI=%d dBm",
+                WiFi.BSSIDstr().c_str(), int(WiFi.channel()), int(WiFi.RSSI()));
             logger_.infof("IP: %s",
                WiFi.localIP().toString().c_str());
             break;
@@ -222,7 +239,7 @@ void WiFiService::updateReconnectingState() {
     if (millis() - lastReconnectAttemptMs_ >= ReconnectIntervalMs) {
         const NetworkConfiguration& network = configurationService_.getNetworkConfiguration();
         if (!network.wifiSSID.isEmpty()) {
-            WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
+            connectStation(network);
         }
         lastReconnectAttemptMs_ = millis();
     }

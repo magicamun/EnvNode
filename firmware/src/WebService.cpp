@@ -10,6 +10,7 @@
 #include "HttpRedirect.h"
 #include "ControllerTargetIdentity.h"
 #include "WebService.h"
+#include "WiFiDiagnostics.h"
 #include "WebLocalization.h"
 #include "WebPresentationText.h"
 #include "HtmlEscaping.h"
@@ -2189,6 +2190,7 @@ void WebService::renderDiagnostics() {
     const BoardProfile& board = currentBoardProfile();
     c.reserve(1800 + sensorManager_.sensorCount() * 450);
     c = (String("<div class='grid'><section class='card'><h2>") + uiText(TextId::System) + "</h2><div class='kv'><span>" + uiText(TextId::Uptime) + "</span><span>")+localeFormatter_.formatNumber(millis()/1000UL,0)+(String(" s</span><span>") + uiText(TextId::FreeHeap) + "</span><span>")+localeFormatter_.formatNumber(ESP.getFreeHeap(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Hardware) + "</h2><div class='kv'><span>" + uiText(TextId::Board) + "</span><span>") + escapeHtml(board.displayName) + (String("</span><span>") + uiText(TextId::BoardRevision) + "</span><span>") + String(board.revision.major) + "." + String(board.revision.minor) + "</span><span>MCU</span><span>" + escapeHtml(ESP.getChipModel()) + (String("</span><span>") + uiText(TextId::CPUFrequency) + "</span><span>") + localeFormatter_.formatNumber(ESP.getCpuFreqMHz(), 0) + (String(" MHz</span><span>") + uiText(TextId::FlashSize) + "</span><span>")+localeFormatter_.formatNumber(ESP.getFlashChipSize(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Services) + "</h2><div class='kv'><span>WiFi</span><span>")+(wifiService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::MQTT) + "</span><span>")+(mqttService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::Time) + "</span><span>")+(timeService_.synchronized()?uiText(TextId::Synchronized):uiText(TextId::Pending))+"</span></div></section></div>";
+    c += wifiDiagnostics(wifiService_, webLocale() == Locale::GermanGermany);
     c += (String("<section class='card'><h2>") + uiText(TextId::ICDiagnostics) + "</h2>");
     if (board.i2cBusCount == 0) {
         c += (String("<p>") + uiText(TextId::NoICBusesAvailableOnThisBoard) + "</p>");
