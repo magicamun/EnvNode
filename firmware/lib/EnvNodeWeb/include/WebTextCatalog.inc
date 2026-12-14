@@ -271,7 +271,7 @@ ENVNODE_WEB_TEXT(FirmwareUpdateFailed2, "Firmware update failed.", "Firmware-Upd
 ENVNODE_WEB_TEXT(FirmwareUpdateStatus, "Firmware update status", "Status des Firmware-Updates")
 ENVNODE_WEB_TEXT(FirmwareUploadCouldNotBeStarted, "Firmware upload could not be started.", "Der Firmware-Upload konnte nicht gestartet werden.")
 ENVNODE_WEB_TEXT(FirmwareUploadWasAbortedBeforeCompletion, "Firmware upload was aborted before completion.", "Der Firmware-Upload wurde vor Abschluss abgebrochen.")
-ENVNODE_WEB_TEXT(FirmwareUploadedSuccessfully, "Firmware uploaded successfully.", "Firmware erfolgreich hochgeladen.")
+ENVNODE_WEB_TEXT(FirmwareUploadedSuccessfully, "Firmware uploaded and verified successfully.", "Firmware erfolgreich übertragen und geprüft.")
 ENVNODE_WEB_TEXT(FirmwareVersion2, "Firmware version", "Firmware-Version")
 ENVNODE_WEB_TEXT(Font, "Font", "Schriftart")
 ENVNODE_WEB_TEXT(ForceOutputOffWhen, "Force output Off when", "Ausgabe ausschalten bei")

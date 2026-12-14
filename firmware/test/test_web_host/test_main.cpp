@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE (LicenseRef-EnvNode-Use-and-Redistribution-1.0).
 #include <unity.h>
 #include "WebHost.h"
+#include "WiFiDiagnostics.h"
 #include "WebPageFrame.h"
 #include "WebStyle.h"
 #include "IWebPagePresenter.h"
@@ -25,6 +26,8 @@ public:
     bool inSetupAccessPointMode() const override { return setup; }
     String ipAddress() const override { return "192.168.1.20"; }
     String hostname() const override { return "Fixture"; }
+    String bssid() const override { return "11:22:33:44:55:66"; }
+    int channel() const override { return 11; }
     int32_t rssi() const override { return -42; }
 };
 class TestLogger : public ILogger {
@@ -255,6 +258,28 @@ void test_response_pump_rejects_oversized_page_before_transmission() {
     TEST_ASSERT_FALSE(pump.begin(String("H"),String(),std::move(huge),"",0));
     TEST_ASSERT_FALSE(pump.active());TEST_ASSERT_EQUAL_UINT(0,pump.sent());
 }
+void test_wifi_diagnostics_show_current_station_only() {
+    TestWiFi wifi;
+    TEST_ASSERT_TRUE(wifiDiagnostics(wifi,true).isEmpty());
+    wifi.online=true;
+    const auto html=wifiDiagnostics(wifi,true);
+    TEST_ASSERT_NOT_NULL(strstr(html.c_str(),"11:22:33:44:55:66"));
+    TEST_ASSERT_NOT_NULL(strstr(html.c_str(),"Kanal</span><span>11"));
+    TEST_ASSERT_NOT_NULL(strstr(html.c_str(),"-42 dBm"));
+}
+void test_only_successful_firmware_upload_skips_slow_request_warning() {
+    for(int status:{200,400}){
+        TestWiFi wifi;wifi.online=true;TestLogger logger;WebHost host(logger,wifi);
+        auto& server=host.server();
+        server.on("/firmware/upload",HTTP_POST,[&](){
+            delay(1500);
+            host.sendPage([](){return String("header");},String("content"),status,"offline","failed");
+        });
+        server.onHandleClient=[&](){server.request("/firmware/upload",HTTP_POST);};
+        host.loop();
+        TEST_ASSERT_EQUAL(status==400,logger.lastMessage.find("Web request slow")!=std::string::npos);
+    }
+}
 void test_slow_request_without_response_is_identified() {
     TestWiFi wifi;TestLogger logger;WebHost host(logger,wifi);
     host.server().onHandleClient=[](){delay(1500);};
@@ -388,6 +413,8 @@ int main() {
     RUN_TEST(test_response_pump_yields_on_elapsed_budget_even_across_clock_wrap);
     RUN_TEST(test_response_pump_reports_socket_failure_disconnect_and_timeout_across_wrap);
     RUN_TEST(test_response_pump_rejects_oversized_page_before_transmission);
+    RUN_TEST(test_wifi_diagnostics_show_current_station_only);
+    RUN_TEST(test_only_successful_firmware_upload_skips_slow_request_warning);
     RUN_TEST(test_slow_request_without_response_is_identified);
     RUN_TEST(test_measurements_cover_flash_writes_and_reset_between_requests);
     RUN_TEST(test_host_accepts_independent_route_modules_and_services_clients);

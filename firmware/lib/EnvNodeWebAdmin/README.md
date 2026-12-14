@@ -51,3 +51,23 @@ lookup uses the compatible interface extension. Legacy `boardProfileId` requests
 retain their original revision; ambiguous keys and unsupported revisions are
 rejected before storage. External targets without a valid identity start with a
 required empty selection instead of assuming a manufacturing revision.
+
+## OTA device compatibility
+
+Starting with EnvNode 0.9.1 and Tester 0.19.1, the first multipart file block
+must contain a recognized 16-byte target descriptor at offset 288 in the ESP32
+image. The export step checks the linker placement. Reject unknown and truncated
+identifiers before Update.write. To switch between EnvNode and Tester, the
+user must confirm the selected target. The form sends switchTo before the
+file in the same multipart request. The device checks the target against
+the uploaded bytes. Confirmation is never persisted. This prevents accidental swaps
+and does not authenticate the publisher. The running firmware enforces the
+check, so verify the target manually on the first upgrade. Use USB to install
+older unmarked firmware.
+
+The firmware page uses XMLHttpRequest upload progress on the existing multipart
+route. The browser estimates file bytes from the fraction of the full request
+sent. Only a successful device response marked `data-ota-result="staged"`
+confirms verification. A lost response leaves the outcome unknown. Check the
+firmware status before retrying. Run `node test/browser/firmware_upload_test.cjs`
+from firmware to exercise the client logic with simulated transport events.

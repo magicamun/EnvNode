@@ -51,13 +51,19 @@ bool OTAService::beginUpload(size_t totalBytes) {
 
 bool OTAService::writeChunk(uint8_t* data, size_t length) {
     if (state_ != OTAState::Uploading || data == nullptr || length == 0) return false;
+    if (!bytesReceived_) logger_.info("OTA first block received, starting flash write");
     const size_t written = Update.write(data, length);
     if (written != length) {
         bytesReceived_ += written;
         fail(updateError("Firmware data could not be written completely."), true);
         return false;
     }
+    constexpr size_t interval = 128 * 1024;
+    const size_t previous = bytesReceived_;
     bytesReceived_ += written;
+    if (!previous || previous / interval != bytesReceived_ / interval) {
+        logger_.infof("OTA written: %u bytes", static_cast<unsigned>(bytesReceived_));
+    }
     return true;
 }
 
@@ -73,6 +79,7 @@ bool OTAService::finishUpload() {
     }
 
     state_ = OTAState::Verifying;
+    logger_.infof("OTA verifying: %u bytes", static_cast<unsigned>(bytesReceived_));
     // With a known size, end(false) requires every expected byte. The true
     // variant is used only for the explicit unknown-size Update API mode.
     const bool finalized = Update.end(!totalBytesKnown());
@@ -125,7 +132,7 @@ void OTAService::fail(const String& reason, bool abortUpdate) {
     }
     state_ = OTAState::Failed;
     lastError_ = reason;
-    logger_.errorf("OTA upload failed: %s", lastError_.c_str());
+    logger_.errorf("OTA upload failed after %u bytes: %s", static_cast<unsigned>(bytesReceived_), lastError_.c_str());
 }
 
 String OTAService::updateError(const char* fallback) const {

@@ -19,6 +19,15 @@
 
 ## Unreleased
 
+- EnvNode 0.9.1 and Tester 0.19.1 prefer the strongest matching WiFi AP
+  when connecting, show BSSID, channel and RSSI, and keep power saving unchanged.
+  Multipart uploads time out after 15 seconds without file data. OTA logs
+  progress, requires explicit confirmation to switch between EnvNode and
+  Tester, rejects unknown or missing identifiers and skips the generic
+  slow-request warning for successful uploads. Older images require USB.
+  The browser displays upload progress, average speed and estimated time
+  remaining, then waits for the device to confirm verification.
+
 - EnvNode 0.8.15: use the full available web content width, improve sensor
   table column sizing and row spacing with minimal additional HTML, and align
   firmware restart actions with equal button sizes and responsive spacing.

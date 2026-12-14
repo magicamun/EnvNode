@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include <unity.h>
+#include "FirmwareTarget.h"
 #include <cstring>
 #include "TestBoardSettings.h"
 #include "TestBoardRestart.h"
@@ -153,10 +154,14 @@ void test_ota_stages_without_executing_restart() {
     Fixture f;
     f.server().uploadState.name = "firmware";
     f.server().uploadState.filename = "firmware.bin";
-    f.server().arguments["firmwareSize"] = "4";
+    f.server().arguments["firmwareSize"] = "512";
     f.server().uploadState.status = UPLOAD_FILE_START;
     f.server().uploadEvent("/firmware/upload");
-    f.server().uploadState.currentSize = 4;
+    f.server().uploadState.currentSize = 512;
+    f.server().uploadState.buf[0]=0xe9;
+    memcpy(f.server().uploadState.buf+FirmwareTargetOffset,"EnvNode:Device1",16);
+    TEST_ASSERT_EQUAL_STRING("EnvNode",imageFirmwareType(f.server().uploadState.buf,512));
+    memcpy(f.server().uploadState.buf+FirmwareTargetOffset,"EnvNode:Tester1",16);
     f.server().uploadState.status = UPLOAD_FILE_WRITE;
     f.server().uploadEvent("/firmware/upload");
     f.server().uploadState.status = UPLOAD_FILE_END;
@@ -167,8 +172,14 @@ void test_ota_stages_without_executing_restart() {
     TEST_ASSERT_TRUE(f.restart.deviceRestartPending());
     TEST_ASSERT_EQUAL(0, f.driver.calls);
 }
+#include "FirmwareSwitchChecks.h"
+void test_switch_requires_exact_confirmation_for_known_target(){
+    Fixture f;
+    checkFirmwareSwitch(f.server(),f.ota,"EnvNode:Device1","EnvNode");
+}
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_switch_requires_exact_confirmation_for_known_target);
     RUN_TEST(test_fresh_tester_does_not_load_envnode_credentials);
     RUN_TEST(test_tester_settings_survive_reboot_and_reset_keeps_envnode_data);
     RUN_TEST(test_only_base_routes_are_registered_and_available_in_setup_mode);
