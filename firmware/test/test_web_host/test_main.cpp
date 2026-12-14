@@ -114,7 +114,7 @@ void test_page_frame_supports_fixture_branding_and_application_fragments() {
         []() { return String("<div class='notice'>Stopped</div>"); },
         true, "Setup mode", true};
     const String html = buildWebPageHeader(page);
-    contains(html, "<title>Check connector · BoardTester</title>");
+    contains(html, "<title>Test station - Check connector</title>");
     contains(html, "<div class='brand'>Test station</div>");
     contains(html, "BoardTester · v0.7.0"); contains(html, "/style.css?build=build-1");
     contains(html, "<nav><a href='/test'>Test</a></nav>"); contains(html, "<script>fixtureUi()</script>");
@@ -126,7 +126,7 @@ void test_page_frame_escapes_text_and_omits_setup_hint_when_connected() {
     WebPageFrameData page = {"<script>", name, "Test&Board", "v'1", "x'y", "en'",
         []() { return String(); }, []() { return String(); }, []() { return String(); }, false, "Setup only", false};
     const String html = buildWebPageHeader(page);
-    contains(html, "&lt;script&gt;"); contains(html, "&lt;fixture&gt;&amp;");
+    contains(html, "<title>&lt;fixture&gt;&amp; - &lt;script&gt;</title>");
     contains(html, "Test&amp;Board"); contains(html, "x&#39;y");
     TEST_ASSERT_NULL(std::strstr(html.c_str(), "Setup only"));
     TEST_ASSERT_NULL(std::strstr(html.c_str(), "main-wide"));
