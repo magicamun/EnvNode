@@ -2,190 +2,9 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "3465258c-8bdc-44fa-9302-18546b333a71")
+	(uuid "31180835-daca-4083-8417-7daf6eeae815")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector:Conn_01x02_Pin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02_Pin"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x02, script generated"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x02_Pin_1_1"
-				(rectangle
-					(start 0.8636 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 0.8636 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -2.54) (xy 0.8636 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1586,36 +1405,16 @@
 		)
 	)
 	(no_connect
-		(at 139.7 40.64)
+		(at 146.05 52.07)
 		(uuid "a143fa53-41b8-433a-931f-47fb342a944b")
 	)
 	(no_connect
-		(at 139.7 43.18)
+		(at 146.05 54.61)
 		(uuid "ad6fcd5c-4393-4fd0-869a-425c610bb174")
-	)
-	(label "CHIP_PU"
-		(at 76.2 35.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ac871615-b91b-484e-835b-6c3fb830cc07")
-	)
-	(label "CHIP_PU"
-		(at 88.9 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c7100e09-ab42-4f5d-9007-d714963ce306")
 	)
 	(global_label "+3V3_SYS"
 		(shape input)
-		(at 60.96 125.73 90)
+		(at 67.31 137.16 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1625,7 +1424,7 @@
 		)
 		(uuid "580f559f-b540-491e-9c9d-eccbdb0e95da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 113.1896 90)
+			(at 67.31 124.6196 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1639,7 +1438,7 @@
 	)
 	(global_label "+5V"
 		(shape input)
-		(at 25.4 127 90)
+		(at 31.75 138.43 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1649,7 +1448,7 @@
 		)
 		(uuid "7e96d66a-97a3-49e2-bede-bb76c3655775")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 25.4 120.1443 90)
+			(at 31.75 131.5743 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1663,7 +1462,7 @@
 	)
 	(global_label "+3V3_DEVKIT"
 		(shape output)
-		(at 115.57 35.56 90)
+		(at 121.92 46.99 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1673,7 +1472,7 @@
 		)
 		(uuid "902268de-6847-444a-a872-a4a45bffe7f2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 115.57 20.1772 90)
+			(at 121.92 31.6072 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1687,7 +1486,7 @@
 	)
 	(global_label "+5V"
 		(shape input)
-		(at 113.03 35.56 90)
+		(at 119.38 46.99 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1697,7 +1496,7 @@
 		)
 		(uuid "cd0c15ae-73a8-43ed-a554-73feb8e4001e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 113.03 28.7043 90)
+			(at 119.38 40.1343 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1711,7 +1510,7 @@
 	)
 	(hierarchical_label "GPIO18"
 		(shape input)
-		(at 139.7 99.06 0)
+		(at 146.05 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1722,7 +1521,7 @@
 	)
 	(hierarchical_label "I2C0_SCL"
 		(shape input)
-		(at 88.9 48.26 180)
+		(at 95.25 59.69 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1733,7 +1532,7 @@
 	)
 	(hierarchical_label "I2C0_SDA"
 		(shape input)
-		(at 139.7 93.98 0)
+		(at 146.05 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1744,7 +1543,7 @@
 	)
 	(hierarchical_label "I2C0_SDA"
 		(shape input)
-		(at 71.12 130.81 0)
+		(at 77.47 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1755,7 +1554,7 @@
 	)
 	(hierarchical_label "GPIO8"
 		(shape input)
-		(at 139.7 78.74 0)
+		(at 146.05 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1766,7 +1565,7 @@
 	)
 	(hierarchical_label "MISO"
 		(shape input)
-		(at 139.7 91.44 0)
+		(at 146.05 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1777,7 +1576,7 @@
 	)
 	(hierarchical_label "MOSI"
 		(shape input)
-		(at 139.7 86.36 0)
+		(at 146.05 97.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1788,7 +1587,7 @@
 	)
 	(hierarchical_label "ADC2"
 		(shape input)
-		(at 139.7 76.2 0)
+		(at 146.05 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1799,7 +1598,7 @@
 	)
 	(hierarchical_label "GPIO9"
 		(shape input)
-		(at 139.7 81.28 0)
+		(at 146.05 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1810,7 +1609,7 @@
 	)
 	(hierarchical_label "GPIO38"
 		(shape input)
-		(at 139.7 111.76 0)
+		(at 146.05 123.19 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1821,7 +1620,7 @@
 	)
 	(hierarchical_label "GPIO21"
 		(shape input)
-		(at 139.7 101.6 0)
+		(at 146.05 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1830,9 +1629,20 @@
 		)
 		(uuid "845b2290-7baa-4e85-b18e-a11a22d8c215")
 	)
+	(hierarchical_label "CHIP_PU"
+		(shape input)
+		(at 95.25 52.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "92e51aab-1358-4a33-87de-013c892909b1")
+	)
 	(hierarchical_label "GPIO4"
 		(shape input)
-		(at 139.7 68.58 0)
+		(at 146.05 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1843,7 +1653,7 @@
 	)
 	(hierarchical_label "I2C1_SCL"
 		(shape input)
-		(at 139.7 96.52 0)
+		(at 146.05 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1854,7 +1664,7 @@
 	)
 	(hierarchical_label "SCK"
 		(shape input)
-		(at 139.7 88.9 0)
+		(at 146.05 100.33 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1865,7 +1675,7 @@
 	)
 	(hierarchical_label "I2C1_SDA"
 		(shape input)
-		(at 88.9 50.8 180)
+		(at 95.25 62.23 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1876,7 +1686,7 @@
 	)
 	(hierarchical_label "CS"
 		(shape input)
-		(at 139.7 83.82 0)
+		(at 146.05 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1887,7 +1697,7 @@
 	)
 	(hierarchical_label "ADC4"
 		(shape input)
-		(at 139.7 63.5 0)
+		(at 146.05 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1898,7 +1708,7 @@
 	)
 	(hierarchical_label "GPIO5"
 		(shape input)
-		(at 139.7 71.12 0)
+		(at 146.05 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1909,7 +1719,7 @@
 	)
 	(hierarchical_label "GPIO47"
 		(shape input)
-		(at 139.7 119.38 0)
+		(at 146.05 130.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1920,7 +1730,7 @@
 	)
 	(hierarchical_label "ADC1"
 		(shape input)
-		(at 139.7 73.66 0)
+		(at 146.05 85.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1931,7 +1741,7 @@
 	)
 	(hierarchical_label "ADC3"
 		(shape input)
-		(at 139.7 60.96 0)
+		(at 146.05 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1942,7 +1752,7 @@
 	)
 	(hierarchical_label "I2C0_SCL"
 		(shape input)
-		(at 71.12 133.35 0)
+		(at 77.47 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1953,7 +1763,7 @@
 	)
 	(symbol
 		(lib_id "Memory_EEPROM:24LC32")
-		(at 60.96 133.35 0)
+		(at 67.31 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1964,7 +1774,7 @@
 		(fields_autoplaced yes)
 		(uuid "0950f9ef-fcef-43da-b5fa-d9f9e04646bb")
 		(property "Reference" "U2"
-			(at 63.1033 123.19 0)
+			(at 69.4533 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1975,7 +1785,7 @@
 			)
 		)
 		(property "Value" "24LC32"
-			(at 63.1033 125.73 0)
+			(at 69.4533 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1986,7 +1796,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 60.96 133.35 0)
+			(at 67.31 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1997,7 +1807,7 @@
 			)
 		)
 		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/21072G.pdf"
-			(at 60.96 133.35 0)
+			(at 67.31 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2008,7 +1818,7 @@
 			)
 		)
 		(property "Description" "I2C Serial EEPROM, 32Kb, DIP-8/SOIC-8/TSSOP-8/DFN-8"
-			(at 60.96 133.35 0)
+			(at 67.31 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2049,9 +1859,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "U1")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -2059,7 +1869,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Espressif:ESP32-S3-DevKitC")
-		(at 114.3 81.28 0)
+		(at 120.65 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2069,8 +1879,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1137cc8b-cb77-4906-885f-0a85943fd0f4")
-		(property "Reference" "U4"
-			(at 116.4433 127 0)
+		(property "Reference" "U3"
+			(at 122.7933 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2081,7 +1891,7 @@
 			)
 		)
 		(property "Value" "ESP32-S3-DevKitC"
-			(at 116.4433 129.54 0)
+			(at 122.7933 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2092,7 +1902,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Espressif:ESP32-S3-DevKitC"
-			(at 114.3 138.43 0)
+			(at 120.65 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2103,7 +1913,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 83.82 0)
+			(at 60.96 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2114,7 +1924,7 @@
 			)
 		)
 		(property "Description" "ESP32-S3-DevKitC"
-			(at 114.3 81.28 0)
+			(at 120.65 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2257,9 +2067,9 @@
 			(uuid "1c7c78b5-89e2-415e-8aaa-e99be8de9e1f")
 		)
 		(instances
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "U4")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -2267,7 +2077,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 60.96 140.97 0)
+		(at 67.31 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2278,7 +2088,7 @@
 		(fields_autoplaced yes)
 		(uuid "14e43a0d-a388-4fbc-8a29-66f115882c0b")
 		(property "Reference" "#PWR06"
-			(at 60.96 147.32 0)
+			(at 67.31 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2289,7 +2099,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 60.96 146.05 0)
+			(at 67.31 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2299,7 +2109,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60.96 140.97 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2310,7 +2120,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 140.97 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2321,7 +2131,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 60.96 140.97 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2341,9 +2151,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR05")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -2357,7 +2167,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 130.81 270)
+		(at 57.15 142.24 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2368,7 +2178,7 @@
 		(fields_autoplaced yes)
 		(uuid "1bd24757-cf04-4dee-b7bd-4de84e2f858e")
 		(property "Reference" "#PWR03"
-			(at 44.45 130.81 0)
+			(at 50.8 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2379,7 +2189,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 46.99 130.8099 90)
+			(at 53.34 142.2399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2390,7 +2200,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 130.81 0)
+			(at 57.15 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2401,7 +2211,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 130.81 0)
+			(at 57.15 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2412,7 +2222,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 50.8 130.81 0)
+			(at 57.15 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2432,9 +2242,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR02")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -2448,7 +2258,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 53.34 125.73 270)
+		(at 59.69 137.16 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2458,8 +2268,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2320f022-096b-4779-952e-afa3b110ace5")
-		(property "Reference" "#PWR011"
-			(at 46.99 125.73 0)
+		(property "Reference" "#PWR018"
+			(at 53.34 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2470,7 +2280,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 49.53 125.7299 90)
+			(at 55.88 137.1599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2481,7 +2291,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 125.73 0)
+			(at 59.69 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2492,7 +2302,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 125.73 0)
+			(at 59.69 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2503,7 +2313,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 53.34 125.73 0)
+			(at 59.69 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2517,89 +2327,9 @@
 			(uuid "6c292478-b13c-4722-a7f9-16764cc5a592")
 		)
 		(instances
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 71.12 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "245e2a32-cb37-4ca3-a320-4f54f149ccb2")
-		(property "Reference" "RST2"
-			(at 71.755 27.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 71.755 30.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 71.12 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1ffa471-1f76-46f4-a22e-d7f734a7363c")
-		)
-		(pin "2"
-			(uuid "d583b961-bac2-40aa-a837-c30b5b08e5e9")
-		)
-		(instances
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "RST2")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -2607,7 +2337,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 25.4 130.81 0)
+		(at 31.75 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2618,7 +2348,7 @@
 		(fields_autoplaced yes)
 		(uuid "25ee2df4-468e-4988-aabf-d4a52a74f9d7")
 		(property "Reference" "C1"
-			(at 29.21 129.5399 0)
+			(at 35.56 140.9699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2629,7 +2359,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 29.21 132.0799 0)
+			(at 35.56 143.5099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2640,7 +2370,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 26.365 134.62 0)
+			(at 32.715 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2651,7 +2381,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 130.81 0)
+			(at 31.75 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2662,7 +2392,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 25.4 130.81 0)
+			(at 31.75 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2685,8 +2415,8 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
 					(reference "C1")
 					(unit 1)
 				)
@@ -2695,7 +2425,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 114.3 127 0)
+		(at 120.65 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2706,7 +2436,7 @@
 		(fields_autoplaced yes)
 		(uuid "5c4bb78f-c427-4f66-9eb8-bb084ec06fce")
 		(property "Reference" "#PWR02"
-			(at 114.3 133.35 0)
+			(at 120.65 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2717,7 +2447,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 114.3 132.08 0)
+			(at 120.65 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2727,7 +2457,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 127 0)
+			(at 120.65 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2738,7 +2468,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 127 0)
+			(at 120.65 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2749,7 +2479,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 114.3 127 0)
+			(at 120.65 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2769,9 +2499,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR07")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -2785,7 +2515,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 25.4 134.62 0)
+		(at 31.75 146.05 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2796,7 +2526,7 @@
 		(fields_autoplaced yes)
 		(uuid "8bfffb06-c0e3-4690-bd5e-c3bfa30f14e2")
 		(property "Reference" "#PWR01"
-			(at 25.4 140.97 0)
+			(at 31.75 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2807,7 +2537,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 27.94 135.8899 0)
+			(at 34.29 147.3199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2818,7 +2548,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 25.4 134.62 0)
+			(at 31.75 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2829,7 +2559,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 134.62 0)
+			(at 31.75 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2840,7 +2570,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 25.4 134.62 0)
+			(at 31.75 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2860,9 +2590,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR01")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -2870,7 +2600,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 71.12 135.89 90)
+		(at 77.47 147.32 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2881,7 +2611,7 @@
 		(fields_autoplaced yes)
 		(uuid "971d596a-f403-4783-a6fd-0a18e923b96d")
 		(property "Reference" "#PWR07"
-			(at 77.47 135.89 0)
+			(at 83.82 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2892,7 +2622,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 74.93 135.8899 90)
+			(at 81.28 147.3199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2903,7 +2633,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 135.89 0)
+			(at 77.47 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2914,7 +2644,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 135.89 0)
+			(at 77.47 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2925,7 +2655,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 71.12 135.89 0)
+			(at 77.47 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2945,9 +2675,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR06")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -2955,7 +2685,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 135.89 270)
+		(at 57.15 147.32 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2966,7 +2696,7 @@
 		(fields_autoplaced yes)
 		(uuid "9f8848f8-03c5-4d8f-951b-2995a9cfec29")
 		(property "Reference" "#PWR05"
-			(at 44.45 135.89 0)
+			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2977,7 +2707,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 46.99 135.8899 90)
+			(at 53.34 147.3199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2988,7 +2718,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 135.89 0)
+			(at 57.15 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2999,7 +2729,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 135.89 0)
+			(at 57.15 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3010,7 +2740,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 50.8 135.89 0)
+			(at 57.15 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3030,9 +2760,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR04")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -3040,7 +2770,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 57.15 125.73 90)
+		(at 63.5 137.16 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3050,8 +2780,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d62407f6-4c5e-4ccc-9c4c-370385e36ea3")
-		(property "Reference" "C2"
-			(at 57.15 118.11 90)
+		(property "Reference" "C3"
+			(at 63.5 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3061,7 +2791,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 57.15 120.65 90)
+			(at 63.5 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3071,7 +2801,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 60.96 124.7648 0)
+			(at 67.31 136.1948 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3082,7 +2812,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 57.15 125.73 0)
+			(at 63.5 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3093,7 +2823,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 57.15 125.73 0)
+			(at 63.5 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3110,9 +2840,9 @@
 			(uuid "bdec09c1-5628-480e-97a5-2d7906170fbb")
 		)
 		(instances
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "C2")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -3120,86 +2850,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 76.2 33.02 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dddaac8e-79d8-496e-a5f1-087c9472fecf")
-		(property "Reference" "#PWR023"
-			(at 82.55 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 80.01 33.0199 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 76.2 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "318e4980-4db4-4f6c-a179-05776c264075")
-		)
-		(instances
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR023")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 133.35 270)
+		(at 57.15 144.78 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3210,7 +2861,7 @@
 		(fields_autoplaced yes)
 		(uuid "ff08bfdf-d720-423b-9e3b-109e61cd0e23")
 		(property "Reference" "#PWR04"
-			(at 44.45 133.35 0)
+			(at 50.8 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3221,7 +2872,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 46.99 133.3499 90)
+			(at 53.34 144.7799 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3232,7 +2883,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 133.35 0)
+			(at 57.15 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3243,7 +2894,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 133.35 0)
+			(at 57.15 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3254,7 +2905,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 50.8 133.35 0)
+			(at 57.15 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3274,9 +2925,9 @@
 					(unit 1)
 				)
 			)
-			(project "EnvNode Mini S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/58c5c7a7-de73-4602-8652-83d350ff8bac"
-					(reference "#PWR03")
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/0178cf39-3ed8-4f9c-a939-b4df62f92d57"
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
