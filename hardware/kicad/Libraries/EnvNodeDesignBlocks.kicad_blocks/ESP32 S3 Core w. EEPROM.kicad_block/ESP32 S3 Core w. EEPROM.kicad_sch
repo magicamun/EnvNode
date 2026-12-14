@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "31180835-daca-4083-8417-7daf6eeae815")
+	(uuid "09c1c1f8-b75e-45c4-9e98-6662e5a774aa")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Device:C"
@@ -1405,12 +1405,56 @@
 		)
 	)
 	(no_connect
+		(at 146.05 125.73)
+		(uuid "1abcb442-576d-4e46-b559-c94fe0692b91")
+	)
+	(no_connect
+		(at 146.05 133.35)
+		(uuid "26239ce6-4837-4127-a9ef-b8fd7305def9")
+	)
+	(no_connect
+		(at 146.05 123.19)
+		(uuid "613312cd-0149-4945-90cb-1b20390ee200")
+	)
+	(no_connect
+		(at 146.05 115.57)
+		(uuid "69fa1d42-01dd-420e-a72d-93338af06848")
+	)
+	(no_connect
+		(at 146.05 77.47)
+		(uuid "71556c5e-87e4-4fbf-b4c3-75d3bda9ebff")
+	)
+	(no_connect
+		(at 146.05 118.11)
+		(uuid "73105ff8-5506-499b-b942-2495cfe6df96")
+	)
+	(no_connect
 		(at 146.05 52.07)
 		(uuid "a143fa53-41b8-433a-931f-47fb342a944b")
 	)
 	(no_connect
 		(at 146.05 54.61)
 		(uuid "ad6fcd5c-4393-4fd0-869a-425c610bb174")
+	)
+	(no_connect
+		(at 146.05 62.23)
+		(uuid "b335a7ef-471c-46f5-a507-620337111a82")
+	)
+	(no_connect
+		(at 146.05 69.85)
+		(uuid "b83dac82-8911-44f0-91cc-f5629f864d6d")
+	)
+	(no_connect
+		(at 146.05 120.65)
+		(uuid "ca84126b-2fff-4848-8b68-3c63b5cebc13")
+	)
+	(no_connect
+		(at 146.05 128.27)
+		(uuid "ec2e0969-9bd8-4977-a036-694e8c7fe157")
+	)
+	(no_connect
+		(at 146.05 59.69)
+		(uuid "fb31fdf9-1b17-4b4c-95e4-eedfdb39d644")
 	)
 	(global_label "+3V3_SYS"
 		(shape input)
@@ -1508,9 +1552,9 @@
 			)
 		)
 	)
-	(hierarchical_label "GPIO18"
+	(hierarchical_label "GPIO1"
 		(shape input)
-		(at 146.05 110.49 0)
+		(at 146.05 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1529,6 +1573,17 @@
 			(justify right)
 		)
 		(uuid "0faed605-8034-4a44-96ad-b30b236c848a")
+	)
+	(hierarchical_label "AUX_B_GPIO1"
+		(shape input)
+		(at 95.25 74.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1644bb5e-781d-4bd6-b1a7-c415cdd724a3")
 	)
 	(hierarchical_label "I2C0_SDA"
 		(shape input)
@@ -1552,7 +1607,7 @@
 		)
 		(uuid "2acb52b0-4edb-4a5e-a60e-0be5034cfac8")
 	)
-	(hierarchical_label "GPIO8"
+	(hierarchical_label "AUX_A_GPIO2"
 		(shape input)
 		(at 146.05 90.17 0)
 		(effects
@@ -1596,9 +1651,20 @@
 		)
 		(uuid "535514dc-1130-4223-9390-ca6101dd822d")
 	)
-	(hierarchical_label "GPIO9"
+	(hierarchical_label "GPIO3"
 		(shape input)
-		(at 146.05 92.71 0)
+		(at 95.25 69.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "63fb807b-c172-48dd-bcb0-b9e4a4965f21")
+	)
+	(hierarchical_label "AUX_A_GPIO1"
+		(shape input)
+		(at 146.05 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1607,18 +1673,29 @@
 		)
 		(uuid "67e6e93e-ee19-463d-bf7c-e3cf3210d8ff")
 	)
-	(hierarchical_label "GPIO38"
+	(hierarchical_label "CS_B"
 		(shape input)
-		(at 146.05 123.19 0)
+		(at 146.05 130.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "7cf40b9c-7bcc-4c51-bec3-39b4eab465d5")
+		(uuid "6834437b-6a06-42cc-8953-4c58189f7d40")
 	)
-	(hierarchical_label "GPIO21"
+	(hierarchical_label "GPIO6"
+		(shape input)
+		(at 146.05 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7fe510bb-26e8-4729-b172-ab149439debe")
+	)
+	(hierarchical_label "GPIO2"
 		(shape input)
 		(at 146.05 113.03 0)
 		(effects
@@ -1639,17 +1716,6 @@
 			(justify right)
 		)
 		(uuid "92e51aab-1358-4a33-87de-013c892909b1")
-	)
-	(hierarchical_label "GPIO4"
-		(shape input)
-		(at 146.05 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a4326bdc-0f95-488f-9c44-78dc2f6c2ebf")
 	)
 	(hierarchical_label "I2C1_SCL"
 		(shape input)
@@ -1684,7 +1750,7 @@
 		)
 		(uuid "b18e180c-3778-4dbb-97c2-148c33dd2364")
 	)
-	(hierarchical_label "CS"
+	(hierarchical_label "CS_A"
 		(shape input)
 		(at 146.05 95.25 0)
 		(effects
@@ -1694,6 +1760,17 @@
 			(justify left)
 		)
 		(uuid "b57ea3cb-83be-4ccd-ab7b-85861c3b4c4c")
+	)
+	(hierarchical_label "AUX_B_GPIO2"
+		(shape input)
+		(at 95.25 77.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "beb8a5d9-02aa-4d40-8d2b-51d4b3e1f479")
 	)
 	(hierarchical_label "ADC4"
 		(shape input)
@@ -1708,7 +1785,7 @@
 	)
 	(hierarchical_label "GPIO5"
 		(shape input)
-		(at 146.05 82.55 0)
+		(at 146.05 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1716,17 +1793,6 @@
 			(justify left)
 		)
 		(uuid "e6314200-410e-4e5b-ae78-fb508927545b")
-	)
-	(hierarchical_label "GPIO47"
-		(shape input)
-		(at 146.05 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e82c95c4-6863-4d96-8d8e-5a4915949383")
 	)
 	(hierarchical_label "ADC1"
 		(shape input)
@@ -1738,6 +1804,17 @@
 			(justify left)
 		)
 		(uuid "f3733fb7-63cb-4028-bcd6-7b8aef72f932")
+	)
+	(hierarchical_label "GPIO4"
+		(shape input)
+		(at 95.25 72.39 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f3fd13b1-1d5a-4518-922d-d0bd3ded142b")
 	)
 	(hierarchical_label "ADC3"
 		(shape input)
