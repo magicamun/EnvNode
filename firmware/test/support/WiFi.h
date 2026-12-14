@@ -3,6 +3,7 @@
 #include "Arduino.h"
 #include "IPAddress.h"
 #include <vector>
+constexpr int WIFI_ALL_CHANNEL_SCAN = 10, WIFI_CONNECT_AP_BY_SIGNAL = 11;
 constexpr int WIFI_STA = 1;
 constexpr int WIFI_AP = 2;
 constexpr int WL_CONNECTED = 3;
@@ -10,6 +11,11 @@ constexpr int WL_DISCONNECTED = 6;
 class WiFiClass {
 public:
     struct AccessPoint { String ssid; int32_t rssi; int channel; };
+    int scanMethod = -1, sortMethod = -1;
+    void setScanMethod(int value) { scanMethod = value; }
+    void setSortMethod(int value) { sortMethod = value; }
+    String BSSIDstr() const { return "11:22:33:44:55:66"; }
+    int channel() const { return 6; }
     int currentStatus = WL_DISCONNECTED;
     int currentMode = 0;
     int beginCalls = 0, apCalls = 0, disconnectCalls = 0, configCalls = 0;

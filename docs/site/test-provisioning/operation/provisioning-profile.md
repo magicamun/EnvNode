@@ -36,7 +36,7 @@ bestätigt; die übrigen Boardtypen müssen bei Bedarf separat real erprobt werd
    und liest zur Verifikation zurück. Den angezeigten Erfolg beziehungsweise Fehler prüfen.
 6. Vor der passiven Boardprüfung Provisioning-Kabel wieder vollständig entfernen.
 
-Herstellungsprofile sind Mainboard 0.3, Weather 0.2/0.3 und Mini 0.8/0.9. Die
+Die bisherigen Profile für Mainboard 0.3, Weather 0.2 bis 0.4 und Mini 0.8 bis 0.10 bleiben erhalten. Der geplante Tester 0.18.0 ergänzt [Flex Duo und Sense Uno](../../firmware/provisioning.md). Die
 Hardwareidentität und ihre Revision sind kein Prüfergebnis. Ein provisioniertes
 Board ist dadurch noch nicht elektrisch geprüft. Die Bestätigung bezieht sich auf
 das externe Ziel; der Test-Controller muss anschließend nicht neu starten.
@@ -89,9 +89,9 @@ bereits Legacy und ESP32 DevKitC; S3 folgt später.
 Die Test-Firmware lädt den Katalog von
 [`assets/testboard/v1/catalog.cbor`](../../assets/testboard/v1/catalog.cbor).
 Aus KiCad erzeugte Profile und Bilder liegen versioniert im Repository unter
-`docs/site/assets/testboard/v1/`. Commit und Push nach `main` veröffentlichen sie
-über den regulären Docs-Workflow auf docs.envnode.de. Ein Feature-Branch
-veröffentlicht diese Dateien nicht automatisch.
+`docs/site/assets/testboard/v1/`. Die öffentliche Dokumentation verwendet den
+separat freigegebenen Profilstand. Neue Dokumentationsseiten können deshalb
+bereits vor dem zugehörigen Prüfprofil verfügbar sein.
 
 Die Firmware prüft HTTPS-Zertifikat, Format, Größenlimits, Profilidentität und
 SHA-256. Gleiche Revisions-IDs dürfen nicht mit anderen Inhalten ersetzt werden;

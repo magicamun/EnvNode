@@ -1,6 +1,27 @@
 // EnvNode: see repository LICENSE.
 #include <unity.h>
+#include <zlib.h>
+#include <string>
+
+static std::string inflateDefinition(const std::string& body) {
+    z_stream stream{};
+    std::string output(65536, 0);
+    stream.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(body.data()));
+    stream.avail_in = body.size();
+    stream.next_out = reinterpret_cast<Bytef*>(&output[0]);
+    stream.avail_out = output.size();
+    if (inflateInit2(&stream, 16 + MAX_WBITS) != Z_OK) return {};
+    const int result = inflate(&stream, Z_FINISH);
+    inflateEnd(&stream);
+    if (result != Z_STREAM_END) return {};
+    output.resize(stream.total_out);
+    return output;
+}
 #include <cstring>
+#include "HistoricalBoards.h"
+using Historical::reference;
+static const EnvNode::Testing::BoardDefinition& weatherBoard() { return Historical::WeatherBoard; }
+static const EnvNode::Testing::BoardDefinition& miniBoard() { return Historical::MiniBoard; }
 #include "TestBoardSettings.h"
 #include "TestBoardRestart.h"
 #include "TestBoardWeb.h"
@@ -180,7 +201,7 @@ void test_busy_backend_times_out_and_select_error_never_reads_a_stale_path() {
 }
 void test_stale_and_invalid_web_actions_do_not_advance_the_session() {
     Fixture f;
-    f.server().arguments = {{"action", "load"}, {"generation", "0"}, {"board", weatherBoard().id}};
+    f.server().arguments = {{"action", "load"}, {"generation", "0"}, {"board", boardAt(0)->id}};
     TEST_ASSERT_TRUE(f.request("/test/action", HTTP_POST)); TEST_ASSERT_EQUAL(200, f.server().responseStatus);
     f.server().arguments = {{"action", "start"}, {"generation", "0"}, {"fault", "none"}};
     f.request("/test/action", HTTP_POST); TEST_ASSERT_EQUAL(409, f.server().responseStatus);
@@ -204,8 +225,9 @@ void test_actual_test_page_and_definition_apis_are_simulation_only() {
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "/test/ui.js"));
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "test-matrix"));
     f.request("/test/definition", HTTP_GET);
-    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "weather-0.2-pcb0.2.1"));
-    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"covered\":false"));
+    f.server().responseBody=inflateDefinition(f.server().responseBody);
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "sense-uno-0.5-pcb0.5"));
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"covered\":true"));
     f.request("/test/state", HTTP_GET);
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"simulation\":true"));
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"phase\":0"));
@@ -316,8 +338,8 @@ void test_web_selection_and_retest_are_strict_and_locked_while_running() {
 }
 void test_mini_profile_has_independent_slot_wiring_and_explicit_address_ties() {
     const auto& board = miniBoard();
-    TEST_ASSERT_EQUAL(6, boardCount()); TEST_ASSERT_EQUAL(8, board.count);
-    TEST_ASSERT_EQUAL_PTR(&board, findBoard("mini-0.8-pcb0.8.1"));
+    TEST_ASSERT_EQUAL(2, boardCount()); TEST_ASSERT_EQUAL(8, board.count);
+    TEST_ASSERT_NULL(findBoard("mini-0.8-pcb0.8.1"));
     TEST_ASSERT_NULL(findBoard("unknown")); TEST_ASSERT_NULL(boardAt(boardCount()));
     TEST_ASSERT_EQUAL_UINT64(1ULL << 5, board.connectors[0].contacts[2].expected);
     TEST_ASSERT_EQUAL_UINT64(1ULL << 4, board.connectors[1].contacts[2].expected);
@@ -346,20 +368,21 @@ void test_mini_plan_has_1976_comparisons_and_nine_uncovered_contacts() {
 }
 void test_catalog_profile_assets_and_board_switch_never_mix_results() {
     Fixture f; f.request("/test/catalog", HTTP_GET);
-    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), weatherBoard().id));
-    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), miniBoard().id));
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), boardAt(0)->id));
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), boardAt(1)->id));
     f.runner.load(weatherBoard()); f.fixture.connect(weatherBoard(), 0, SimulatedFault::None);
     f.runner.start(0); uint32_t now = 0; finish(f.runner, now);
-    f.server().arguments = {{"action", "load"}, {"board", miniBoard().id}, {"generation", String(f.runner.generation())}};
+    f.server().arguments = {{"action", "load"}, {"board", boardAt(1)->id}, {"generation", String(f.runner.generation())}};
     f.request("/test/action", HTTP_POST);
-    TEST_ASSERT_EQUAL(200, f.server().responseStatus); TEST_ASSERT_EQUAL_PTR(&miniBoard(), f.runner.board());
-    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"board\":\"mini-0.8-pcb0.8.1\""));
+    TEST_ASSERT_EQUAL(200, f.server().responseStatus); TEST_ASSERT_EQUAL_PTR(boardAt(1), f.runner.board());
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "\"board\":\"flex-duo-0.11-pcb0.11.0\""));
     TEST_ASSERT_EQUAL(0, f.runner.completed()); TEST_ASSERT_EQUAL(Verdict::Untested, f.runner.verdict(0));
     f.server().arguments.clear(); f.request("/test/definition", HTTP_GET);
+    f.server().responseBody=inflateDefinition(f.server().responseBody);
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(), "Slot B"));
     f.server().arguments["board"] = "unknown";
     f.request("/test/definition", HTTP_GET); TEST_ASSERT_EQUAL(404, f.server().responseStatus);
-    f.server().arguments["board"] = miniBoard().id;
+    f.server().arguments["board"] = boardAt(1)->id;
     f.request("/test/board.svg", HTTP_GET); TEST_ASSERT_EQUAL(200, f.server().responseStatus);
     TEST_ASSERT_EQUAL_HEX8(0x1f, static_cast<uint8_t>(f.server().responseBody[0]));
     TEST_ASSERT_EQUAL_HEX8(0x8b, static_cast<uint8_t>(f.server().responseBody[1]));
@@ -432,7 +455,7 @@ void test_40_input_profile_checks_references_without_reading_past_old_socket_tab
     SimulatedFixture fixture; TestRunner runner(fixture); uint32_t now=0;
     TEST_ASSERT_TRUE(runner.load(board)); fixture.connect(board,0,SimulatedFault::None);
     TEST_ASSERT_TRUE(runner.start(now)); finish(runner,now);
-    TEST_ASSERT_EQUAL(160,runner.completed()); TEST_ASSERT_EQUAL(Verdict::Passed,runner.overall());
+    TEST_ASSERT_EQUAL(160,runner.completed()); TEST_ASSERT_EQUAL(Verdict::Incomplete,runner.overall());
     TEST_ASSERT_EQUAL(Result::Connected,runner.result(39));
     TEST_ASSERT_EQUAL(Result::Connected,runner.result(3*40+38));
     BoardDefinition invalid = board; invalid.inputCount=39;

@@ -26,6 +26,11 @@ static_assert(ReasonCount == static_cast<size_t>(ThresholdReason::AwaitingThresh
     "Each threshold reason needs a stable code and display text");
 }
 
+const char* ControllerPropertyReader::reasonCode(ThresholdReason reason) {
+    const auto index = static_cast<size_t>(reason);
+    return index < ReasonCount ? Reasons[index].stableCode : "unknown";
+}
+
 ControllerPropertyReader::ControllerPropertyReader(ControllerId id, const IThresholdReasonProvider& provider)
     : id_(id), provider_(provider) {}
 

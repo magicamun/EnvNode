@@ -82,3 +82,24 @@ Die Metadaten der Sensorimplementierungen erlauben nun sechs Kanäle (der BME280
 Discovery verwendet 32-Bit-Masken; eine Prüfung beim Kompilieren gleicht diese mit der
 Anzahl der Messwerttypen ab. Bestehende Messwert-IDs und Einheiten-IDs bleiben unverändert;
 die vier neuen Messwerttypen und zwei neuen Einheiten werden angehängt.
+
+## Zisternenvolumen und Füllstand
+
+Für die AnalogHydroPressure Rev. 0.8 wird die Sonde über einen
+ADS1115-Sensorplatz erfasst. Das AnalogHydroPressure-Modulprofil legt AIN0 fest. In einem weiteren Sensorplatz
+**Zisternenvolumen (berechnet)** wählen, den ADS1115-Slot als Quelle
+angeben und die Spannungen für Leer und Voll in mV sowie die zugehörigen
+Volumina in Litern eintragen. Der ADC-Messwert `input_voltage` bleibt in Volt
+verfügbar.
+
+Für einen Behälter mit konstantem Querschnitt liefert der berechnete Slot
+`tank_volume` in Litern und `tank_fill_percent` als Anteil am Vollvolumen.
+Oberhalb des Vollpunkts läuft die Gerade weiter und kann mehr als 100 %
+ergeben. Unterhalb des Leerpunkts wird ein gültiges Signal dem kalibrierten
+Restvolumen zugeordnet.
+
+Ein Signal unter 300 mV (unter 2 mA am 150-Ω-Shunt), ein Eingang oberhalb
+von 3300 mV und fehlende oder ungültige ADC-Daten ergeben `valid: false`
+für beide Ausgänge. Gleiches gilt nach Ablauf von drei Abtastintervallen
+der Quelle. Der lokale Hysterese-Controller kann **Zisternenvolumen** als
+Quelle verwenden und übernimmt seine beiden Schwellen in Litern.

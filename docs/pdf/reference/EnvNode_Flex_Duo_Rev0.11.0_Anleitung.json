@@ -1,0 +1,46 @@
+{
+  "generator": "WeasyPrint fixed-template v1",
+  "metadata": {
+    "id": "flex-duo-0.11",
+    "title": "EnvNode Flex Duo",
+    "subtitle": "Aufbau und elektrische Prüfung",
+    "hardware_revision": "0.11.0",
+    "document_version": "1.3",
+    "document_date": "2026-12-13",
+    "source_document_date": "2026-12-13",
+    "status": "CAD-Stand dokumentiert, physische Abnahme offen"
+  },
+  "pages": 12,
+  "source_pdf": null,
+  "source_pdf_sha256": null,
+  "markdown_sha256": "faa9570eb7f891b7a423e95ffb9727a7607d78f4408b7cac6c89cb0bc308c393",
+  "template_sha256": "8fe14bba24cf57a0dc7500a1c5ae473f4138428c55b51d2b1ed56e62ae3cfdf7",
+  "print_style_sha256": "294aa57556339003efe69b7b7382e8dca4e786db817d03fec0c912eefe58d8a6",
+  "palette": {
+    "--envnode-gold": "#9E6C00",
+    "--envnode-accent": "#CC9319",
+    "--envnode-cover": "#CA8E01",
+    "--envnode-text": "#262626",
+    "--envnode-secondary": "#595959",
+    "--envnode-rule": "#D6D6D6",
+    "--envnode-neutral": "#F5F5F5",
+    "--envnode-info": "#FAF4E6",
+    "--envnode-white": "#FFFFFF"
+  },
+  "renderer_version": "68.0",
+  "generator_sha256": "e0b0a9df7793efc9e256e71be7f739f2d17a58013c7bd88e26335b821ff84c66",
+  "image_assets": {
+    "assets/product-boards/flex-duo-0.11/3d-assembled-front.png": "8f1be99b73d09f694e6db015eccbf56d21d3e9be74b271a13b8f0dd9918c0697",
+    "assets/board-views/flex-duo-0.11/assembly-front.png": "5f4604b0c3a81d1d1e274a2798b91ee9c5955061463f90c69014cf7231baebd8"
+  },
+  "images": {
+    "assembly-front.png": "5f4604b0c3a81d1d1e274a2798b91ee9c5955061463f90c69014cf7231baebd8",
+    "3d-front.png": "41a813a215e5d2d52e23e41c995159a7efac6e90bc363fa379397130f8a0f462"
+  },
+  "fonts": {
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
+    "DejaVuSansMono.ttf": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+  },
+  "pdf_sha256": "b138e2a8ed1cb2f1704fabe8d159f9e91bf595ea0c6b75301f9aab48d796f4e6"
+}

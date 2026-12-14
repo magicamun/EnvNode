@@ -49,11 +49,12 @@ void WebHost::loop() {
         return;
     }
     if(response_.active()) {serviceResponse();return;}
+    successfulFirmwareUpload_=false;
     server_.beginMeasurement();headerRenderMs_=0;arduinoResponseSent_=false;
     const uint32_t started=millis();
     server_.handleClient();
     const uint32_t elapsed=millis()-started;
-    if(elapsed>=1000) logger_.warnf(
+    if(elapsed>=1000 && !successfulFirmwareUpload_) logger_.warnf(
         "Web request slow: elapsed_ms=%lu route=%s first_write_ms=%lu send_ms=%lu header_ms=%lu bytes=%u heap=%u largest=%u",
         static_cast<unsigned long>(elapsed),server_.responseRoute().isEmpty() ? "(no response)" : server_.responseRoute().c_str(),
         static_cast<unsigned long>(server_.firstWriteMs()),static_cast<unsigned long>(server_.writeMs()),
@@ -86,6 +87,7 @@ void WebHost::sendPage(const std::function<String()>& renderHeader,
 }
 void WebHost::sendResponse(String header,String content,int status,const char* type,const char* footer) {
     if(response_.active()) {logger_.error("HTTP response already active");return;}
+    successfulFirmwareUpload_ = status == 200 && server_.uri() == "/firmware/upload";
     const size_t footerSize = strlen(footer);
     String wireHeader;
     server_.prepareDeferredHeader(wireHeader, status, type,

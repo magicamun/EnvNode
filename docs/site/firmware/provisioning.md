@@ -1,5 +1,20 @@
 # Hardwareerkennung und Provisioning
 
+## Aktuelle Classic-Mainboards
+
+Wähle die aufgedruckte PCB-Revision. Die neuen Profile sind für EnvNode **0.9.0**
+und Tester **0.18.0** vorbereitet. Die Abnahme an gefertigten Platinen steht aus.
+
+| Platine | Profil | EEPROM-Familien-ID | Identity-Revision |
+| --- | --- | --- | --- |
+| [Flex Duo 0.11.0](../mainboards/flex-duo/index.md) | `flex-duo-0.11-pcb0.11.0` | 2 (Mini) | 0.11 |
+| [Sense Uno 0.5](../mainboards/sense-uno/index.md) | `sense-uno-0.5-pcb0.5` | 1 (Weather) | 0.5 |
+
+Mini und Weather behalten ihre bisherigen Profile. Lass gültige EEPROM-Daten
+beim Firmwarewechsel unverändert. ORing Power Classic benötigt kein Profil.
+
+## Erkannte Hardware prüfen
+
 Die Seite **Hardware** zeigt, welches Mainboard und welche Module EnvNode erkannt
 hat. Das daraus gewählte Boardprofil bestimmt die verfügbaren Anschlüsse.
 Prüfe diese Zuordnung vor dem Einrichten von Sensoren und Ausgängen.

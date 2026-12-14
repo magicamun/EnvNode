@@ -5,7 +5,7 @@ Anleitungen für Aufbau und Verwendung:
 
 | Modul | Aufgabe | Dokumentierter Stand |
 | --- | --- | --- |
-| [AnalogHydroPressure](analog-hydro-pressure/index.md) | Analoger Drucksensoranschluss und lokale 5-V-auf-24-V-Versorgung | Revision 0.6 |
+| [AnalogHydroPressure](analog-hydro-pressure/index.md) | Analoger Drucksensoranschluss und lokale 5-V-auf-24-V-Versorgung | Revision 0.8 |
 | [DuoRelay](duo-relay/index.md) | Zwei über AUX_GPIO gesteuerte 5-V-Wechslerrelais | Revision 0.3 |
 
 Die Produktseiten führen zu Aufbau, elektrischer Prüfung und – bei vorhandener

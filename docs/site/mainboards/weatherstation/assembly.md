@@ -19,7 +19,7 @@ ESP32-Mainboard mit einem Modulslot, acht I²C-Anschlüssen und zehn ADC-/GPIO-A
 
 [Anleitung als PDF](../../assets/downloads/Weatherstation_Rev0.4_Anleitung.pdf){ .md-button }
 
-[Übersicht und nächste Schritte](index.md){ .md-button }
+[Übersicht und nächste Schritte](../sense-uno/index.md){ .md-button }
 [Alte Revisionen](old-revisions.md){ .md-button }
 
 ### Artikel

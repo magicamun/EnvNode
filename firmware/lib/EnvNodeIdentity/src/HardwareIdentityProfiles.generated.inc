@@ -6,3 +6,5 @@
     {static_cast<BoardProfileId>(2),"EnvNode Mini",{0,9},{0,8,2},"https://docs.envnode.de/assets/images/mini-0.9.0/top.png",Hardware4PortMap,sizeof(Hardware4PortMap)} ,
     {static_cast<BoardProfileId>(2),"EnvNode Mini",{0,10},{0,8,11},"https://docs.envnode.de/assets/board-views/mini-0.10.0/3d-front.png",Hardware5PortMap,sizeof(Hardware5PortMap)} ,
     {static_cast<BoardProfileId>(1),"EnvNode Weather",{0,4},{0,8,11},"https://docs.envnode.de/assets/board-views/weatherstation-0.4/3d-front.png",Hardware6PortMap,sizeof(Hardware6PortMap)} ,
+    {static_cast<BoardProfileId>(2),"EnvNode Flex Duo",{0,11},{0,9,0},"https://docs.envnode.de/assets/board-views/flex-duo-0.11/3d-front.png",Hardware7PortMap,sizeof(Hardware7PortMap)} ,
+    {static_cast<BoardProfileId>(1),"EnvNode Sense Uno",{0,5},{0,9,0},"https://docs.envnode.de/assets/board-views/sense-uno-0.5/3d-front.png",Hardware8PortMap,sizeof(Hardware8PortMap)} ,

@@ -113,6 +113,11 @@ env.Replace(PROGNAME="{}-{}".format(firmware_name, version))
 if env["PIOENV"] in ("esp32dev", "testboard"):
     def export_ota_binary(source, target, env):
         binary = Path(env.subst("$BUILD_DIR/${PROGNAME}.bin"))
+        expected = b"EnvNode:Tester1" if env["PIOENV"] == "testboard" else b"EnvNode:Device1"
+        with binary.open("rb") as stream:
+            stream.seek(24 + 8 + 256)
+            if stream.read(16) != expected.ljust(16, b"\0"):
+                raise RuntimeError("Missing or misplaced OTA device identifier")
         destination = project_dir / "bin" / binary.name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(binary, destination)

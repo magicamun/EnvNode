@@ -203,6 +203,19 @@ def check(entry: dict) -> list[str]:
     errors = []
     try:
         source_bytes(entry)
+    except FileNotFoundError as exc:
+        # A reviewed documentation snapshot may precede the CAD release.
+        # Never accept a missing board without an independent rendering record.
+        if not entry.get("documentation_snapshot") or entry.get("git_ref"):
+            return [str(exc)]
+        folder = ROOT / "docs/site/assets/board-views" / entry["id"]
+        views = json.loads((folder / "views.json").read_text())
+        if (views["id"] != entry["id"] or views["pcb_sha256"] != entry["sha256"]
+                or views["pcb_source"] != entry["pcb"] or not views["asset_sha256"]):
+            return [f"Invalid board snapshot: {entry['id']}"]
+        for relative, digest in views["asset_sha256"].items():
+            if sha256((ROOT / "docs/site" / relative).read_bytes()) != digest:
+                return [f"Changed board view: {relative}"]
     except (OSError, subprocess.CalledProcessError, ValueError) as exc:
         return [str(exc)]
 

@@ -195,7 +195,9 @@ void test_new_revisions_roundtrip_and_reuse_verified_gpio_resources() {
     for(const auto identity:{BoardIdentity{BoardProfileId::EnvNodeMini,{0,9},{"MINI-09"}},
         BoardIdentity{BoardProfileId::EnvNodeWeather,{0,3},{"WEATHER-03"}},
         BoardIdentity{BoardProfileId::EnvNodeMini,{0,10},{"MINI-010"}},
-        BoardIdentity{BoardProfileId::EnvNodeWeather,{0,4},{"WEATHER-04"}}}) {
+        BoardIdentity{BoardProfileId::EnvNodeWeather,{0,4},{"WEATHER-04"}},
+        BoardIdentity{BoardProfileId::EnvNodeMini,{0,11},{"FLEX-011"}},
+        BoardIdentity{BoardProfileId::EnvNodeWeather,{0,5},{"SENSE-05"}}}) {
         MemoryStorage storage;BoardIdentityStore store(storage);BoardProvisioningService service(store);
         TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,service.provision(identity,true).status);
         const auto read=store.read();TEST_ASSERT_EQUAL(BoardIdentityStatus::Valid,read.status);

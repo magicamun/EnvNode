@@ -67,7 +67,7 @@ Der Aufbau aus Test-Controller 0.2 und ESP32 DevKitC Adapter 0.3 wurde
 am Mini 0.10 / PCB 0.10.0 funktional geprüft. Dazu gehören die Anschlussprüfung
 einschließlich RST1, der Selbsttest beider Reset-Ausgänge sowie das Schreiben
 und Rücklesen der Boardidentität über den separaten Provisioning-Bus an
-SDA16/SCL5. Die physische Abnahme von Weather 0.4 steht noch aus.
+SDA16/SCL5. Die physische Abnahme von Weather 0.4, Flex Duo 0.11.0 und Sense Uno 0.5 steht noch aus.
 
 Die Legacy-Kombination wurde ebenfalls praktisch erprobt. Bei Weather 0.3
 wurden Lesen, Schreiben und Persistenz der Boardidentität bestätigt.

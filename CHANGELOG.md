@@ -1,5 +1,39 @@
 # Changelog
 
+## EnvNode 0.10.0 and Tester 0.20.0
+
+- EnvNode adds Home Assistant discovery for writable controller parameters,
+  decisions, threshold reasons, rain events and system properties. Existing
+  MQTT commands, retained parameter feedback and local control remain intact.
+- EnvNode 0.10.0 and Tester 0.20.0 prefer the strongest matching WiFi AP
+  when connecting, show BSSID, channel and RSSI, and keep power saving unchanged.
+  Multipart uploads time out after 15 seconds without file data. OTA logs
+  progress, requires explicit confirmation to switch between EnvNode and
+  Tester, rejects unknown or missing identifiers and skips the generic
+  slow-request warning for successful uploads. Older images require USB.
+  The browser displays upload progress, average speed and estimated time
+  remaining, then waits for the device to confirm verification.
+- WiFi access point selection, upload progress and both OTA switch directions
+  passed on the preceding Classic builds. Hardware acceptance of ORing Power
+  Classic 0.2, Flex Duo 0.11 and Sense Uno 0.5 awaits production with Sense Uno S3.
+
+## EnvNode 0.9.0
+
+- Add Flex Duo PCB 0.11.0 and Sense Uno PCB 0.5 with revision-specific
+  port maps and board images. Existing Mini and Weather EEPROM family IDs
+  and earlier revisions remain supported. Physical acceptance of the two
+  new revisions is pending.
+
+## Tester 0.19.0
+
+- Tester 0.19.0 embeds the latest revision per board family (Sense Uno 0.5
+  and Flex Duo 0.11). Earlier revisions load their wiring and directed
+  measurement rules from the v2 catalog. Missing coverage or reverse evidence
+  prevents a pass. Existing v1 assets remain available for older clients.
+  The local Weather 0.3 bench build (PCB 0.3.0) worked on hardware.
+  Weather 0.3 also passed the remote profile test with Tester 0.19.0.
+  Physical tests of Flex Duo and Sense Uno remain pending.
+
 ## Unreleased
 
 - Add a manual DAC7571 I2C current-setpoint actuator for RainDetectorController 0.5, with zero initialization, bus/address persistence, write diagnostics and broadcast-address conflict protection. Levels describe DAC scale, not heater power.

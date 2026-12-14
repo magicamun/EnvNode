@@ -12,7 +12,8 @@ public:
     ModuleDescriptorProvisioningService(
         HardwareDescriptorStore& slotAStore,
         HardwareDescriptorStore& slotBStore,
-        ModuleDiscoveryService& discoveryService);
+        ModuleDiscoveryService& discoveryService,
+        void (*applySafeOutputs)(const ModuleDiscoveryService&) = nullptr);
 
     bool snapshot(ModuleSlot slot,ProvisioningSnapshot& out) { auto* s=store(slot);return s&&s->snapshot(out,slot); }
     ModuleDescriptorProvisioningResult provision(
@@ -26,6 +27,7 @@ private:
 
     HardwareDescriptorStore* stores_[ModuleDiscoveryService::SlotCount];
     ModuleDiscoveryService& discoveryService_;
+    void (*applySafeOutputs_)(const ModuleDiscoveryService&);
 };
 
 

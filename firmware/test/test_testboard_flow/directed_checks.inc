@@ -89,13 +89,13 @@ void test_policy_is_bound_to_exact_known_electrical_revision() {
     // Feed known-board electrical observations to an unreviewed profile: no exemption.
     fixture.connect(weatherBoard(),0,SimulatedFault::None);runner.start(now);finish(runner,now);
     TEST_ASSERT_EQUAL(Result::Unexpected,runner.result(32));
-    board=weatherBoard();board.pcbRevision="0.2.2";TEST_ASSERT_NULL(measurementPolicy(board));
-    board=weatherBoard();SocketContact socket[38];std::copy_n(board.socket,38,socket);
+    board=(*boardAt(0));board.pcbRevision="0.2.2";TEST_ASSERT_NULL(measurementPolicy(board));
+    board=(*boardAt(0));SocketContact socket[40];std::copy_n(board.socket,40,socket);
     socket[32].net="OTHER";board.socket=socket;TEST_ASSERT_NULL(measurementPolicy(board));
-    board=weatherBoard();Connector connectors[MaxConnectors];std::copy_n(board.connectors,board.count,connectors);
+    board=(*boardAt(0));Connector connectors[MaxConnectors];std::copy_n(board.connectors,board.count,connectors);
     board.connectors=connectors;
     std::swap(connectors[0],connectors[1]);
-    TEST_ASSERT_EQUAL_PTR(measurementPolicy(weatherBoard()),measurementPolicy(board));
+    TEST_ASSERT_EQUAL_PTR(measurementPolicy((*boardAt(0))),measurementPolicy(board));
     Contact contacts[4];std::copy_n(connectors[0].contacts,4,contacts);contacts[0].expected^=1;
     connectors[0].contacts=contacts;TEST_ASSERT_NULL(measurementPolicy(board));
 }
@@ -115,7 +115,7 @@ void test_direction_policy_and_evidence_are_exposed_by_web_api() {
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"to\":\"I2C0_SDA\",\"reverse\":1"));
     runDirected(f.runner,f.fixture,10,now,SimulatedFault::DirectedShort);f.request("/test/state",HTTP_GET);
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"to\":\"I2C0_SDA\",\"reverse\":2"));
-    TEST_ASSERT_TRUE(f.runner.load(*findBoard("weather-0.3-pcb0.3.0")));
+    TEST_ASSERT_TRUE(f.runner.load(*reference("weather-0.3-pcb0.3.0")));
     runDirected(f.runner,f.fixture,0,now);f.request("/test/state",HTTP_GET);
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"measurementPolicy\":\"weather-ground-clamps-v2\""));
     TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"to\":\"Net-(D2-K)\",\"reverse\":1,\"reverseSource\":\"+3V3_SYS\""));
@@ -132,8 +132,8 @@ static void assertRailPath(const char* boardId,size_t i2c0) {
             return status;
         }
     } fixture;
-    TestRunner runner(fixture);uint32_t now=0;const auto& board=*findBoard(boardId);
-    TEST_ASSERT_TRUE(runner.load(board));TEST_ASSERT_EQUAL(3,runner.policy()->count);
+    TestRunner runner(fixture);uint32_t now=0;const auto& board=*reference(boardId);
+    TEST_ASSERT_TRUE(runner.load(board));TEST_ASSERT_NOT_NULL(runner.policy());TEST_ASSERT_EQUAL(3,runner.policy()->count);
     runDirected(runner,fixture,0,now);
     TEST_ASSERT_EQUAL(1,runner.reverseEvidence(2));
     TEST_ASSERT_EQUAL(Result::DirectedConnected,runner.result(38));
@@ -149,19 +149,21 @@ static void assertRailPath(const char* boardId,size_t i2c0) {
     runner.selectConnector(0);TEST_ASSERT_EQUAL(Verdict::Passed,runner.verdict(0));
     TEST_ASSERT_EQUAL(Result::DirectedConnected,runner.result(38));
     // An unmeasured board revision must not inherit the new rail exception.
-    TEST_ASSERT_TRUE(runner.load(*findBoard("mini-0.9-pcb0.9.0")));
+    TEST_ASSERT_TRUE(runner.load(*reference("mini-0.9-pcb0.9.0")));
     TEST_ASSERT_EQUAL(2,runner.policy()->count);
 }
 
 void test_rail_path_uses_pigtail_drive_and_requires_reference_anchor() {
     assertRailPath("weather-0.3-pcb0.3.0",10);
     assertRailPath("weather-0.4-pcb0.4",10);
+    assertRailPath("sense-uno-0.5-pcb0.5",10);
     assertRailPath("mini-0.10-pcb0.10.0",3);
+    assertRailPath("flex-duo-0.11-pcb0.11.0",3);
 
     SimulatedFixture fixture;
     TestRunner runner(fixture);
     uint32_t now=0;
-    TEST_ASSERT_TRUE(runner.load(*findBoard("weather-0.4-pcb0.4")));
+    TEST_ASSERT_TRUE(runner.load(*reference("weather-0.4-pcb0.4")));
     const size_t j5=18;
     TEST_ASSERT_EQUAL_STRING("J5",runner.board()->connectors[j5].id);
     runDirected(runner,fixture,j5,now);
@@ -183,7 +185,7 @@ void test_mini010_net_tie_requires_ground_continuity_and_valid_reverse_checks() 
     } fixture;
     TestRunner runner(fixture);
     uint32_t now=0;
-    TEST_ASSERT_TRUE(runner.load(*findBoard("mini-0.10-pcb0.10.0")));
+    TEST_ASSERT_TRUE(runner.load(*reference("mini-0.10-pcb0.10.0")));
     size_t j1=0;
     while(j1<runner.board()->count&&strcmp(runner.board()->connectors[j1].id,"J1"))++j1;
     TEST_ASSERT_LESS_THAN(runner.board()->count,j1);

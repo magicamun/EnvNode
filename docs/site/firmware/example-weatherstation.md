@@ -41,7 +41,7 @@ Für WeatherStation 0.4 ergibt sich aus der Hardwarebelegung:
 Die Steckernamen sind nicht die ESP32-GPIO-Nummern. Die vollständige Belegung
 steht bei den [WeatherStation-Anschlüssen](../mainboards/weatherstation/assembly.md#42-adc-und-gpio-anschlusse).
 Die Bestückung und elektrische Prüfung erfolgen nach der
-[Hardwareanleitung](../mainboards/weatherstation/index.md), bevor diese Einrichtung beginnt.
+[Hardwareanleitung](../mainboards/weatherstation/revisions/0.4.md), bevor diese Einrichtung beginnt.
 
 ## 1. Gerät vorbereiten
 

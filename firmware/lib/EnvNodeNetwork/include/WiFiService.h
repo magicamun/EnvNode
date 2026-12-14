@@ -18,6 +18,8 @@ public:
     bool inSetupAccessPointMode() const override;
     String ipAddress() const override;
     String hostname() const override;
+    String bssid() const override;
+    int channel() const override;
     int32_t rssi() const override;
     NetworkAddressSnapshot stationAddresses() const override;
 
@@ -31,6 +33,7 @@ private:
     };
 
     void startConnection();
+    void connectStation(const NetworkConfiguration& network);
     bool applyAddressConfiguration(const NetworkConfiguration& network);
     void startSetupAccessPoint();
     bool configurationIsValid() const;

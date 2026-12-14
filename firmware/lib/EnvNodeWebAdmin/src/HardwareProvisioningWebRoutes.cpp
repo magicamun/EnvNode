@@ -4,6 +4,7 @@
 #include "HtmlEscaping.h"
 #include "InstanceUuidWebText.h"
 #include "DuoRelayDescriptor.h"
+#include "AnalogHydroPressureDescriptor.h"
 #include "BoardIdentityProfiles.h"
 #include <cstring>
 #include <cstdlib>
@@ -159,8 +160,10 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
     ModuleSlot slot = ModuleSlot::A;
     const bool slotValid = slotText == "A" || slotText == "B";
     if (slotText == "B") slot = ModuleSlot::B;
-    const bool templateValid =
-        server_.arg("descriptorTemplate") == "duo-relay-0.3";
+    const String templateId = server_.arg("descriptorTemplate");
+    const bool hydroRev08 = templateId == "analog-hydro-pressure-0.8";
+    const bool hydro = hydroRev08 || templateId == "analog-hydro-pressure-0.6";
+    const bool templateValid = hydro || templateId == "duo-relay-0.3";
 
     DuoRelayDescriptorManufacturingData manufacturing;
     const String serialNumber = (server_.hasArg("remoteSerial")?server_.arg("remoteSerial"):server_.arg("descriptorSerialNumber"));
@@ -178,20 +181,22 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
     manufacturing.serialNumber = serialNumber.c_str();
     manufacturing.productionBatch = productionBatch.c_str();
     manufacturing.productionDate = productionDate.c_str();
-    std::unique_ptr<uint8_t[]> payload(new (std::nothrow) uint8_t[DuoRelayDescriptor::MaximumEncodedSize]);
+    std::unique_ptr<uint8_t[]> payload(new (std::nothrow) uint8_t[AnalogHydroPressureDescriptor::MaximumEncodedSize]);
     if (!payload) {
         sendResult(uiText(TextId::ModuleDescriptorProvisioningFailed), "/hardware",
             uiText(TextId::PageRenderingFailedPleaseRetry), false);
         return;
     }
     size_t payloadSize = 0;
-    const CompactCborStatus encodeStatus = DuoRelayDescriptor::encode(
-        manufacturing, payload.get(), DuoRelayDescriptor::MaximumEncodedSize, payloadSize);
+    const CompactCborStatus encodeStatus = hydro
+        ? AnalogHydroPressureDescriptor::encode(manufacturing, payload.get(), AnalogHydroPressureDescriptor::MaximumEncodedSize, payloadSize,
+            hydroRev08 ? AnalogHydroPressureDescriptor::Revision::Rev08 : AnalogHydroPressureDescriptor::Revision::Rev06)
+        : DuoRelayDescriptor::encode(manufacturing, payload.get(), AnalogHydroPressureDescriptor::MaximumEncodedSize, payloadSize);
     if (encodeStatus != CompactCborStatus::Success) {
-        logger_.errorf("DuoRelay descriptor encoding failed status=%s",
+        logger_.errorf("Module descriptor encoding failed status=%s",
             compactCborStatusName(encodeStatus));
         sendResult(uiText(TextId::ModuleDescriptorProvisioningFailed), "/hardware",
-            uiText(TextId::TheDuoRelayDescriptorCouldNotBeEncodedNo),
+            uiText(TextId::ModuleDescriptorEncodingFailed),
             false);
         return;
     }
@@ -214,7 +219,7 @@ void HardwareProvisioningWebRoutes::handleModuleDescriptorProvisioning() {
 
     if (result.status == ModuleDescriptorProvisioningStatus::Success) {
         const char* bank = result.bank == HardwareDescriptorBank::B ? "B" : "A";
-        String message = (String(uiText(TextId::TheDuoRelayDescriptorWasEncodedValidatedWrittenTo)) + " ");
+        String message = (String(uiText(TextId::ModuleDescriptorWrittenToBank)) + " ");
         message += bank;
         message += (String(uiText(TextId::VerifiedAndRediscoveredWithInstanceUuid)) + " ");
         message += descriptorUuid(result.uuid);

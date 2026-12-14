@@ -76,10 +76,10 @@ bool safeProfileFilename(const char* filename) {
 bool decodeCatalog(const uint8_t* data, size_t size, RemoteCatalog& out) {
     if (!data || !size || size>MaximumCatalogBytes) return false;
     CompactCborReader r(data,size); size_t version,n;
-    if (!array(r,2) || !number(r,1,version) || version!=1 || !r.enterArray(n) || !n || n>MaximumRemoteProfiles) return false;
+    if (!array(r,2) || !number(r,2,version) || !version || !r.enterArray(n) || !n || n>MaximumRemoteProfiles) return false;
     out.count=0;
     for (size_t i=0; i<n; ++i) {
-        auto& e=out.entries[i];
+        auto& e=out.entries[i]; e.schema=version;
         if (!array(r,7) || !text(r,e.id,sizeof(e.id)) || !safeProfileFilename(e.id)
             || !text(r,e.name,sizeof(e.name)) || !text(r,e.identity,sizeof(e.identity)) || !revision(e.identity,1)
             || !text(r,e.pcb,sizeof(e.pcb)) || (!revision(e.pcb,2) && !revision(e.pcb,1))
@@ -95,7 +95,9 @@ bool decodeCatalog(const uint8_t* data, size_t size, RemoteCatalog& out) {
 bool decodeProfile(const uint8_t* data, size_t size, const RemoteProfileEntry& entry, OwnedProfile& p) {
     if (!data || size!=entry.bytes || size>MaximumProfileBytes) return false;
     CompactCborReader r(data,size); size_t version,n;
-    if (!array(r,13) || !number(r,1,version) || version!=1) return false;
+    p.board.plan=nullptr;
+    if (!r.enterArray(n) || !number(r,2,version) || !version || n!=12+version
+        || (entry.schema && version!=entry.schema)) return false;
     p.textUsed=0;
     memcpy(p.contentSha256,entry.sha256,sizeof(p.contentSha256));
     p.board.id=stored(r,p,96); p.board.name=stored(r,p,96);
@@ -149,7 +151,34 @@ bool decodeProfile(const uint8_t* data, size_t size, const RemoteProfileEntry& e
             || strcmp(p.referencePaths[i][2],i==0?"+3V3_SYS":"GND")) return false;
     }
     p.sourceCommit=stored(r,p,65,true);
-    return p.sourceCommit && !r.remaining();
+    if(!p.sourceCommit)return false;
+    if(version==1){
+        const auto* local=findBoard(p.board.id);
+        if(local)p.board.plan=local->plan;
+        return !r.remaining();
+    }
+    size_t algorithm;
+    if(!array(r,7) || !number(r,1,algorithm) || algorithm!=1)return false;
+    for(const auto* expected:{p.board.id,p.board.identityRevision,p.board.pcbRevision}){
+        const char* value=stored(r,p,96);
+        if(!value || strcmp(value,expected))return false;
+    }
+    p.plan.id=stored(r,p,96);
+    p.plan.sourceAlias=stored(r,p,128,true);
+    p.plan.boardId=p.board.id;
+    p.plan.rules=p.rules;
+    if(!p.plan.id || !p.plan.sourceAlias || !r.enterArray(p.plan.count)
+        || !p.plan.count || p.plan.count>MaxDirectedRules)return false;
+    for(size_t i=0;i<p.plan.count;++i){
+        if(!array(r,3))return false;
+        auto& rule=p.rules[i];
+        rule.from=stored(r,p,128);
+        rule.to=stored(r,p,128);
+        rule.reverseSource=stored(r,p,128);
+        if(!rule.from || !rule.to || !rule.reverseSource)return false;
+    }
+    p.board.plan=&p.plan;
+    return !r.remaining() && measurementPolicy(p.board);
 }
 String profileJson(const OwnedProfile& p) {
     size_t contacts=0;
@@ -162,7 +191,7 @@ String profileJson(const OwnedProfile& p) {
     json+=','; member(json,"identityRevision",p.board.identityRevision); json+=','; member(json,"pcbRevision",p.board.pcbRevision);
     json+=','; member(json,"sha256",p.sha256); json+=','; member(json,"source",p.source);
     json+=','; member(json,"sourceCommit",p.sourceCommit); json+=',';
-    member(json,"imageUrl",(String(ProfileBaseUrl)+p.image).c_str());
+    member(json,"imageUrl",(String(p.board.plan==&p.plan ? ProfileBaseUrl : "https://docs.envnode.de/assets/testboard/v1/")+p.image).c_str());
     json+=",\"profileOrigin\":\"remote\",\"bounds\":[";
     for (size_t i=0;i<4;++i) { if(i)json+=',';json+=String(p.bounds[i],5); }
     json+="],\"socket\":[";

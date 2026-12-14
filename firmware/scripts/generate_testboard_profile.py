@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILE_RECORDS = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
 PROFILES = [r['testGeneration'] for r in PROFILE_RECORDS if r['testing'] is not None]
 # Preserve the original built-in/catalog order and immutable v1 assets.
-_LEGACY_ORDER = ['Weather','Mini','Weather03','Mini09']
+_LEGACY_ORDER = ['Weather','Mini','Weather03','Mini09','Mini010','Weather04']
 PROFILES.sort(key=lambda p: _LEGACY_ORDER.index(p['symbol']) if p['symbol'] in _LEGACY_ORDER else len(_LEGACY_ORDER))
 
 def cbor(value):
@@ -37,15 +37,47 @@ def cbor(value):
     if isinstance(value,list): return head(4,len(value))+b''.join(cbor(x) for x in value)
     raise ValueError(type(value))
 
-def wire_profile(d,image):
-    return cbor([1,d['id'],d['name'],d['identityRevision'],d['pcbRevision'],d['sha256'],d['source'],
+def measurement_plan(d):
+    config = json.loads((ROOT/'firmware/testboard/measurement-policies.json').read_text())
+    policy, = [p for p in config['policies'] for key in p['profiles'] if key == d['id']]
+    rules = [[r['from'], r['to'], r['reverseSource']] for r in policy['rules']]
+    alias = policy['sourceAlias']
+    if config['schema'] != 2 or not 1 <= len(rules) <= 3:
+        raise ValueError(d['id'])
+    if alias and not any(set(t['nets']) == {alias, rules[0][0]} for t in d['netTies']):
+        raise ValueError('Unverified net tie')
+    if not re.fullmatch(r'[a-z0-9-]{1,95}', policy['id']):
+        raise ValueError('Invalid policy identifier')
+    contacts = [pin for c in d['connectors'] for pin in c['pins']]
+    def positive(source, target, excluded):
+        required = {p['number'] for p in d['socket'] if p['net'] == target}
+        forbidden = {p['number'] for p in d['socket'] if p['net'] == excluded}
+        masks = [set(pin['expected']) for pin in contacts if pin['net'] == source]
+        if not required or not masks or any(not required <= m or forbidden & m for m in masks):
+            raise ValueError(f"{d['id']}: invalid positive path {source} -> {target}")
+    paths = set()
+    for source, target, reverse in rules:
+        positive(source, source, target)
+        positive(reverse, target, source)
+        if alias:
+            if source != rules[0][0]:
+                raise ValueError('Ambiguous source alias')
+            positive(alias, source, target)
+        for path in [(source, target), (reverse, source)]:
+            if path in paths:
+                raise ValueError(f'Duplicate measurement path {path}')
+            paths.add(path)
+    return [1, d['id'], d['identityRevision'], d['pcbRevision'], policy['id'], alias, rules]
+
+def wire_profile(d,image,plan=None):
+    return cbor([2 if plan else 1,d['id'],d['name'],d['identityRevision'],d['pcbRevision'],d['sha256'],d['source'],
         [float(n) for n in d['bounds']],
         [[p['number'],p['net'],float(p['x']),float(p['y'])] for p in d['socket']],
         [[c['id'],c['label'],['gpio','i2c','module','reset'].index(c['pigtail']),
           [[p['number'],p['net'],float(p['x']),float(p['y']),sum(1<<(n-1) for n in p['expected'])] for p in c['pins']]]
          for c in d['connectors']],image,
         [[p['input'],p['reference'],p['pin'],p['diode'],p['anode'],p['cathode']] for p in d.get('referencePaths',[])],
-        d.get('sourceCommit','')])
+        d.get('sourceCommit','')] + ([plan] if plan else []))
 
 def children(node, key):
     return [x for x in node if isinstance(x, list) and x and x[0] == key]
@@ -176,7 +208,8 @@ def extract_profile_from_pcb(profile):
         socket=socket, connectors=connectors)
     if reference_paths:
         definition['referencePaths'] = reference_paths
-        definition['sourceCommit'] = subprocess.check_output(['git','rev-parse',profile['commit']], cwd=ROOT, text=True).strip()
+        if profile.get('commit'):
+            definition['sourceCommit'] = subprocess.check_output(['git','rev-parse',profile['commit']], cwd=ROOT, text=True).strip()
     cli = shutil.which('kicad-cli') or '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
     with tempfile.TemporaryDirectory() as directory:
         output = Path(directory) / 'board.svg'
@@ -201,7 +234,11 @@ def emit_test_profile(profile, definition, svg):
     socket, connectors = definition['socket'], definition['connectors']
     zipped = gzip.compress(svg.encode(), mtime=0)
     header = '// EnvNode: see repository LICENSE. Generated; do not edit.\n'
-    model = header
+    plan = measurement_plan(definition)
+    rows = ', '.join('{' + ', '.join(map(json.dumps, rule)) + '}' for rule in plan[-1])
+    local = f'static const DirectedRule {symbol}Rules[] = {{{rows}}};\n'
+    local += f'static const MeasurementPolicy {symbol}Policy = {{"{plan[4]}", {symbol}Rules, {len(plan[-1])}, "{plan[5]}", "{plan[1]}"}};\n'
+    model = header + local
     model += f'static const SocketContact {symbol}Socket[] = {{\n'
     for p in socket:
         model += '    {%d, %s, %sf, %sf},\n' % (p['number'], json.dumps(p['net']), float(p['x']), float(p['y']))
@@ -218,24 +255,53 @@ def emit_test_profile(profile, definition, svg):
         model += f'    {{"{c["id"]}", Pigtail::{kind}, {len(c["pins"])}, {symbol}Contacts{i}}},\n'
     model += f'}};\nstatic const BoardDefinition {symbol}Board{{'
     model += ', '.join(json.dumps(definition[k]) for k in ('id', 'name', 'identityRevision', 'pcbRevision'))
-    model += f', {symbol}Socket, {symbol}Connectors, sizeof({symbol}Connectors) / sizeof({symbol}Connectors[0]), {len(socket)}}};\n'
-    assets = f'static const char {symbol}DefinitionJson[] PROGMEM = R"BOARD(' + json.dumps(definition, separators=(',', ':')) + ')BOARD";\n'
+    model += f', {symbol}Socket, {symbol}Connectors, sizeof({symbol}Connectors) / sizeof({symbol}Connectors[0]), {len(socket)}, &{symbol}Policy}};\n'
+    payload = gzip.compress(json.dumps(definition, separators=(',', ':')).encode(), mtime=0)
+    assets = f'static const uint8_t {symbol}DefinitionJson[] PROGMEM = {{\n'
+    assets += '\n'.join(','.join(str(n) for n in payload[i:i+32]) + ',' for i in range(0, len(payload), 32))
+    assets += '\n};\n'
     assets += f'static const uint8_t {symbol}SvgGzip[] PROGMEM = {{\n'
     assets += '\n'.join(','.join(str(n) for n in zipped[i:i+32]) + ',' for i in range(0, len(zipped), 32))
     assets += '\n};\n'
     return definition, model, assets, svg
 
+def latest_profiles():
+    # Family IDs survive product renames. Compare revision components numerically.
+    families = {}
+    for record in PROFILE_RECORDS:
+        if record['testing'] is None:
+            continue
+        family = record['boardProfileId']
+        revision = tuple(tuple(map(int, record['testing'][key].split('.')))
+                         for key in ('identityRevision', 'pcbRevision'))
+        entries = families.setdefault(family, {})
+        if revision in entries:
+            raise ValueError(f'Ambiguous board revision {family} {revision}')
+        entries[revision] = record['testGeneration']
+    return [entries[max(entries)] for _, entries in sorted(families.items())]
+
 def generate():
     outputs = {}
     header = '// EnvNode: see repository LICENSE. Generated; do not edit.\n'
     assets = header + '#pragma once\n#include <Arduino.h>\nnamespace EnvNode { namespace Testing {\n'
+    local = latest_profiles()
+    includes = ''.join(f'#include "{p["symbol"]}Definition.inc"\n' for p in local)
+    boards = ', '.join(f'&{p["symbol"]}Board' for p in local)
+    outputs['firmware/src/testboard/testing/LocalBoards.inc'] = (
+        header + includes + 'static const BoardDefinition* const boards[] = {' + boards + '};\n')
     catalog = []
+    remote = []
+    if not 1 <= len(PROFILES) <= 8:
+        raise ValueError('Remote catalog capacity exceeded')
     for profile in PROFILES:
         definition, model, fragment, svg = generate_profile(profile)
-        if not profile.get('references'): model = model.replace(', 38};', ', SocketPins};')
+        if not profile.get('references'): model = model.replace(', 38, &', ', SocketPins, &')
         outputs[f'firmware/testboard/boards/{profile["id"]}.json'] = json.dumps(definition, indent=2) + '\n'
-        outputs[f'firmware/src/testboard/testing/{profile["symbol"]}Definition.inc'] = model
-        assets += fragment
+        plan = measurement_plan(definition)
+        symbol = profile["symbol"]
+        outputs[f'firmware/src/testboard/testing/{symbol}Definition.inc'] = model
+        if profile in local:
+            assets += fragment
         published_svg = svg.replace('</svg>', '<!-- EnvNode: see LICENSE.txt in this directory (LicenseRef-EnvNode-Use-and-Redistribution-1.0). --></svg>')
         published_svg = '\n'.join(line.rstrip() for line in published_svg.splitlines())+'\n'
         image = hashlib.sha256(published_svg.encode()).hexdigest()+'.svg'
@@ -246,10 +312,19 @@ def generate():
         outputs[prefix+image] = published_svg
         outputs[prefix+filename] = binary
         catalog.append([definition['id'],definition['name'],definition['identityRevision'],definition['pcbRevision'],filename,len(binary),digest])
-    assets += 'struct BoardAsset { const char* id; const char* json; size_t jsonSize; const uint8_t* svg; size_t svgSize; };\nstatic const BoardAsset BoardAssets[] = {\n'
-    for profile in PROFILES:
+        binary = wire_profile(definition, image, plan)
+        digest = hashlib.sha256(binary).hexdigest()
+        filename = definition['id']+'.'+digest+'.cbor'
+        prefix = 'docs/site/assets/testboard/v2/'
+        outputs[prefix+image] = published_svg
+        outputs[prefix+filename] = binary
+        remote.append(catalog[-1][:4] + [filename, len(binary), digest])
+    outputs[prefix+'catalog.cbor'] = cbor([2, remote])
+    outputs[prefix+'LICENSE.txt'] = (ROOT/'LICENSE').read_text()
+    assets += 'struct BoardAsset { const char* id; const uint8_t* json; size_t jsonSize; const uint8_t* svg; size_t svgSize; };\nstatic const BoardAsset BoardAssets[] = {\n'
+    for profile in local:
         symbol = profile['symbol']
-        assets += f'    {{"{profile["id"]}", {symbol}DefinitionJson, sizeof({symbol}DefinitionJson)-1, {symbol}SvgGzip, sizeof({symbol}SvgGzip)}},\n'
+        assets += f'    {{"{profile["id"]}", {symbol}DefinitionJson, sizeof({symbol}DefinitionJson), {symbol}SvgGzip, sizeof({symbol}SvgGzip)}},\n'
     assets += '};\n} }\n'
     outputs['firmware/src/testboard/testing/BoardAssets.h'] = assets
     outputs['docs/site/assets/testboard/v1/catalog.cbor'] = cbor([1,catalog])

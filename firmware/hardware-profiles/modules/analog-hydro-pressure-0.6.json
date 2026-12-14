@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "analog-hydro-pressure-0.6",
+  "name": "EnvNode AnalogHydroPressure",
+  "image": "https://docs.envnode.de/assets/images/analog-0.6/top.png",
+  "testing": null,
+  "provisioning": {
+    "schemaVersion": "0.1",
+    "objectKind": "module",
+    "identity": {
+      "typeId": "org.envnode.module.analog-hydro-pressure",
+      "instanceId": "00000000-0000-0000-0000-000000000000",
+      "manufacturer": "org.envnode",
+      "hardwareRevision": {
+        "major": 0,
+        "minor": 6
+      }
+    },
+    "compatibility": {
+      "minimumFirmwareVersion": "0.8.7",
+      "platform": {
+        "id": "org.envnode.platform.any",
+        "apiVersion": 1
+      },
+      "safetyProfile": {
+        "id": "org.envnode.safety.module-interface",
+        "apiVersion": 1
+      },
+      "drivers": [
+        {
+          "id": "org.envnode.driver.ads1115",
+          "apiVersion": 1
+        }
+      ],
+      "capabilities": []
+    },
+    "description": {
+      "name": "EnvNode AnalogHydroPressure",
+      "summary": "Rev. 0.6: ADS1115 AIN0 with 150 ohm shunt; bus/address configured in sensor settings. Boost not activated.",
+      "documentationUrl": "https://docs.envnode.de/modules/analog-hydro-pressure/"
+    },
+    "hardware": {
+      "interface": "org.envnode.interface.module-2x7",
+      "requirements": [
+        {
+          "id": "boost-enable",
+          "resource": "AUX_GPIO2",
+          "kind": "gpio",
+          "capabilities": [
+            "digital-output"
+          ]
+        },
+        {
+          "id": "module-supply",
+          "resource": "+5V",
+          "kind": "power",
+          "capabilities": [
+            "supply"
+          ],
+          "properties": {
+            "nominalMillivolts": 5000
+          }
+        }
+      ],
+      "devices": [
+        {
+          "id": "adc",
+          "kind": "infrastructure",
+          "driver": {
+            "id": "org.envnode.driver.ads1115",
+            "apiVersion": 1
+          },
+          "bindings": {
+            "supply": "module-supply",
+            "safe-output": "boost-enable"
+          },
+          "parameters": {
+            "channel": 0,
+            "transportConfiguration": "sensor-slot",
+            "burdenResistanceOhms": 150,
+            "safeLevel": "low"
+          }
+        }
+      ]
+    },
+    "manufacturing": {
+      "serialNumber": null,
+      "productionBatch": null,
+      "productionDate": null
+    },
+    "calibration": []
+  },
+  "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0"
+}

@@ -36,7 +36,7 @@ zeigt das zu prüfende Board von oben, nicht die Unterseite des Adapters.
 
 Eingebaute Profile sind Weather 0.2 / PCB 0.2.1, Weather 0.3 / PCB 0.3.0,
 Mini 0.8 / PCB 0.8.1 und Mini 0.9 / PCB 0.9.0 sowie ab Test-Firmware 0.15.0
-Mini 0.10 / PCB 0.10.0 und Weather 0.4 / PCB 0.4. Weitere Remote-Einträge müssen
+Mini 0.10 / PCB 0.10.0 und Weather 0.4 / PCB 0.4. Der geplante Tester 0.18.0 ergänzt Flex Duo 0.11 / PCB 0.11.0 und Sense Uno 0.5 / PCB 0.5. Beide verwenden JST-PH an TP1. RST1 ist mechanisch gleich. Weitere Remote-Einträge müssen
 zum unterstützten Profilformat und zur 38-/40-Eingangs-Hardware passen.
 
 Die **Simulation** ist ein ausdrücklich anderer Modus. Dort werden die Sollverbindungen
@@ -53,9 +53,7 @@ mit PCB 0.2.1. Die Oberfläche fordert dazu auf, den GPIO-Pigtail mit GPIO16 zu 
 
 Die vollständige Anschlussprüfung für die Fertigung erfolgt vor der
 ORing-Montage. Danach folgt ein Versorgungstest am bestückten Board.
-Für [ORing Power 0.2](../../mainboards/oring-power/index.md)
-sind zwei Ausgangsjumper geplant, die während der passiven Anschlussprüfung
-offen bleiben.
+Bei [ORing Power Classic 0.2](../../mainboards/oring-power/bringup-0.2.md) bleiben J2 und J3 während der passiven Anschlussprüfung offen. Der Vergleich mit der Prüfung vor der Montage steht aus.
 
 ## Einen Anschluss prüfen
 
@@ -149,7 +147,7 @@ Das ersetzt die noch ausstehende Abnahme am echten Mainboard nicht.
 ## Zusätzlicher Pfad GND → 3V3_SYS
 
 Die Tester-Firmware prüft diesen gerichteten Versorgungspfad bei Weather 0.3,
-Weather 0.4 und Mini 0.10 / PCB 0.10.0. Am Mini 0.10 leitet der Pfad im
+Weather 0.4 und Mini 0.10 / PCB 0.10.0 sowie ab 0.18.0 bei Sense Uno 0.5 und Flex Duo 0.11. Am Mini 0.10 leitet der Pfad im
 Diodentest bei etwa 0,70 V und sperrt in Gegenrichtung.
 
 Die Vorwärtsmessung erreicht über die vorhandene Referenzdiode D2 den Eingang

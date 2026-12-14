@@ -1,4 +1,6 @@
 // EnvNode: see repository LICENSE. Generated; do not edit.
+static const DirectedRule WeatherRules[] = {{"GND", "I2C0_SDA", "I2C0_SDA"}, {"GND", "I2C0_SCL", "I2C0_SCL"}};
+static const MeasurementPolicy WeatherPolicy = {"eeprom-ground-clamp-v1", WeatherRules, 2, "", "weather-0.2-pcb0.2.1"};
 static const SocketContact WeatherSocket[] = {
     {1, "+3V3_DEVKIT", 79.248f, 60.706f},
     {2, "unconnected-(U3-CHIP_PU-Pad2)", 79.248f, 63.246f},
@@ -184,4 +186,4 @@ static const Connector WeatherConnectors[] = {
     {"I2C1_4", Pigtail::I2c, 4, WeatherContacts17},
     {"J1", Pigtail::Module, 14, WeatherContacts18},
 };
-static const BoardDefinition WeatherBoard{"weather-0.2-pcb0.2.1", "EnvNode Weather", "0.2", "0.2.1", WeatherSocket, WeatherConnectors, sizeof(WeatherConnectors) / sizeof(WeatherConnectors[0]), SocketPins};
+static const BoardDefinition WeatherBoard{"weather-0.2-pcb0.2.1", "EnvNode Weather", "0.2", "0.2.1", WeatherSocket, WeatherConnectors, sizeof(WeatherConnectors) / sizeof(WeatherConnectors[0]), SocketPins, &WeatherPolicy};

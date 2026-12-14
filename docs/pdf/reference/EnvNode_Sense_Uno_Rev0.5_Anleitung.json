@@ -1,0 +1,46 @@
+{
+  "generator": "WeasyPrint fixed-template v1",
+  "metadata": {
+    "id": "sense-uno-0.5",
+    "title": "EnvNode Sense Uno",
+    "subtitle": "Aufbau und elektrische Prüfung",
+    "hardware_revision": "0.5",
+    "document_version": "1.3",
+    "document_date": "2026-12-13",
+    "source_document_date": "2026-12-13",
+    "status": "CAD-Stand dokumentiert, physische Abnahme offen"
+  },
+  "pages": 12,
+  "source_pdf": null,
+  "source_pdf_sha256": null,
+  "markdown_sha256": "14dea86b7855e078f7ca2f6dfbf9ff274f0fd262d6703612170eec164a3c3461",
+  "template_sha256": "8fe14bba24cf57a0dc7500a1c5ae473f4138428c55b51d2b1ed56e62ae3cfdf7",
+  "print_style_sha256": "294aa57556339003efe69b7b7382e8dca4e786db817d03fec0c912eefe58d8a6",
+  "palette": {
+    "--envnode-gold": "#9E6C00",
+    "--envnode-accent": "#CC9319",
+    "--envnode-cover": "#CA8E01",
+    "--envnode-text": "#262626",
+    "--envnode-secondary": "#595959",
+    "--envnode-rule": "#D6D6D6",
+    "--envnode-neutral": "#F5F5F5",
+    "--envnode-info": "#FAF4E6",
+    "--envnode-white": "#FFFFFF"
+  },
+  "renderer_version": "68.0",
+  "generator_sha256": "e0b0a9df7793efc9e256e71be7f739f2d17a58013c7bd88e26335b821ff84c66",
+  "image_assets": {
+    "assets/product-boards/sense-uno-0.5/3d-assembled-front.png": "56cb772e0e06711c666394fa66f6ded1fc83ddf7e4200dc32b6f0b4b60f1a787",
+    "assets/board-views/sense-uno-0.5/assembly-front.png": "92ef012901e3f91ad448eb57fbccb99c141e8095dde6f784bcc544ab2411ca3b"
+  },
+  "images": {
+    "assembly-front.png": "92ef012901e3f91ad448eb57fbccb99c141e8095dde6f784bcc544ab2411ca3b",
+    "3d-front.png": "5fb74b9993976f772d78df6059d168d6fe484e7bcf2efc3e76ce330e24b7c8de"
+  },
+  "fonts": {
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
+    "DejaVuSansMono.ttf": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+  },
+  "pdf_sha256": "14b4f4dec42eea4ba2c8248b937493b73f3c538d8e83489d3bf7015b373d1aa5"
+}

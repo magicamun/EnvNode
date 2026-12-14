@@ -4,6 +4,16 @@ EnvNode ist eine modulare ESP32-Plattform für zuverlässige Umweltmessungen.
 Mainboards, Erweiterungsmodule und Sensoren arbeiten mit einer gemeinsamen Firmware.
 Messwerte werden über MQTT an externe Systeme weitergegeben, zum Beispiel Home Assistant.
 
+## Classic-Hardware
+
+[Flex Duo mit zwei Modulslots](mainboards/flex-duo/index.md) ·
+[Sense Uno mit einem Modulslot](mainboards/sense-uno/index.md) ·
+[ORing Power Classic](mainboards/oring-power/index.md)
+
+Für ältere Platinen findest du die passenden Anleitungen unter
+[Mini](mainboards/mini/old-revisions.md) und [Weatherstation](mainboards/weatherstation/old-revisions.md).
+Die [Mainboardübersicht](mainboards/index.md) ordnet Bausätze, Leerplatinen und Revisionen zu.
+
 ## Neu bei EnvNode?
 
 Mit EnvNode kannst du zum Beispiel Temperatur und Luftfeuchte messen, die Werte
@@ -35,7 +45,7 @@ sind getrennt davon erreichbar.
 - [Hardwareübersicht](hardware/index.md): Mainboards, Module, Sensoren und Schnittstellen.
 
 - [Kompatibilität](compatibility.md): passende Hardware und Firmware auswählen.
-- [Mainboards](mainboards/index.md): Mini, Weatherstation und ORing Power.
+- [Mainboards](mainboards/index.md): Flex Duo, Sense Uno und ORing Power.
 - [Aufbauanleitungen](guides/index.md): Bestückung und elektrische Prüfungen.
 - [Inbetriebnahme](commissioning/index.md): geprüfte Hardware mit der Software einrichten.
 - [Sensorhardware](sensors/index.md): Baugruppen, Sensoranschlüsse und technische Details.
@@ -46,9 +56,9 @@ sind getrennt davon erreichbar.
 
 ## Umfang dieser Dokumentation
 
-Die Dokumentation umfasst EnvNode Mini, Weatherstation, ORing Power,
+Die Dokumentation umfasst EnvNode Flex Duo, Sense Uno, ORing Power,
 AnalogHydroPressure, DuoRelay, die dreiteilige Testhardware, die Anbindung normaler I²C-Sensoren und die Firmware.
-Mini, Weatherstation, ORing Power, DuoRelay und AnalogHydroPressure besitzen ausgearbeitete Produktseiten.
+Flex Duo, Sense Uno, ORing Power, DuoRelay und AnalogHydroPressure besitzen ausgearbeitete Produktseiten.
 Sensor- und Displayübersichten sowie eine Firmware-Anleitung ergänzen die Produktseiten.
 
 Die vollständige Station befindet sich noch im Aufbau. Bereits nutzbare Komponenten

@@ -6,6 +6,8 @@ namespace EnvNode {
 namespace {
 
 const PresentationUnit CurrentUnits[] = {PresentationUnit::Ampere};
+const PresentationUnit VolumeUnits[] = {PresentationUnit::Litre};
+const PresentationUnit VoltageUnits[] = {PresentationUnit::Volt};
 const PresentationUnit FrequencyUnits[] = {PresentationUnit::Hertz, PresentationUnit::Kilohertz};
 const PresentationUnit NoUnit[] = {PresentationUnit::None};
 const PresentationUnit TemperatureUnits[] = {
@@ -100,6 +102,13 @@ const MeasurementTypeMetadata MeasurementMetadata[] = {
         FrequencyUnits, unitCount(FrequencyUnits), PresentationUnit::Hertz},
     {MeasurementType::ElectricCurrent, "electric_current", "AC RMS current", ValueKind::FloatingPoint,
         PresentationUnit::Ampere, 3, MeasurementSemantics::State, CurrentUnits, unitCount(CurrentUnits), PresentationUnit::Ampere},
+    {MeasurementType::InputVoltage, "input_voltage", "Input Voltage", ValueKind::FloatingPoint,
+        PresentationUnit::Volt, 5, MeasurementSemantics::State,
+        VoltageUnits, unitCount(VoltageUnits), PresentationUnit::Volt},
+    {MeasurementType::TankVolume, "tank_volume", "Tank volume", ValueKind::FloatingPoint,
+        PresentationUnit::Litre, 1, MeasurementSemantics::State, VolumeUnits, unitCount(VolumeUnits), PresentationUnit::Litre},
+    {MeasurementType::TankFillPercent, "tank_fill_percent", "Tank fill", ValueKind::FloatingPoint,
+        PresentationUnit::Percent, 1, MeasurementSemantics::State, HumidityUnits, unitCount(HumidityUnits), PresentationUnit::Percent},
 };
 
 constexpr size_t MeasurementMetadataCount =
@@ -129,7 +138,9 @@ bool isDerivedMeasurementType(MeasurementType type) {
         || type == MeasurementType::DewPoint
         || type == MeasurementType::AbsoluteHumidity
         || type == MeasurementType::SolarAzimuth
-        || type == MeasurementType::SolarElevation;
+        || type == MeasurementType::SolarElevation
+        || type == MeasurementType::TankVolume
+        || type == MeasurementType::TankFillPercent;
 }
 
 bool isSupportedMeasurementType(MeasurementType type) {

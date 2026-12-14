@@ -32,6 +32,7 @@ private:
     Client responseClient_;
     HttpResponsePump response_;
     std::function<bool()> arduinoResponsesReady_;
+    bool successfulFirmwareUpload_ = false;
     bool arduinoResponseSent_ = false;
     std::function<void()> afterResponse_;
     uint32_t afterResponseAt_=0;

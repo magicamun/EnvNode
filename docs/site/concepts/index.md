@@ -24,7 +24,7 @@ Browser, Broker und Anwendung laufen außerhalb des EnvNode-Geräts.
 | Baustein | Aufgabe | Beispiel |
 | --- | --- | --- |
 | Sensor | Erfasst eine physikalische Größe und liefert ein Signal beziehungsweise Daten. | BME280 für Temperatur, Feuchte und Luftdruck. |
-| Mainboard | Verbindet ESP32, Versorgung, Sensoranschlüsse und Modulslots. | Mini oder Weatherstation. |
+| Mainboard | Verbindet ESP32, Versorgung, Sensoranschlüsse und Modulslots. | Flex Duo oder Sense Uno. |
 | ESP32-DevKit | Führt die Firmware aus und stellt die WLAN-Verbindung bereit. | Das zum Mainboard passende Entwicklungsboard. |
 | ORing Power | Übernimmt 5-V-Eingang, 3,3-V-Regelung und Zusammenführung der 3,3-V-Quellen. | Auf dem Mainboard montierter Versorgungsbaustein. |
 | Erweiterungsmodul | Ergänzt eine bestimmte Hardwarefunktion am Modulslot. | DuoRelay mit zwei Relais. |

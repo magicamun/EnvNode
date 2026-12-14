@@ -1,4 +1,6 @@
 // EnvNode: see repository LICENSE. Generated; do not edit.
+static const DirectedRule Mini010Rules[] = {{"GND", "I2C0_SDA", "I2C0_SDA"}, {"GND", "I2C0_SCL", "I2C0_SCL"}, {"GND", "Net-(D2-K)", "+3V3_SYS"}};
+static const MeasurementPolicy Mini010Policy = {"mini010-ground-clamps-v3", Mini010Rules, 3, "EEPROM_A0_A", "mini-0.10-pcb0.10.0"};
 static const SocketContact Mini010Socket[] = {
     {1, "+3V3_DEVKIT", 114.672f, 76.40574f},
     {2, "Net-(RST1-Pin_2)", 114.672f, 78.94574f},
@@ -124,4 +126,4 @@ static const Connector Mini010Connectors[] = {
     {"J1", Pigtail::Module, 14, Mini010Contacts7},
     {"RST1", Pigtail::Reset, 2, Mini010Contacts8},
 };
-static const BoardDefinition Mini010Board{"mini-0.10-pcb0.10.0", "EnvNode Mini", "0.10", "0.10.0", Mini010Socket, Mini010Connectors, sizeof(Mini010Connectors) / sizeof(Mini010Connectors[0]), 40};
+static const BoardDefinition Mini010Board{"mini-0.10-pcb0.10.0", "EnvNode Mini", "0.10", "0.10.0", Mini010Socket, Mini010Connectors, sizeof(Mini010Connectors) / sizeof(Mini010Connectors[0]), 40, &Mini010Policy};

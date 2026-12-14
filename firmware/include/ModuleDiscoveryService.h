@@ -55,6 +55,7 @@ public:
     // Physical occupancy is independent of runtime compatibility.
     bool ownsHardware(const HardwareResourceAssignment& hardware) const;
     const ModuleDiscoveryResult* result(ModuleSlot slot) const;
+    bool ads1115Channel(ModuleSlot slot, uint8_t& channel) const;
 
 private:
     HardwareDescriptorStore* descriptorStores_[SlotCount] = {};

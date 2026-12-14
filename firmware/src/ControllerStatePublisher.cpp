@@ -1,11 +1,24 @@
 #include "ControllerStatePublisher.h"
 
 #include <cstdio>
+#include "ControllerPropertyReader.h"
 
 #include "MqttTopic.h"
 
 namespace EnvNode {
 namespace {
+
+time_t eventTime(const ControllerEventTimestamp& event) {
+    return event.occurred && event.hasTimestamp ? event.timestamp : 0;
+}
+
+String timestampJson(time_t value) {
+    tm utc{};
+    char text[24];
+    if (!value || !gmtime_r(&value, &utc)
+        || !strftime(text, sizeof(text), "\"%Y-%m-%dT%H:%M:%SZ\"", &utc)) return "null";
+    return text;
+}
 
 const char* phaseName(BlinkPhase phase) {
     switch (phase) {
@@ -92,12 +105,20 @@ void ControllerStatePublisher::loop() {
             ? info.rainDetector.valid : info.latestMeasurementValid;
         current.stale = info.latestSnapshotStale;
         current.decision = info.thresholdDecision;
+        if (info.implementation == ControllerImplementation::Threshold) {
+            if (const auto* provider = controllerRuntime_.reasonProvider(info.id)) {
+                current.reason = provider->reason();
+            }
+        }
+        current.start = eventTime(info.rainStart);
+        current.end = eventTime(info.rainEnd);
+        current.detected = eventTime(info.rainEndDetected);
         current.outputPending = info.outputApplicationPending;
         current.lastResult = info.lastOperationResult;
         if (!forcePublish && statusKnown_[slotIndex]
             && sameStatus(statuses_[slotIndex], current)) continue;
         const String topic = mqttControllerStatusTopic(configuration.device.name, info.id);
-        const String payload = statusPayload(info);
+        const String payload = statusPayload(info, current);
         if (mqttService_.publish(topic.c_str(), payload.c_str(), true)) {
             statusKnown_[slotIndex] = true;
             statuses_[slotIndex] = current;
@@ -155,7 +176,9 @@ void ControllerStatePublisher::loop() {
 bool ControllerStatePublisher::sameStatus(
     const StatusSnapshot& left,
     const StatusSnapshot& right) {
-    return left.wettingCount == right.wettingCount && left.rain == right.rain && left.heating == right.heating && left.dry == right.dry
+    return left.reason == right.reason && left.start == right.start
+        && left.end == right.end && left.detected == right.detected
+        && left.wettingCount == right.wettingCount && left.rain == right.rain && left.heating == right.heating && left.dry == right.dry
         && left.implementation == right.implementation
         && left.running == right.running
         && left.targetAvailable == right.targetAvailable
@@ -168,9 +191,13 @@ bool ControllerStatePublisher::sameStatus(
         && left.lastResult == right.lastResult;
 }
 
-String ControllerStatePublisher::statusPayload(const ControllerRuntimeInfo& info) {
+String ControllerStatePublisher::statusPayload(const ControllerRuntimeInfo& info, const StatusSnapshot& snapshot) {
     if (info.implementation == ControllerImplementation::RainDetector) {
         return String("{\"running\":") + (info.running?"true":"false")
+            + ",\"rain_start\":" + timestampJson(snapshot.start)
+            + ",\"rain_end\":" + timestampJson(snapshot.end)
+            + ",\"rain_end_detected\":" + timestampJson(snapshot.detected)
+            + ",\"heater_percent\":" + (info.rainDetector.heating ? "100" : "0")
             + ",\"wetting_count\":" + String(info.rainWettingCount)
             + ",\"rain\":\"" + rainDetectorRainStateName(info.rainDetector.rain)
             + "\",\"valid\":" + (info.rainDetector.valid?"true":"false")
@@ -181,7 +208,7 @@ String ControllerStatePublisher::statusPayload(const ControllerRuntimeInfo& info
     }
     if (info.implementation == ControllerImplementation::Selector) {
         return String("{\"running\":") + (info.running ? "true" : "false")
-            + ",\"decision\":\"" + decisionName(info.thresholdDecision)
+            + ",\"decision\":\"" + decisionName(snapshot.decision)
             + "\",\"holding\":" + (info.thresholdDecision == ThresholdDecision::Unknown ? "true" : "false")
             + ",\"target_available\":" + (info.targetAvailable ? "true" : "false")
             + ",\"output_pending\":" + (info.outputApplicationPending ? "true" : "false")
@@ -189,10 +216,11 @@ String ControllerStatePublisher::statusPayload(const ControllerRuntimeInfo& info
     }
     if (info.implementation == ControllerImplementation::Threshold) {
         return String("{\"running\":") + (info.running ? "true" : "false")
+            + ",\"reason\":\"" + ControllerPropertyReader::reasonCode(snapshot.reason) + "\""
             + ",\"source_available\":" + (info.sourceAvailable ? "true" : "false")
             + ",\"measurement_valid\":" + (info.latestMeasurementValid ? "true" : "false")
             + ",\"stale\":" + (info.latestSnapshotStale ? "true" : "false")
-            + ",\"decision\":\"" + decisionName(info.thresholdDecision)
+            + ",\"decision\":\"" + decisionName(snapshot.decision)
             + "\",\"target_available\":" + (info.targetAvailable ? "true" : "false")
             + ",\"output_pending\":" + (info.outputApplicationPending ? "true" : "false")
             + ",\"last_result\":\"" + resultName(info.lastOperationResult) + "\"}";

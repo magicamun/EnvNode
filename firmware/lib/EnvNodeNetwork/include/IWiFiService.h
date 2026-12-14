@@ -23,6 +23,8 @@ public:
     virtual bool inSetupAccessPointMode() const = 0;
     virtual String ipAddress() const = 0;
     virtual String hostname() const = 0;
+    virtual String bssid() const { return {}; }
+    virtual int channel() const { return 0; }
     virtual int32_t rssi() const = 0;
     virtual NetworkAddressSnapshot stationAddresses() const {
         NetworkAddressSnapshot result;

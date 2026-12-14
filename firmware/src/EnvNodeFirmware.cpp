@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "EnvNodeFirmware.h"
+#include <esp_system.h>
 #include "FirmwareBuildInfo.h"
 #include "Application.h"
 #include "DisplayService.h"
@@ -53,6 +54,9 @@
 #include "ModuleDiscoveryService.h"
 #include "HardwareDescriptorStore.h"
 #include "ModuleDescriptorProvisioningService.h"
+#include "ModuleSafeOutputs.h"
+#include "BoostTestController.h"
+#include <esp_timer.h>
 #include "ModuleActuatorComposer.h"
 
 namespace EnvNode {
@@ -86,9 +90,41 @@ static HardwareDescriptorStore slotAHardwareDescriptorStore(slotAModuleEeprom);
 static HardwareDescriptorStore slotBHardwareDescriptorStore(slotBModuleEeprom);
 static ModuleDiscoveryService moduleDiscoveryService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore);
+static BoostTestController boostTestController(moduleDiscoveryService,monotonicClock,logger,
+    [](GpioResource gpio,bool enabled) -> bool {
+        // Independent one-shot task timer also switches LOW if the app loop is busy.
+        static esp_timer_handle_t timeout = nullptr;
+        static uint8_t timeoutPin = 0;
+        if (timeout) esp_timer_stop(timeout);
+        if (!enabled) {digitalWrite(gpio.number,LOW);pinMode(gpio.number,OUTPUT);return true;}
+        timeoutPin = gpio.number;
+        if (!timeout) {
+            esp_timer_create_args_t args = {};
+            args.callback = [](void* pin) {digitalWrite(*static_cast<uint8_t*>(pin),LOW);};
+            args.arg = &timeoutPin;
+            args.dispatch_method = ESP_TIMER_TASK;
+            args.name = "boost_test_off";
+            if (esp_timer_create(&args,&timeout) != ESP_OK) return false;
+        }
+        if (esp_timer_start_once(timeout,static_cast<uint64_t>(BoostTestController::DurationMs)*1000) != ESP_OK) return false;
+        digitalWrite(gpio.number,HIGH);pinMode(gpio.number,OUTPUT);return true;
+    },
+    [](GpioResource gpio, bool enabled) -> bool {
+        digitalWrite(gpio.number, enabled ? HIGH : LOW);
+        pinMode(gpio.number, OUTPUT);
+        return true;
+    });
+static void applySafeModuleOutputs(const ModuleDiscoveryService& discovery) {
+    boostTestController.stop();
+    boostTestController.updateContinuousSupply(nullptr);
+    applyModuleSafeOutputs(discovery, currentBoardProfile(), [](GpioResource gpio) {
+        digitalWrite(gpio.number, LOW); // Set latch before enabling output.
+        pinMode(gpio.number, OUTPUT);
+    });
+}
 static ModuleDescriptorProvisioningService moduleDescriptorProvisioningService(
     slotAHardwareDescriptorStore, slotBHardwareDescriptorStore,
-    moduleDiscoveryService);
+    moduleDiscoveryService, applySafeModuleOutputs);
 static ModuleActuatorComposer moduleActuatorComposer;
 static ConfigurationService configurationService(&logger);
 static ValueRuntime valueRuntime(configurationService);
@@ -109,8 +145,8 @@ static SensorManager sensorManager(
 static ControllerFactory controllerFactory(
     measurementSnapshotCache, actuatorRuntime, monotonicClock, logger, &valueRuntime, &sensorManager);
 static ControllerRuntime controllerRuntime(controllerFactory, logger, &timeService);
-static SensorFactory firstSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService);
-static SensorFactory secondSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService);
+static SensorFactory firstSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService, &measurementSnapshotCache, &moduleDiscoveryService);
+static SensorFactory secondSensorFactory(monotonicClock, i2cBusManager, logger, &configurationService, &timeService, &measurementSnapshotCache, &moduleDiscoveryService);
 static SensorRuntime sensorRuntime(
     configurationService,
     firstSensorFactory,
@@ -129,13 +165,13 @@ static ControllerStatePublisher controllerStatePublisher(
     logger, configurationService, mqttService, controllerRuntime);
 static MqttDescriptionPublisher mqttDescriptionPublisher(
     logger, configurationService, mqttService, monotonicClock);
+static SystemPropertyReader timeProperties(timeService, localeFormatter, FirmwareBuildInfo::SemanticVersion, FirmwareBuildInfo::BuildNumber, FirmwareBuildInfo::GitCommit, FirmwareBuildInfo::GitBranch, FirmwareBuildInfo::CompactIdentity, &configurationService, &wifiService);
 static HomeAssistantDiscoveryPublisher homeAssistantDiscoveryPublisher(
     logger,
     configurationService,
     mqttService,
     sensorManager,
-    actuatorRuntime);
-static SystemPropertyReader timeProperties(timeService, localeFormatter, FirmwareBuildInfo::SemanticVersion, FirmwareBuildInfo::BuildNumber, FirmwareBuildInfo::GitCommit, FirmwareBuildInfo::GitBranch, FirmwareBuildInfo::CompactIdentity, &configurationService, &wifiService);
+    actuatorRuntime, &timeProperties);
 static ValuePropertyReader valueProperties(valueRuntime);
 static PropertyResolver displayProperties(sensorManager, measurementSnapshotCache, actuatorRuntime, controllerRuntime, &timeProperties, &valueProperties, &localeFormatter);
 static PropertyPresentationReader presentedDisplayProperties(displayProperties, configurationService.getConfiguration().presentation, &configurationService.getConfiguration().locale);
@@ -154,7 +190,7 @@ static OTAService otaService(logger, runtimeManager, &sctUploadGuard);
 #else
 static OTAService otaService(logger, runtimeManager);
 #endif
-static WebService webService(logger, configurationService, valueRuntime, wifiService, mqttService, timeService, localeFormatter, sensorManager, actuatorRuntime, controllerRuntime, measurementSnapshotCache, recentLogStore, homeAssistantDiscoveryPublisher, runtimeManager, otaService, i2cBusManager, boardIdentityResolver.resolution(), boardProvisioningService, moduleDiscoveryService, moduleDescriptorProvisioningService);
+static WebService webService(logger, configurationService, valueRuntime, wifiService, mqttService, timeService, localeFormatter, sensorManager, actuatorRuntime, controllerRuntime, measurementSnapshotCache, recentLogStore, homeAssistantDiscoveryPublisher, runtimeManager, otaService, i2cBusManager, boardIdentityResolver.resolution(), boardProvisioningService, moduleDiscoveryService, moduleDescriptorProvisioningService, &boostTestController);
 static Application app(logger, configurationService, wifiService, webService, mqttService, timeService, sensorManager, actuatorRuntime, controllerRuntime, runtimeManager, homeAssistantDiscoveryPublisher, mqttMessageRouter, actuatorMqttAdapter, actuatorStatePublisher, controllerMqttAdapter, controllerStatePublisher, mqttDescriptionPublisher, displayService, valueMqttAdapter, valueStatePublisher);
 static bool normalRuntimeStarted = false;
 
@@ -191,6 +227,7 @@ void setupEnvNodeFirmware() {
 
     i2cBusManager.begin();
     moduleDiscoveryService.scan();
+    applySafeModuleOutputs(moduleDiscoveryService);
     i2cBusManager.scanAll();
     for (size_t index = 0; index < ModuleDiscoveryService::SlotCount; ++index) {
         const ModuleSlot slot = static_cast<ModuleSlot>(index);
@@ -245,13 +282,21 @@ void setupEnvNodeFirmware() {
             sensorFailureReason == nullptr ? "unknown failure" : sensorFailureReason);
     }
 
+    if (esp_reset_reason() == ESP_RST_BROWNOUT) {
+        logger.warn("Automatic probe supply inhibited after brownout");
+    }
     normalRuntimeStarted = true;
 }
 
 void loopEnvNodeFirmware() {
     if (normalRuntimeStarted) {
         const uint32_t applicationStartUs=micros();
+        static const bool allowProbeSupply = esp_reset_reason() != ESP_RST_BROWNOUT;
+        boostTestController.updateContinuousSupply(allowProbeSupply && !otaService.busy() && !otaService.firmwareStaged()
+            ? configurationService.getConfiguration().sensorSlots : nullptr);
+        boostTestController.service();
         app.loop();
+        boostTestController.service();
         serviceNetworkLogging(configurationService.getConfiguration(),micros()-applicationStartUs);
         serviceSystemDiagnostics();
     }

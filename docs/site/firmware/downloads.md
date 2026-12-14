@@ -19,6 +19,7 @@ Funktionsunterstützung. Der Prüfstand steht in der letzten Spalte.
 
 | Hardware | EnvNode | Tester | Erprobung |
 | --- | --- | --- | --- |
+| [Flex Duo 0.11.0](../mainboards/flex-duo/index.md) und [Sense Uno 0.5](../mainboards/sense-uno/index.md) | 0.9.0 geplant | 0.18.0 geplant | Profile noch nicht veröffentlicht, physische Abnahme offen |
 | EnvNode Mini 0.10.0 und WeatherStation 0.4 | ab 0.8.11 | Prüfprofile ab 0.15.0 | Physische Abnahme der neuen Mainboardrevisionen offen |
 | Test-Controller 0.2 und Input-Adapter 0.3 | – | Gemeinsamer Test- und Provisioningstand ab 0.13.0. Reset-Selbsttest ab 0.14.0 | Abnahme der Kombination und Schreiben externer Modul-EEPROMs offen |
 | RainDetectorController 0.4 und Head 0.2 | integrierter Betrieb ab 0.8.12 | – | Benetzung, Regenende und Trocknung am Versuchsaufbau geprüft. Feldbetrieb und Taupunktheizung am Zielaufbau offen |

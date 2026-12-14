@@ -94,3 +94,11 @@ The generator cannot prove that the physical kit contains every BOM line, that
 component markings are readable, or that a photograph matches the delivery.
 Those remain human release checks. Product pricing, legal information and shop
 publication are outside this asset contract.
+
+## Documentation published before CAD
+
+For a reviewed documentation-only release, `documentation_snapshot: true`
+allows an absent PCB when the board-view record and product manifest match
+the configured board and PCB digest. The check validates the rendered files
+against their recorded hashes. Generation still requires the PCB. Once the
+PCB is present, its digest is checked directly.

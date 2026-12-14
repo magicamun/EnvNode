@@ -19,3 +19,6 @@ mainboards/test-controller/: test-provisioning/hardware/test-controller/
 mainboards/test-controller/assembly/: test-provisioning/hardware/test-controller/assembly/
 mainboards/test-controller/old-revisions/: test-provisioning/hardware/test-controller/old-revisions/
 mainboards/test-controller/revisions/0.1/: test-provisioning/hardware/test-controller/revisions/0.1/
+
+mainboards/weatherstation/: mainboards/sense-uno/
+mainboards/mini/: mainboards/flex-duo/

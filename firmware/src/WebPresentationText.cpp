@@ -6,6 +6,9 @@ namespace EnvNode {
 const char* webMeasurementName(Locale locale, MeasurementType value) {
     switch (value) {
         case MeasurementType::ElectricCurrent: return webText(locale, TextId::SctCurrent);
+        case MeasurementType::TankVolume: return locale == Locale::GermanGermany ? "Zisternenvolumen" : "Tank volume";
+        case MeasurementType::TankFillPercent: return locale == Locale::GermanGermany ? "Zisternenfüllstand" : "Tank fill";
+        case MeasurementType::InputVoltage: return locale == Locale::GermanGermany ? "Eingangsspannung" : "Input voltage";
         case MeasurementType::RainDetectorFrequency: return webText(locale, TextId::RainFrequency);
         case MeasurementType::Temperature: return webText(locale, TextId::Temperature);
         case MeasurementType::RelativeHumidity: return webText(locale, TextId::RelativeHumidity);
@@ -82,6 +85,8 @@ const char* webDisplayLineError(Locale locale, const DisplayLineResult& result) 
     return nullptr;
 }
 const char* webSensorImplementationName(Locale locale, SensorImplementation value) {
+    if (value == SensorImplementation::CisternVolume)
+        return locale == Locale::GermanGermany ? "Zisternenvolumen (berechnet)" : "Cistern volume (calculated)";
     switch (value) {
         case SensorImplementation::RainDetector: return webText(locale, TextId::RainDetectorSensorName);
         case SensorImplementation::None: return webText(locale, TextId::None);

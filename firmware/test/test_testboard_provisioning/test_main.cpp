@@ -143,7 +143,7 @@ void test_bus_initialization_failure_also_releases_connection() {
 }
 void test_running_connector_test_blocks_reads_and_writes_including_alias() {
     Fixture f;
-    TEST_ASSERT_TRUE(f.tests.load(Testing::weatherBoard()));
+    TEST_ASSERT_TRUE(f.tests.load(*Testing::boardAt(0)));
     f.simulation.connect(*f.tests.board(), 0, Testing::SimulatedFault::None);
     TEST_ASSERT_TRUE(f.tests.start(0));
     f.server.request("/hardware", HTTP_GET); TEST_ASSERT_EQUAL(409, f.pages.status);
@@ -242,7 +242,7 @@ void test_module_payload_validation_and_confirmation_precede_bus_access() {
 
 void test_running_connector_test_blocks_module_routes_and_direct_writer() {
     Fixture f(true);
-    TEST_ASSERT_TRUE(f.tests.load(Testing::weatherBoard()));
+    TEST_ASSERT_TRUE(f.tests.load(*Testing::boardAt(0)));
     f.simulation.connect(*f.tests.board(),0,Testing::SimulatedFault::None);
     TEST_ASSERT_TRUE(f.tests.start(0));
     f.server.arguments={{"descriptorModuleSlot","A"},{"descriptorTemplate","duo-relay-0.3"},
@@ -288,9 +288,9 @@ void test_external_board_provisioning_writes_self_contained_map_and_identity() {
 }
 
 void test_provisioning_choices_remain_sorted_after_core_integration() {
-    Fixture f;const char* names[]={"EnvNode Mainboard","EnvNode Mini","EnvNode Mini","EnvNode Mini","EnvNode Weather","EnvNode Weather","EnvNode Weather"};
-    const unsigned minors[]={3,8,9,10,2,3,4};
-    for(size_t i=0;i<7;++i){ProvisioningBoardProfile p;TEST_ASSERT_TRUE(f.administration.provisioningProfileAt(i,p));
+    Fixture f;const char* names[]={"EnvNode Flex Duo","EnvNode Mainboard","EnvNode Mini","EnvNode Mini","EnvNode Mini","EnvNode Sense Uno","EnvNode Weather","EnvNode Weather","EnvNode Weather"};
+    const unsigned minors[]={11,3,8,9,10,5,2,3,4};
+    for(size_t i=0;i<sizeof(minors)/sizeof(minors[0]);++i){ProvisioningBoardProfile p;TEST_ASSERT_TRUE(f.administration.provisioningProfileAt(i,p));
         TEST_ASSERT_EQUAL_STRING(names[i],p.displayName);TEST_ASSERT_EQUAL(minors[i],p.revision.minor);}
 }
 

@@ -10,6 +10,7 @@
 #include "HttpRedirect.h"
 #include "ControllerTargetIdentity.h"
 #include "WebService.h"
+#include "WiFiDiagnostics.h"
 #include "WebLocalization.h"
 #include "WebPresentationText.h"
 #include "HtmlEscaping.h"
@@ -246,6 +247,9 @@ String measurementTypes(const SensorRuntimeInfo& info, Locale locale) {
     appendType(info.supportsSolarIrradiance, MeasurementType::SolarIrradiance);
     appendType(info.supportsSolarCellTemperature, MeasurementType::SolarCellTemperature);
     appendType(info.supportsElectricCurrent, MeasurementType::ElectricCurrent);
+    appendType(info.supportsInputVoltage, MeasurementType::InputVoltage);
+    appendType(info.supportsTankVolume, MeasurementType::TankVolume);
+    appendType(info.supportsTankFillPercent, MeasurementType::TankFillPercent);
     appendType(info.supportsRainDetectorFrequency, MeasurementType::RainDetectorFrequency);
     appendType(info.supportsRainDetectorLevel, MeasurementType::RainDetectorLevel);
     appendType(info.supportsRainDetectorWet, MeasurementType::RainDetectorWet);
@@ -365,6 +369,9 @@ bool runtimeSupportsMeasurement(const SensorRuntimeInfo& info, MeasurementType t
         case MeasurementType::SolarIrradiance: return info.supportsSolarIrradiance;
         case MeasurementType::SolarCellTemperature: return info.supportsSolarCellTemperature;
         case MeasurementType::ElectricCurrent: return info.supportsElectricCurrent;
+        case MeasurementType::InputVoltage: return info.supportsInputVoltage;
+        case MeasurementType::TankVolume: return info.supportsTankVolume;
+        case MeasurementType::TankFillPercent: return info.supportsTankFillPercent;
         case MeasurementType::RainDetectorFrequency: return info.supportsRainDetectorFrequency;
         case MeasurementType::RainDetectorLevel: return info.supportsRainDetectorLevel;
         case MeasurementType::RainDetectorWet: return info.supportsRainDetectorWet;
@@ -444,7 +451,7 @@ WebService::WebService(ILogger& logger, IConfigurationService& configurationServ
     const BoardIdentityResolution& boardIdentityResolution,
     BoardProvisioningService& boardProvisioningService,
     ModuleDiscoveryService& moduleDiscoveryService,
-    ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService)
+    ModuleDescriptorProvisioningService& moduleDescriptorProvisioningService, BoostTestController* boostTestController)
     : logger_(logger), configurationService_(configurationService), valueRuntime_(valueRuntime), wifiService_(wifiService),
       mqttService_(mqttService), timeService_(timeService), localeFormatter_(localeFormatter),
       sensorManager_(sensorManager), actuatorRuntime_(actuatorRuntime),
@@ -456,6 +463,7 @@ WebService::WebService(ILogger& logger, IConfigurationService& configurationServ
       boardProvisioningService_(boardProvisioningService),
       moduleDiscoveryService_(moduleDiscoveryService),
       moduleDescriptorProvisioningService_(moduleDescriptorProvisioningService),
+      boostTestController_(boostTestController),
       webHost_(logger, wifiService), server_(webHost_.server()),
       networkRoutes_(webHost_, configurationService, wifiService, *this, *this),
       logRoutes_(webHost_, *this, logReader) {}
@@ -491,6 +499,10 @@ String WebService::slotResetForm(const char* route, uint16_t id, bool moduleOver
 }
 
 void WebService::begin() {
+    if (boostTestController_) {
+        boostTestRoutes_.reset(new (std::nothrow) BoostTestWebRoutes(server_,*this,*boostTestController_));
+        if (boostTestRoutes_) webHost_.registerRoutes(*boostTestRoutes_);
+    }
     webHost_.registerRoutes(*this);
     webHost_.registerRoutes(networkRoutes_);
     webHost_.registerRoutes(logRoutes_);
@@ -1673,7 +1685,78 @@ void WebService::handleSensorEdit() {
     c += String("<div id='gpioConfiguration'") + (gpioSensor ? "" : " hidden")
         + "><label><span id='sensorPortKind'>" + (currentMonitor ? "ADC-Port" : "GPIO")
         + "</span><select name='gpio'>" + gpioOptions + (String("</select></label><p class='help'>") + uiText(TextId::AM2302UsesACustomSingleWireProtocolRain) + "</p></div>");
-    c += (String("<div id='i2cConfiguration'") + (i2cSensor ? "" : " hidden") + "><label>" + uiText(TextId::Bus) + "<select name='i2cBus'>") + i2cBusOptions + (String("</select></label><label>") + uiText(TextId::ICAddress) + "<select id='i2cAddress' name='i2cAddress'><option value='68'") + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x44 ? " selected" : "") + ">0x44</option><option value='112'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x70 ? " selected" : "") + ">0x70</option><option value='118'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x76 ? " selected" : "") + ">0x76</option><option value='119'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x77 ? " selected" : "") + ">0x77</option></select></label></div>";
+    String adsAddressOptions;
+    for (uint8_t address = 0x48; address <= 0x4B; ++address) {
+        adsAddressOptions += "<option value='" + String(address) + "'";
+        if (slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == address) adsAddressOptions += " selected";
+        adsAddressOptions += ">0x" + String(address, HEX) + "</option>";
+    }
+    c += (String("<div id='i2cConfiguration'") + (i2cSensor ? "" : " hidden") + "><label>" + uiText(TextId::Bus) + "<select name='i2cBus'>") + i2cBusOptions + (String("</select></label><label>") + uiText(TextId::ICAddress) + "<select id='i2cAddress' name='i2cAddress'>") + adsAddressOptions + String("<option value='68'") + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x44 ? " selected" : "") + ">0x44</option><option value='112'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x70 ? " selected" : "") + ">0x70</option><option value='118'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x76 ? " selected" : "") + ">0x76</option><option value='119'" + String(slot.hardware.kind == HardwareResourceKind::I2C && slot.hardware.i2c.address == 0x77 ? " selected" : "") + ">0x77</option></select></label></div>";
+    const bool de = configurationService_.getLocale() == Locale::GermanGermany;
+    const auto binding = slot.ads1115Module();
+    String channelOptions;
+    for (uint8_t channel = 0; channel < 4; ++channel) {
+        channelOptions += "<option value='" + String(channel) + "'"
+            + (binding == Ads1115Module::Unbound && channel == slot.ads1115.channel ? " selected" : "")
+            + ">AIN" + String(channel) + "</option>";
+    }
+    for (const auto physicalSlot : {ModuleSlot::A, ModuleSlot::B}) {
+        const auto candidate = physicalSlot == ModuleSlot::A ? Ads1115Module::SlotA : Ads1115Module::SlotB;
+        uint8_t channel = 0;
+        const bool available = moduleDiscoveryService_.ads1115Channel(physicalSlot, channel);
+        channelOptions += String("<option value='") + moduleSlotName(physicalSlot) + "'"
+            + (binding == candidate ? " selected" : "") + ">"
+            + (de ? "Modulprofil Steckplatz " : "Module profile slot ") + moduleSlotName(physicalSlot)
+            + (available ? " · AIN" + String(channel) : (de ? " · nicht verfügbar" : " · unavailable")) + "</option>";
+    }
+    c += String("<fieldset id='probeSupplyFields'><label>") + (de ? "ADS1115-Eingang" : "ADS1115 input")
+        + "<select id='ads1115Input' name='ads1115Input'>" + channelOptions + "</select></label><p class='help'>"
+        + (de ? "Beim Modulprofil ist der Kanal fest vorgegeben. Bus und Adresse müssen zu den Jumpern passen."
+              : "The module profile fixes the channel. Configure the bus and address to match the jumpers.")
+        + "</p><label>" + (de ? "Sondenversorgung" : "Probe supply")
+        + "<select id='probeSupply' name='probeSupply'><option value='off'>" + (de ? "Aus / extern versorgt" : "Off / externally powered")
+        + "</option><option value='A'" + (slot.probeSupply == ProbeSupply::SlotA ? " selected" : "")
+        + ">" + (de ? "Automatisch · Modulsteckplatz A" : "Automatic · module slot A")
+        + "</option><option value='B'" + (slot.probeSupply == ProbeSupply::SlotB ? " selected" : "")
+        + ">" + (de ? "Automatisch · Modulsteckplatz B" : "Automatic · module slot B")
+        + "</option></select></label><p class='help'>"
+        + (de ? "Für AnalogHydroPressure Rev. 0.8. Die Sonde bleibt bei aktiviertem Sensor eingeschaltet."
+              : "For AnalogHydroPressure Rev. 0.8. The probe stays powered while this sensor is enabled.")
+        + "</p></fieldset>";
+    c += "<script>const ps=document.getElementById('probeSupplyFields'), si=document.getElementById('sensorImplementation');"
+         "function probeSupplyFields(){ps.hidden=ps.disabled=si.value!=='ads1115'}"
+         "const adcInput=document.getElementById('ads1115Input'), probeSupply=document.getElementById('probeSupply');"
+         "probeSupply.addEventListener('change',()=>{if(probeSupply.value!=='off')adcInput.value=probeSupply.value});"
+         "adcInput.addEventListener('change',()=>{if(probeSupply.value!==adcInput.value)probeSupply.value='off'});"
+         "si.addEventListener('change',probeSupplyFields);probeSupplyFields();</script>";
+    const auto& calibration = slot.cistern;
+    c += String("<fieldset id='cisternFields'><legend>") + (de ? "Zisternenkalibrierung" : "Cistern calibration")
+        + "</legend><label>" + (de ? "ADS1115-Quelle" : "ADS1115 source")
+        + "<select name='cisternSource'><option value='0'>"
+        + (de ? "Sensor-Slot auswählen" : "Select sensor slot") + "</option>";
+    for (const auto& source : configuration.sensorSlots) {
+        if (source.slotId == slot.slotId || source.implementation != SensorImplementation::Ads1115) continue;
+        c += "<option value='" + String(source.slotId) + "'"
+            + (source.slotId == calibration.source ? " selected" : "") + ">"
+            + escapeHtml(source.name) + " (Slot " + String(source.slotId) + ")</option>";
+    }
+    c += "</select></label>";
+    auto calibrationField = [&](const char* key, const char* label, float value, bool voltage) {
+        c += String("<label>") + label + "<input type='number' step='any' name='" + key
+            + "' min='" + String(voltage ? CisternCalibration::MinimumSignalMv : 0.0F, 0) + "'";
+        if (voltage) c += " max='" + String(CisternCalibration::MaximumSignalMv, 0) + "'";
+        c += String(" required value='") + (voltage && value == 0 ? "" : String(value, 3)) + "'></label>";
+    };
+    calibrationField("cisternEmptyMv", de ? "Leer (mV)" : "Empty (mV)", calibration.emptyMv, true);
+    calibrationField("cisternFullMv", de ? "Voll (mV)" : "Full (mV)", calibration.fullMv, true);
+    calibrationField("cisternEmptyLitres", de ? "Leer (Liter)" : "Empty (litres)", calibration.emptyLitres, false);
+    calibrationField("cisternFullLitres", de ? "Voll (Liter)" : "Full (litres)", calibration.fullLitres, false);
+    c += String("<p class='help'>") + (de
+        ? "Die Leer- und Vollspannung bei eingeschalteter Sonde messen. Unter 300 mV gilt das Signal als Sondenfehler. Eine 4-mA-Sonde liefert am 150-Ω-Shunt etwa 600 mV."
+        : "Measure empty and full with the probe powered. Signals below 300 mV are treated as probe faults. A 4 mA probe produces about 600 mV across the 150 Ω shunt.")
+        + "</p></fieldset><script>const cf=document.getElementById('cisternFields'),ci=document.getElementById('sensorImplementation');"
+         "function cisternFields(){cf.hidden=cf.disabled=ci.value!=='cistern_volume'}"
+         "ci.addEventListener('change',cisternFields);cisternFields();</script>";
     const auto& ct = slot.implementationConfiguration.sct013;
     c += String("<fieldset id='ctFields'") + (currentMonitor ? "" : " hidden disabled") + "><legend>SCT013</legend>";
     auto field = [&](const char* name, const char* label, String value, const char* step) {
@@ -1700,7 +1783,7 @@ void WebService::handleSensorEdit() {
         + uiText(TextId::Interface) + "</span><span id='sensorMetadataInterface'></span><span>"
         + uiText(TextId::Provenance) + "</span><span id='sensorMetadataProvenance'></span><span>"
         + uiText(TextId::Measurements) + "</span><span id='sensorMetadataMeasurements'></span></div></section>";
-    c += "<script>function sensorFields(reset){const s=document.getElementById('sensorImplementation');const o=s.options[s.selectedIndex];document.getElementById('sensorMetadataType').textContent=o.textContent;document.getElementById('sensorMetadataInterface').textContent=o.dataset.interface+' / '+o.dataset.description;document.getElementById('sensorMetadataProvenance').textContent=o.dataset.provenance;document.getElementById('sensorMetadataMeasurements').textContent=o.dataset.measurements;document.getElementById('rainIntervalHelp').hidden=o.dataset.kind!=='rain_detector';const ct=o.dataset.kind==='sct013';document.getElementById('sensorPortKind').textContent=ct?'ADC-Port':'GPIO';const fields=document.getElementById('ctFields');fields.hidden=!ct;fields.disabled=!ct;document.getElementById('gpioConfiguration').hidden=!(ct||o.dataset.interface==='GPIO');document.getElementById('i2cConfiguration').hidden=o.dataset.interface!=='I2C';document.getElementById('rainGaugeConfiguration').hidden=o.dataset.kind!=='rain_gauge';const g=document.querySelector('[name=gpio]');const r=Number(o.dataset.requires);for(const x of g.options)x.hidden=(Number(x.dataset.capabilities)&r)!==r||(ct&&x.dataset.sct!=='1');if(reset&&(ct||o.dataset.interface==='GPIO')&&(g.selectedOptions.length===0||g.selectedOptions[0].hidden)){const x=Array.from(g.options).find(x=>!x.hidden);if(x)g.value=x.value}const a=document.getElementById('i2cAddress');for(const x of a.options)x.hidden=o.dataset.kind==='sht4x'?x.value!=='68':o.dataset.kind==='shtc3'?x.value!=='112':o.dataset.kind==='bme280'?(x.value!=='118'&&x.value!=='119'):false;if(reset&&o.dataset.kind==='sht4x')a.value='68';if(reset&&o.dataset.kind==='shtc3')a.value='112';if(reset&&o.dataset.kind==='bme280'&&(a.value==='68'||a.value==='112'))a.value='118';const n=Number(o.dataset.interval);const f=document.getElementById('sensorInterval');f.parentElement.hidden=n<=0;f.disabled=n<=0;if(reset)f.value=n}document.getElementById('sensorImplementation').addEventListener('change',()=>sensorFields(true));sensorFields(false);document.getElementById('sensorSave').disabled=false;</script>";
+    c += "<script>function sensorFields(reset){const s=document.getElementById('sensorImplementation');const o=s.options[s.selectedIndex];document.getElementById('sensorMetadataType').textContent=o.textContent;document.getElementById('sensorMetadataInterface').textContent=o.dataset.interface+' / '+o.dataset.description;document.getElementById('sensorMetadataProvenance').textContent=o.dataset.provenance;document.getElementById('sensorMetadataMeasurements').textContent=o.dataset.measurements;document.getElementById('rainIntervalHelp').hidden=o.dataset.kind!=='rain_detector';const ct=o.dataset.kind==='sct013';document.getElementById('sensorPortKind').textContent=ct?'ADC-Port':'GPIO';const fields=document.getElementById('ctFields');fields.hidden=!ct;fields.disabled=!ct;document.getElementById('gpioConfiguration').hidden=!(ct||o.dataset.interface==='GPIO');document.getElementById('i2cConfiguration').hidden=o.dataset.interface!=='I2C';document.getElementById('rainGaugeConfiguration').hidden=o.dataset.kind!=='rain_gauge';const g=document.querySelector('[name=gpio]');const r=Number(o.dataset.requires);for(const x of g.options)x.hidden=(Number(x.dataset.capabilities)&r)!==r||(ct&&x.dataset.sct!=='1');if(reset&&(ct||o.dataset.interface==='GPIO')&&(g.selectedOptions.length===0||g.selectedOptions[0].hidden)){const x=Array.from(g.options).find(x=>!x.hidden);if(x)g.value=x.value}const a=document.getElementById('i2cAddress');for(const x of a.options)x.hidden=o.dataset.kind==='ads1115'?(Number(x.value)<72||Number(x.value)>75):o.dataset.kind==='sht4x'?x.value!=='68':o.dataset.kind==='shtc3'?x.value!=='112':o.dataset.kind==='bme280'?(x.value!=='118'&&x.value!=='119'):false;if(reset&&o.dataset.kind==='ads1115'&&(Number(a.value)<72||Number(a.value)>75))a.value='72';if(reset&&o.dataset.kind==='sht4x')a.value='68';if(reset&&o.dataset.kind==='shtc3')a.value='112';if(reset&&o.dataset.kind==='bme280'&&(a.value!=='118'&&a.value!=='119'))a.value='118';const n=Number(o.dataset.interval);const f=document.getElementById('sensorInterval');f.parentElement.hidden=n<=0;f.disabled=n<=0;if(reset)f.value=n}document.getElementById('sensorImplementation').addEventListener('change',()=>sensorFields(true));sensorFields(false);document.getElementById('sensorSave').disabled=false;</script>";
     sendPage(uiText(TextId::ConfigureSensorSlot), "/sensors", std::move(c));
 }
 
@@ -2120,6 +2203,7 @@ void WebService::renderDiagnostics() {
     const BoardProfile& board = currentBoardProfile();
     c.reserve(1800 + sensorManager_.sensorCount() * 450);
     c = (String("<div class='grid'><section class='card'><h2>") + uiText(TextId::System) + "</h2><div class='kv'><span>" + uiText(TextId::Uptime) + "</span><span>")+localeFormatter_.formatNumber(millis()/1000UL,0)+(String(" s</span><span>") + uiText(TextId::FreeHeap) + "</span><span>")+localeFormatter_.formatNumber(ESP.getFreeHeap(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Hardware) + "</h2><div class='kv'><span>" + uiText(TextId::Board) + "</span><span>") + escapeHtml(board.displayName) + (String("</span><span>") + uiText(TextId::BoardRevision) + "</span><span>") + String(board.revision.major) + "." + String(board.revision.minor) + "</span><span>MCU</span><span>" + escapeHtml(ESP.getChipModel()) + (String("</span><span>") + uiText(TextId::CPUFrequency) + "</span><span>") + localeFormatter_.formatNumber(ESP.getCpuFreqMHz(), 0) + (String(" MHz</span><span>") + uiText(TextId::FlashSize) + "</span><span>")+localeFormatter_.formatNumber(ESP.getFlashChipSize(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Services) + "</h2><div class='kv'><span>WiFi</span><span>")+(wifiService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::MQTT) + "</span><span>")+(mqttService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::Time) + "</span><span>")+(timeService_.synchronized()?uiText(TextId::Synchronized):uiText(TextId::Pending))+"</span></div></section></div>";
+    c += wifiDiagnostics(wifiService_, webLocale() == Locale::GermanGermany);
     c += (String("<section class='card'><h2>") + uiText(TextId::ICDiagnostics) + "</h2>");
     if (board.i2cBusCount == 0) {
         c += (String("<p>") + uiText(TextId::NoICBusesAvailableOnThisBoard) + "</p>");
@@ -2232,6 +2316,7 @@ void WebService::renderDiagnostics() {
     }
     c += "</section>";
     for(size_t index=0;index<sensorManager_.sensorCount();++index){SensorRuntimeInfo i; if(!sensorManager_.runtimeInfo(index,i))continue;SensorRuntimeStatus s;sensorManager_.runtimeStatus(i.id,s);c+=(String("<section class='card'><h2>") + uiText(TextId::Sensor) + " " + "")+localeFormatter_.formatNumber(i.id,0)+" · "+escapeHtml(i.name)+(String("</h2><div class='kv'><span>") + uiText(TextId::Type) + "</span><span>")+escapeHtml(i.type)+(String("</span><span>") + uiText(TextId::State) + "</span><span>")+sensorStateName(i.state, configurationService_.getLocale())+(String("</span><span>") + uiText(TextId::Accepted) + "</span><span>")+localeFormatter_.formatNumber(s.acceptedMeasurementCount,0)+(String("</span><span>") + uiText(TextId::Rejected) + "</span><span>")+localeFormatter_.formatNumber(s.rejectedMeasurementCount,0)+(String("</span><span>") + uiText(TextId::PreSyncDiscarded) + "</span><span>")+localeFormatter_.formatNumber(s.preSyncDiscardCount,0)+(String("</span><span>") + uiText(TextId::LastSampleEmissions) + "</span><span>")+localeFormatter_.formatNumber(s.lastSampleEmissionCount,0)+"</span></div></section>";}
+    if (boostTestRoutes_) c += "<section class='card'><a class='button' href='/diagnostics/boost'>AnalogHydroPressure Boost-Test</a></section>";
     sendPage(uiText(TextId::Diagnostics), "/diagnostics", std::move(c));
 }
 
@@ -2335,6 +2420,7 @@ void WebService::handleSensorSave() {
     bool ok = requestedSlot >= 1
         && requestedSlot <= static_cast<long>(MaxSensorSlotCount)
         && metadata != nullptr;
+    const char* calibrationError = nullptr;
     SensorSlotConfiguration slot;
     if (ok) {
         slot = configurationService_.getConfiguration().sensorSlots[requestedSlot - 1];
@@ -2342,6 +2428,49 @@ void WebService::handleSensorSave() {
         slot.extendedDiagnostics=extendedDiagnosticsChoice(slot.extendedDiagnostics,extendedDiagnosticsAvailable(),server_.arg("extendedDiagnosticsEditable")=="1",server_.hasArg("extendedDiagnostics"));
         slot.name = server_.arg("name");
         slot.implementation = metadata->implementation;
+        slot.probeSupply = ProbeSupply::Off;
+        if (slot.implementation != SensorImplementation::Ads1115) slot.ads1115 = {};
+        if (slot.implementation == SensorImplementation::Ads1115) {
+            const String input = server_.arg("ads1115Input");
+            if (input == "A" || input == "B") {
+                slot.ads1115 = {};
+                slot.ads1115.module = input == "A" ? Ads1115Module::SlotA : Ads1115Module::SlotB;
+            } else if (input.length() == 1 && input[0] >= '0' && input[0] <= '3') {
+                slot.ads1115 = {};
+                slot.ads1115.channel = static_cast<uint8_t>(input[0] - '0');
+            } else if (server_.hasArg("ads1115Input")) {
+                ok = false;
+            }
+            const String supply = server_.arg("probeSupply");
+            if (supply == "A") slot.probeSupply = ProbeSupply::SlotA;
+            else if (supply == "B") slot.probeSupply = ProbeSupply::SlotB;
+            else if (!supply.isEmpty() && supply != "off") ok = false;
+        }
+        if (slot.implementation == SensorImplementation::CisternVolume) {
+            const String source = server_.arg("cisternSource");
+            char* end = nullptr;
+            const long id = strtol(source.c_str(), &end, 10);
+            auto decimal = [&](const char* key, float& out) {
+                const String value = server_.arg(key);
+                char* last = nullptr;
+                out = strtof(value.c_str(), &last);
+                return last != value.c_str() && !*last && std::isfinite(out);
+            };
+            auto& cal = slot.cistern;
+            if (end == source.c_str() || *end || id < 1 || id > static_cast<long>(MaxSensorSlotCount)
+                || !decimal("cisternEmptyMv", cal.emptyMv) || !decimal("cisternFullMv", cal.fullMv)
+                || !decimal("cisternEmptyLitres", cal.emptyLitres) || !decimal("cisternFullLitres", cal.fullLitres)) {
+                ok = false;
+            } else {
+                cal.source = static_cast<SensorId>(id);
+                if (!cal.valid()) {
+                    ok = false;
+                    calibrationError = configurationService_.getLocale() == Locale::GermanGermany
+                        ? "Zisternenkalibrierung: Leer- und Vollspannung müssen zwischen 300 und 3300 mV liegen. Voll muss bei Spannung und Litern über Leer liegen."
+                        : "Cistern calibration: empty and full voltage must be between 300 and 3300 mV. Full must exceed empty for both voltage and volume.";
+                }
+            }
+        }
         slot.schedule = metadata->defaultSchedule;
         slot.schedule.enabled = slot.enabled;
         slot.hardware = HardwareResourceAssignment::none();
@@ -2403,11 +2532,14 @@ void WebService::handleSensorSave() {
         }
         if (slot.implementation == SensorImplementation::BME280
             || slot.implementation == SensorImplementation::SHT4x
-            || slot.implementation == SensorImplementation::SHTC3) {
+            || slot.implementation == SensorImplementation::SHTC3
+            || slot.implementation == SensorImplementation::Ads1115) {
             const long address = server_.arg("i2cAddress").toInt();
             const long busValue = server_.arg("i2cBus").toInt();
             const I2CBus bus = static_cast<I2CBus>(busValue);
-            const bool validAddress = slot.implementation == SensorImplementation::SHT4x
+            const bool validAddress = slot.implementation == SensorImplementation::Ads1115
+                ? address >= 0x48 && address <= 0x4B
+                : slot.implementation == SensorImplementation::SHT4x
                 ? address == 0x44
                 : slot.implementation == SensorImplementation::SHTC3
                     ? address == 0x70
@@ -2435,7 +2567,7 @@ void WebService::handleSensorSave() {
         uiText(TextId::SensorSlotSaved),
         uiText(TextId::SensorSlotSaveFailed),
         "/sensors",
-        uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
+        calibrationError ? calibrationError : uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
 }
 void WebService::handleSensorApply() {
     if (runtimeManager_.pendingAction() != RuntimeAction::RestartSensorManager) {
