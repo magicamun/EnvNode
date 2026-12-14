@@ -1,5 +1,5 @@
 {
-"description": "",
-"keywords": "",
-"fields": {}
+  "description": "Bottom-mounted vertical through-hole pin header for EnvNode daughterboards, 2x7 contacts, 2.54 mm pitch. Pin 1 is GND. Pin 3 carries EEPROM_A0 from the mainboard. Provides +3V3_SYS, +5V, two I2C buses, two AUX GPIOs and SPI.",
+  "keywords": "EnvNode module connector daughterboard THT vertical pin header bottom 14-pin 2x7 2.54mm EEPROM_A0 I2C SPI AUX GPIO",
+  "fields": {}
 }

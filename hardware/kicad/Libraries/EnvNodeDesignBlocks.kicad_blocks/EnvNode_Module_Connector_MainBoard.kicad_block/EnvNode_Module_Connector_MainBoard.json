@@ -1,5 +1,5 @@
 {
-"description": "14-pin EnvNode mainboard module connector providing dual ground, 3.3 V and 5 V power, two I2C buses, two slot-specific AUX GPIO signals, and one SPI bus.",
-"keywords": "EnvNode, module connector, mainboard, 14-pin, 2x7, I2C, SPI, AUX GPIO, 3V3, 5V",
-"fields": {}
+  "description": "Mainboard socket, 2x7 contacts, 2.54 mm pitch. Pin 1 is GND. Set pin 3 (EEPROM_A0) to GND for Slot A or +3V3_SYS for Slot B. Provides +3V3_SYS, +5V, two I2C buses, two AUX GPIOs and SPI.",
+  "keywords": "EnvNode module connector mainboard socket 14-pin 2x7 2.54mm EEPROM_A0 I2C SPI AUX GPIO",
+  "fields": {}
 }
