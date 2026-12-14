@@ -411,7 +411,11 @@ void test_new_measurement_metadata_ids_and_structural_validation() {
     TEST_ASSERT_EQUAL_UINT8(18, static_cast<uint8_t>(MeasurementType::ElectricCurrent));
     TEST_ASSERT_EQUAL_UINT8(17, static_cast<uint8_t>(PresentationUnit::Ampere));
     TEST_ASSERT_EQUAL_STRING("electric_current", measurementTypeStableId(MeasurementType::ElectricCurrent));
-    TEST_ASSERT_EQUAL_UINT8(19, SupportedMeasurementTypeCount);
+    TEST_ASSERT_EQUAL_UINT8(21, SupportedMeasurementTypeCount);
+    TEST_ASSERT_EQUAL_UINT8(20, static_cast<uint8_t>(MeasurementType::TankVolume));
+    TEST_ASSERT_EQUAL_UINT8(21, static_cast<uint8_t>(MeasurementType::TankFillPercent));
+    TEST_ASSERT_EQUAL_STRING("tank_volume", measurementTypeStableId(MeasurementType::TankVolume));
+    TEST_ASSERT_EQUAL_STRING("tank_fill_percent", measurementTypeStableId(MeasurementType::TankFillPercent));
     TEST_ASSERT_EQUAL_UINT8(19, static_cast<uint8_t>(MeasurementType::InputVoltage));
     TEST_ASSERT_EQUAL_STRING("input_voltage", measurementTypeStableId(MeasurementType::InputVoltage));
     float volts = 0;
