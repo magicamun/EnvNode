@@ -1233,7 +1233,7 @@
 			)
 		)
 	)
-	(hierarchical_label "GPIO17"
+	(hierarchical_label "GPIO3"
 		(shape input)
 		(at 203.2 102.87 270)
 		(effects
@@ -1244,7 +1244,7 @@
 		)
 		(uuid "175126e1-04dd-4a20-ba1b-7cefd83b20a8")
 	)
-	(hierarchical_label "GPIO32"
+	(hierarchical_label "GPIO5"
 		(shape input)
 		(at 241.3 102.87 270)
 		(effects
@@ -1255,7 +1255,7 @@
 		)
 		(uuid "4b4acb06-45da-4f2f-85df-b63fd48af96b")
 	)
-	(hierarchical_label "GPIO16"
+	(hierarchical_label "GPIO2"
 		(shape input)
 		(at 185.42 102.87 270)
 		(effects
@@ -1277,7 +1277,7 @@
 		)
 		(uuid "57c20a77-8530-424c-b2e7-25f68cd5a125")
 	)
-	(hierarchical_label "GPIO27"
+	(hierarchical_label "GPIO4"
 		(shape input)
 		(at 222.25 102.87 270)
 		(effects
@@ -1299,7 +1299,7 @@
 		)
 		(uuid "aaf7a561-89af-4f16-a0de-23306e486df9")
 	)
-	(hierarchical_label "GPIO14"
+	(hierarchical_label "GPIO1"
 		(shape input)
 		(at 165.1 102.87 270)
 		(effects
@@ -1321,7 +1321,7 @@
 		)
 		(uuid "d4b6f2a4-7578-47ef-9082-78de7785fdc2")
 	)
-	(hierarchical_label "GPIO4"
+	(hierarchical_label "GPIO6"
 		(shape input)
 		(at 260.35 102.87 270)
 		(effects
