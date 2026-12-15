@@ -1,5 +1,9 @@
 # EnvNode Sense Uno
 
+**Aktuelle Revision** · [Aufbau und Prüfung 0.6](assembly-0.6.md) · ENK-00062 · ENP-00208
+
+## Frühere Revisionen
+
 Sense Uno verbindet ein ESP32-DevKitC mit einem Modulslot, acht I²C-Anschlüssen,
 vier Analogeingängen und sechs GPIO-Anschlüssen. Die Vorgänger bis Revision 0.4
 tragen den Namen **Weatherstation**.

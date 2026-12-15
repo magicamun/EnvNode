@@ -183,11 +183,40 @@
   sha256: 569a30064ae7300ef6752b4cecf7e8ecb0eb2f52f3bc74a066fd05888c14cd4b
 - id: sense-uno-0.5
   guide: mainboards/sense-uno/assembly.md
-  shop_assets: true
-  pcb: main/hardware/kicad/MainBoards/EnvNode Sense Uno/EnvNode Sense Uno.kicad_pcb
+  archive: true
+  git_ref: 54518bb3f5f8c59089d24ef66968c5ea8a323fca
+  git_path: hardware/kicad/MainBoards/EnvNode Sense Uno/EnvNode Sense Uno.kicad_pcb
   sha256: 2108fcfae5395e54a236597f343bf48e372ed173faa88bacd904eb585fc95e7b
 - id: flex-duo-0.11
   guide: mainboards/flex-duo/assembly.md
+  archive: true
+  git_ref: 54518bb3f5f8c59089d24ef66968c5ea8a323fca
+  git_path: hardware/kicad/MainBoards/EnvNode Flex Duo/EnvNode Flex Duo.kicad_pcb
+  sha256: 93dc80b0db0728fe0db9309307081d596aa148d1b61e0cdfc79103eef13b5aa7
+- id: flex-duo-0.12
+  guide: mainboards/flex-duo/assembly-0.12.0.md
   shop_assets: true
   pcb: main/hardware/kicad/MainBoards/EnvNode Flex Duo/EnvNode Flex Duo.kicad_pcb
-  sha256: 93dc80b0db0728fe0db9309307081d596aa148d1b61e0cdfc79103eef13b5aa7
+  sha256: 5edbf74de3dc706f7af16594f23660ed7f8ea1986e924bcb1a659711f223288d
+- id: sense-uno-0.6
+  guide: mainboards/sense-uno/assembly-0.6.md
+  shop_assets: true
+  pcb: main/hardware/kicad/MainBoards/EnvNode Sense Uno/EnvNode Sense Uno.kicad_pcb
+  sha256: f16cb445815c79588640a67c4bdc6e6226e62278a4bf1eb56389630380be639b
+- id: sense-uno-s3-0.1
+  guide: mainboards/sense-uno-s3/assembly.md
+  shop_assets: true
+  pcb: main/hardware/kicad/MainBoards/EnvNode Sense Uno S3/EnvNode Sense Uno S3.kicad_pcb
+  sha256: ce2713cf1e6f244f380eb1b69049d969ba1222bd3bf2a4e35012c81214815393
+- id: oring-power-0.3
+  guide: mainboards/oring-power/bringup-0.3.md
+  shop_assets: true
+  pcb: main/hardware/kicad/Power/ORing Power 0.3/ORing Power 0.3.kicad_pcb
+  sha256: b52619dc1ef70808b467c8e7f706e86e9f109e607249bea922b09e3d1fa29f40
+- id: input-adapter-s3-0.1
+  render_solder_mask: "#1555A0D4"
+  guide: test-provisioning/hardware/input-adapter-s3/assembly.md
+  git_ref: cae23326568930f22d1a242a8664e3631f0b275c
+  git_path: hardware/kicad/Adapter/Adapter ESP32 DevKitC S3/Adapter ESP32 DevKitC S3.kicad_pcb
+  sha256: 555c107794aa8682db10711f2fdafc5d049b9d7ef0c1a98a183f6423b42dd184
+  bottom_mount_refs: [J3]

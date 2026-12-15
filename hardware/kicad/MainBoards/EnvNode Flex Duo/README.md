@@ -2,7 +2,20 @@
 
 EnvNode Flex Duo is an ESP32-DevKitC mainboard with two module slots, four I²C connectors and two ADC inputs.
 
-## Current revision 0.11.0
+## Current revision 0.12.0
+
+[Assembly and bring-up guide (German, PDF)](../../../../docs/pdf/reference/EnvNode_Flex_Duo_Rev0.12.0_Anleitung.pdf)
+
+Use [ORing Power 0.3](../../Power/ORing%20Power%200.3/README.md).
+The 5 V and system supply jumpers are J11 and J12, respectively.
+Disconnect all sources before moving jumpers. Use one supply at a time.
+Physical acceptance is pending.
+
+Slot A is J9 on the right, slot B is J10 on the left. R2 and R1 provide the respective 10 kΩ CS pull-ups.
+J1–J4 are Qwiic connectors. J5–J8 switch the I²C pull-ups. U1 is the 24LC32, U2 the DevKit and U3 the power module.
+The previous connector references below apply only to earlier revisions.
+
+## Historical revision 0.11.0
 
 PCB **ENP-00205** is supplied in kit **ENK-00060** with ORing Power Classic 0.2.
 See the [assembly and test guide](https://docs.envnode.de/mainboards/flex-duo/assembly/).
@@ -62,7 +75,7 @@ The two module slots continue to implement the shared EnvNode module interface. 
 
 The mainboard itself no longer carries a USB or raw 5 V input connector. Power is connected to the fitted ORing Power module; its assembly and input-source rules apply to the complete unit. The module's `+3V3_EXT` interface pin is intentionally not connected on this mainboard revision.
 
-## Module GPIO assignment
+## Historical module GPIO assignment
 
 | Slot | Pin 9 / AUX_GPIO1 | Pin 10 / AUX_GPIO2 | Pin 14 / SPI_CS |
 | --- | --- | --- | --- |
@@ -73,7 +86,7 @@ AUX_GPIO1 supports digital input, digital output/PWM, or analog input while Wi-F
 
 Revision 0.7 slot wiring is I2C0 SDA on pin 5 and SCL on pin 6, matching AnalogHydroPressure and SX1262-Remote.
 
-## Validation
+## Historical validation
 
 Run schematic ERC and PCB DRC after every schematic, footprint, routing, zone, or rule change. Revision 0.8 still requires physical bring-up and production validation; the KiCad consistency checks do not replace electrical, thermal, EMC, ESD, or manufacturing tests. The current assembly and bring-up procedure is in `Documentation/EnvNode_Mini_Bestueckungs_und_Bringup_Rev0.8.pdf`.
 

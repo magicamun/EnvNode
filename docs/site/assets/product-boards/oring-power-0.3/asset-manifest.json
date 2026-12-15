@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "oring-power-0.3",
+  "guide": "mainboards/oring-power/bringup-0.3.md",
+  "pcb_source": "main/hardware/kicad/Power/ORing Power 0.3/ORing Power 0.3.kicad_pcb",
+  "pcb_sha256": "b52619dc1ef70808b467c8e7f706e86e9f109e607249bea922b09e3d1fa29f40",
+  "repository_commit": "800abbf395515839f275c014409021830d1914b9",
+  "generator": "tools/product_assets.py",
+  "renderer": "KiCad pcb render",
+  "bare_render_policy": "Component model entries are removed from a temporary PCB copy; source copper, mask, silkscreen, footprints and pads are unchanged.",
+  "removed_component_models": 9,
+  "assets": {
+    "3d-assembled-front.png": {
+      "sha256": "3e91695ab65a0caab7ff06c17e97ceec99f0c2a3f78d099c199eb80c7ffea2ea",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-assembled-back.png": {
+      "sha256": "37c5ab04a4f9f2c1a1044501d269a4d09941b3cb6fd0e615668972502add323a",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-bare-front.png": {
+      "sha256": "9e672b5f68fca6f67edb37994597ca3e0be2fea5113fcb9d5eaf423d9652f7a6",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "3d-bare-back.png": {
+      "sha256": "1757e8bfd4cceacec92e42759a5d5433ba4c82fc174e49aa8ed3f555755a9673",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "2d-assembled-front.png": {
+      "sha256": "5633e8bafc69a6b1622a19586dfec57c2e2dae1c92e2f8d500c523c31f9cfb0a",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-assembled-back.png": {
+      "sha256": "96cf4f5ab558df10cc9cfe33d7b6b46bf625bd7703d1b973338f9268af74ba78",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-bare-front.png": {
+      "sha256": "09f451bba9d97550383e20ee5cc586e0b5d0e9f18ed05fec3c80bc832b418258",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": false
+    },
+    "2d-bare-back.png": {
+      "sha256": "726c4d8ba0fafb50ec36a07fba6b430573f1b3718641678558f78106afe6832b",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": false
+    }
+  }
+}

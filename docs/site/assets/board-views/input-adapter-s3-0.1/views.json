@@ -1,0 +1,165 @@
+{
+  "id": "input-adapter-s3-0.1",
+  "guide": "test-provisioning/hardware/input-adapter-s3/assembly.md",
+  "pcb_source": "cae23326568930f22d1a242a8664e3631f0b275c:hardware/kicad/Adapter/Adapter ESP32 DevKitC S3/Adapter ESP32 DevKitC S3.kicad_pcb",
+  "pcb_sha256": "555c107794aa8682db10711f2fdafc5d049b9d7ef0c1a98a183f6423b42dd184",
+  "back_components": [
+    "J3"
+  ],
+  "hero": {
+    "front": "assets/board-views/input-adapter-s3-0.1/3d-front.png",
+    "back": "assets/board-views/input-adapter-s3-0.1/3d-back.png"
+  },
+  "plans": {
+    "front": {
+      "png": "assets/board-views/input-adapter-s3-0.1/assembly-front.png",
+      "png_size_px": [
+        1138,
+        2244
+      ],
+      "side": "F.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": false,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    },
+    "back": {
+      "png": "assets/board-views/input-adapter-s3-0.1/assembly-back.png",
+      "png_size_px": [
+        1138,
+        2244
+      ],
+      "side": "B.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": true,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    }
+  },
+  "footprints": [
+    {
+      "reference": "TP1",
+      "value": "Conn_01x02_Socket",
+      "side": "F.Cu",
+      "position_mm": [
+        118.57,
+        104.1175
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "U4",
+      "value": "CD74HC4067M",
+      "side": "F.Cu",
+      "position_mm": [
+        132.69,
+        46.233
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C3",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        136.14,
+        74.562
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C1",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        136.14,
+        36.72
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C2",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        136.14,
+        55.641
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J3",
+      "value": "ESP32_S3_DevKitC_TestPlug",
+      "side": "F.Cu",
+      "position_mm": [
+        121.26,
+        39.49
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "U5",
+      "value": "CD74HC4067M",
+      "side": "F.Cu",
+      "position_mm": [
+        132.69,
+        65.154
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "U6",
+      "value": "CD74HC4067M",
+      "side": "F.Cu",
+      "position_mm": [
+        132.69,
+        84.075
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J1",
+      "value": "Conn_02x05_Odd_Even",
+      "side": "F.Cu",
+      "position_mm": [
+        137.77,
+        102.09
+      ],
+      "rotation_deg": -90
+    }
+  ],
+  "plot_policy": "Orthographic native KiCad rendering. Only model entries are removed in a temporary copy; original copper, solder mask, silkscreen, references and source files remain unchanged.",
+  "removed_model_entries": 8,
+  "asset_sha256": {
+    "assets/board-views/input-adapter-s3-0.1/assembly-front.png": "a44c1b56f9625fdf9f6e7ee13ea2da031263dcc627fabc3673e1cff673361b37",
+    "assets/board-views/input-adapter-s3-0.1/assembly-back.png": "e56c7d904ed514d8b9ded37b0ddb4219a5c680e8cf63056ea131f0f4ae75138c",
+    "assets/board-views/input-adapter-s3-0.1/3d-front.png": "5ced0d6d1df41b70768d587eeb42fd255e0ae6e1c76fa8b03350d21bc65d9c07",
+    "assets/board-views/input-adapter-s3-0.1/3d-back.png": "3c79ee8a94690229dd277575a7e9f691d72dc3d79db94834599b08ed6b27871d"
+  },
+  "license": "EnvNode documentation: see root LICENSE; native KiCad model rights unchanged.",
+  "render_solder_mask": "#1555A0D4"
+}

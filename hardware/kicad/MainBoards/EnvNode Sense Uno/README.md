@@ -2,7 +2,19 @@
 
 EnvNode Sense Uno is an ESP32-DevKitC mainboard with one module slot, eight I²C connectors, four ADC inputs and six GPIO connectors.
 
-## Current revision 0.5
+## Current revision 0.6
+
+[Assembly and bring-up guide (German, PDF)](../../../../docs/pdf/reference/EnvNode_Sense_Uno_Rev0.6_Anleitung.pdf)
+
+Use [ORing Power 0.3](../../Power/ORing%20Power%200.3/README.md).
+The 5 V and system supply jumpers are J6 and J7, respectively.
+Disconnect all sources before moving jumpers. Use one supply at a time.
+Physical acceptance is pending.
+
+Slot A is J5. R5 provides a 10 kΩ pull-up for CS_A. J1–J4 switch the I²C pull-ups.
+U1 is the power module, U2 the 24LC32 and U3 the DevKit.
+
+## Historical revision 0.5
 
 PCB **ENP-00206** is supplied in kit **ENK-00059** with ORing Power Classic 0.2.
 See the [assembly and test guide](https://docs.envnode.de/mainboards/sense-uno/assembly/).
@@ -60,13 +72,13 @@ The board itself does not carry a USB or raw 5 V input connector. Power is conne
 
 The PCB outline and enclosure holes use the `BOX4U-5U310700` geometry. H1 and H2 are M2.5 module-support holes; H3 through H6 are the 4.5 mm enclosure mounting holes.
 
-## Module GPIO assignment
+## Historical module GPIO assignment
 
 Slot A uses GPIO33 (ADC1_CH5) on pin 9 / AUX_GPIO1 and GPIO13 on pin 10 / AUX_GPIO2. AUX_GPIO1 supports digital input, digital output/PWM, or analog input with Wi-Fi active. GPIO4 replaces GPIO33 on the separate JST-PH connector. GPIO32 remains on its separate connector; ADC1 through ADC4 remain GPIO34, GPIO35, GPIO36, and GPIO39. Firmware mappings must reflect the swap.
 
 Revision 0.2 connects I2C0 SDA to pin 5 and SCL to pin 6. The earlier reversed assignment is corrected.
 
-## Validation
+## Historical validation
 
 Run schematic ERC, PCB DRC, and schematic-PCB parity checks after every schematic, footprint, routing, zone, or rule change. Revision 0.2 still requires physical bring-up and production validation; the KiCad consistency checks do not replace electrical, thermal, EMC, environmental, or manufacturing tests. The current procedure is in `Documentation/EnvNode_Weather_Bestueckungs_und_Bringup_Rev0.2.pdf` (updated 18 October 2026 for PCB 0.2.1). It includes the corrected I2C0 and GPIO assignments, passive continuity checks, the corrected C1 description, and SHA-256 fingerprints of the KiCad sources. The recorded ERC/DRC results are the historical checks of 28 September 2026, not a new validation run. The Revision 0.1 PDF remains as a historical reference.
 

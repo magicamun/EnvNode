@@ -1,4 +1,8 @@
-# ORing Power Classic
+# ORing Power
+
+**Aktuelle Revision** · [Aufbau und Prüfung 0.3](bringup-0.3.md) · ENK-00061 · ENP-00207
+
+## Frühere Revisionen
 
 Das Versorgungsmodul wird auf das Mainboard gelötet. Prüfe zuerst die Revision
 am Aufdruck und die Ausführung von J3.

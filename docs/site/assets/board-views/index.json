@@ -886,7 +886,7 @@
     {
       "id": "sense-uno-0.5",
       "guide": "mainboards/sense-uno/assembly.md",
-      "archive": false,
+      "archive": true,
       "metadata": "assets/board-views/sense-uno-0.5/views.json",
       "front": {
         "png": "assets/board-views/sense-uno-0.5/assembly-front.png",
@@ -917,7 +917,7 @@
     {
       "id": "flex-duo-0.11",
       "guide": "mainboards/flex-duo/assembly.md",
-      "archive": false,
+      "archive": true,
       "metadata": "assets/board-views/flex-duo-0.11/views.json",
       "front": {
         "png": "assets/board-views/flex-duo-0.11/assembly-front.png",
@@ -944,6 +944,163 @@
         "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
       },
       "back_components": []
+    },
+    {
+      "id": "flex-duo-0.12",
+      "guide": "mainboards/flex-duo/assembly-0.12.0.md",
+      "archive": false,
+      "metadata": "assets/board-views/flex-duo-0.12/views.json",
+      "front": {
+        "png": "assets/board-views/flex-duo-0.12/assembly-front.png",
+        "png_size_px": [
+          2207,
+          1203
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
+    },
+    {
+      "id": "sense-uno-0.6",
+      "guide": "mainboards/sense-uno/assembly-0.6.md",
+      "archive": false,
+      "metadata": "assets/board-views/sense-uno-0.6/views.json",
+      "front": {
+        "png": "assets/board-views/sense-uno-0.6/assembly-front.png",
+        "png_size_px": [
+          2213,
+          1841
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
+    },
+    {
+      "id": "sense-uno-s3-0.1",
+      "guide": "mainboards/sense-uno-s3/assembly.md",
+      "archive": false,
+      "metadata": "assets/board-views/sense-uno-s3-0.1/views.json",
+      "front": {
+        "png": "assets/board-views/sense-uno-s3-0.1/assembly-front.png",
+        "png_size_px": [
+          2213,
+          1841
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
+    },
+    {
+      "id": "oring-power-0.3",
+      "guide": "mainboards/oring-power/bringup-0.3.md",
+      "archive": false,
+      "metadata": "assets/board-views/oring-power-0.3/views.json",
+      "front": {
+        "png": "assets/board-views/oring-power-0.3/assembly-front.png",
+        "png_size_px": [
+          2315,
+          803
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": []
+    },
+    {
+      "id": "input-adapter-s3-0.1",
+      "guide": "test-provisioning/hardware/input-adapter-s3/assembly.md",
+      "archive": false,
+      "metadata": "assets/board-views/input-adapter-s3-0.1/views.json",
+      "front": {
+        "png": "assets/board-views/input-adapter-s3-0.1/assembly-front.png",
+        "png_size_px": [
+          1138,
+          2244
+        ],
+        "side": "F.Cu",
+        "projection": "orthographic",
+        "component_models": false,
+        "renderer": "KiCad pcb render",
+        "quality": "high",
+        "canvas_size_px": [
+          2800,
+          2800
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "zoom": 0.78,
+        "mirrored_for_back_view": false,
+        "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+      },
+      "back_components": [
+        "J3"
+      ]
     }
   ]
 }

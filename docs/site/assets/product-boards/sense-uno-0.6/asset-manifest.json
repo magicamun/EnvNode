@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "sense-uno-0.6",
+  "guide": "mainboards/sense-uno/assembly-0.6.md",
+  "pcb_source": "main/hardware/kicad/MainBoards/EnvNode Sense Uno/EnvNode Sense Uno.kicad_pcb",
+  "pcb_sha256": "f16cb445815c79588640a67c4bdc6e6226e62278a4bf1eb56389630380be639b",
+  "repository_commit": "800abbf395515839f275c014409021830d1914b9",
+  "generator": "tools/product_assets.py",
+  "renderer": "KiCad pcb render",
+  "bare_render_policy": "Component model entries are removed from a temporary PCB copy; source copper, mask, silkscreen, footprints and pads are unchanged.",
+  "removed_component_models": 37,
+  "assets": {
+    "3d-assembled-front.png": {
+      "sha256": "f9d7126f70e71cbcb913cbfdd1442d0bdf48e710549ec106f4d1bc6e9ea50a6e",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-assembled-back.png": {
+      "sha256": "953b5aced879205fcc9d62499350de1f43f3cf177c44268690eef3c9ceded761",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": true
+    },
+    "3d-bare-front.png": {
+      "sha256": "6792a35652a9aa40540a2112b229d2a0401fc86e45851adebb339fd37bb282ff",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "front",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "3d-bare-back.png": {
+      "sha256": "2a5930017d9f29657cacc416fb97dae3ce86ae1eb0199ec31b9c88b0e5d45871",
+      "size_px": [
+        1768,
+        1768
+      ],
+      "side": "back",
+      "projection": "perspective",
+      "component_models": false
+    },
+    "2d-assembled-front.png": {
+      "sha256": "7b342320816001f25c18f6f9fab68e831d3d0a5ad78c3daad9198bd151ea376c",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-assembled-back.png": {
+      "sha256": "b289b1f1efa486be7badb1c3e38b4d1579d119e4d84f0f5661ac8edce8d03225",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": true
+    },
+    "2d-bare-front.png": {
+      "sha256": "b89838c3f5afda753f553a6a3871aa41a7f59428ef90e8b93e05d7450ddf38bd",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "front",
+      "projection": "orthographic",
+      "component_models": false
+    },
+    "2d-bare-back.png": {
+      "sha256": "e1ba847bd222483fa64a148d58006df6c19a19e55562f26578f6cfb102065808",
+      "size_px": [
+        2384,
+        2384
+      ],
+      "side": "back",
+      "projection": "orthographic",
+      "component_models": false
+    }
+  }
+}

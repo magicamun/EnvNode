@@ -62,16 +62,20 @@ nav:
           - Übersicht: mainboards/index.md
           - Flex Duo:
               - Übersicht: mainboards/flex-duo/index.md
+              - Aufbau und Prüfung 0.12.0: mainboards/flex-duo/assembly-0.12.0.md
               - Aufbau und Prüfung 0.11.0: mainboards/flex-duo/assembly.md
               - Revision 0.11.0: mainboards/flex-duo/revisions/0.11.0.md
               - Frühere Revisionen: mainboards/mini/old-revisions.md
           - Sense Uno:
               - Übersicht: mainboards/sense-uno/index.md
+              - Aufbau und Prüfung 0.6: mainboards/sense-uno/assembly-0.6.md
               - Aufbau und Prüfung 0.5: mainboards/sense-uno/assembly.md
               - Revision 0.5: mainboards/sense-uno/revisions/0.5.md
               - Frühere Revisionen: mainboards/weatherstation/old-revisions.md
+          - Sense Uno S3 0.1: mainboards/sense-uno-s3/assembly.md
           - ORing Power:
               - Übersicht: mainboards/oring-power/index.md
+              - Aufbau und Prüfung 0.3: mainboards/oring-power/bringup-0.3.md
               - Aufbau und Prüfung 0.2: mainboards/oring-power/bringup-0.2.md
               - Frühere Revisionen: mainboards/oring-power/old-revisions.md
       - Module:
@@ -136,6 +140,7 @@ nav:
           - ESP32 DevKitC Adapter:
               - Übersicht: test-provisioning/hardware/input-adapter/index.md
               - Aufbau und elektrische Prüfung: test-provisioning/hardware/input-adapter/assembly.md
+          - ESP32-S3 DevKitC Adapter 0.1: test-provisioning/hardware/input-adapter-s3/assembly.md
           - Modul-Adapter:
               - Übersicht: test-provisioning/hardware/module-adapter/index.md
               - Aufbau und elektrische Prüfung: test-provisioning/hardware/module-adapter/assembly.md

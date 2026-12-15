@@ -1,0 +1,495 @@
+{
+  "id": "sense-uno-s3-0.1",
+  "guide": "mainboards/sense-uno-s3/assembly.md",
+  "pcb_source": "main/hardware/kicad/MainBoards/EnvNode Sense Uno S3/EnvNode Sense Uno S3.kicad_pcb",
+  "pcb_sha256": "ce2713cf1e6f244f380eb1b69049d969ba1222bd3bf2a4e35012c81214815393",
+  "back_components": [],
+  "hero": {
+    "front": "assets/board-views/sense-uno-s3-0.1/3d-front.png"
+  },
+  "plans": {
+    "front": {
+      "png": "assets/board-views/sense-uno-s3-0.1/assembly-front.png",
+      "png_size_px": [
+        2213,
+        1841
+      ],
+      "side": "F.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": false,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    }
+  },
+  "footprints": [
+    {
+      "reference": "R3",
+      "value": "4,7 kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        144.365,
+        73.81
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C3",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        92.488,
+        88.3848
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J4",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        151.55,
+        68.17
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "R2",
+      "value": "4,7 kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        124.305,
+        73.82
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "I2C1_1",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        100.809286
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J5",
+      "value": "Conn_02x07_Odd_Even",
+      "side": "F.Cu",
+      "position_mm": [
+        126.69,
+        81.19
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "H5",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        54.94
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "J2",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        119.61,
+        73.81
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "H2",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        134.31,
+        135.11
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "GPIO1",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        113.16,
+        55.23
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "ADC1",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        68.17,
+        101.35925
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "R5",
+      "value": "10kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        76.12,
+        98.59272
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "H6",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        138.34
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "I2C0_4",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        92.470714
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C1",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        87.751769,
+        111.29
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "U3",
+      "value": "ESP32-S3-DevKitC",
+      "side": "F.Cu",
+      "position_mm": [
+        81.413769,
+        60.49272
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "ADC3",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        68.17,
+        83.845917
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "I2C1_4",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        125.825
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "I2C0_1",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        67.455
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "I2C1_2",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        109.147857
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "U2",
+      "value": "24LC32",
+      "side": "F.Cu",
+      "position_mm": [
+        92.488,
+        93.68022
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "H3",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        63.73,
+        54.94
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "RST1",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        69.85,
+        64.1
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "D2",
+      "value": "1N4148",
+      "side": "F.Cu",
+      "position_mm": [
+        62.89,
+        116.58
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "D1",
+      "value": "1N4148",
+      "side": "F.Cu",
+      "position_mm": [
+        67.45,
+        116.58
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "I2C0_3",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        84.132143
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "GPIO2",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        120.926,
+        55.23
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "R1",
+      "value": "4,7 kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        124.305,
+        68.29
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "GPIO3",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        128.692,
+        55.23
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "J3",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        151.55,
+        73.81
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "J7",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        109.226,
+        127.335
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "R4",
+      "value": "4,7 kOhm",
+      "side": "F.Cu",
+      "position_mm": [
+        144.315,
+        68.17
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "TP1",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        66.17,
+        122.84
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "I2C1_3",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        117.486429
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "U1",
+      "value": "ORingPower_Module_Rev03",
+      "side": "F.Cu",
+      "position_mm": [
+        92.488,
+        133.72
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "H4",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        63.73,
+        138.34
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "ADC2",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        68.17,
+        92.602583
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "H1",
+      "value": "MountingHole",
+      "side": "F.Cu",
+      "position_mm": [
+        134.31,
+        103.11
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "I2C0_2",
+      "value": "Qwiic",
+      "side": "F.Cu",
+      "position_mm": [
+        161.73,
+        75.793571
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "ADC4",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        68.17,
+        75.08925
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "J1",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        119.61,
+        68.25
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "GPIO4",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        136.458,
+        55.23
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "GPIO6",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        151.99,
+        55.23
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "J6",
+      "value": "Conn_01x02_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        75.746,
+        127.335
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "GPIO5",
+      "value": "Conn_01x04_Pin",
+      "side": "F.Cu",
+      "position_mm": [
+        144.224,
+        55.23
+      ],
+      "rotation_deg": -90
+    }
+  ],
+  "plot_policy": "Orthographic native KiCad rendering. Only model entries are removed in a temporary copy; original copper, solder mask, silkscreen, references and source files remain unchanged.",
+  "removed_model_entries": 37,
+  "asset_sha256": {
+    "assets/board-views/sense-uno-s3-0.1/assembly-front.png": "f93d3fc7eaa98b21e717d529ed1b52623e41d564bdb87a0f2ccb5a7a136036c6",
+    "assets/board-views/sense-uno-s3-0.1/3d-front.png": "5700aaabc5c04df2530771e7a188758b983725a768bce01e727a8a323b735b2b"
+  },
+  "license": "EnvNode documentation: see root LICENSE; native KiCad model rights unchanged."
+}

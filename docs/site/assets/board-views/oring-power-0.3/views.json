@@ -1,0 +1,145 @@
+{
+  "id": "oring-power-0.3",
+  "guide": "mainboards/oring-power/bringup-0.3.md",
+  "pcb_source": "main/hardware/kicad/Power/ORing Power 0.3/ORing Power 0.3.kicad_pcb",
+  "pcb_sha256": "b52619dc1ef70808b467c8e7f706e86e9f109e607249bea922b09e3d1fa29f40",
+  "back_components": [],
+  "hero": {
+    "front": "assets/board-views/oring-power-0.3/3d-front.png"
+  },
+  "plans": {
+    "front": {
+      "png": "assets/board-views/oring-power-0.3/assembly-front.png",
+      "png_size_px": [
+        2315,
+        803
+      ],
+      "side": "F.Cu",
+      "projection": "orthographic",
+      "component_models": false,
+      "renderer": "KiCad pcb render",
+      "quality": "high",
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "zoom": 0.78,
+      "mirrored_for_back_view": false,
+      "overlay_calibration": "PCB coordinates are provided separately; pixel mapping requires calibration to the cropped rendering."
+    }
+  },
+  "footprints": [
+    {
+      "reference": "C4",
+      "value": "47uF",
+      "side": "F.Cu",
+      "position_mm": [
+        139.04,
+        107.7
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "U2",
+      "value": "ORingPower_Module",
+      "side": "F.Cu",
+      "position_mm": [
+        128.22,
+        103.5875
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C2",
+      "value": "47uF",
+      "side": "F.Cu",
+      "position_mm": [
+        139.04,
+        102.26
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C1",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        128.22,
+        101.52
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "reference": "J1",
+      "value": "Connector_JST_PH_SMD_01x02_Pin_MP",
+      "side": "F.Cu",
+      "position_mm": [
+        114.7,
+        105.41
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "D2",
+      "value": "SS14",
+      "side": "F.Cu",
+      "position_mm": [
+        144.95,
+        104.415
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "reference": "D1",
+      "value": "SS14",
+      "side": "F.Cu",
+      "position_mm": [
+        130.88,
+        106.6
+      ],
+      "rotation_deg": -90
+    },
+    {
+      "reference": "U1",
+      "value": "LM3940IMP-3.3/NOPB",
+      "side": "F.Cu",
+      "position_mm": [
+        123.17,
+        106.51
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C3",
+      "value": "10uF",
+      "side": "F.Cu",
+      "position_mm": [
+        121.92,
+        101.52
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "reference": "C5",
+      "value": "100nF",
+      "side": "F.Cu",
+      "position_mm": [
+        134.31,
+        107.725
+      ],
+      "rotation_deg": -90
+    }
+  ],
+  "plot_policy": "Orthographic native KiCad rendering. Only model entries are removed in a temporary copy; original copper, solder mask, silkscreen, references and source files remain unchanged.",
+  "removed_model_entries": 9,
+  "asset_sha256": {
+    "assets/board-views/oring-power-0.3/assembly-front.png": "9bf5f5b8f3f557f255468d7d7ebbfecd59c64ca29ebbb93df0d038a37db7b2df",
+    "assets/board-views/oring-power-0.3/3d-front.png": "026df3db4f99f38befc97d713d380529651c676c878a7ebe47034196acd9cd67"
+  },
+  "license": "EnvNode documentation: see root LICENSE; native KiCad model rights unchanged."
+}

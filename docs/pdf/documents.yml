@@ -264,3 +264,49 @@
   - J1.n
   - Bottom-Mount
   - '1:1'
+- source: mainboards/flex-duo/assembly-0.12.0.md
+  target: assets/downloads/EnvNode_Flex_Duo_Rev0.12.0_Anleitung.pdf
+  preview: docs/pdf/reference/EnvNode_Flex_Duo_Rev0.12.0_Anleitung.pdf
+  images: docs/site/assets/board-views/flex-duo-0.12
+  required_text:
+  - ENK-00063
+  - ENP-00209
+  - Messprotokoll
+- source: mainboards/sense-uno/assembly-0.6.md
+  target: assets/downloads/EnvNode_Sense_Uno_Rev0.6_Anleitung.pdf
+  preview: docs/pdf/reference/EnvNode_Sense_Uno_Rev0.6_Anleitung.pdf
+  images: docs/site/assets/board-views/sense-uno-0.6
+  required_text:
+  - ENK-00062
+  - ENP-00208
+  - Messprotokoll
+- source: mainboards/sense-uno-s3/assembly.md
+  target: assets/downloads/EnvNode_Sense_Uno_S3_Rev0.1_Anleitung.pdf
+  preview: docs/pdf/reference/EnvNode_Sense_Uno_S3_Rev0.1_Anleitung.pdf
+  images: docs/site/assets/board-views/sense-uno-s3-0.1
+  required_text:
+  - ENK-00064
+  - ENP-00210
+  - Messprotokoll
+- source: mainboards/oring-power/bringup-0.3.md
+  target: assets/downloads/ORing_Power_Rev0.3_Anleitung.pdf
+  preview: docs/pdf/reference/ORing_Power_Rev0.3_Anleitung.pdf
+  images: docs/site/assets/board-views/oring-power-0.3
+  required_text:
+  - ENK-00061
+  - ENP-00207
+  - Messprotokoll
+- source: test-provisioning/hardware/input-adapter-s3/assembly.md
+  target: assets/downloads/ESP32_S3_DevKitC_Adapter_Rev0.1_Anleitung.pdf
+  preview: docs/pdf/reference/ESP32_S3_DevKitC_Adapter_Rev0.1_Anleitung.pdf
+  images: docs/site/assets/board-views/input-adapter-s3-0.1
+  required_text:
+  - J3
+  - 22,86
+  - L22
+  - R22
+  - I15
+  - I0
+  - Messprotokoll
+  - ENK-00065
+  - ENP-00212

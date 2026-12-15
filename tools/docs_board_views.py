@@ -116,7 +116,14 @@ def create(entry, cli):
     silkscreen = entry.get('render_silkscreen')
     if color:
         apply_render_mask_color(tree, color, silkscreen)
-    back = back_components(tree)
+    # Through-hole headers may plug in from below even on F.Cu footprints.
+    bottom = set(entry.get('bottom_mount_refs', []))
+    if bottom:
+        refs = {p[2] for fp in nodes(tree, 'footprint')
+                for p in nodes(fp, 'property') if p[1] == 'Reference'}
+        if bottom - refs:
+            raise ValueError(f"Unknown bottom-mount references: {sorted(bottom - refs)}")
+    back = sorted(set(back_components(tree)) | bottom)
     dest = SITE / 'assets/board-views' / entry['id']
     dest.mkdir(parents=True, exist_ok=True)
     previous = dest / 'views.json'

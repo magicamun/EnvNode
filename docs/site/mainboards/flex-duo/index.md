@@ -1,5 +1,9 @@
 # EnvNode Flex Duo
 
+**Aktuelle Revision** · [Aufbau und Prüfung 0.12.0](assembly-0.12.0.md) · ENK-00063 · ENP-00209
+
+## Frühere Revisionen
+
 Flex Duo verbindet ein ESP32-DevKitC mit zwei Modulslots, vier JST-SH-Anschlüssen
 für I²C und zwei analogen Eingängen. Die Vorgänger bis PCB 0.10.0 heißen Mini.
 

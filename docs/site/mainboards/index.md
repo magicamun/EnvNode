@@ -2,9 +2,10 @@
 
 | Baustein | Einordnung | Dokumentierter Stand |
 | --- | --- | --- |
-| [EnvNode Flex Duo](flex-duo/index.md) | Kompaktes Mainboard mit zwei Modulslots | PCB 0.11.0 mit JST-PH an TP1 und RST1 |
-| [EnvNode Sense Uno](sense-uno/index.md) | Mainboard mit einem Modulslot und zusätzlichen direkten Anschlüssen | PCB 0.5 mit JST-PH an TP1 und RST1 |
-| [ORing Power](oring-power/index.md) | Aufgelöteter Versorgungsbaustein für Mainboards | Classic 0.2 mit zwei Ausgangsbrücken |
+| [EnvNode Flex Duo](flex-duo/index.md) | Kompaktes Mainboard mit zwei Modulslots | [Aufbau und Prüfung 0.12.0](flex-duo/assembly-0.12.0.md) |
+| [EnvNode Sense Uno S3](sense-uno-s3/assembly.md) | ESP32-S3 mit einem Modulslot | PCB 0.1 |
+| [EnvNode Sense Uno](sense-uno/index.md) | Mainboard mit einem Modulslot und zusätzlichen direkten Anschlüssen | [Aufbau und Prüfung 0.6](sense-uno/assembly-0.6.md) |
+| [ORing Power](oring-power/index.md) | Aufgelöteter Versorgungsbaustein für Mainboards | [Aufbau und Prüfung 0.3](oring-power/bringup-0.3.md) |
 
 Die Produktseiten enthalten Anschlüsse, Versorgung, Bestückung und erste Inbetriebnahme
 sowie die zugehörigen PDF-Anleitungen. Revisionsangaben beziehen sich auf die
