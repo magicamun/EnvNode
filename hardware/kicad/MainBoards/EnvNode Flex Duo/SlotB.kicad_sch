@@ -989,7 +989,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8200fe30-f733-44e9-9184-064f93666423")
-		(property "Reference" "J2"
+		(property "Reference" "J10"
 			(at 120.65 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1093,7 +1093,7 @@
 			)
 			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/7bd2a797-1ced-478c-b7d8-a8f5d3cfea9a"
-					(reference "J2")
+					(reference "J10")
 					(unit 1)
 				)
 			)
@@ -1193,7 +1193,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b9f75ff1-0a0c-42ab-9382-8e2ac2097468")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR013"
 			(at 107.95 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -1260,7 +1260,7 @@
 			)
 			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/7bd2a797-1ced-478c-b7d8-a8f5d3cfea9a"
-					(reference "#PWR09")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)

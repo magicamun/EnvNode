@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 1.8,
-          "width": 1.2
+          "drill": 1.0,
+          "height": 1.7,
+          "width": 1.7
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -78,43 +78,67 @@
       ],
       "drc_exclusions": [
         [
-          "courtyards_overlap|117643794|121029000|5ca41076-67c2-4359-b2eb-5edcf5f1605f|895cbf70-7f59-4610-aa4a-cc81a8e9b921",
-          "Capacitor fits below ESP32"
-        ],
-        [
-          "courtyards_overlap|125177000|82604500|75ad32de-3af3-47ad-b4dd-06e92cf29f68|895cbf70-7f59-4610-aa4a-cc81a8e9b921",
-          "EEPROM fits below ESP32"
-        ],
-        [
-          "courtyards_overlap|128705000|76192500|34b510d8-3742-4f3c-bca2-3955100c37ed|895cbf70-7f59-4610-aa4a-cc81a8e9b921",
+          "courtyards_overlap|112395000|126935000|13f26c71-ff78-49ad-9624-f92f84b598dc|ad0070df-cd66-435d-af00-92d68452c35d",
           ""
         ],
         [
-          "silk_edge_clearance|118402120|72120425|c873bf01-5ff0-44aa-9ce1-8117c60efd05|b54b53e6-2317-4dcb-95e0-0730e4bdbb8a",
+          "courtyards_overlap|117643794|121029000|240449ed-55f3-4686-9366-7edb4754a469|f681ce5a-7ef1-4b6e-9aab-27010a5a2bd5",
+          "Under Socket ESP32"
+        ],
+        [
+          "courtyards_overlap|124897000|78815000|240449ed-55f3-4686-9366-7edb4754a469|7abd73cf-e7b6-4978-8081-d1e1b13fed2f",
+          "Under Socket ESP32"
+        ],
+        [
+          "courtyards_overlap|125177000|82604500|240449ed-55f3-4686-9366-7edb4754a469|55fe841f-7bfe-41f5-9bd9-f3ab2e67ae8b",
+          "Under Socket ESP32"
+        ],
+        [
+          "courtyards_overlap|145875000|126935000|13f26c71-ff78-49ad-9624-f92f84b598dc|1eccf28d-dcec-471b-8b03-906676740cbf",
           ""
         ],
         [
-          "silk_edge_clearance|136385320|72120425|c873bf01-5ff0-44aa-9ce1-8117c60efd05|db3f7d00-90eb-4823-a362-3a4fabdf881e",
+          "pth_inside_courtyard|110630000|126795000|df850b92-f78a-4682-bf43-36e8b5c978ee|13f26c71-ff78-49ad-9624-f92f84b598dc",
           ""
         ],
         [
-          "silk_over_copper|107696000|127874000|7f170d9d-fc20-41de-83f7-e612dfedeb27|379c60c5-e9d2-4745-a93e-911a5c5a046c",
+          "pth_inside_courtyard|144110000|126795000|1839bb10-45fe-467f-afd4-b87178715626|13f26c71-ff78-49ad-9624-f92f84b598dc",
           ""
         ],
         [
-          "silk_over_copper|107696000|131294000|7f170d9d-fc20-41de-83f7-e612dfedeb27|c36a4ffc-d0c8-4b51-abf3-e4d92b027af8",
+          "silk_edge_clearance|107722000|140080000|0a2da70b-e03d-4700-9e97-aed474dd8307|c41c2252-8154-4534-9aeb-dbd7a2ba6148",
           ""
         ],
         [
-          "silk_over_copper|147048000|129414000|2895038a-28c3-41db-abdb-60388f030851|5f9511f1-65d0-4791-91d0-b2358ac2201b",
+          "silk_edge_clearance|107722000|140080000|0a2da70b-e03d-4700-9e97-aed474dd8307|cc6e1573-429f-49c7-b9e0-3a488fe5c670",
           ""
         ],
         [
-          "silk_over_copper|147048000|133164000|2895038a-28c3-41db-abdb-60388f030851|b2526864-2891-4552-a9fb-e476e39131f2",
+          "silk_edge_clearance|118402120|72120425|c873bf01-5ff0-44aa-9ce1-8117c60efd05|18a2e8af-9711-4829-8d45-c11e5aa1f5e0",
           ""
         ],
         [
-          "silk_over_copper|147048000|136390000|2895038a-28c3-41db-abdb-60388f030851|0ed7b57d-46d9-45a1-bdd2-d26194e3f75c",
+          "silk_edge_clearance|136385320|72120425|c873bf01-5ff0-44aa-9ce1-8117c60efd05|920b0189-424a-4d2b-aae1-9b3f904d33e8",
+          ""
+        ],
+        [
+          "silk_edge_clearance|147022000|140080000|0a2da70b-e03d-4700-9e97-aed474dd8307|970f7d99-b81c-42d5-98d3-e01601c89e72",
+          ""
+        ],
+        [
+          "silk_over_copper|107696000|129540000|7f170d9d-fc20-41de-83f7-e612dfedeb27|ee2ea1b5-1187-4c58-9053-c8922f73e232",
+          ""
+        ],
+        [
+          "silk_over_copper|107696000|136390000|7f170d9d-fc20-41de-83f7-e612dfedeb27|143b0f54-8597-4a2f-bdbc-2e3b6829a9b9",
+          ""
+        ],
+        [
+          "silk_over_copper|147048000|131410000|2895038a-28c3-41db-abdb-60388f030851|c9c7731f-17e2-435c-aa9e-709495682a38",
+          ""
+        ],
+        [
+          "silk_over_copper|147048000|136390000|2895038a-28c3-41db-abdb-60388f030851|eaaa3cfd-934d-42dc-bd1e-47bd2696fb1c",
           ""
         ],
         [
@@ -131,6 +155,22 @@
         ],
         [
           "silk_over_copper|69696000|94450000|7f170d9d-fc20-41de-83f7-e612dfedeb27|83c658c3-93b6-490f-b53b-0fc47826e188",
+          ""
+        ],
+        [
+          "silk_overlap|107696000|128780000|7f170d9d-fc20-41de-83f7-e612dfedeb27|7f5defa4-02f7-4d95-8470-fa8af858c308",
+          ""
+        ],
+        [
+          "silk_overlap|107696000|132230000|7f170d9d-fc20-41de-83f7-e612dfedeb27|8b53b73e-2c44-46d3-a6ee-4ba7acd65b35",
+          ""
+        ],
+        [
+          "silk_overlap|147048000|128780000|2895038a-28c3-41db-abdb-60388f030851|83a246f1-de48-416b-b9ff-f3bb5e89b6a6",
+          ""
+        ],
+        [
+          "silk_overlap|147048000|132230000|2895038a-28c3-41db-abdb-60388f030851|f67dd824-d77b-46bf-a1ff-cef9a34256c3",
           ""
         ],
         [
@@ -638,7 +678,7 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "*5V"
+        "pattern": "*5V*"
       }
     ]
   },
@@ -783,7 +823,7 @@
         "uuid": "bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
       }
     ],
-    "used_designators": "TP2,U1-5,C1-2,C5-12,ADC1-2,#PWR1-28,D1-4,NT1-2,J1-4,J6-14,#FLG1-8,I2C0_1-2,JP1-4,H1-10,R1-8,JP_I2C0_SCL1,JP_I2C0_SDA1,JP_I2C1_SCL1,JP_I2C1_SDA1",
+    "used_designators": "JP_I2C1_SDA1,JP_I2C1_SCL1,JP_I2C0_SDA1,JP_I2C0_SCL1,R1-8,H1-10,JP1-4,J1-14,NT1-2,D1-4,#PWR1-28,ADC1-2,U1-5,C1-2,C5-12,#FLG1-10,I2C0_1-2,RST1,TP1-2",
     "variants": []
   },
   "sheets": [
