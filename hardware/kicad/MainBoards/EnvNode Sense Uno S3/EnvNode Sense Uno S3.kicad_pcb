@@ -11752,12 +11752,6 @@
 		(path "/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7/70ac1047-fdee-467a-84d1-f80644009bbd")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "5" "3" "4")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11841,16 +11835,85 @@
 			(layer "F.SilkS")
 			(uuid "2c6b0f5a-485e-4d28-ac4e-64e0d54eb5bf")
 		)
-		(fp_rect
-			(start -21.5 -6.25)
+		(fp_line
+			(start -21.5 -4.55)
+			(end -1.6 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "4184dcd0-940f-48d4-9533-19840a8707cc")
+		)
+		(fp_line
+			(start -21.5 7.25)
+			(end -21.5 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "17e88537-7fef-4674-8aca-83a357a3562c")
+		)
+		(fp_line
+			(start -1.6 -6.25)
+			(end 1.6 -6.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "866bdae1-5230-490d-8d3a-15f10225916c")
+		)
+		(fp_line
+			(start -1.6 -4.55)
+			(end -1.6 -6.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "be7af546-e9cb-434d-8a83-d2ac40d9581f")
+		)
+		(fp_line
+			(start 1.6 -6.25)
+			(end 1.6 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "e5acf007-f722-4361-8970-8d422c90c2c5")
+		)
+		(fp_line
+			(start 1.6 -4.55)
+			(end 21.5 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "04b40b0a-42fa-41f5-b9d4-8b9f80765566")
+		)
+		(fp_line
+			(start 21.5 -4.55)
 			(end 21.5 7.25)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
-			(fill no)
 			(layer "F.CrtYd")
-			(uuid "96659aee-ff3f-446e-995d-9572c579a1e7")
+			(uuid "9f1dc2cc-f8d0-47f6-9085-d5285f9f64e9")
+		)
+		(fp_line
+			(start 21.5 7.25)
+			(end -21.5 7.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "08906054-adee-4f20-9a0d-ff9f086d5400")
 		)
 		(fp_rect
 			(start -19.5 -4.25)

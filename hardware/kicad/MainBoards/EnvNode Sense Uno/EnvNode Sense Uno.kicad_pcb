@@ -9198,12 +9198,6 @@
 		(path "/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7/56ebfbe6-08b8-40e3-a759-368939a0b20f")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "5" "3" "4")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9287,16 +9281,85 @@
 			(layer "F.SilkS")
 			(uuid "5972be9f-da66-4c29-8642-69ff74d27874")
 		)
-		(fp_rect
-			(start -21.5 -6.25)
+		(fp_line
+			(start -21.5 -4.55)
+			(end -1.6 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "577024c9-d3e5-4b4e-b549-416a66550f5d")
+		)
+		(fp_line
+			(start -21.5 7.25)
+			(end -21.5 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "1d476c4a-cace-4e06-9d11-6e2598c32315")
+		)
+		(fp_line
+			(start -1.6 -6.25)
+			(end 1.6 -6.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "09c195cb-0d95-4f3c-9d5c-649101829f1e")
+		)
+		(fp_line
+			(start -1.6 -4.55)
+			(end -1.6 -6.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "0ea86fa8-7f9e-42a3-8a6a-600369977dd9")
+		)
+		(fp_line
+			(start 1.6 -6.25)
+			(end 1.6 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "81dbe388-dc0f-4d3f-ad01-5a011bb1de18")
+		)
+		(fp_line
+			(start 1.6 -4.55)
+			(end 21.5 -4.55)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "94eeec91-48f2-4c8f-bcec-92e8e5762b44")
+		)
+		(fp_line
+			(start 21.5 -4.55)
 			(end 21.5 7.25)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
-			(fill no)
 			(layer "F.CrtYd")
-			(uuid "5ee42d80-0a4d-4cb9-b972-5c896d8a353b")
+			(uuid "857697a0-13ac-4d9e-8353-1a23482e7f80")
+		)
+		(fp_line
+			(start 21.5 7.25)
+			(end -21.5 7.25)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "69a5f6ba-abb5-4da0-b38f-b90fe5cd0779")
 		)
 		(fp_rect
 			(start -19.5 -4.25)

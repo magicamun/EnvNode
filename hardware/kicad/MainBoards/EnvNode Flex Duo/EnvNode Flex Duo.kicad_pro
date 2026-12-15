@@ -78,10 +78,6 @@
       ],
       "drc_exclusions": [
         [
-          "courtyards_overlap|112395000|126935000|13f26c71-ff78-49ad-9624-f92f84b598dc|ad0070df-cd66-435d-af00-92d68452c35d",
-          ""
-        ],
-        [
           "courtyards_overlap|117643794|121029000|240449ed-55f3-4686-9366-7edb4754a469|f681ce5a-7ef1-4b6e-9aab-27010a5a2bd5",
           "Under Socket ESP32"
         ],
@@ -92,18 +88,6 @@
         [
           "courtyards_overlap|125177000|82604500|240449ed-55f3-4686-9366-7edb4754a469|55fe841f-7bfe-41f5-9bd9-f3ab2e67ae8b",
           "Under Socket ESP32"
-        ],
-        [
-          "courtyards_overlap|145875000|126935000|13f26c71-ff78-49ad-9624-f92f84b598dc|1eccf28d-dcec-471b-8b03-906676740cbf",
-          ""
-        ],
-        [
-          "pth_inside_courtyard|110630000|126795000|df850b92-f78a-4682-bf43-36e8b5c978ee|13f26c71-ff78-49ad-9624-f92f84b598dc",
-          ""
-        ],
-        [
-          "pth_inside_courtyard|144110000|126795000|1839bb10-45fe-467f-afd4-b87178715626|13f26c71-ff78-49ad-9624-f92f84b598dc",
-          ""
         ],
         [
           "silk_edge_clearance|107722000|140080000|0a2da70b-e03d-4700-9e97-aed474dd8307|c41c2252-8154-4534-9aeb-dbd7a2ba6148",
