@@ -1191,6 +1191,12 @@
 		(uuid "2318758a-74dd-45bf-a29c-22b236144398")
 	)
 	(junction
+		(at 148.59 176.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "32c18f1e-e9fd-4c05-8d37-8a947ea6616f")
+	)
+	(junction
 		(at 71.12 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1640,6 +1646,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 176.53) (xy 148.59 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c4e6821-6293-4a26-bb70-9774c65068dc")
+	)
+	(wire
+		(pts
 			(xy 90.17 35.56) (xy 90.17 49.53)
 		)
 		(stroke
@@ -2060,6 +2076,16 @@
 	)
 	(wire
 		(pts
+			(xy 148.59 176.53) (xy 153.67 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5d77e37-06d7-4a6b-b1b7-70e5cdf2b8fe")
+	)
+	(wire
+		(pts
 			(xy 147.32 35.56) (xy 147.32 49.53)
 		)
 		(stroke
@@ -2436,7 +2462,7 @@
 	)
 	(global_label "+3V3_DEVKIT"
 		(shape input)
-		(at 142.24 176.53 0)
+		(at 153.67 176.53 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2446,7 +2472,7 @@
 		)
 		(uuid "3113dfde-9157-4ce3-8d67-6925581f8c81")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.6228 176.53 0)
+			(at 169.0528 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4796,6 +4822,84 @@
 			(project "EnvNode Flex Duo"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 148.59 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c59a2b4-c659-43fa-95f1-ffa0a8a09b5c")
+		(property "Reference" "#FLG011"
+			(at 148.59 174.625 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 152.908 172.974 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 148.59 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8425078c-80ab-42f6-a142-13b5d29bb4a4")
+		)
+		(instances
+			(project "EnvNode Flex Duo"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
+					(reference "#FLG011")
 					(unit 1)
 				)
 			)

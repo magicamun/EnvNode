@@ -451,10 +451,6 @@
 		(color 0 0 0 0)
 		(uuid "c543d962-b2f6-4969-9ac7-e08ea43b7c15")
 	)
-	(no_connect
-		(at 0.6858 0.6858)
-		(uuid "98ea39eb-ca83-4e26-9ce2-68e92532ad7a")
-	)
 	(wire
 		(pts
 			(xy 139.7 46.99) (xy 139.7 48.26)
