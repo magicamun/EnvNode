@@ -8,6 +8,8 @@ For supported operation, the module-identification EEPROM and its decoupling cap
 
 See the [Sense Uno S3 integration and release checks](Integration.md) and [InvenTree BOM worksheet](BOM.csv).
 
+[Bring-up und Prüfprotokoll für Sense Uno S3](../../../../../docs/bringup/SX1262-Remote-Rev0.1.md)
+
 ## Host interface
 
 The E22 is connected to the EnvNode host as follows:
