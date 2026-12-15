@@ -1,0 +1,12 @@
+Reference,Quantity,Value,Footprint,IPN,MPN,Notes
+"C1,C3,C4",3,100nF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,,
+C2,1,22uF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,,Verify effective capacitance at 3.3 V
+J1,1,Conn_02x07_Odd_Even,EnvNode-Footprints:PinHeader_2x07_P2.54mm_Vertical_Bottom,,,Bottom mount; verify mating height
+JDBG1,1,Conn_02x05_Odd_Even,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,,,Confirm header or bare test pads
+JRF1,1,Conn_01x03_Pin,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,,RF control logic only; confirm header or bare test pads
+Q1,1,BC817,Package_TO_SOT_SMD:SOT-23,,,
+"R1,R2,R4",3,10kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,,
+R3,1,1kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,,
+U1,1,PCA9536D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,,
+U2,1,EBYTE_E22-900M22S,EnvNode-Footprints:EBYTE_E22-900M22S,,,EBYTE; verify exact variant and antenna
+U3,1,24LC32,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,,Required; provision for slot A

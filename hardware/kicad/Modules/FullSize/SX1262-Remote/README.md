@@ -1,10 +1,12 @@
 # EnvNode FullSize SX1262 Remote Radio Module
 
-This KiCad 10 project implements a Revision 0.3 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
+This KiCad 10 project implements a Revision 0.1 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
 
 The board uses the 38 mm × 64 mm FullSize outline, bottom-mounted 2 × 7 THT module connector, two M2.5 support holes and the standard module-identification EEPROM circuit.
 
 For supported operation, the module-identification EEPROM and its decoupling capacitor must be populated, and the EEPROM must contain a valid descriptor matching SX1262-Remote. Operation without module identification is not supported; the manual fallback described for DuoRelay and AnalogHydroPressure does not apply. This is a module requirement, not a statement that automatic radio-driver activation is already implemented.
+
+See the [Sense Uno S3 integration and release checks](Integration.md) and [InvenTree BOM worksheet](BOM.csv).
 
 ## Host interface
 
@@ -24,7 +26,7 @@ The PCA9536 GPIO expander is connected to I2C0. I2C1 remains unused by the radio
 
 ## RF-switch control
 
-E22 DIO2 is connected directly to TXEN and must be enabled as the SX1262 RF-switch control output in firmware (`SetDIO2AsRfSwitchCtrl`). A BC847 NPN inverter generates the complementary RXEN signal:
+E22 DIO2 is connected directly to TXEN and must be enabled as the SX1262 RF-switch control output in firmware (`SetDIO2AsRfSwitchCtrl`). A BC817 NPN inverter generates the complementary RXEN signal:
 
 - DIO2/TXEN high: TXEN high, RXEN low, transmit path enabled.
 - DIO2/TXEN low: TXEN low, RXEN high, receive path enabled.
