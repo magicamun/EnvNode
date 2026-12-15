@@ -905,7 +905,7 @@
 					)
 				)
 			)
-			(property "Footprint" "EnvNode-Footprints:ESP32_S3_DevKitC_TestPlug_2x22_P2.54mm_Row25.40mm"
+			(property "Footprint" "EnvNode-Footprints:ESP32_S3_DevKitC_TestPlug_2x22_P2.54mm_Row22.86mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -927,7 +927,7 @@
 					)
 				)
 			)
-			(property "Description" "Passive 38-contact DevKitC test adapter; all contacts independent. EnvNode LICENSE applies."
+			(property "Description" "Passive 44-contact ESP32-S3 DevKitC test adapter; all contacts independent. EnvNode LICENSE applies."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3689,7 +3689,7 @@
 				)
 			)
 		)
-		(property "Footprint" "EnvNode-Footprints:ESP32_S3_DevKitC_TestPlug_2x22_P2.54mm_Row25.40mm"
+		(property "Footprint" "EnvNode-Footprints:ESP32_S3_DevKitC_TestPlug_2x22_P2.54mm_Row22.86mm"
 			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3711,7 +3711,7 @@
 				)
 			)
 		)
-		(property "Description" "Passive 38-contact DevKitC test adapter; all contacts independent. EnvNode LICENSE applies."
+		(property "Description" "Passive 44-contact ESP32-S3 DevKitC test adapter; all contacts independent. EnvNode LICENSE applies."
 			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
