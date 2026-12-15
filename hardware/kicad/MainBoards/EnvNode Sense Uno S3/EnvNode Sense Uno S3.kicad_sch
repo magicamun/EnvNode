@@ -749,6 +749,12 @@
 		)
 	)
 	(junction
+		(at 149.86 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2e1753df-19a3-4ec0-a43f-c805d46ce40e")
+	)
+	(junction
 		(at 116.84 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -838,6 +844,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 132.08) (xy 149.86 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3449e2c0-c653-4d93-aab0-5a9fecefa138")
+	)
+	(wire
+		(pts
 			(xy 125.73 128.27) (xy 125.73 121.92)
 		)
 		(stroke
@@ -855,6 +871,16 @@
 			(type default)
 		)
 		(uuid "3dde8ac2-0913-4043-94fe-bd8025f8f1b4")
+	)
+	(wire
+		(pts
+			(xy 149.86 132.08) (xy 151.13 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4514e466-efea-455c-9142-c4f4590ac81e")
 	)
 	(wire
 		(pts
@@ -1502,7 +1528,7 @@
 	)
 	(global_label "+3V3_DEVKIT"
 		(shape input)
-		(at 144.78 132.08 0)
+		(at 151.13 132.08 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1512,7 +1538,7 @@
 		)
 		(uuid "5a18a858-bfad-43e6-8238-e76a35f98c04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.1628 132.08 0)
+			(at 166.5128 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3813,6 +3839,83 @@
 			(project "EnvNode Sense Uno S3"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
 					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 149.86 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea12e40a-4b25-4ffd-9967-1650766e67a5")
+		(property "Reference" "#FLG07"
+			(at 149.86 130.175 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 149.86 128.016 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "48151913-263d-47a6-a2dc-78eb988e6e5f")
+		)
+		(instances
+			(project "EnvNode Sense Uno S3"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1"
+					(reference "#FLG07")
 					(unit 1)
 				)
 			)

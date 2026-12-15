@@ -5,7 +5,7 @@
 	(uuid "5ba69e81-554d-40c8-8865-26c6e5a5f024")
 	(paper "A4")
 	(lib_symbols
-		(symbol "EnvNode-Symbols:ORingPower_S3_Module"
+		(symbol "EnvNode-Symbols:ORingPower_Module_Rev03"
 			(pin_names
 				(offset 1.016)
 			)
@@ -15,7 +15,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 10.16 0)
+				(at 0 13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -24,8 +24,8 @@
 					)
 				)
 			)
-			(property "Value" "ORingPower_Module"
-				(at 0 7.62 0)
+			(property "Value" "ORingPower_Module_Rev03"
+				(at 0 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -34,7 +34,7 @@
 					)
 				)
 			)
-			(property "Footprint" "EnvNode-Footprints:ORingPower_S3_Module_Castellated"
+			(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier_Rev03"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -56,7 +56,7 @@
 					)
 				)
 			)
-			(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface for S3"
+			(property "Description" "EnvNode ORing Power Rev. 0.3, 39 x 11 mm, five-pin castellated module"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -67,7 +67,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "EnvNode ORing Power S3 castellated module power supply"
+			(property "ki_keywords" "EnvNode ORing Power Rev03 castellated module power supply"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -78,7 +78,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "ORingPower*"
+			(property "ki_fp_filters" "ORingPower*_Rev03"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -89,7 +89,7 @@
 					)
 				)
 			)
-			(symbol "ORingPower_S3_Module_0_1"
+			(symbol "ORingPower_Module_Rev03_0_1"
 				(rectangle
 					(start -10.16 6.35)
 					(end 10.16 -6.35)
@@ -102,7 +102,7 @@
 					)
 				)
 			)
-			(symbol "ORingPower_S3_Module_1_1"
+			(symbol "ORingPower_Module_Rev03_1_1"
 				(pin passive line
 					(at -12.7 2.54 0)
 					(length 2.54)
@@ -434,12 +434,6 @@
 		(uuid "0bcc169c-c7c5-48da-aeb9-d7c619b28e0b")
 	)
 	(junction
-		(at 165.1 85.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4b7b8e5a-063a-4859-9fdd-30be3ce2acda")
-	)
-	(junction
 		(at 129.54 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -463,7 +457,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 85.09) (xy 171.45 85.09)
+			(xy 158.75 85.09) (xy 171.45 85.09)
 		)
 		(stroke
 			(width 0)
@@ -490,16 +484,6 @@
 			(type default)
 		)
 		(uuid "39c4f917-9647-40d7-ba12-a58a63ab645d")
-	)
-	(wire
-		(pts
-			(xy 158.75 85.09) (xy 165.1 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "60020fed-cedd-4174-8ddc-b33b38689de7")
 	)
 	(wire
 		(pts
@@ -732,85 +716,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 165.1 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7ff9a38a-394b-46db-9dc0-4b295a1a8488")
-		(property "Reference" "#FLG04"
-			(at 165.1 83.185 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 160.528 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 165.1 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 165.1 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 165.1 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1c51afea-9f31-4965-a8a3-4978055566cd")
-		)
-		(instances
-			(project "EnvNode Sense Uno S3"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7"
-					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "EnvNode-Symbols:ORingPower_S3_Module")
+		(lib_id "EnvNode-Symbols:ORingPower_Module_Rev03")
 		(at 146.05 87.63 0)
 		(unit 1)
 		(body_style 1)
@@ -820,7 +726,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "845ccfcb-f54e-4e23-8644-392560ca0ff4")
+		(uuid "70ac1047-fdee-467a-84d1-f80644009bbd")
 		(property "Reference" "U1"
 			(at 146.05 96.52 0)
 			(show_name no)
@@ -831,7 +737,7 @@
 				)
 			)
 		)
-		(property "Value" "ORingPower_Module"
+		(property "Value" "ORingPower_Module_Rev03"
 			(at 146.05 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -841,7 +747,7 @@
 				)
 			)
 		)
-		(property "Footprint" "EnvNode-Footprints:ORingPower_S3_Carrier"
+		(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier_Rev03"
 			(at 146.05 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -863,7 +769,7 @@
 				)
 			)
 		)
-		(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface for S3"
+		(property "Description" "EnvNode ORing Power Rev. 0.3, 39 x 11 mm, five-pin castellated module"
 			(at 146.05 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -874,20 +780,20 @@
 				)
 			)
 		)
-		(pin "3"
-			(uuid "d8c77195-8cb0-4633-983e-a4847a25d04c")
-		)
-		(pin "4"
-			(uuid "2fb8b9ce-550e-43b2-809c-dcb6b68434e2")
-		)
 		(pin "5"
-			(uuid "a0abb508-7ef5-437b-b9e6-bb7fb4fb23fa")
+			(uuid "f4415b83-7e7d-42f5-bd0b-507272594e0b")
 		)
 		(pin "1"
-			(uuid "ee918f7e-b089-4091-83bb-1c0eb19a7750")
+			(uuid "ebb631e8-8773-47df-b6c2-0ea6e91f619e")
 		)
 		(pin "2"
-			(uuid "6715a303-1577-41fb-9a84-4c1ec041d0e0")
+			(uuid "4625b104-8c66-45ff-819d-83a7d621d6f6")
+		)
+		(pin "3"
+			(uuid "2fa96c39-34a4-45cf-a3b5-43c58a67e1d7")
+		)
+		(pin "4"
+			(uuid "d86a58be-1057-42d6-a5f7-f8cda4fac0e3")
 		)
 		(instances
 			(project "EnvNode Sense Uno S3"
