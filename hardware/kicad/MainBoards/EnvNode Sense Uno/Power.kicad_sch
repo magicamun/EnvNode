@@ -5,7 +5,7 @@
 	(uuid "5ba69e81-554d-40c8-8865-26c6e5a5f024")
 	(paper "A4")
 	(lib_symbols
-		(symbol "EnvNode-Symbols:ORingPower_Module"
+		(symbol "EnvNode-Symbols:ORingPower_Module_Rev03"
 			(pin_names
 				(offset 1.016)
 			)
@@ -15,7 +15,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 10.16 0)
+				(at 0 13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -24,8 +24,8 @@
 					)
 				)
 			)
-			(property "Value" "ORingPower_Module"
-				(at 0 7.62 0)
+			(property "Value" "ORingPower_Module_Rev03"
+				(at 0 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -34,7 +34,7 @@
 					)
 				)
 			)
-			(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier"
+			(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier_Rev03"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -56,7 +56,7 @@
 					)
 				)
 			)
-			(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface"
+			(property "Description" "EnvNode ORing Power Rev. 0.3, 39 x 11 mm, five-pin castellated module"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -67,7 +67,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "EnvNode ORing Power castellated module power supply"
+			(property "ki_keywords" "EnvNode ORing Power Rev03 castellated module power supply"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -78,7 +78,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "ORingPower*"
+			(property "ki_fp_filters" "ORingPower*_Rev03"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -89,7 +89,7 @@
 					)
 				)
 			)
-			(symbol "ORingPower_Module_0_1"
+			(symbol "ORingPower_Module_Rev03_0_1"
 				(rectangle
 					(start -10.16 6.35)
 					(end 10.16 -6.35)
@@ -102,9 +102,9 @@
 					)
 				)
 			)
-			(symbol "ORingPower_Module_1_1"
+			(symbol "ORingPower_Module_Rev03_1_1"
 				(pin passive line
-					(at -12.7 -2.54 0)
+					(at -12.7 2.54 0)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -122,7 +122,7 @@
 					)
 				)
 				(pin passive line
-					(at -12.7 2.54 0)
+					(at -12.7 -2.54 0)
 					(length 2.54)
 					(name "+5V"
 						(effects
@@ -140,9 +140,9 @@
 					)
 				)
 				(pin passive line
-					(at 12.7 -3.81 180)
+					(at 12.7 2.54 180)
 					(length 2.54)
-					(name "+3V3_EXT"
+					(name "+3V3_DEVKIT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -158,9 +158,9 @@
 					)
 				)
 				(pin passive line
-					(at 12.7 0 180)
+					(at 12.7 -2.54 180)
 					(length 2.54)
-					(name "+3V3_DEVKIT"
+					(name "+3V3_EXT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -176,7 +176,7 @@
 					)
 				)
 				(pin passive line
-					(at 12.7 3.81 180)
+					(at 0 8.89 270)
 					(length 2.54)
 					(name "+3V3_SYS"
 						(effects
@@ -428,188 +428,166 @@
 		)
 	)
 	(junction
-		(at 129.54 85.09)
+		(at 128.27 52.07)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0bcc169c-c7c5-48da-aeb9-d7c619b28e0b")
+		(uuid "0a0d571d-6637-4a6a-b876-39e763ed5905")
 	)
 	(junction
-		(at 165.1 87.63)
+		(at 161.29 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4b7b8e5a-063a-4859-9fdd-30be3ce2acda")
+		(uuid "555295bc-b94a-44b9-b1c7-8d63fa4e223e")
 	)
 	(junction
-		(at 129.54 90.17)
+		(at 128.27 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cff8eb6e-d1c3-4337-ac10-5a93af213bad")
+		(uuid "ece046ff-0dfa-4a5f-8055-fd904bb240c7")
 	)
 	(junction
-		(at 165.1 83.82)
+		(at 146.05 44.45)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f1404b9a-4648-4c98-afca-ad71c9c6c41b")
-	)
-	(no_connect
-		(at 158.75 91.44)
-		(uuid "12b2fa43-c8d2-4ed6-8831-d25c089972a7")
+		(uuid "f9d66a8e-9f99-4ec4-8951-16e35ba72806")
 	)
 	(wire
 		(pts
-			(xy 124.46 85.09) (xy 129.54 85.09)
+			(xy 128.27 57.15) (xy 133.35 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0273fb80-b125-418a-b703-6506ea63b095")
+		(uuid "0f0cd9f3-1067-4196-9dbd-29cb9e4a42d4")
 	)
 	(wire
 		(pts
-			(xy 165.1 87.63) (xy 171.45 87.63)
+			(xy 123.19 52.07) (xy 128.27 52.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1a2ce890-6d84-479c-a765-1155df2aa58e")
+		(uuid "225e9388-ba2e-414b-9d18-3c018ee292c3")
 	)
 	(wire
 		(pts
-			(xy 165.1 83.82) (xy 171.45 83.82)
+			(xy 161.29 57.15) (xy 166.37 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "222eac89-c927-48c2-88f9-2bb9b0181100")
+		(uuid "82e20fb9-317e-42ca-b452-90c720fc6a6d")
 	)
 	(wire
 		(pts
-			(xy 129.54 90.17) (xy 133.35 90.17)
+			(xy 158.75 52.07) (xy 166.37 52.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "39c4f917-9647-40d7-ba12-a58a63ab645d")
+		(uuid "8937d2bb-b318-4e9d-a4b7-a64726f04f7e")
 	)
 	(wire
 		(pts
-			(xy 158.75 87.63) (xy 165.1 87.63)
+			(xy 146.05 41.91) (xy 146.05 44.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "60020fed-cedd-4174-8ddc-b33b38689de7")
+		(uuid "ba35250c-0905-4797-a023-613901d49ca3")
 	)
 	(wire
 		(pts
-			(xy 124.46 90.17) (xy 129.54 90.17)
+			(xy 128.27 52.07) (xy 133.35 52.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6bebb30a-bb1b-4904-b66c-cb1042e8a3cf")
+		(uuid "c718f83f-d838-4d7c-a9a5-d457c5e145fd")
 	)
 	(wire
 		(pts
-			(xy 158.75 83.82) (xy 165.1 83.82)
+			(xy 158.75 57.15) (xy 161.29 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8307c8c7-0348-49d4-9d67-ddb258981fbc")
+		(uuid "cd517dde-326e-40cf-9631-e7abbea1cc7d")
 	)
 	(wire
 		(pts
-			(xy 129.54 85.09) (xy 133.35 85.09)
+			(xy 146.05 44.45) (xy 146.05 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fcec81a2-bc65-47e5-835d-372c9ecd01b2")
+		(uuid "e26a553c-e955-4812-887b-c79198b79a32")
 	)
-	(global_label "+3V3_SYS"
+	(wire
+		(pts
+			(xy 123.19 57.15) (xy 128.27 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e809450a-9a24-457a-bdd4-3f0d32c94733")
+	)
+	(hierarchical_label "+3V3_SYS"
 		(shape output)
-		(at 171.45 83.82 0)
-		(fields_autoplaced yes)
+		(at 146.05 41.91 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "2fb6cb52-86fd-4e24-9593-451e0df009c0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 183.9904 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "17971644-e889-41c6-8072-a5b33ee08bf8")
 	)
-	(global_label "+5V"
-		(shape input)
-		(at 124.46 85.09 180)
-		(fields_autoplaced yes)
+	(hierarchical_label "+5V_EXT"
+		(shape output)
+		(at 123.19 57.15 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "3e6bfe39-77b2-4119-a1fa-52886f33eb18")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 117.6043 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "704d6d9b-fba5-445e-afd0-eb5d0d707d20")
 	)
-	(global_label "+3V3_DEVKIT"
+	(hierarchical_label "+3V3_EXT"
 		(shape output)
-		(at 171.45 87.63 0)
-		(fields_autoplaced yes)
+		(at 166.37 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "94eebfdc-c759-4900-a255-4621ee91e0c2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.8328 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+		(uuid "8d22f69f-2b35-4fbf-8b6a-eec94c771a11")
+	)
+	(hierarchical_label "+3V3_DEVKIT"
+		(shape input)
+		(at 166.37 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
+		(uuid "d7d4f0ed-cf6c-4fe7-b5b9-6f74ed5d1c06")
 	)
 	(symbol
-		(lib_id "EnvNode-Symbols:ORingPower_Module")
-		(at 146.05 87.63 0)
+		(lib_id "EnvNode-Symbols:ORingPower_Module_Rev03")
+		(at 146.05 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -618,9 +596,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "3bc23af2-546f-467a-9154-65639779b344")
+		(uuid "56ebfbe6-08b8-40e3-a759-368939a0b20f")
 		(property "Reference" "U1"
-			(at 146.05 77.47 0)
+			(at 146.05 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -629,8 +607,8 @@
 				)
 			)
 		)
-		(property "Value" "ORingPower_Module"
-			(at 146.05 80.01 0)
+		(property "Value" "ORingPower_Module_Rev03"
+			(at 146.05 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -639,8 +617,8 @@
 				)
 			)
 		)
-		(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier"
-			(at 146.05 87.63 0)
+		(property "Footprint" "EnvNode-Footprints:ORingPower_Carrier_Rev03"
+			(at 146.05 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -651,7 +629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 87.63 0)
+			(at 146.05 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -661,8 +639,8 @@
 				)
 			)
 		)
-		(property "Description" "EnvNode ORing Power module, five-pin castellated mainboard interface"
-			(at 146.05 87.63 0)
+		(property "Description" "EnvNode ORing Power Rev. 0.3, 39 x 11 mm, five-pin castellated module"
+			(at 146.05 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -671,21 +649,21 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "1"
-			(uuid "213f59af-b9e0-4872-9e88-31d2de1ad7f9")
 		)
 		(pin "4"
-			(uuid "dfe73c3f-df3c-4355-8c4e-ab52fe300f61")
+			(uuid "8c14c3fa-272d-4b29-8862-a456398e2241")
 		)
-		(pin "5"
-			(uuid "da1e5e9e-0254-4c7f-acd2-6abc33965f51")
+		(pin "1"
+			(uuid "77a2dd91-cd55-46a0-bb2e-ed59ced90725")
 		)
 		(pin "3"
-			(uuid "c861b8f9-a1e1-4230-b59f-115f76c32cdf")
+			(uuid "7892df7f-c8aa-4679-bbfa-52c76fb87035")
 		)
 		(pin "2"
-			(uuid "b58153a0-7908-43e3-99e0-2afaa59a1458")
+			(uuid "ff259cfc-5029-46b9-b1e5-e8276f9dca12")
+		)
+		(pin "5"
+			(uuid "e7d21bd4-03fb-4f16-b1fd-906120bd2f56")
 		)
 		(instances
 			(project "EnvNode Sense Uno"
@@ -697,8 +675,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 124.46 90.17 270)
+		(lib_id "power:PWR_FLAG")
+		(at 128.27 52.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -706,10 +684,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "69942389-5ae4-4bf7-a8fa-70992bc0d360")
-		(property "Reference" "#PWR03"
-			(at 118.11 90.17 0)
+		(uuid "65b72db9-53be-4b78-a369-2167e913147a")
+		(property "Reference" "#FLG08"
+			(at 128.27 50.165 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -719,8 +696,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 121.92 90.1699 90)
+		(property "Value" "PWR_FLAG"
+			(at 128.27 39.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -731,7 +708,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 90.17 0)
+			(at 128.27 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -742,7 +719,86 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 90.17 0)
+			(at 128.27 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 128.27 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a09f131-714d-43f9-8b72-5fa23f488e62")
+		)
+		(instances
+			(project "EnvNode Sense Uno"
+				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7"
+					(reference "#FLG08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 123.19 52.07 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69942389-5ae4-4bf7-a8fa-70992bc0d360")
+		(property "Reference" "#PWR03"
+			(at 116.84 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 120.65 52.0699 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 123.19 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 123.19 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -753,7 +809,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 124.46 90.17 0)
+			(at 123.19 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -777,7 +833,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 129.54 85.09 0)
+		(at 128.27 57.15 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -785,10 +841,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6cd412ee-56c7-4283-a4b7-e38e4d874037")
 		(property "Reference" "#FLG01"
-			(at 129.54 83.185 0)
+			(at 128.27 59.055 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -799,17 +854,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 129.54 81.28 0)
+			(at 123.698 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 85.09 0)
+			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -820,7 +876,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 85.09 0)
+			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -831,7 +887,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 129.54 85.09 0)
+			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -855,7 +911,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 165.1 87.63 180)
+		(at 146.05 44.45 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -863,10 +919,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7ff9a38a-394b-46db-9dc0-4b295a1a8488")
-		(property "Reference" "#FLG04"
-			(at 165.1 89.535 0)
+		(uuid "9bd5a3fa-1cd6-44a0-8062-1624d426d8f4")
+		(property "Reference" "#FLG05"
+			(at 144.145 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -877,17 +932,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 165.1 93.98 0)
+			(at 133.35 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 87.63 0)
+			(at 146.05 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -898,7 +954,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 87.63 0)
+			(at 146.05 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -909,7 +965,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 165.1 87.63 0)
+			(at 146.05 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -920,12 +976,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c51afea-9f31-4965-a8a3-4978055566cd")
+			(uuid "5aa4097b-187e-4147-9b8f-1dfeb8c0c88f")
 		)
 		(instances
 			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7"
-					(reference "#FLG04")
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -933,7 +989,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 165.1 83.82 0)
+		(at 161.29 57.15 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -941,10 +997,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a7df78ba-f2ee-435d-9e89-bf299a6d7736")
 		(property "Reference" "#FLG03"
-			(at 165.1 81.915 0)
+			(at 161.29 59.055 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -955,17 +1010,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 165.1 80.01 0)
+			(at 156.972 60.706 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 83.82 0)
+			(at 161.29 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -976,7 +1032,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 83.82 0)
+			(at 161.29 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -987,7 +1043,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 165.1 83.82 0)
+			(at 161.29 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1004,84 +1060,6 @@
 			(project "EnvNode Sense Uno"
 				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7"
 					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 129.54 90.17 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ec30cded-3645-45e4-9845-58f231ec4f1d")
-		(property "Reference" "#FLG02"
-			(at 129.54 92.075 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 129.54 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 129.54 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "13a1e48f-07e9-4d20-8aa3-86a059222aa0")
-		)
-		(instances
-			(project "EnvNode Sense Uno"
-				(path "/bb35dba2-ff1a-441b-885c-8dff8d3b7ea1/9b31db05-eafb-48ad-a1a1-f8bfed50e2e7"
-					(reference "#FLG02")
 					(unit 1)
 				)
 			)

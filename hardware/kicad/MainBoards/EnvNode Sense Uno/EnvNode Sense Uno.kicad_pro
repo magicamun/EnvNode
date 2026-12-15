@@ -78,16 +78,16 @@
       ],
       "drc_exclusions": [
         [
-          "courtyards_overlap|82219794|105329259|b73fa4ce-e367-44e4-ade7-15eec2051a74|e4711b70-6648-48d9-a6a4-344542d98999",
-          "Unter dem Sockel des ESP32"
+          "courtyards_overlap|82101794|105329259|b73fa4ce-e367-44e4-ade7-15eec2051a74|e4711b70-6648-48d9-a6a4-344542d98999",
+          "Unter dem Sockel ESP32"
         ],
         [
-          "courtyards_overlap|89473000|63115259|3584c18e-6d1f-495e-bcef-f2cba2413733|e4711b70-6648-48d9-a6a4-344542d98999",
-          "Unter dem Sockel des ESP32"
+          "courtyards_overlap|89355000|63115259|3584c18e-6d1f-495e-bcef-f2cba2413733|e4711b70-6648-48d9-a6a4-344542d98999",
+          "Unter dem Sockel ESP32"
         ],
         [
-          "courtyards_overlap|89753000|66904759|b7df1890-431e-443a-bf25-5f313d03eb3e|e4711b70-6648-48d9-a6a4-344542d98999",
-          "Unter dem Sockel des ESP32"
+          "courtyards_overlap|89635000|66904759|b7df1890-431e-443a-bf25-5f313d03eb3e|e4711b70-6648-48d9-a6a4-344542d98999",
+          "Unter dem Sockel ESP32"
         ]
       ],
       "meta": {
@@ -570,7 +570,7 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "*5V"
+        "pattern": "*5V*"
       }
     ]
   },
