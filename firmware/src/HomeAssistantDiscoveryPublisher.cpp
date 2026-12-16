@@ -15,8 +15,9 @@ namespace {
 static_assert(SupportedMeasurementTypeCount <= 32, "Discovery masks must cover all measurement types");
 
 
+// Including time or datetime would republish the entire system status every second.
 const char* const SystemKeys[] = {
-    "date", "time", "datetime", "version", "build", "git_commit", "git_branch",
+    "date", "version", "build", "git_commit", "git_branch",
     "build_identity", "device_name", "hostname", "ip_address"
 };
 

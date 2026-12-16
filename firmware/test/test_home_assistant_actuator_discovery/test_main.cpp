@@ -356,12 +356,17 @@ void test_system_uses_display_reader_and_large_discovery() {
     TEST_ASSERT_FALSE(state.retained);
     TEST_ASSERT_EQUAL_STRING("envnode/Weather_Station/system/1/status", state.topic.c_str());
     assertContains(state.payload, "\"hostname\":\"Test node\"");
-    assertContains(state.payload, "\"time\":null");
+    assertContains(state.payload, "\"date\":null");
+    TEST_ASSERT_TRUE(state.payload.find("\"time\":") == std::string::npos);
+    TEST_ASSERT_TRUE(state.payload.find("\"datetime\":") == std::string::npos);
     const auto& discovery = fixture.mqtt.messages.back().payload;
     assertContains(discovery, "value_json.hostname");
+    assertContains(discovery, "value_json.date }}");
+    TEST_ASSERT_TRUE(discovery.find("_system_time") == std::string::npos);
+    TEST_ASSERT_TRUE(discovery.find("_system_datetime") == std::string::npos);
     assertContains(discovery, "_controller_4_rain_end_detected");
     TEST_ASSERT_TRUE(discovery.size() > 16384);
-    TEST_ASSERT_EQUAL_UINT32(83, publisher.lastEntityCount());
+    TEST_ASSERT_EQUAL_UINT32(81, publisher.lastEntityCount());
 }
 
 void test_controller_type_change_removes_previous_inputs() {

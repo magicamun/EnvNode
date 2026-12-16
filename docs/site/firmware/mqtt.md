@@ -92,11 +92,14 @@ Beim RainDetector sind `rain_start`, `rain_end` und `rain_end_detected`
 UTC-Zeitpunkte im ISO-8601-Format oder `null`, solange kein Zeitstempel vorliegt.
 `heater_percent` entspricht dem angezeigten Schaltzustand mit 0 oder 100 Prozent.
 
-`envnode/<device>/system/1/status` enthält Ortsdatum, Uhrzeit, Datum mit Uhrzeit,
+`envnode/<device>/system/1/status` enthält Ortsdatum,
 Firmwareversion, Buildnummer, Git-Commit, Branch, Buildkennung, Gerätenamen,
 Hostname und IP-Adresse. Das Gerät sendet bei Verbindung und bei Änderungen
 höchstens einmal pro Sekunde ohne Retain. Fehlende Werte sind `null`.
 Home Assistant führt diese Angaben als Diagnosewerte.
+Die Uhrzeit (`time`) und die Kombination aus Datum und Uhrzeit (`datetime`)
+bleiben auf dem Display verfügbar. EnvNode lässt beide im MQTT-Systemstatus
+weg, damit die laufende Uhr keine sekündlichen Nachrichten auslöst.
 
 ## Örtlicher Druck und Meereshöhendruck
 
