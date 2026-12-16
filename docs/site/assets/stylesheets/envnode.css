@@ -33,7 +33,16 @@
   --md-footer-fg-color--lighter: var(--envnode-secondary);
 }
 .md-typeset :is(h1, h2, h3, h4, h5, h6) { color: var(--envnode-gold); }
-.md-header { border-bottom: 3px solid var(--envnode-cover); }
+/* Keep Safari's inactive tab titles legible when switching back to the docs. */
+.md-header {
+  background-color: var(--envnode-neutral);
+  color: var(--envnode-text);
+  border-bottom: 3px solid var(--envnode-cover);
+}
+.md-header .md-search {
+  --md-primary-bg-color: var(--envnode-text);
+  --md-primary-bg-color--light: var(--envnode-text);
+}
 .md-typeset table:not([class]) { border-color: var(--envnode-rule); }
 .md-typeset table:not([class]) th {
   background: var(--envnode-info);

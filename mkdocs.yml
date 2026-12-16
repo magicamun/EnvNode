@@ -34,7 +34,7 @@ markdown_extensions:
   - pymdownx.superfences
   - tables
 extra_css:
-  - assets/stylesheets/envnode.css?v=20261028-board-views
+  - assets/stylesheets/envnode.css?v=20261216-safari
 hooks:
   - tools/docs_assets.py
 nav:
