@@ -1,4 +1,5 @@
 #include "BoardProfile.h"
+#include "GpioCapabilities.h"
 #include <initializer_list>
 #include <new>
 #include <cstring>
@@ -22,9 +23,12 @@ bool selectionFrozen = false;
 } // namespace
 
 namespace {
-bool usablePin(uint8_t pin,bool output) {
-    const bool gpio=(pin<=5&&pin!=1&&pin!=3)||(pin>=12&&pin<=19)||(pin>=21&&pin<=23)||(pin>=25&&pin<=27)||(pin>=32&&pin<=36)||pin==39;
-    return gpio&&(!output||pin<34);
+bool usablePin(uint8_t pin, bool output) {
+    // Keep the existing EnvNode port-map allowlist independent of chip capabilities.
+    const bool allowed = (pin <= 5 && pin != 1 && pin != 3)
+        || (pin >= 12 && pin <= 19) || (pin >= 21 && pin <= 23)
+        || (pin >= 25 && pin <= 27) || (pin >= 32 && pin <= 36) || pin == 39;
+    return allowed && (output ? supportsDigitalOutput(pin) : supportsDigitalInput(pin));
 }
 struct OwnedBoardProfile {
     char name[96]; char labels[32][8];
