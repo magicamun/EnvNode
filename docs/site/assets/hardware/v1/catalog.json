@@ -19,11 +19,11 @@
     },
     {
       "id": "mini-0.8-pcb0.8.1",
-      "filename": "mini-0.8-pcb0.8.1.833936d4b9754f7b311022c08708c97785cd80ad9b7a913a8e11101c44d22d94.json",
-      "sha256": "833936d4b9754f7b311022c08708c97785cd80ad9b7a913a8e11101c44d22d94",
-      "portMap": "mini-0.8-pcb0.8.1.6456b8732cbb59fc4c0d75d9eb60bfcb487f0c6434ce4ffd6bb6d28135e2258a.portmap.cbor",
-      "portMapSha256": "6456b8732cbb59fc4c0d75d9eb60bfcb487f0c6434ce4ffd6bb6d28135e2258a",
-      "portMapBytes": 120
+      "filename": "mini-0.8-pcb0.8.1.75ef762f9ab0c6dbc7fb44ab6ebb8f153ba797fee82070f0dad15466d688aaaa.json",
+      "sha256": "75ef762f9ab0c6dbc7fb44ab6ebb8f153ba797fee82070f0dad15466d688aaaa",
+      "portMap": "mini-0.8-pcb0.8.1.398008df0e80a11934081a93e27c0f028915882861582ee214a8e7c759e197eb.portmap.cbor",
+      "portMapSha256": "398008df0e80a11934081a93e27c0f028915882861582ee214a8e7c759e197eb",
+      "portMapBytes": 117
     },
     {
       "id": "weather-0.3-pcb0.3.0",
@@ -35,19 +35,19 @@
     },
     {
       "id": "mini-0.9-pcb0.9.0",
-      "filename": "mini-0.9-pcb0.9.0.eca377c15292854ebff68a8d10bdb945ef2c32e9a7068547058b82df4cf0a320.json",
-      "sha256": "eca377c15292854ebff68a8d10bdb945ef2c32e9a7068547058b82df4cf0a320",
-      "portMap": "mini-0.9-pcb0.9.0.67ec5da85b34040190ca7fbb7509e9405e6259d97f221f6524a0bff415e5846b.portmap.cbor",
-      "portMapSha256": "67ec5da85b34040190ca7fbb7509e9405e6259d97f221f6524a0bff415e5846b",
-      "portMapBytes": 120
+      "filename": "mini-0.9-pcb0.9.0.8b3dbc926513819f19b35202e287c61f7891ad50d6ddd158f670f724c2208fb4.json",
+      "sha256": "8b3dbc926513819f19b35202e287c61f7891ad50d6ddd158f670f724c2208fb4",
+      "portMap": "mini-0.9-pcb0.9.0.806de0887f13fbdda8d938bb1b495b8c5db00bfb238263bda4e762b2fc4262d5.portmap.cbor",
+      "portMapSha256": "806de0887f13fbdda8d938bb1b495b8c5db00bfb238263bda4e762b2fc4262d5",
+      "portMapBytes": 117
     },
     {
       "id": "mini-0.10-pcb0.10.0",
-      "filename": "mini-0.10-pcb0.10.0.c603cee798f42896553c5e71599a4b264ace57902c7bdb6cfdf53bf89bee5d48.json",
-      "sha256": "c603cee798f42896553c5e71599a4b264ace57902c7bdb6cfdf53bf89bee5d48",
-      "portMap": "mini-0.10-pcb0.10.0.ff157c28e16d2ab1ff8f608088e6dbc0d3f0172f4034ec42775cb1d6a3a7bc8b.portmap.cbor",
-      "portMapSha256": "ff157c28e16d2ab1ff8f608088e6dbc0d3f0172f4034ec42775cb1d6a3a7bc8b",
-      "portMapBytes": 120
+      "filename": "mini-0.10-pcb0.10.0.d23e6f5c918a7c7ba6ff81532bf3e41c69c9b1af41dde0ea3deaa35ae018bbbb.json",
+      "sha256": "d23e6f5c918a7c7ba6ff81532bf3e41c69c9b1af41dde0ea3deaa35ae018bbbb",
+      "portMap": "mini-0.10-pcb0.10.0.6360f68bb6036256d2099c5077675539ab0dd4ad8a960baba63cd815867775c1.portmap.cbor",
+      "portMapSha256": "6360f68bb6036256d2099c5077675539ab0dd4ad8a960baba63cd815867775c1",
+      "portMapBytes": 117
     },
     {
       "id": "weather-0.4-pcb0.4",
@@ -59,11 +59,11 @@
     },
     {
       "id": "flex-duo-0.11-pcb0.11.0",
-      "filename": "flex-duo-0.11-pcb0.11.0.141b940500121ad5f8f68af235302eed5321b30439efc03e566f47883ba4a657.json",
-      "sha256": "141b940500121ad5f8f68af235302eed5321b30439efc03e566f47883ba4a657",
-      "portMap": "flex-duo-0.11-pcb0.11.0.0d72276af8f784385ab6c71548c7c52b0d34c28f0f642611ee8fdba832a9967e.portmap.cbor",
-      "portMapSha256": "0d72276af8f784385ab6c71548c7c52b0d34c28f0f642611ee8fdba832a9967e",
-      "portMapBytes": 124
+      "filename": "flex-duo-0.11-pcb0.11.0.458bec72c0308658617b15449cbffce4a82036bb323248a20a6cd5ef624bcee5.json",
+      "sha256": "458bec72c0308658617b15449cbffce4a82036bb323248a20a6cd5ef624bcee5",
+      "portMap": "flex-duo-0.11-pcb0.11.0.4161bafaf738c08e20effdd97b72f4836fa4ebb1a036fad87c728a74259536ee.portmap.cbor",
+      "portMapSha256": "4161bafaf738c08e20effdd97b72f4836fa4ebb1a036fad87c728a74259536ee",
+      "portMapBytes": 121
     },
     {
       "id": "sense-uno-0.5-pcb0.5",

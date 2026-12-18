@@ -56,7 +56,6 @@ const BoardGpioCapability Hardware2Gpios[] = {
     {GpioResource(5), "GPIO5", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(13), "GPIO13", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(14), "GPIO14", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
-    {GpioResource(15), "GPIO15", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(16), "GPIO16", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(17), "GPIO17", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(18), "GPIO18", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
@@ -78,12 +77,12 @@ const BoardModuleSlotCapability Hardware2Slots[] = {
     {ModuleSlot::A, 82, GpioResource(33), GpioResource(13), GpioResource(5), true},
     {ModuleSlot::B, 83, GpioResource(32), GpioResource(14), GpioResource(27), true},
 };
-const BoardProfile Hardware2Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,8}, Hardware2Gpios, 17, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
+const BoardProfile Hardware2Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,8}, Hardware2Gpios, 16, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
 const BoardProfile Hardware3Profile = {static_cast<BoardProfileId>(1), "EnvNode Weather", {0,3}, Hardware1Gpios, 16, Hardware1Buses, 2, Hardware1Slots, 1, GpioResource(18), GpioResource(19), GpioResource(23)};
-const BoardProfile Hardware4Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,9}, Hardware2Gpios, 17, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
-const BoardProfile Hardware5Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,10}, Hardware2Gpios, 17, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
+const BoardProfile Hardware4Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,9}, Hardware2Gpios, 16, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
+const BoardProfile Hardware5Profile = {static_cast<BoardProfileId>(2), "EnvNode Mini", {0,10}, Hardware2Gpios, 16, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
 const BoardProfile Hardware6Profile = {static_cast<BoardProfileId>(1), "EnvNode Weather", {0,4}, Hardware1Gpios, 16, Hardware1Buses, 2, Hardware1Slots, 1, GpioResource(18), GpioResource(19), GpioResource(23)};
-const BoardProfile Hardware7Profile = {static_cast<BoardProfileId>(2), "EnvNode Flex Duo", {0,11}, Hardware2Gpios, 17, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
+const BoardProfile Hardware7Profile = {static_cast<BoardProfileId>(2), "EnvNode Flex Duo", {0,11}, Hardware2Gpios, 16, Hardware2Buses, 2, Hardware2Slots, 2, GpioResource(18), GpioResource(19), GpioResource(23)};
 const BoardProfile Hardware8Profile = {static_cast<BoardProfileId>(1), "EnvNode Sense Uno", {0,5}, Hardware1Gpios, 16, Hardware1Buses, 2, Hardware1Slots, 1, GpioResource(18), GpioResource(19), GpioResource(23)};
 const BoardProfile* const BoardProfiles[] = {&Hardware0Profile,&Hardware1Profile,&Hardware2Profile};
 const BoardProfile* const RevisionProfiles[] = {&Hardware0Profile,&Hardware1Profile,&Hardware2Profile,&Hardware3Profile,&Hardware4Profile,&Hardware5Profile,&Hardware6Profile,&Hardware7Profile,&Hardware8Profile};

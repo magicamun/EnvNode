@@ -188,10 +188,15 @@ def port_map_bytes(r):
         [p['spiBus'][k] for k in ('clock','miso','mosi')]])
 
 def generate(profiles=None):
+    if profiles is None:
+        profiles = records()
+    _, conflicts = gpio_nc_report(profiles)
+    if conflicts:
+        raise ValueError('GPIO conflict: ' + '\nGPIO conflict: '.join(conflicts))
     runtime, identity, maps = HEADER, HEADER, HEADER
     outputs, catalog, provisioning_catalog = {}, [], []
     resource_symbols = {}
-    for i,r in enumerate(records() if profiles is None else profiles):
+    for i,r in enumerate(profiles):
         symbol = f'Hardware{i}'
         p=r['provisioning']
         resource_start=len(runtime)
@@ -283,15 +288,18 @@ if __name__=='__main__':
     if args.gpio_matrix:
         print(gpio_matrix(profiles))
         raise SystemExit(0)
-    matrix, conflicts = gpio_nc_report(profiles)
-    for conflict in conflicts:
-        print('GPIO conflict:', conflict, file=sys.stderr)
-    if args.gpio_nc_matrix:
-        print(matrix)
-        raise SystemExit(0)
-    if args.check_gpio_nc:
-        raise SystemExit(1 if conflicts else 0)
-    for name,content in generate(profiles).items():
+    if args.gpio_nc_matrix or args.check_gpio_nc:
+        matrix, conflicts = gpio_nc_report(profiles)
+        for conflict in conflicts:
+            print('GPIO conflict:', conflict, file=sys.stderr)
+        if args.gpio_nc_matrix:
+            print(matrix)
+        raise SystemExit(1 if args.check_gpio_nc and conflicts else 0)
+    try:
+        outputs = generate(profiles)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    for name,content in outputs.items():
         path=ROOT/name
         if args.check:
             if not path.exists() or (path.read_bytes() if isinstance(content,bytes) else path.read_text())!=content: raise SystemExit('Out of date: '+name)

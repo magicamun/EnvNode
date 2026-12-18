@@ -53,16 +53,6 @@
         ]
       },
       {
-        "gpio": 15,
-        "name": "GPIO15",
-        "capabilities": [
-          "GpioCapability::DigitalInput",
-          "GpioCapability::DigitalOutput",
-          "GpioCapability::Interrupt",
-          "GpioCapability::InternalPullup"
-        ]
-      },
-      {
         "gpio": 16,
         "name": "GPIO16",
         "capabilities": [

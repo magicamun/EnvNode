@@ -115,6 +115,16 @@ class GpioProfilesTest(unittest.TestCase):
         self.assertIn('| 12 | NC |', matrix)
         self.assertIn('| 18 | NC+P |', matrix)
 
+    def test_generation_rejects_nc_before_emitting_assets(self):
+        self.record['testing'] = {'socket': [
+            {'number': 26, 'net': 'unconnected-(U3-GPIO4-Pad26)'}]}
+        with self.assertRaisesRegex(ValueError, 'probe GPIO 4 .*NC vs I'):
+            profiles.generate([self.record])
+
+    def test_published_profiles_have_no_nc_conflicts(self):
+        _, conflicts = profiles.gpio_nc_report(profiles.records())
+        self.assertEqual([], conflicts)
+
     def test_nc_is_scoped_to_the_individual_revision(self):
         second = dict(self.record, id='other', testing={'socket': [
             {'number': 26, 'net': 'unconnected-(U3-GPIO4-Pad26)'}]})

@@ -19,8 +19,9 @@ führt nicht zu einem Schreibfehler.
 
 ## Eine gepflegte Quelle
 
-`firmware/hardware-profiles/*.json` enthält die fünf vorhandenen Boardrevisionen:
-Mainboard 0.3, Weather 0.2/0.3 und Mini 0.8/0.9. Jeder Datensatz verbindet:
+Die neun Boardprofile in `firmware/hardware-profiles/*.json` beschreiben
+Mainboard 0.3, Weather 0.2 bis 0.4, Mini 0.8 bis 0.10, Flex Duo 0.11 und
+Sense Uno 0.5. Jeder Datensatz enthält folgende Angaben.
 
 - Identität und Revision;
 - Provisioning-Bus/-Adresse und Capability-/GPIO-Zuordnung einschließlich Slots;
@@ -52,6 +53,28 @@ Tester-CBOR-/C++-/Bilddateien. Generierte Tabellen und Dateien nicht separat
 pflegen. Die veröffentlichten Tester-v1-Dateien bleiben bytegleich.
 Dateinamen der neuen JSON-Datensätze enthalten ihren SHA-256; der Katalog referenziert
 sie. Diese Dateien werden erst mit einem regulären Docs-Deployment öffentlich.
+
+## Verbindliche Prüfung nicht angeschlossener GPIOs
+
+Das Hardwareprofil ist die maßgebliche Quelle der boardspezifischen Ressourcen.
+Ein physisch nicht angeschlossener GPIO darf weder als allgemeiner Anschluss
+noch als Bus- oder Modulleitung angeboten werden. Die Korrektur erfolgt im
+Quellprofil. Die Classic-Plattformfreigabe bleibt davon unabhängig.
+
+Der Generator bricht vor dem Schreiben ab, sobald ein explizit mit GPIO-Nummer
+benanntes NC-Netz in `testing.socket` einer Rolle in `provisioning` widerspricht.
+Fehlende Sockeldaten bleiben unbekannt. Die Prüfung ersetzt keinen elektrischen
+Nachweis. Beide Diagnosebefehle lassen die erzeugten Dateien unverändert.
+
+```sh
+python3 firmware/scripts/generate_hardware_profiles.py --gpio-nc-matrix
+python3 firmware/scripts/generate_hardware_profiles.py --check-gpio-nc
+```
+
+[B13](FirmwareArchitectureB13.md) entfernt GPIO 15 aus Mini 0.8, 0.9, 0.10 und
+Flex Duo 0.11. Geräte mit einer älteren PortMap übernehmen die Korrektur erst
+durch erneute Provisionierung mit dem korrigierten Profil. Ein Firmwareupdate
+allein ersetzt die gespeicherte PortMap nicht.
 
 ## Physische Belegung und Anzeige
 
