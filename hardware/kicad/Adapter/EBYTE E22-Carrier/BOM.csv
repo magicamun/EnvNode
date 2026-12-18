@@ -1,0 +1,6 @@
+Reference,Quantity,Value,Footprint,IPN,MPN,Notes
+PCB,1,EBYTE E22-Carrier Rev. 0.2,,ENP-00216,,Bare PCB
+C1,1,100nF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,ENP-00006,,
+C2,1,22uF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,ENP-00163,,Required on carrier. Verify effective capacitance at 3.3 V
+J1,22,E22_Carrier_2x11,EnvNode-Footprints:E22_Carrier_2x11_P2.54mm_W25.4mm,ENP-00145,,22 raw positions. Cut two 1x11 male strips. Remove pin 21 and fit underneath
+U2,1,EBYTE_E22-900M22S,EnvNode-Footprints:EBYTE_E22-900M22S,ENP-00213,,EBYTE. Use IPEX antenna
