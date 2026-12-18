@@ -2,6 +2,7 @@
 // One SCT slot owns the classic ESP32 ADC DMA / I2S0.
 #ifdef ENVNODE_SCT_DMA
 #include "Sct013Sensor.h"
+#include "AdcChannelMap.h"
 #include "SctSignal/LowPass.h"
 #include "SctSignal/RmsWindow.h"
 #include <driver/adc.h>
@@ -105,14 +106,9 @@ EspSctInput::~EspSctInput(){
     if(owner==this){releaseDma();owner=nullptr;}
 }
 bool EspSctInput::begin(uint8_t gpio,uint32_t hz){
-    int ch;
-    switch(gpio){
-        case 34:ch=ADC1_CHANNEL_6;break;
-        case 35:ch=ADC1_CHANNEL_7;break;
-        case 36:ch=ADC1_CHANNEL_0;break;
-        case 39:ch=ADC1_CHANNEL_3;break;
-        default:return false;
-    }
+    AdcChannel adc;
+    if (!resolveAdcChannel(gpio, adc) || adc.unit != 1) return false;
+    const int ch = adc.channel;
     if(owner)return owner==this && channel_==ch && cutoff==hz;
     if(!uploadPaused && startDma(ch)!=ESP_OK){releaseDma();return false;}
     recovering=attemptedRecovery=false;lastRecovery=lastErrorReport=0;

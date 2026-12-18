@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-EnvNode-Use-and-Redistribution-1.0
 #include "Sct013Sensor.h"
 #ifdef ARDUINO_ARCH_ESP32
+#include "AdcChannelMap.h"
 #include <driver/adc.h>
 #include <esp_adc_cal.h>
 #include <esp_timer.h>
@@ -16,7 +17,7 @@ struct Channel {
     SemaphoreHandle_t lock=nullptr;
     esp_timer_handle_t timer=nullptr;
     bool running=false;
-    adc1_channel_t channel=ADC1_CHANNEL_6;
+    adc1_channel_t channel{};
     esp_adc_cal_characteristics_t calibration{};
     uint32_t hz=0;
     EnvNode::SctTiming timing;
@@ -27,9 +28,7 @@ struct Channel {
     LowPass filter{200,2000};
     EnvNode::SctWindow completed;
 };
-constexpr uint8_t pins[]={34,35,36,39};
-constexpr adc1_channel_t adcChannels[]={ADC1_CHANNEL_6,ADC1_CHANNEL_7,ADC1_CHANNEL_0,ADC1_CHANNEL_3};
-Channel channels[4];
+Channel channels[EnvNode::AdcChannelMap::Count];
 void acquire(void* context) {
     auto& c=*static_cast<Channel*>(context);
     xSemaphoreTake(c.lock,portMAX_DELAY);
@@ -74,10 +73,11 @@ EspSctInput::~EspSctInput() {
 }
 bool EspSctInput::begin(uint8_t gpio,uint32_t cutoff) {
 #ifdef ARDUINO_ARCH_ESP32
+    AdcChannel adc;
+    uint8_t index;
+    if (!resolveAdcChannel(gpio, adc, &index) || adc.unit != 1) return false;
     // Runtime rollback may call begin again on the existing live instance.
-    if (channel_>=0) return gpio==pins[channel_] && channels[channel_].hz==cutoff;
-    int index=0; while(index<4 && pins[index]!=gpio) ++index;
-    if(index==4)return false;
+    if (channel_>=0) return index==channel_ && channels[index].hz==cutoff;
     auto& c=channels[index];
     if (!c.lock) c.lock=xSemaphoreCreateMutex();
     if (!c.lock) return false;
@@ -89,7 +89,7 @@ bool EspSctInput::begin(uint8_t gpio,uint32_t cutoff) {
         ok=esp_timer_create(&args,&c.timer)==ESP_OK;
     }
     if (ok) {
-        c.channel=adcChannels[index];
+        c.channel=static_cast<adc1_channel_t>(adc.channel);
         ok=adc1_config_width(ADC_WIDTH_BIT_12)==ESP_OK &&
             adc1_config_channel_atten(c.channel,ADC_ATTEN_DB_12)==ESP_OK;
     }

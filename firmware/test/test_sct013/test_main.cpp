@@ -2,6 +2,7 @@
 #include <unity.h>
 #include <Arduino.h>
 #include "Sct013Sensor.h"
+#include "AdcChannelMap.h"
 #include "UnitConverter.h"
 using namespace EnvNode;
 HardwareSerial Serial;
@@ -43,4 +44,29 @@ void test_interval_boundaries() {
     TEST_ASSERT_EQUAL_UINT32(2,t.longIntervals);
     TEST_ASSERT_EQUAL_INT(3500,t.maxGapUs);
 }
-int main(){UNITY_BEGIN();RUN_TEST(test_interval_boundaries);RUN_TEST(test_calibrated_gate_and_faults);return UNITY_END();}
+void test_classic_adc_routes_and_context_indices() {
+    const uint8_t pins[] = {34, 35, 36, 39};
+    const uint8_t channels[] = {6, 7, 0, 3};
+    TEST_ASSERT_EQUAL_UINT8(4, AdcChannelMap::Count);
+    for (uint8_t i = 0; i < 4; ++i) {
+        AdcChannel adc{};
+        uint8_t index = 255;
+        TEST_ASSERT_TRUE(resolveAdcChannel(pins[i], adc, &index));
+        TEST_ASSERT_EQUAL_UINT8(1, adc.unit);
+        TEST_ASSERT_EQUAL_UINT8(channels[i], adc.channel);
+        TEST_ASSERT_EQUAL_UINT8(i, index);
+    }
+}
+
+void test_unmapped_adc_pins_are_rejected() {
+    for (unsigned pin = 0; pin <= 255; ++pin) {
+        if (pin == 34 || pin == 35 || pin == 36 || pin == 39) continue;
+        AdcChannel adc{};
+        TEST_ASSERT_FALSE(resolveAdcChannel(static_cast<uint8_t>(pin), adc));
+    }
+}
+
+int main(){UNITY_BEGIN();
+    RUN_TEST(test_classic_adc_routes_and_context_indices);
+    RUN_TEST(test_unmapped_adc_pins_are_rejected);
+    RUN_TEST(test_interval_boundaries);RUN_TEST(test_calibrated_gate_and_faults);return UNITY_END();}
