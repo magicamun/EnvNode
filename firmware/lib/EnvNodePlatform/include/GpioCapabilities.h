@@ -25,4 +25,14 @@ constexpr bool supportsDigitalInput(uint8_t gpio) {
 constexpr bool supportsDigitalOutput(uint8_t gpio) {
     return gpio < 64 && (GpioCapabilities::OutputMask & (UINT64_C(1) << gpio)) != 0;
 }
+
+// Classic PortMap analog range, not a list of every ADC channel on the chip.
+constexpr bool supportsAnalogInput(uint8_t gpio) {
+    return gpio >= 32 && gpio <= 39;
+}
+
+// On Classic the internal pull-up and output masks coincide.
+constexpr bool supportsInternalPullup(uint8_t gpio) {
+    return supportsDigitalOutput(gpio);
+}
 }

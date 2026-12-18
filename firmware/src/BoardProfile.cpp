@@ -42,8 +42,12 @@ bool boardPortMapRuntimeSupported(const BoardPortMap& p,DescriptorSemanticVersio
     uint64_t gpioPins=0,busPins=0,slotPins=0;
     bool identityBus=false;
     for(size_t i=0;i<p.gpioCount;++i){const auto& g=p.gpios[i];
-        if(!usablePin(g.pin,(g.capabilities&10)!=0)||!g.capabilities||(g.capabilities&~31)
-            ||((g.capabilities&16)&&g.pin<32)||((gpioPins>>g.pin)&1))return false;
+        const auto caps = static_cast<GpioCapability>(g.capabilities);
+        if (!g.capabilities || (g.capabilities & ~31)
+            || !usablePin(g.pin, hasGpioCapabilities(caps, GpioCapability::DigitalOutput))
+            || (hasGpioCapabilities(caps, GpioCapability::InternalPullup) && !supportsInternalPullup(g.pin))
+            || (hasGpioCapabilities(caps, GpioCapability::AnalogInput) && !supportsAnalogInput(g.pin))
+            || ((gpioPins >> g.pin) & 1)) return false;
         gpioPins|=UINT64_C(1)<<g.pin;
     }
     uint8_t buses=0,slots=0;

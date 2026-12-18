@@ -57,6 +57,8 @@ void test_classic_gpio_capabilities_cover_every_pin_byte() {
         const bool input = pin < 24 || (pin >= 25 && pin <= 27) || (pin >= 32 && pin <= 39);
         TEST_ASSERT_EQUAL(input, supportsDigitalInput(pin));
         TEST_ASSERT_EQUAL(input && pin < 34, supportsDigitalOutput(pin));
+        TEST_ASSERT_EQUAL(input && pin < 34, supportsInternalPullup(pin));
+        TEST_ASSERT_EQUAL(pin >= 32 && pin <= 39, supportsAnalogInput(pin));
     }
 }
 
@@ -78,6 +80,27 @@ void test_port_map_keeps_classic_digital_permissions() {
         TEST_ASSERT_EQUAL(available, boardPortMapRuntimeSupported(map, map.minimumFirmware));
         map.gpios[0].capabilities = static_cast<uint8_t>(GpioCapability::DigitalOutput);
         TEST_ASSERT_EQUAL(available && pin < 34, boardPortMapRuntimeSupported(map, map.minimumFirmware));
+    }
+}
+
+void test_port_map_matches_b16_for_every_pin_and_capability_byte() {
+    auto map = mini();
+    map.gpioCount = 1;
+    map.slotCount = 0;
+    map.busCount = 1;
+    map.buses[0].bus = 0;
+    map.buses[0].sda = 21;
+    map.buses[0].scl = 22;
+    for (unsigned pin = 0; pin < 256; ++pin) {
+        map.gpios[0].pin = pin;
+        for (unsigned bits = 0; bits < 256; ++bits) {
+            map.gpios[0].capabilities = bits;
+            // Frozen B16 rule with SDA/SCL occupied and no module slots.
+            const bool expected = isPlatformGpioAllowed(pin) && pin != 21 && pin != 22
+                && bits != 0 && bits <= 31 && (!(bits & 10) || pin < 34)
+                && (!(bits & 16) || pin >= 32);
+            TEST_ASSERT_EQUAL(expected, boardPortMapRuntimeSupported(map, map.minimumFirmware));
+        }
     }
 }
 
@@ -260,6 +283,7 @@ int main(int,char**) {
     RUN_TEST(test_classic_platform_permissions_match_b10_for_every_pin_byte);
     RUN_TEST(test_classic_gpio_capabilities_cover_every_pin_byte);
     RUN_TEST(test_port_map_keeps_classic_digital_permissions);
+    RUN_TEST(test_port_map_matches_b16_for_every_pin_and_capability_byte);
     RUN_TEST(test_board_manufacturing_survives_eeprom_and_boot_with_legacy_maps_unchanged);
     RUN_TEST(test_invalid_board_manufacturing_does_not_write);
     RUN_TEST(test_all_generated_maps_round_trip_with_original_pin_mappings);
