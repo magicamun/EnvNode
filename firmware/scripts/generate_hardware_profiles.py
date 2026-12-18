@@ -10,6 +10,79 @@ ROOT = Path(__file__).resolve().parents[2]
 HEADER = '// EnvNode: see repository LICENSE. Generated; do not edit.\n'
 ORDER = [('EnvNodeMainboard','0.3'),('EnvNodeWeather','0.2'),('EnvNodeMini','0.8'),('EnvNodeWeather','0.3'),('EnvNodeMini','0.9'),('EnvNodeMini','0.10'),('EnvNodeWeather','0.4')]
 
+# Frozen Classic comparison baseline (B9, 605d736). Never infer runtime
+# permissions from the union of profiles known to this generator.
+CLASSIC_INPUTS = frozenset(range(40)) - {24, 28, 29, 30, 31}
+CLASSIC_OUTPUTS = CLASSIC_INPUTS & set(range(34))
+B9_ALLOWED = frozenset({0, 2, 4, 5, *range(12, 20), 21, 22, 23, 25, 26, 27,
+                        32, 33, 34, 35, 36, 39})
+
+
+def gpio_roles(record):
+    """Check pin directions like boardPortMapRuntimeSupported, retaining shared roles."""
+    roles = {}
+
+    def add(pin, role, output):
+        context = f"{record['id']} GPIO {pin} ({role})"
+        if type(pin) is not int or pin not in CLASSIC_INPUTS:
+            raise ValueError(f"{context}: invalid Classic GPIO")
+        if output and pin not in CLASSIC_OUTPUTS:
+            raise ValueError(f"{context}: Classic GPIO is input-only")
+        if pin not in B9_ALLOWED:
+            raise ValueError(f"{context}: outside B9 port-map permissions")
+        roles.setdefault(pin, []).append(role)
+
+    p = record['provisioning']
+    codes = {'DigitalInput': 'I', 'DigitalOutput': 'O', 'AnalogInput': 'A',
+             'Interrupt': 'T', 'InternalPullup': 'P'}
+    for gpio in p['gpios']:
+        names = gpio['capabilities']
+        caps = {name.removeprefix('GpioCapability::') for name in names
+                if isinstance(name, str) and name.startswith('GpioCapability::')}
+        if not caps or len(caps) != len(names) or not caps.issubset(codes):
+            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: invalid capabilities")
+        if 'AnalogInput' in caps and type(gpio['gpio']) is int and gpio['gpio'] < 32:
+            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside B9 analog range")
+        label = ''.join(code for cap, code in codes.items() if cap in caps)
+        # B9 uses the output mask for both DigitalOutput and InternalPullup.
+        add(gpio['gpio'], label, bool(caps & {'DigitalOutput', 'InternalPullup'}))
+    for bus in p['i2cBuses']:
+        for key in ('sda', 'scl'):
+            add(bus[key], f"{bus['bus']}.{key.upper()}", True)
+    for slot in p['moduleSlots']:
+        for key in ('aux1', 'aux2', 'cs'):
+            add(slot[key], f"{slot['slot']}.{key.upper()}", key == 'cs')
+    for key in ('clock', 'miso', 'mosi'):
+        add(p['spiBus'][key], 'SPI.' + key.upper(), key != 'miso')
+    return roles
+
+
+def gpio_matrix(profiles):
+    columns, groups = [], []
+    for record in profiles:
+        roles = gpio_roles(record)
+        if roles not in columns:
+            columns.append(roles)
+            groups.append([])
+        groups[columns.index(roles)].append(record['id'])
+    used = set().union(*columns)
+    labels = [f"G{i+1}" for i in range(len(groups))]
+    lines = ['| GPIO | Chip | B9 | ' + ' | '.join(labels) + ' |',
+             '| ---: | --- | --- |' + ' --- |' * len(columns)]
+    for pin in sorted(CLASSIC_INPUTS):
+        chip = 'IO' if pin in CLASSIC_OUTPUTS else 'I'
+        cells = [', '.join(c.get(pin, [])) or '–' for c in columns]
+        lines.append(f"| {pin} | {chip} | {chip if pin in B9_ALLOWED else '–'} | " +
+                     ' | '.join(cells) + ' |')
+    lines.append('')
+    for label, ids in zip(labels, groups):
+        lines.append(f"- **{label}** " + ', '.join(f"`{name}`" for name in ids))
+    unused = ', '.join(map(str, sorted(B9_ALLOWED - used))) or 'keine'
+    lines.extend(['', f"Belegt sind {len(used)} von {len(B9_ALLOWED)} GPIOs. "
+                  f"Unbelegt bleiben {unused}."])
+    return '\n'.join(lines)
+
+
 def records():
     values = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
     values.sort(key=lambda r: ORDER.index((r['boardProfile'],r['identityRevision'])) if (r['boardProfile'],r['identityRevision']) in ORDER else len(ORDER))
@@ -25,10 +98,9 @@ def records():
             raise ValueError('Invalid runtime version')
         p = r['provisioning']
         if p['identityBus']!='I2C0' or p['identityAddress']!=0x50: raise ValueError('Invalid identity bus')
+        gpio_roles(r)
         gpios = [g['gpio'] for g in p['gpios']]
-        if len(gpios)!=len(set(gpios)) or any(g<0 or g>254 for g in gpios): raise ValueError('Invalid GPIO map')
-        for slot in p['moduleSlots']:
-            if any(not 0 <= slot[k] <= 254 for k in ('aux1','aux2','cs')): raise ValueError('Invalid slot GPIO')
+        if len(gpios)!=len(set(gpios)): raise ValueError('Duplicate GPIO in '+r['id'])
         test = r['testing']
         if test is not None:
             if test['id']!=r['id'] or test['name']!=r['name'] or test['identityRevision']!=r['identityRevision']:
@@ -143,7 +215,15 @@ def generate():
     return outputs
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true')
+    mode.add_argument('--gpio-matrix', action='store_true',
+                      help='Validate Classic GPIO assignments and print Markdown without writing files')
+    args = parser.parse_args()
+    if args.gpio_matrix:
+        print(gpio_matrix(records()))
+        raise SystemExit(0)
     for name,content in generate().items():
         path=ROOT/name
         if args.check:
