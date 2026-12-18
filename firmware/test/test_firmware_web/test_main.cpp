@@ -19,6 +19,10 @@ struct Logger : ILogger {
  void begin(unsigned long) override {} void println(const char*) override {} void printf(const char*, ...) override {}
 };
 struct Pages : IWebPagePresenter {
+ bool moved=false;
+ const char* script=nullptr;
+ bool sendStaticContent(const char*, const char* bytes) override {script=bytes;return true;}
+ void sendPage(const char*, const char*, String&& c, int s, bool) override {status=s;content=std::move(c);moved=true;}
  int status=0; String content; bool defer=false;std::function<void()> completion;
  void afterResponse(std::function<void()> action) override {if(defer)completion=std::move(action);else action();}
  Locale webLocale() const override { return Locale::EnglishUnitedKingdom; }
@@ -43,14 +47,20 @@ struct Fixture {
 
 void test_page_and_route_inventory(){
     Fixture f;
-    TEST_ASSERT_EQUAL(4,f.server.routes.size());
+    TEST_ASSERT_EQUAL(5,f.server.routes.size());
     f.server.request("/firmware",HTTP_GET);
     TEST_ASSERT_EQUAL(200,f.pages.status);
     TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"branch&lt;test&gt;"));
     TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"/firmware/upload"));
     TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"<progress id='otaBar'"));
-    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"xhr.upload.onprogress"));
-    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"Waiting for firmware verification"));
+    TEST_ASSERT_TRUE(f.pages.moved);
+    TEST_ASSERT_LESS_THAN_UINT32(4096, f.pages.content.length());
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"src='/firmware-upload.js' data-installed='EnvNode' data-lang='en'"));
+    TEST_ASSERT_NULL(strstr(f.pages.content.c_str(),"xhr.upload.onprogress"));
+    TEST_ASSERT_TRUE(f.server.request("/firmware-upload.js",HTTP_GET));
+    TEST_ASSERT_NOT_NULL(f.pages.script);
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.script,"xhr.upload.onprogress"));
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.script,"Waiting for firmware verification"));
 }
 
 void test_explicit_restart_flushes_response_first(){

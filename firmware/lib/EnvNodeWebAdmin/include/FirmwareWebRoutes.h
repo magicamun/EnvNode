@@ -26,7 +26,6 @@ public:
     void registerRoutes(WebServer& server) override;
 private:
     const char* uiText(TextId id) const;
-    void sendPage(const char* title, const char* route, const String& content, int status=200);
     void sendResult(const char* title, const char* route, const char* message, bool success);
     String otaStatusHtml() const;
     void handleFirmware();

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../../lib/EnvNodeWebAdmin/src/FirmwareWebRoutes.cpp'),'utf8');
-const script = source.split('R"OTA(')[1].split('</script>)OTA"')[0];
+const script = source.split('R"OTA(')[1].split(')OTA"')[0];
 
 function fixture(installed,de){
     const controls = Object.fromEntries([...source.matchAll(/id='(ota\w+|firmwareFile)'/g)].map(m=>[m[1],{}]));
@@ -14,6 +14,7 @@ function fixture(installed,de){
     const actions=[{},{}], requests=[];
     let now=0, result=null;
     const document={
+        currentScript:{dataset:{installed,lang:de?'de':'en'}},
         getElementById:id=>controls[id],
         querySelectorAll:()=>actions,
         querySelector:()=>({replaceWith:value=>{result=value;}}),
@@ -37,7 +38,7 @@ function fixture(installed,de){
             this.target=f.elements.switchTo.value;
         }
     }
-    vm.runInNewContext(`(()=>{const de=${de};const installed='${installed}${script}`,{
+    vm.runInNewContext(script,{
         window:{addEventListener(){},scrollTo(){}},document,XMLHttpRequest:Request,FormData,
         performance:{now:()=>now}
     });
