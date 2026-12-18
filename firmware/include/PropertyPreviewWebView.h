@@ -1,5 +1,6 @@
 #pragma once
 #include "WebLocalization.h"
+#include "WebBody.h"
 
 #include <Arduino.h>
 #include "IPropertyReader.h"
@@ -20,8 +21,16 @@ String buildPropertyPreviewHtml(const IPropertyReader& reader, const String& opt
 
 constexpr size_t PropertyPreviewLineCount = DisplayLineCount;
 using PropertyPreviewPage = DisplayConfiguration;
+struct DisplayRenderFailure {
+    const char* stage = nullptr;
+    unsigned requested = 0;
+    unsigned heap8 = 0;
+    unsigned largest8 = 0;
+};
 // optionsHtml contains escaped options produced by buildPropertySourceOption.
-String buildPropertyPagePreviewHtml(const IPropertyReader& reader, const String& optionsHtml,
-    const PropertyPreviewPage& page, bool submitted, size_t pageIndex = 0, int previewOutput = -1, Locale locale = Locale::EnglishUnitedKingdom);
+WebBody buildDisplayEditorBody(const IPropertyReader& reader, WebBody&& optionsHtml,
+    const DisplayPage& contentPage,
+    const PropertyPreviewPage& page, bool submitted, size_t pageIndex = 0, int previewOutput = -1,
+    Locale locale = Locale::EnglishUnitedKingdom, DisplayRenderFailure* failure = nullptr);
 
 } // namespace EnvNode

@@ -157,6 +157,7 @@ private:
 
     void sendPage(const char* title, const char* activeRoute, const String& content,
         int status = 200, bool wideContent = false) override;
+    void sendWebBody(const char* title, const char* activeRoute, WebBody content, int status, bool wideContent);
     void sendPage(const char* title, const char* activeRoute, String&& content,
         int status = 200, bool wideContent = false) override;
     void sendResult(const char* title, const char* activeRoute, const char* message, bool success);

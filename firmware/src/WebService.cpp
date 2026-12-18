@@ -10,6 +10,7 @@
 #include "HttpRedirect.h"
 #include "ControllerTargetIdentity.h"
 #include "WebService.h"
+#include "WebDataHeap.h"
 #include "WiFiDiagnostics.h"
 #include "WebLocalization.h"
 #include "WebPresentationText.h"
@@ -628,9 +629,18 @@ bool WebService::administrationAvailable() const { return webHost_.administratio
 
 void WebService::sendPage(const char* title, const char* activeRoute, const String& content,
     int status, bool wideContent) {
-    sendPage(title,activeRoute,String(content),status,wideContent);
+    String copy(content);
+    if (copy.length() != content.length()) {
+        logger_.errorf("Web content copy failed: route=%.40s requested=%u heap8=%u largest8=%u",
+            activeRoute, static_cast<unsigned>(content.length()), webFreeHeap8(), webLargestHeap8());
+    }
+    sendPage(title, activeRoute, std::move(copy), status, wideContent);
 }
 void WebService::sendPage(const char* title, const char* activeRoute, String&& content,
+    int status, bool wideContent) {
+    sendWebBody(title, activeRoute, std::move(content), status, wideContent);
+}
+void WebService::sendWebBody(const char* title, const char* activeRoute, WebBody content,
     int status, bool wideContent) {
     webHost_.sendPage([this, title, activeRoute, wideContent]() {
         return renderPageHeader(title, activeRoute, wideContent);
@@ -1498,7 +1508,6 @@ void WebService::handleMeasurements() {
 
 void WebService::handleDisplay() {
     server_.sendHeader("Cache-Control", "no-store");
-    String content;
     const Configuration& configuration = configurationService_.getConfiguration();
     if (!server_.hasArg("page") && !server_.hasArg("f0") && !server_.hasArg("source")
         && !server_.hasArg("format") && !server_.hasArg("preview") && !server_.hasArg("loadDisplay")) {
@@ -1516,44 +1525,63 @@ void WebService::handleDisplay() {
         sendResult(uiText(TextId::InvalidPage), "/display", uiText(TextId::ChoosePage1OrPage2), false); return;
     }
     const size_t pageIndex = server_.arg("page") == "2" ? 1 : 0;
-    std::unique_ptr<DisplayConfiguration> storage(new DisplayConfiguration(configuration.display));
-    auto& previewPage = *storage;
-    auto& editedPage = previewPage.page(pageIndex);
+    const auto& previewPage = configuration.display;
     const bool multiLineInput = !loadSavedDisplay && server_.hasArg("f0");
+    const bool bookmark = !loadSavedDisplay && !multiLineInput && (server_.hasArg("source") || server_.hasArg("format"));
+    const bool suggestSource = !loadSavedDisplay && !previewPage.configured && !previewSubmitted
+        && !multiLineInput && !server_.hasArg("source");
+    // A saved page is read-only. Only a draft needs storage, and only for one page.
+    std::unique_ptr<DisplayPage> draft;
+    if (multiLineInput || bookmark || suggestSource) {
+        draft.reset(new (std::nothrow) DisplayPage);
+        if (!draft) {
+            logger_.errorf("Web allocation failed: route=/display page=%u stage=draft requested=%u heap8=%u largest8=%u",
+                static_cast<unsigned>(pageIndex + 1), static_cast<unsigned>(sizeof(DisplayPage)), webFreeHeap8(), webLargestHeap8());
+            server_.send(503, "text/plain", uiText(TextId::PageRenderingFailedPleaseRetry));
+            return;
+        }
+        if (!multiLineInput && !bookmark) *draft = previewPage.page(pageIndex);
+    }
     if (multiLineInput) for (size_t line = 0; line < PropertyPreviewLineCount; ++line) {
         const String number(static_cast<unsigned int>(line));
-        editedPage.formats[line] = server_.arg("f" + number);
+        draft->formats[line] = server_.arg("f" + number);
         for (size_t source = 0; source < MaxPropertySourcesPerLine; ++source) {
             const String suffix = number + "_" + String(static_cast<unsigned int>(source));
-            editedPage.sources[line][source] = server_.arg("s" + suffix);
-            editedPage.labels[line][source].trueText = server_.arg("true" + suffix);
-            editedPage.labels[line][source].falseText = server_.arg("false" + suffix);
+            draft->sources[line][source] = server_.arg("s" + suffix);
+            draft->labels[line][source].trueText = server_.arg("true" + suffix);
+            draft->labels[line][source].falseText = server_.arg("false" + suffix);
         }
     }
-    if (multiLineInput && !readDisplayEnumTranslations(editedPage, properties)) {
+    if (multiLineInput && !readDisplayEnumTranslations(*draft, properties)) {
         sendResult(uiText(TextId::InvalidStateTranslations), "/display", uiText(TextId::UseAtMost32StateTranslationsEachUp), false);
         return;
     }
     // Existing single-line bookmarks become line 1.
-    if (!loadSavedDisplay && !multiLineInput && (server_.hasArg("source") || server_.hasArg("format"))) {
-        editedPage = DisplayPage{};
-        editedPage.sources[0][0] = server_.arg("source");
-        editedPage.formats[0] = server_.arg("format");
+    if (bookmark) {
+        draft->sources[0][0] = server_.arg("source");
+        draft->formats[0] = server_.arg("format");
     }
-    String previewOptions;
+    WebBody previewOptions;
+    DisplayRenderFailure failure;
     const auto addPreviewSource = [&](const PropertyReference& reference, const char* name) {
+        if (failure.stage) return;
         PropertyDescription description;
         if (!properties.describe(reference, description)) return;
-        const String source = propertySourceText(reference);
-        if (!loadSavedDisplay && !configuration.display.configured && !previewSubmitted && !multiLineInput && !server_.hasArg("source") && editedPage.sources[0][0].isEmpty()) {
-            editedPage.sources[0][0] = source;
+        if (suggestSource && draft->sources[0][0].isEmpty()) {
+            draft->sources[0][0] = propertySourceText(reference);
             if (!server_.hasArg("format")) {
-                editedPage.formats[0] = description.valueKind == PropertyValueKind::FloatingPoint ? "%.1f"
+                draft->formats[0] = description.valueKind == PropertyValueKind::FloatingPoint ? "%.1f"
                     : description.valueKind == PropertyValueKind::UnsignedInteger ? "%u" : "%s";
             }
         }
         // One shared source inventory avoids duplicating it 24 times in the response.
-        previewOptions += buildPropertySourceOption(reference, description, name, String(), configurationService_.getLocale());
+        const String option = buildPropertySourceOption(reference, description, name, String(), configurationService_.getLocale());
+        if (option.isEmpty() || !previewOptions.append(option.c_str(), option.length())) {
+            failure.stage = "options";
+            failure.requested = WebBody::BlockSize;
+            failure.heap8 = webFreeHeap8();
+            failure.largest8 = webLargestHeap8();
+        }
     };
     for (size_t index = 0; index < sensorManager_.sensorCount(); ++index) {
         SensorRuntimeInfo runtime;
@@ -1573,11 +1601,14 @@ void WebService::handleDisplay() {
     for (size_t index = 0; index < controllerRuntime_.runtimeCount(); ++index) {
         ControllerRuntimeInfo runtime;
         if (controllerRuntime_.runtimeInfo(index, runtime)) {
-            if (runtime.implementation == ControllerImplementation::RainDetector) {
+            if (runtime.implementation == ControllerImplementation::RainDetector
+                || runtime.implementation == ControllerImplementation::Selector) {
                 size_t count;
-                const auto keys = RainDetectorPropertyReader::keys(count);
+                const auto keys = runtime.implementation == ControllerImplementation::Selector
+                    ? SelectorPropertyReader::keys(count) : RainDetectorPropertyReader::keys(count);
                 for (size_t i=0;i<count;++i)
                     addPreviewSource(PropertyReference(PropertyComponentKind::Controller, runtime.id, keys[i]), runtime.name);
+                continue;
             }
             addPreviewSource(PropertyReference(PropertyComponentKind::Controller, runtime.id, "decision"), runtime.name);
             addPreviewSource(PropertyReference(PropertyComponentKind::Controller, runtime.id, "reason"), runtime.name);
@@ -1606,12 +1637,23 @@ void WebService::handleDisplay() {
             if (previewPage.pageAssignment[previewOutput] != pageIndex) previewOutput = -2;
         } else { sendResult(uiText(TextId::InvalidPreview), "/display", uiText(TextId::ChooseADisplayOrFullPage), false); return; }
     }
-    // Move the result instead of allocating a second complete copy with +=.
-    content = buildPropertyPagePreviewHtml(properties, previewOptions, previewPage, loadSavedDisplay || previewSubmitted || configuration.display.configured, pageIndex, previewOutput, configurationService_.getLocale());
+    const unsigned optionsLength = previewOptions.length();
+    WebBody content;
+    if (!failure.stage) {
+        content = buildDisplayEditorBody(properties, std::move(previewOptions),
+            draft ? *draft : previewPage.page(pageIndex), previewPage,
+            loadSavedDisplay || previewSubmitted || previewPage.configured, pageIndex, previewOutput,
+            configurationService_.getLocale(), &failure);
+    }
+    if (failure.stage) {
+        logger_.errorf("Web allocation failed: route=/display page=%u stage=%s requested=%u options=%u heap8=%u largest8=%u",
+            static_cast<unsigned>(pageIndex + 1), failure.stage, failure.requested,
+            optionsLength, failure.heap8, failure.largest8);
+    }
     // These temporary inputs are no longer needed while sending the page header/body.
-    previewOptions = String();
-    storage.reset();
-    sendPage(uiText(TextId::Display), "/display", std::move(content));
+    previewOptions = WebBody();
+    draft.reset();
+    sendWebBody(uiText(TextId::Display), "/display", std::move(content), 200, false);
 }
 
 void WebService::handleSensorEdit() {

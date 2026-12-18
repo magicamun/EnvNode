@@ -100,11 +100,16 @@ void test_station_page_streams_header_content_footer_with_exact_length() { check
 void test_setup_ap_serves_pages_without_station_connection() { checkStreaming(true); }
 void test_empty_header_or_content_returns_render_failure() {
     TestWiFi wifi; wifi.online = true; TestLogger logger; WebHost host(logger, wifi);
+    host.server().currentUri = "/display";
     host.sendPage([]() { return String(); }, "content", 200, "offline", "render error");
     TEST_ASSERT_EQUAL(503, host.server().responseStatus); TEST_ASSERT_EQUAL_STRING("render error", host.server().responseBody.c_str());
     TEST_ASSERT_NOT_NULL(std::strstr(logger.lastMessage.c_str(), "Web page rendering failed"));
+    contains(logger.lastMessage.c_str(), "route=/display header=0 content=7");
+    host.server().currentUri = "/firmware";
     host.sendPage([]() { return String("header"); }, "", 200, "offline", "render error");
     TEST_ASSERT_EQUAL(503, host.server().responseStatus);
+    contains(logger.lastMessage.c_str(), "route=/firmware header=6 content=0");
+    contains(logger.lastMessage.c_str(), "heap8=200000 largest8=100000");
 }
 void test_page_frame_supports_fixture_branding_and_application_fragments() {
     const String name = "Test station";
@@ -134,9 +139,11 @@ void test_page_frame_escapes_text_and_omits_setup_hint_when_connected() {
 void test_backpressure_keeps_page_and_returns_to_measurement_loop() {
     TestWiFi wifi;wifi.online=true;TestLogger logger;WebHost host(logger,wifi);
     auto& server=host.server();server.clientState.state->blocked=true;
-    String body;for(unsigned i=0;i<13000;++i)body+='x';
+    WebBody body;
+    const std::string pattern = std::string(12994, 'x') + "finish";
+    TEST_ASSERT_TRUE(body.append(pattern.data(), pattern.size()));
     server.on("/slow",HTTP_GET,[&]() {
-        host.sendPage([](){delay(75);return String("header");},body,200,"offline","error");
+        host.sendPage([](){delay(75);return String("header");},std::move(body),200,"offline","error");
     });
     server.onHandleClient=[&]() {server.request("/slow",HTTP_GET);};
     host.loop();server.onHandleClient=nullptr;
@@ -149,12 +156,31 @@ void test_backpressure_keeps_page_and_returns_to_measurement_loop() {
     server.clientState.state->blocked=false;server.clientState.state->maxWrite=113;
     delay(HttpResponsePump::WriteRetryMs);
     finishPage(host);
-    const std::string expected="header"+std::string(13000,'x')+webPageFooter();
+    const std::string expected="header"+pattern+webPageFooter();
+    TEST_ASSERT_EQUAL_UINT(expected.size(), server.declaredLength);
     TEST_ASSERT_EQUAL_STRING(expected.c_str(),responseBody(host).c_str());
     TEST_ASSERT_NOT_NULL(strstr(logger.lastMessage.c_str(),"HTTP response complete: route=/slow"));
     TEST_ASSERT_NOT_NULL(strstr(logger.lastMessage.c_str(),"blocked_steps=21"));
     TEST_ASSERT_NOT_NULL(strstr(logger.lastMessage.c_str(),"max_gap_ms=100"));
     TEST_ASSERT_NOT_NULL(strstr(logger.lastMessage.c_str(),"max_step_ms=0"));
+}
+void test_segmented_body_arduino_response_preserves_exact_bytes() {
+    TestWiFi wifi; wifi.online=true; TestLogger logger; WebHost host(logger,wifi);
+    host.useArduinoResponsesWhen([](){return true;});
+    WebBody body, options;
+    const std::string list(3359, 'o');
+    TEST_ASSERT_TRUE(body.append("<select>",8));
+    TEST_ASSERT_TRUE(options.append(list.data(),list.size()));
+    TEST_ASSERT_TRUE(body.splice(std::move(options)));
+    TEST_ASSERT_TRUE(body.append("</select>",9));
+    host.sendPage([](){return String("head");},std::move(body),200,"offline","error");
+    const auto& wire = host.server().responseBody;
+    const auto start = wire.find("\r\n\r\n");
+    TEST_ASSERT_TRUE(start != std::string::npos);
+    const auto expected = "head<select>" + list + "</select>" + webPageFooter();
+    TEST_ASSERT_EQUAL_STRING(expected.c_str(),wire.substr(start+4).c_str());
+    TEST_ASSERT_EQUAL_UINT(expected.size(),host.server().declaredLength);
+    TEST_ASSERT_FALSE(host.responsePending());
 }
 void test_stalled_page_times_out_explicitly_and_next_client_can_be_served() {
     TestWiFi wifi;wifi.online=true;TestLogger logger;WebHost host(logger,wifi);
@@ -406,6 +432,7 @@ int main() {
     RUN_TEST(test_idle_timeout_wraps_and_ready_bytes_at_deadline_are_not_discarded);
     RUN_TEST(test_disconnected_waiting_client_releases_capacity);
     RUN_TEST(test_backpressure_keeps_page_and_returns_to_measurement_loop);
+    RUN_TEST(test_segmented_body_arduino_response_preserves_exact_bytes);
     RUN_TEST(test_stalled_page_times_out_explicitly_and_next_client_can_be_served);
     RUN_TEST(test_explicit_restart_waits_for_response_and_grace_without_blocking);
     RUN_TEST(test_response_pump_preserves_partial_writes_backpressure_and_bounds_work);

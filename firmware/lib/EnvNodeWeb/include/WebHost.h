@@ -21,13 +21,13 @@ public:
     void afterResponse(std::function<void()> action);
     bool responsePending() const {return response_.active() || static_cast<bool>(afterResponse_);}
     bool administrationAvailable() const;
-    void sendPage(const std::function<String()>& renderHeader, String content,
+    void sendPage(const std::function<String()>& renderHeader, WebBody content,
         int status, const char* unavailableMessage, const char* renderFailureMessage);
 private:
     bool connected() override;
     int send(const char* data,size_t size) override;
     void serviceResponse();
-    void sendResponse(String header,String content,int status,const char* type,const char* footer);
+    void sendResponse(String header,WebBody content,int status,const char* type,const char* footer);
     using Client=typename std::decay<decltype(std::declval<WebServer&>().client())>::type;
     Client responseClient_;
     HttpResponsePump response_;

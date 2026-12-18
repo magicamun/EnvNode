@@ -70,6 +70,26 @@ verursachen. Fehlende Meldungen werden später nicht aus einem dauerhaften
 Gerätespeicher nachgeliefert. Aufbewahrung und Löschen der Aufzeichnungen werden
 auf dem externen Rechner festgelegt.
 
+## Fehler beim Seitenaufbau
+
+Bei `Web page rendering failed` zeigt `route` die betroffene Seite.
+`header` und `content` geben die Länge von HTML-Kopf und Seiteninhalt in
+Byte an. Bei einem leeren Teil antwortet EnvNode mit HTTP 503.
+
+Für die Speicheranalyse sind zwei Werte in Byte relevant. `heap8` gibt den
+freien, byteweise nutzbaren internen Speicher an und `largest8` den größten
+zusammenhängenden Block darin. Sie entsprechen `free_heap_8bit` und
+`largest_heap_8bit` in der Laufzeitdiagnose `runtime_health`.
+
+Prüfe auch die Meldungen unmittelbar vor dem HTTP-Fehler. Bei der Anzeige
+nennt `Web allocation failed` die Seitennummer und den betroffenen Puffer
+(`draft` für den Entwurf, `options` für die Quellenliste, `html` für die Seite
+und `field` für ein Eingabefeld). `Web content copy failed` weist auf eine
+fehlgeschlagene Kopie des Seiteninhalts hin. `requested` bezeichnet die
+angeforderte Nutzgröße in Byte. Bei der blockweisen Ausgabe von HTML und
+Quellenliste sind das jeweils 1.024 Byte pro Block. Bis zur HTTP-Fehlermeldung
+können bereits temporäre Puffer freigegeben sein.
+
 [Wartung und Diagnose](maintenance.md#diagnose) ·
 [Sensoren](sensors.md) · [Aktoren](actuators.md) · [Controller](controllers.md)
 

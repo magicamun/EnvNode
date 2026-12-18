@@ -6,6 +6,7 @@
 
 #include <cstring>
 #include "HtmlEscaping.h"
+#include "WebDataHeap.h"
 #include "JsonWriter.h"
 #include "PropertyTextFormatter.h"
 #include "UnitConverter.h"
@@ -172,32 +173,51 @@ namespace {
 // A failed Arduino String append otherwise silently leaves truncated HTML.
 class DisplayPageHtml {
 public:
-    explicit DisplayPageHtml(const String& initial) { *this += initial; }
+    explicit DisplayPageHtml(DisplayRenderFailure* failure) : failure_(failure) {
+        if (failure_) *failure_ = {};
+    }
     void operator+=(const String& value) { append(value.c_str(), value.length()); }
     void operator+=(const char* value) { append(value, strlen(value)); }
     void operator+=(char value) { append(&value, 1); }
-    void fail() { valid_ = false; }
-    String finish() { return valid_ ? std::move(html_) : String(); }
+    void fail(const char* stage, size_t requested) {
+        // Capture the first failure while the page and its temporary buffers still exist.
+        if (valid_ && failure_) {
+            failure_->stage = stage;
+            failure_->requested = requested;
+            failure_->heap8 = webFreeHeap8();
+            failure_->largest8 = webLargestHeap8();
+        }
+        valid_ = false;
+    }
+    void insertOptions(WebBody&& options) {
+        if (valid_ && !html_.splice(std::move(options))) fail("options", options.length());
+    }
+    WebBody finish() { return valid_ ? std::move(html_) : WebBody(); }
 private:
     void append(const char* value, size_t length) {
-        if (valid_ && !html_.concat(value, length)) valid_ = false;
+        if (!valid_) return;
+        if (!html_.append(value, length)) fail("html", WebBody::BlockSize);
     }
-    String html_;
+    DisplayRenderFailure* failure_;
+    WebBody html_;
     bool valid_ = true;
 };
 }
 
-String buildPropertyPagePreviewHtml(const IPropertyReader& reader, const String& optionsHtml,
-    const PropertyPreviewPage& page, bool submitted, size_t pageIndex, int previewOutput, Locale locale) {
-    const auto& contentPage = page.page(pageIndex);
-    DisplayPageHtml html((String("<section class='card' id='text-preview'><h2>") + webText(locale, TextId::SixLineTextPreview) + "</h2>"));
+WebBody buildDisplayEditorBody(const IPropertyReader& reader, WebBody&& optionsHtml,
+    const DisplayPage& contentPage,
+    const PropertyPreviewPage& page, bool submitted, size_t pageIndex, int previewOutput, Locale locale,
+    DisplayRenderFailure* failure) {
+    const bool hasOptions = optionsHtml.length() != 0;
+    DisplayPageHtml html(failure);
+    html += (String("<section class='card' id='text-preview'><h2>") + webText(locale, TextId::SixLineTextPreview) + "</h2>");
     html += buildDisplayTabs(pageIndex + 1, locale).c_str();
     html += (String("<h3>") + webText(locale, TextId::Page) + " " + ""); html += String(static_cast<unsigned>(pageIndex + 1)).c_str();
     html += (String("</h3><p class='help'>") + webText(locale, TextId::SaveEditsBeforeSwitchingTabsOnlyThisPage) + "</p>");
     html += (String("<p>") + webText(locale, TextId::EnterUpToSixFormatLinesOnThe) + "</p>");
     html += (String("<p class='help'>") + webText(locale, TextId::OptionalBooleanTextAppliesToSEmptyKeeps) + "</p>");
     html += "<template id='property-sources'><select>";
-    html += optionsHtml.c_str();
+    html.insertOptions(std::move(optionsHtml));
     html += (String("</select></template><noscript><p>") + webText(locale, TextId::EnableJavaScriptToEditAndSaveDisplayPages) + "</p></noscript><form method='get' action='/display#text-preview'>");
     html += "<input type='hidden' name='page' value='"; html += String(static_cast<unsigned>(pageIndex + 1)).c_str(); html += "'>";
     html += "<style>#text-preview [hidden]{display:none!important}.page-editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.page-editor-grid textarea{box-sizing:border-box;width:100%;max-width:100%;font-family:monospace;white-space:pre;min-height:11em;resize:vertical}[data-page-row]>legend{white-space:nowrap;width:auto;padding:0 6px}.page-source-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#page-editor-note{min-height:1.5em}@media(max-width:700px){.page-editor-grid{grid-template-columns:1fr}}</style>";
@@ -260,8 +280,9 @@ String buildPropertyPagePreviewHtml(const IPropertyReader& reader, const String&
         firstField = false;
         String encoded;
         // JSON escaping needs at most six bytes per input byte, plus punctuation.
-        if (!encoded.reserve((name.length() + value.length()) * 6 + 8)) {
-            html.fail(); return;
+        const size_t requested = (name.length() + value.length()) * 6 + 8;
+        if (!encoded.reserve(requested)) {
+            html.fail("field", requested); return;
         }
         appendJsonString(encoded, name.c_str()); encoded += ':';
         appendJsonString(encoded, value.c_str());
@@ -286,7 +307,7 @@ String buildPropertyPagePreviewHtml(const IPropertyReader& reader, const String&
     html += (String("</div><div class='actions'><button disabled data-editor-submit type='submit' name='preview' value='1'>") + webText(locale, TextId::PreviewRefreshAllLines) + "</button><button disabled data-editor-submit type='submit' formmethod='post' formaction='/display/save'>" + webText(locale, TextId::SaveOnDevice) + "</button><button type='submit' form='display-load'>" + webText(locale, TextId::LoadSavedSettings) + "</button></div></form><form id='display-load' method='get' action='/display#text-preview'><input type='hidden' name='loadDisplay' value='1'><input type='hidden' name='page' value='"); html += String(static_cast<unsigned>(pageIndex + 1)).c_str(); html += "'></form>";
     html += (String("<p class='help'>") + webText(locale, TextId::UseFForDecimalsUForUnsignedIntegers) + "</p>");
     html += (String("<p class='help'>") + webText(locale, TextId::PreviewUsesTheSelectedDisplayFontLimitsNot) + "</p>");
-    if (optionsHtml.isEmpty()) html += (String("<p>") + webText(locale, TextId::NoSourcesAvailablePlainTextStillWorks) + "</p>");
+    if (!hasOptions) html += (String("<p>") + webText(locale, TextId::NoSourcesAvailablePlainTextStillWorks) + "</p>");
     if (submitted) {
         // Render a complete page only after each row has been evaluated. A bad
         // row gets an explicit marker; its previous or partial value is never reused.

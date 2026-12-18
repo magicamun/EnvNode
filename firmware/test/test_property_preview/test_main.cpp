@@ -13,6 +13,22 @@
 
 using namespace EnvNode;
 
+// Only the host fixtures need a contiguous copy for DOM assertions.
+static String buildPropertyPagePreviewHtml(const IPropertyReader& reader, const String& options,
+    const PropertyPreviewPage& page, bool submitted, size_t index = 0, int output = -1,
+    Locale locale = Locale::EnglishUnitedKingdom) {
+    WebBody inventory;
+    if (!inventory.append(options.c_str(), options.length())) return {};
+    auto body = buildDisplayEditorBody(reader, std::move(inventory), page.page(index),
+        page, submitted, index, output, locale);
+    String result;
+    while (body.length()) {
+        result.concat(body.data(), body.frontSize());
+        body.pop();
+    }
+    return result;
+}
+
 HardwareSerial Serial;
 void HardwareSerial::begin(unsigned long) {}
 void HardwareSerial::println(const char*) {}
@@ -451,11 +467,39 @@ void test_page_editor_compact_render_and_allocation_failure() {
     TEST_ASSERT_NOT_NULL(strstr(html.c_str(), "&lt;/pre&gt;&lt;script&gt;bad()&lt;/script&gt;"));
     TEST_ASSERT_NULL(strstr(html.c_str(), "<script>bad()"));
     TEST_ASSERT_NOT_NULL(strstr(html.c_str(), "id='page-fields'"));
+    WebBody options;
+    for (auto& row : page.sources)
+        for (auto& entry : row) entry = "sensor/3/temperature";
+    const std::string sourceList(3359, 'x');
+    const String expected = buildPropertyPagePreviewHtml(reader, sourceList.c_str(), page, true);
+    TEST_ASSERT_TRUE(options.append(sourceList.data(), sourceList.size()));
     const size_t previous = String::reservationLimit();
     String::reservationLimit() = 1024;
-    const String failed = buildPropertyPagePreviewHtml(reader, "", page, true);
+    DisplayRenderFailure failure;
+    auto body = buildDisplayEditorBody(reader, std::move(options), page.page(0), page, true, 0, -1,
+        Locale::EnglishUnitedKingdom, &failure);
     String::reservationLimit() = previous;
-    TEST_ASSERT_TRUE(failed.isEmpty());
+    TEST_ASSERT_NULL(failure.stage);
+    TEST_ASSERT_EQUAL_UINT(0, options.length());
+    std::string actual;
+    while (body.length()) {
+        TEST_ASSERT_TRUE(body.frontSize() > 0 && body.frontSize() <= WebBody::BlockSize);
+        actual.append(body.data(), body.frontSize());
+        body.pop();
+    }
+    TEST_ASSERT_EQUAL_STRING(expected.c_str(), actual.c_str());
+    TEST_ASSERT_TRUE(actual.size() > 10240);
+    TEST_ASSERT_TRUE(actual.find("<select>" + sourceList + "</select>") != std::string::npos);
+    TEST_ASSERT_TRUE(actual.find("</section>") != std::string::npos);
+    String::reservationLimit() = 32;
+    auto failed = buildDisplayEditorBody(reader, WebBody(), page.page(0), page, true, 0, -1,
+        Locale::EnglishUnitedKingdom, &failure);
+    String::reservationLimit() = previous;
+    TEST_ASSERT_EQUAL_UINT(0, failed.length());
+    TEST_ASSERT_EQUAL_STRING("field", failure.stage);
+    TEST_ASSERT_TRUE(failure.requested > 32);
+    TEST_ASSERT_EQUAL_UINT32(200000, failure.heap8);
+    TEST_ASSERT_EQUAL_UINT32(100000, failure.largest8);
 }
 
 void test_page_editor_layout_and_optional_browser_fixture() {
