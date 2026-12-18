@@ -81,6 +81,10 @@ AUX-Rolle dieselben GPIO-Fähigkeiten und dieselbe 5-V-Versorgung ausweisen.
 Die Prüfung lässt sich aus `firmware/` mit
 `python3 scripts/generate_hardware_profiles.py --check-module-slots` einzeln ausführen.
 
+Seit [B15](FirmwareArchitectureB15.md) bezieht der Generator die GPIO-Regeln
+aus [gpio_platforms.py](../firmware/scripts/gpio_platforms.py). Die CLI prüft
+alle Profile mit der Classic-Beschreibung und der PortMap-Freigabe aus B9.
+
 ## Physische Belegung und Anzeige
 
 Erkannte, valide Moduldeskriptoren reservieren die genannten AUX-/CS-Ports auch

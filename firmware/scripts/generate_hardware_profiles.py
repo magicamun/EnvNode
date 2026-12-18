@@ -8,30 +8,27 @@ import json
 import importlib.util
 from pathlib import Path
 
+if __package__:
+    from .gpio_platforms import CLASSIC
+else:
+    from gpio_platforms import CLASSIC
+
 ROOT = Path(__file__).resolve().parents[2]
 HEADER = '// EnvNode: see repository LICENSE. Generated; do not edit.\n'
 ORDER = [('EnvNodeMainboard','0.3'),('EnvNodeWeather','0.2'),('EnvNodeMini','0.8'),('EnvNodeWeather','0.3'),('EnvNodeMini','0.9'),('EnvNodeMini','0.10'),('EnvNodeWeather','0.4')]
 
-# Frozen Classic comparison baseline (B9, 605d736). Never infer runtime
-# permissions from the union of profiles known to this generator.
-CLASSIC_INPUTS = frozenset(range(40)) - {24, 28, 29, 30, 31}
-CLASSIC_OUTPUTS = CLASSIC_INPUTS & set(range(34))
-B9_ALLOWED = frozenset({0, 2, 4, 5, *range(12, 20), 21, 22, 23, 25, 26, 27,
-                        32, 33, 34, 35, 36, 39})
-
-
-def gpio_roles(record):
+def gpio_roles(record, platform=CLASSIC):
     """Check pin directions like boardPortMapRuntimeSupported, retaining shared roles."""
     roles = {}
 
     def add(pin, role, output):
         context = f"{record['id']} GPIO {pin} ({role})"
-        if type(pin) is not int or pin not in CLASSIC_INPUTS:
-            raise ValueError(f"{context}: invalid Classic GPIO")
-        if output and pin not in CLASSIC_OUTPUTS:
-            raise ValueError(f"{context}: Classic GPIO is input-only")
-        if pin not in B9_ALLOWED:
-            raise ValueError(f"{context}: outside B9 port-map permissions")
+        if type(pin) is not int or pin not in platform.inputs:
+            raise ValueError(f"{context}: invalid {platform.name} GPIO")
+        if output and pin not in platform.outputs:
+            raise ValueError(f"{context}: {platform.name} GPIO is input-only")
+        if pin not in platform.allowed:
+            raise ValueError(f"{context}: outside {platform.policy} port-map permissions")
         roles.setdefault(pin, []).append(role)
 
     p = record['provisioning']
@@ -43,11 +40,13 @@ def gpio_roles(record):
                 if isinstance(name, str) and name.startswith('GpioCapability::')}
         if not caps or len(caps) != len(names) or not caps.issubset(codes):
             raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: invalid capabilities")
-        if 'AnalogInput' in caps and type(gpio['gpio']) is int and gpio['gpio'] < 32:
-            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside B9 analog range")
+        if 'AnalogInput' in caps and type(gpio['gpio']) is int and gpio['gpio'] not in platform.analog:
+            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside {platform.policy} analog range")
         label = ''.join(code for cap, code in codes.items() if cap in caps)
-        # B9 uses the output mask for both DigitalOutput and InternalPullup.
-        add(gpio['gpio'], label, bool(caps & {'DigitalOutput', 'InternalPullup'}))
+        pin = gpio['gpio']
+        add(pin, label, 'DigitalOutput' in caps)
+        if 'InternalPullup' in caps and pin not in platform.pullups:
+            raise ValueError(f"{record['id']} GPIO {pin} ({label}): no internal pull-up")
     for bus in p['i2cBuses']:
         for key in ('sda', 'scl'):
             add(bus[key], f"{bus['bus']}.{key.upper()}", True)
@@ -59,28 +58,28 @@ def gpio_roles(record):
     return roles
 
 
-def gpio_matrix(profiles):
+def gpio_matrix(profiles, platform=CLASSIC):
     columns, groups = [], []
     for record in profiles:
-        roles = gpio_roles(record)
+        roles = gpio_roles(record, platform)
         if roles not in columns:
             columns.append(roles)
             groups.append([])
         groups[columns.index(roles)].append(record['id'])
     used = set().union(*columns)
     labels = [f"G{i+1}" for i in range(len(groups))]
-    lines = ['| GPIO | Chip | B9 | ' + ' | '.join(labels) + ' |',
+    lines = [f'| GPIO | Chip | {platform.policy} | ' + ' | '.join(labels) + ' |',
              '| ---: | --- | --- |' + ' --- |' * len(columns)]
-    for pin in sorted(CLASSIC_INPUTS):
-        chip = 'IO' if pin in CLASSIC_OUTPUTS else 'I'
+    for pin in sorted(platform.inputs):
+        chip = 'IO' if pin in platform.outputs else 'I'
         cells = [', '.join(c.get(pin, [])) or '–' for c in columns]
-        lines.append(f"| {pin} | {chip} | {chip if pin in B9_ALLOWED else '–'} | " +
+        lines.append(f"| {pin} | {chip} | {chip if pin in platform.allowed else '–'} | " +
                      ' | '.join(cells) + ' |')
     lines.append('')
     for label, ids in zip(labels, groups):
         lines.append(f"- **{label}** " + ', '.join(f"`{name}`" for name in ids))
-    unused = ', '.join(map(str, sorted(B9_ALLOWED - used))) or 'keine'
-    lines.extend(['', f"Belegt sind {len(used)} von {len(B9_ALLOWED)} GPIOs. "
+    unused = ', '.join(map(str, sorted(platform.allowed - used))) or 'keine'
+    lines.extend(['', f"Belegt sind {len(used)} von {len(platform.allowed)} GPIOs. "
                   f"Unbelegt bleiben {unused}."])
     return '\n'.join(lines)
 
@@ -102,12 +101,12 @@ def socket_nc_gpios(record):
     return pins
 
 
-def gpio_nc_report(profiles):
+def gpio_nc_report(profiles, platform=CLASSIC):
     columns, conflicts = [], []
-    pins = set(CLASSIC_INPUTS)
+    pins = set(platform.inputs)
     for record in profiles:
         nc = socket_nc_gpios(record)
-        roles = gpio_roles(record)
+        roles = gpio_roles(record, platform)
         columns.append((nc, roles))
         if nc is None:
             continue
@@ -137,7 +136,7 @@ def gpio_nc_report(profiles):
     return '\n'.join(lines), conflicts
 
 
-def records():
+def records(platform=CLASSIC):
     values = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
     values.sort(key=lambda r: ORDER.index((r['boardProfile'],r['identityRevision'])) if (r['boardProfile'],r['identityRevision']) in ORDER else len(ORDER))
     ids, identities = set(), set()
@@ -152,7 +151,7 @@ def records():
             raise ValueError('Invalid runtime version')
         p = r['provisioning']
         if p['identityBus']!='I2C0' or p['identityAddress']!=0x50: raise ValueError('Invalid identity bus')
-        gpio_roles(r)
+        gpio_roles(r, platform)
         gpios = [g['gpio'] for g in p['gpios']]
         if len(gpios)!=len(set(gpios)): raise ValueError('Duplicate GPIO in '+r['id'])
         test = r['testing']
@@ -228,10 +227,10 @@ def validate_module_slots(record):
                                  f"(A GPIO {a[role]}, B GPIO {b[role]})")
 
 
-def generate(profiles=None):
+def generate(profiles=None, platform=CLASSIC):
     if profiles is None:
-        profiles = records()
-    _, conflicts = gpio_nc_report(profiles)
+        profiles = records(platform)
+    _, conflicts = gpio_nc_report(profiles, platform)
     if conflicts:
         raise ValueError('GPIO conflict: ' + '\nGPIO conflict: '.join(conflicts))
     for record in profiles:
@@ -321,7 +320,7 @@ if __name__=='__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--gpio-matrix', action='store_true',
-                      help='Validate Classic GPIO assignments and print Markdown without writing files')
+                      help='Validate GPIO assignments and print Markdown without writing files')
     mode.add_argument('--gpio-nc-matrix', action='store_true',
                       help='Print socket NC and provisioning matrix without writing files')
     mode.add_argument('--check-gpio-nc', action='store_true',
