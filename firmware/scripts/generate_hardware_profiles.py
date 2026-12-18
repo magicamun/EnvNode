@@ -187,12 +187,55 @@ def port_map_bytes(r):
         [[0 if x['slot']=='A' else 1,x['identityAddress'],x['aux1'],x['aux2'],x['cs'],x['fiveVolt']] for x in p['moduleSlots']],
         [p['spiBus'][k] for k in ('clock','miso','mosi')]])
 
+def validate_module_slots(record):
+    """Check board declarations after gpio_roles has checked platform constraints."""
+    p = record['provisioning']
+    caps = {g['gpio']: set(g['capabilities']) for g in p['gpios']}
+    addresses = {'A': 0x52, 'B': 0x53}
+    slots, pins = {}, {}
+    for slot in p['moduleSlots']:
+        name = slot['slot']
+        context = f"{record['id']} slot {name}"
+        if name not in addresses or name in slots:
+            raise ValueError(f"{context}: invalid or duplicate slot")
+        slots[name] = slot
+        address = slot.get('identityAddress')
+        if type(address) is not int or address != addresses[name]:
+            raise ValueError(f"{context}: expected identityAddress {addresses[name]:#04x}")
+        if type(slot.get('fiveVolt')) is not bool:
+            raise ValueError(f"{context}: expected boolean fiveVolt")
+        for role in ('aux1', 'aux2', 'cs'):
+            pin = slot[role]
+            label = f"{name}.{role}"
+            if pin in pins:
+                raise ValueError(f"{context}: GPIO {pin} shared by {pins[pin]} and {label}")
+            pins[pin] = label
+            if role != 'cs' and pin not in caps:
+                raise ValueError(f"{context}: {role} GPIO {pin} lacks capabilities")
+        cs = slot['cs']
+        if cs in caps and 'GpioCapability::DigitalOutput' not in caps[cs]:
+            raise ValueError(f"{context}: CS GPIO {cs} lacks DigitalOutput")
+
+    if 'B' in slots and 'A' not in slots:
+        raise ValueError(f"{record['id']}: slot B requires slot A")
+    if len(slots) == 2:
+        a, b = slots['A'], slots['B']
+        if a['fiveVolt'] != b['fiveVolt']:
+            raise ValueError(f"{record['id']}: slots A/B differ in fiveVolt")
+        for role in ('aux1', 'aux2'):
+            if caps[a[role]] != caps[b[role]]:
+                raise ValueError(f"{record['id']}: {role} capabilities differ "
+                                 f"(A GPIO {a[role]}, B GPIO {b[role]})")
+
+
 def generate(profiles=None):
     if profiles is None:
         profiles = records()
     _, conflicts = gpio_nc_report(profiles)
     if conflicts:
         raise ValueError('GPIO conflict: ' + '\nGPIO conflict: '.join(conflicts))
+    for record in profiles:
+        validate_module_slots(record)
     runtime, identity, maps = HEADER, HEADER, HEADER
     outputs, catalog, provisioning_catalog = {}, [], []
     resource_symbols = {}
@@ -283,6 +326,8 @@ if __name__=='__main__':
                       help='Print socket NC and provisioning matrix without writing files')
     mode.add_argument('--check-gpio-nc', action='store_true',
                       help='Fail on socket NC conflicts without writing files')
+    mode.add_argument('--check-module-slots', action='store_true',
+                      help='Check module slot declarations without writing files')
     args = parser.parse_args()
     profiles = records()
     if args.gpio_matrix:
@@ -296,6 +341,11 @@ if __name__=='__main__':
             print(matrix)
         raise SystemExit(1 if args.check_gpio_nc and conflicts else 0)
     try:
+        if args.check_module_slots:
+            for record in profiles:
+                validate_module_slots(record)
+            print(f'Module slots checked for {len(profiles)} profiles')
+            raise SystemExit(0)
         outputs = generate(profiles)
     except ValueError as error:
         raise SystemExit(str(error)) from error

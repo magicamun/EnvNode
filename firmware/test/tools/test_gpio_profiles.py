@@ -133,5 +133,70 @@ class GpioProfilesTest(unittest.TestCase):
         self.assertEqual(['other GPIO 4 (socket 26): NC vs I'], conflicts)
 
 
+class ModuleSlotsTest(unittest.TestCase):
+    def setUp(self):
+        self.record = next(r for r in profiles.records() if r['id'].startswith('mini-0.8-'))
+        self.p = self.record['provisioning']
+        self.a, self.b = self.p['moduleSlots']
+
+    def caps(self, role):
+        return next(g['capabilities'] for g in self.p['gpios'] if g['gpio'] == self.b[role])
+
+    def rejects(self, message):
+        with self.assertRaisesRegex(ValueError, message):
+            profiles.generate([self.record])
+
+    def test_existing_single_and_dual_profiles_including_dedicated_cs(self):
+        for record in profiles.records():
+            with self.subTest(profile=record['id']):
+                profiles.validate_module_slots(record)
+
+    def test_order_is_irrelevant(self):
+        self.caps('aux1').reverse()
+        self.p['moduleSlots'].reverse()
+        profiles.validate_module_slots(self.record)
+
+    def test_asymmetric_analog(self):
+        self.caps('aux1').remove('GpioCapability::AnalogInput')
+        self.rejects('aux1 capabilities differ')
+
+    def test_asymmetric_interrupt(self):
+        self.caps('aux2').remove('GpioCapability::Interrupt')
+        self.rejects('aux2 capabilities differ')
+
+    def test_missing_aux_declaration(self):
+        self.p['gpios'] = [g for g in self.p['gpios'] if g['gpio'] != self.b['aux1']]
+        self.rejects('aux1 GPIO .* lacks capabilities')
+
+    def test_slot_ids(self):
+        for name in ('A', 'C'):
+            self.b['slot'] = name
+            self.rejects('invalid or duplicate slot')
+
+    def test_slot_addresses(self):
+        for address in (self.a['identityAddress'], 0x54, 83.0):
+            self.b['identityAddress'] = address
+            self.rejects('expected identityAddress 0x53')
+
+    def test_power(self):
+        self.b['fiveVolt'] = False
+        self.rejects('differ in fiveVolt')
+        self.b['fiveVolt'] = 1
+        self.rejects('expected boolean fiveVolt')
+
+    def test_shared_pins(self):
+        for pin in (self.a['aux2'], self.b['aux2']):
+            self.b['cs'] = pin
+            self.rejects('shared by')
+
+    def test_cs_profile_output(self):
+        self.caps('cs').remove('GpioCapability::DigitalOutput')
+        self.rejects('lacks DigitalOutput')
+
+    def test_cs_platform_output(self):
+        self.b['cs'] = 34
+        self.rejects('input-only')
+
+
 if __name__ == '__main__':
     unittest.main()

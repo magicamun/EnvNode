@@ -76,6 +76,11 @@ Flex Duo 0.11. Geräte mit einer älteren PortMap übernehmen die Korrektur erst
 durch erneute Provisionierung mit dem korrigierten Profil. Ein Firmwareupdate
 allein ersetzt die gespeicherte PortMap nicht.
 
+[B14](FirmwareArchitectureB14.md) prüft beim Generieren, dass beide Slots je
+AUX-Rolle dieselben GPIO-Fähigkeiten und dieselbe 5-V-Versorgung ausweisen.
+Die Prüfung lässt sich aus `firmware/` mit
+`python3 scripts/generate_hardware_profiles.py --check-module-slots` einzeln ausführen.
+
 ## Physische Belegung und Anzeige
 
 Erkannte, valide Moduldeskriptoren reservieren die genannten AUX-/CS-Ports auch
