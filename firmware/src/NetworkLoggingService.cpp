@@ -4,7 +4,7 @@
 #include "UdpLogging.h"
 #include "FirmwareBuildInfo.h"
 #include <WiFi.h>
-#include <esp_system.h>
+#include "RandomBytes.h"
 #include <esp_heap_caps.h>
 #include <lwip/sockets.h>
 #include <fcntl.h>
@@ -75,7 +75,8 @@ void beginNetworkLogging(const Configuration& c,ILogTimeProvider& clock,const Re
     if(buffer)return;
     snprintf(identity.device,sizeof(identity.device),"%012llx",static_cast<unsigned long long>(deviceMac48()));
     // Fresh random identity on every boot; no flash writes or NVS dependency.
-    uint8_t boot[16];esp_fill_random(boot,sizeof(boot));
+    uint8_t boot[16];
+    fillRandomBytes(boot, sizeof(boot));
     for(size_t i=0;i<sizeof(boot);++i)snprintf(identity.boot+2*i,3,"%02x",boot[i]);
     snprintf(identity.build,sizeof(identity.build),"%s",FirmwareBuildInfo::CompactIdentity);
     std::unique_ptr<UdpLogBuffer> candidate(new(std::nothrow) UdpLogBuffer(clock));

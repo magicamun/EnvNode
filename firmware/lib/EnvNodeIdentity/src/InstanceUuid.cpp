@@ -1,19 +1,10 @@
 #include "InstanceUuid.h"
-#ifdef ARDUINO_ARCH_ESP32
-#include <esp_system.h>
-#else
-#include <random>
-#endif
+#include "RandomBytes.h"
 
 namespace EnvNode {
 
 void InstanceUuid::generate(uint8_t (&value)[Size]) {
-#ifdef ARDUINO_ARCH_ESP32
-    esp_fill_random(value, Size);
-#else
-    std::random_device random;
-    for (auto& byte : value) byte = static_cast<uint8_t>(random());
-#endif
+    fillRandomBytes(value, Size);
     makeVersion4(value);
 }
 
