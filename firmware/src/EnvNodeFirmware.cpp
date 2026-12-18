@@ -1,6 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "EnvNodeFirmware.h"
-#include <esp_system.h>
+#include "ResetReason.h"
 #include "FirmwareBuildInfo.h"
 #include "Application.h"
 #include "DisplayService.h"
@@ -282,7 +282,7 @@ void setupEnvNodeFirmware() {
             sensorFailureReason == nullptr ? "unknown failure" : sensorFailureReason);
     }
 
-    if (esp_reset_reason() == ESP_RST_BROWNOUT) {
+    if (wasBrownoutReset()) {
         logger.warn("Automatic probe supply inhibited after brownout");
     }
     normalRuntimeStarted = true;
@@ -291,7 +291,7 @@ void setupEnvNodeFirmware() {
 void loopEnvNodeFirmware() {
     if (normalRuntimeStarted) {
         const uint32_t applicationStartUs=micros();
-        static const bool allowProbeSupply = esp_reset_reason() != ESP_RST_BROWNOUT;
+        static const bool allowProbeSupply = !wasBrownoutReset();
         boostTestController.updateContinuousSupply(allowProbeSupply && !otaService.busy() && !otaService.firmwareStaged()
             ? configurationService.getConfiguration().sensorSlots : nullptr);
         boostTestController.service();
