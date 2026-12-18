@@ -1,0 +1,5 @@
+{
+  "name": "EnvNodePlatform",
+  "version": "0.1.0",
+  "description": "Shared platform access for EnvNode and Tester. See repository LICENSE."
+}

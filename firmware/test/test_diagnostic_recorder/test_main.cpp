@@ -1,4 +1,6 @@
 // EnvNode: see repository LICENSE.
+#include "InternalDataHeap.h"
+#include "WebDataHeap.h"
 #include <unity.h>
 #include "BufferedDiagnosticRecorder.h"
 #include "DiagnosticWebView.h"
@@ -79,9 +81,17 @@ void test_maximum_escaped_event_fits_writer_line_bound(){
     for(size_t i=0;i<DiagnosticMaxFields;++i){char key[DiagnosticKeyBytes];memset(key,'a',sizeof(key)-1);key[sizeof(key)-2]='0'+i;key[sizeof(key)-1]=0;TEST_ASSERT_TRUE(r.event.text(key,text));}
     char line[2048];const size_t n=encodeDiagnosticRecord(r,line,sizeof(line));TEST_ASSERT_TRUE(n>0 && n<sizeof(line));TEST_ASSERT_NOT_NULL(strstr(line,"\\u0001"));
 }
+void test_internal_heap_and_web_report_distinct_free_and_largest_sizes() {
+    TEST_ASSERT_EQUAL_UINT32(200000, EnvNode::freeInternalHeap8());
+    TEST_ASSERT_EQUAL_UINT32(100000, EnvNode::largestInternalHeap8());
+    TEST_ASSERT_EQUAL_UINT32(200000, EnvNode::webFreeHeap8());
+    TEST_ASSERT_EQUAL_UINT32(100000, EnvNode::webLargestHeap8());
+}
+
 void test_system_producer_uses_public_recorder_and_respects_availability_and_interval(){
     installDiagnosticRecorder(nullptr);serviceSystemDiagnostics();Clock clock;BufferedDiagnosticRecorder r(clock);r.setMask(DiagnosticSourceKind::System,1);r.setAvailable(true);installDiagnosticRecorder(&r);
     arduinoTestMillis()=1000;serviceSystemDiagnostics();DiagnosticRecord record;TEST_ASSERT_TRUE(r.pop(record));TEST_ASSERT_EQUAL_STRING("runtime_health",record.event.name());TEST_ASSERT_EQUAL_STRING("free_heap_8bit",record.event.field(0).key);TEST_ASSERT_EQUAL_INT64(200000,record.event.field(0).integer);TEST_ASSERT_EQUAL_STRING("largest_heap_8bit",record.event.field(1).key);
+    TEST_ASSERT_EQUAL_INT64(100000,record.event.field(1).integer);
     serviceSystemDiagnostics();TEST_ASSERT_FALSE(r.pop(record));arduinoTestMillis()+=60000;serviceSystemDiagnostics();TEST_ASSERT_TRUE(r.pop(record));
     r.setAvailable(false);serviceSystemDiagnostics();r.setAvailable(true);serviceSystemDiagnostics();TEST_ASSERT_TRUE(r.pop(record));
     TEST_ASSERT_EQUAL(DiagnosticRecordResult::Accepted,recordDiagnosticTest());TEST_ASSERT_TRUE(r.pop(record));TEST_ASSERT_EQUAL_STRING("recorder_test",record.event.name());
@@ -102,4 +112,4 @@ void test_stopping_admission_preserves_accepted_records_for_eject_drain() {
     TEST_ASSERT_TRUE(recorder.discardPending());TEST_ASSERT_TRUE(recorder.empty());
     TEST_ASSERT_EQUAL_UINT(1,recorder.stats().stale);
 }
-int main(){UNITY_BEGIN();RUN_TEST(test_stopping_admission_preserves_accepted_records_for_eject_drain);RUN_TEST(test_system_producer_uses_public_recorder_and_respects_availability_and_interval);RUN_TEST(test_maximum_escaped_event_fits_writer_line_bound);RUN_TEST(test_checkbox_retains_disabled_choice);RUN_TEST(test_concurrent_producers_and_consumer_preserve_every_accepted_record);RUN_TEST(test_no_storage_is_noop_and_source_policy_is_explicit);RUN_TEST(test_queue_is_bounded_and_keeps_time_source_and_order);RUN_TEST(test_disabled_sources_and_configuration_generations_do_not_leak_pending_records);RUN_TEST(test_invalid_records_are_rejected_without_consuming_queue);RUN_TEST(test_json_is_typed_escaped_and_bounded);return UNITY_END();}
+int main(){UNITY_BEGIN();RUN_TEST(test_internal_heap_and_web_report_distinct_free_and_largest_sizes);RUN_TEST(test_stopping_admission_preserves_accepted_records_for_eject_drain);RUN_TEST(test_system_producer_uses_public_recorder_and_respects_availability_and_interval);RUN_TEST(test_maximum_escaped_event_fits_writer_line_bound);RUN_TEST(test_checkbox_retains_disabled_choice);RUN_TEST(test_concurrent_producers_and_consumer_preserve_every_accepted_record);RUN_TEST(test_no_storage_is_noop_and_source_policy_is_explicit);RUN_TEST(test_queue_is_bounded_and_keeps_time_source_and_order);RUN_TEST(test_disabled_sources_and_configuration_generations_do_not_leak_pending_records);RUN_TEST(test_invalid_records_are_rejected_without_consuming_queue);RUN_TEST(test_json_is_typed_escaped_and_bounded);return UNITY_END();}
