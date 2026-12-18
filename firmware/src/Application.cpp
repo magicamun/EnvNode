@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "FirmwareBuildInfo.h"
+#include "SystemInfo.h"
 #include <Arduino.h>
 
 namespace EnvNode {
@@ -53,9 +54,9 @@ void Application::beginIntegrations() {
     logger_.debugf("Git branch: %s", FirmwareBuildInfo::GitBranch);
     logger_.debugf("Git working tree: %s", FirmwareBuildInfo::SourceState);
     logger_.debugf("Built: %s", FirmwareBuildInfo::BuildTimestampUtc);
-    logger_.debugf("Chip model: %s", ESP.getChipModel());
-    logger_.debugf("CPU frequency: %u MHz", ESP.getCpuFreqMHz());
-    logger_.debugf("Flash size: %u KB", ESP.getFlashChipSize() / 1024);
+    logger_.debugf("Chip model: %s", chipModel());
+    logger_.debugf("CPU frequency: %u MHz", cpuFrequencyMHz());
+    logger_.debugf("Flash size: %u KB", flashSizeBytes() / 1024);
     logger_.debugf("Free heap: %u bytes", ESP.getFreeHeap());
 }
 

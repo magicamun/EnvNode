@@ -149,6 +149,9 @@ extern HardwareSerial Serial;
 
 class EspClass {
 public:
+    const char* getChipModel() const { return "ESP32-test"; }
+    uint32_t getCpuFreqMHz() const { return 160; }
+    uint32_t getFlashChipSize() const { return 8388608; }
     uint32_t getFreeHeap() const { return 200000; }
     uint32_t getMaxAllocHeap() const { return 100000; }
     uint64_t getEfuseMac() const { return 0x001122334455ULL; }
