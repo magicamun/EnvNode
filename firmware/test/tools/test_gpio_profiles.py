@@ -81,5 +81,47 @@ class GpioProfilesTest(unittest.TestCase):
         self.assertIn('I, SPI.CLOCK', profiles.gpio_matrix([self.record]))
 
 
+    def test_missing_socket_data_remains_unknown(self):
+        for testing in (None, {}, {'socket': []}):
+            self.record['testing'] = testing
+            self.assertIsNone(profiles.socket_nc_gpios(self.record))
+            matrix, conflicts = profiles.gpio_nc_report([self.record])
+            self.assertIn('| 4 | ?+P |', matrix)
+            self.assertIn('| 12 | ? |', matrix)
+            self.assertFalse(conflicts)
+
+    def test_nc_uses_only_explicit_gpio_names_in_socket_nets(self):
+        self.record['testing'] = {'socket': [
+            {'number': 23, 'net': 'unconnected-(U3-MTDO{slash}GPIO15{slash}ADC2_CH3-Pad23)'},
+            {'number': 25, 'net': 'unconnected-(U2-GPIO0/BOOT-Pad25)'},
+            {'number': 18, 'net': 'unconnected-(U3-CMD-Pad18)'},
+            {'number': 4, 'net': 'GPIO4'},
+            {'number': 2, 'net': 'unconnected-(U3-GPIO2X-Pad2)'},
+        ], 'connectors': [{'id': 'GPIO1', 'label': 'GPIO1 · GPIO14'}]}
+        self.assertEqual({15: {23}, 0: {25}}, profiles.socket_nc_gpios(self.record))
+
+    def test_nc_detects_gpio_bus_and_slot_conflicts_without_losing_shared_roles(self):
+        self.p['gpios'][0]['gpio'] = 18
+        self.record['testing'] = {'socket': [
+            {'number': n, 'net': f'unconnected-(U3-GPIO{pin}-Pad{n})'}
+            for n, pin in enumerate((18, 21, 34, 5, 12), 1)
+        ]}
+        matrix, conflicts = profiles.gpio_nc_report([self.record])
+        self.assertEqual(4, len(conflicts))
+        self.assertIn('probe GPIO 18 (socket 1): NC vs I, SPI.CLOCK', conflicts)
+        self.assertIn('probe GPIO 21 (socket 2): NC vs I2C0.SDA', conflicts)
+        self.assertIn('probe GPIO 34 (socket 3): NC vs A.AUX1', conflicts)
+        self.assertIn('probe GPIO 5 (socket 4): NC vs A.CS', conflicts)
+        self.assertIn('| 12 | NC |', matrix)
+        self.assertIn('| 18 | NC+P |', matrix)
+
+    def test_nc_is_scoped_to_the_individual_revision(self):
+        second = dict(self.record, id='other', testing={'socket': [
+            {'number': 26, 'net': 'unconnected-(U3-GPIO4-Pad26)'}]})
+        matrix, conflicts = profiles.gpio_nc_report([self.record, second])
+        self.assertIn('| 4 | ?+P | NC+P |', matrix)
+        self.assertEqual(['other GPIO 4 (socket 26): NC vs I'], conflicts)
+
+
 if __name__ == '__main__':
     unittest.main()

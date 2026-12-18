@@ -1,6 +1,8 @@
 # EnvNode: see repository LICENSE.
 """Generate runtime/identity tables and downloadable records from hardware-profiles."""
 import argparse
+import re
+import sys
 import hashlib
 import json
 import importlib.util
@@ -83,6 +85,58 @@ def gpio_matrix(profiles):
     return '\n'.join(lines)
 
 
+def socket_nc_gpios(record):
+    """Return explicit GPIO -> socket contacts, or None without socket data."""
+    socket = (record.get('testing') or {}).get('socket')
+    if not socket:
+        return None
+    pins = {}
+    for contact in socket:
+        net = contact.get('net', '')
+        if not net.startswith('unconnected-('):
+            continue
+        # KiCad escapes slashes between pin functions. Never infer a GPIO
+        # from a pad number, connector label or an alias such as CMD.
+        for value in re.findall(r'\bGPIO([0-9]+)\b', net.replace('{slash}', '/')):
+            pins.setdefault(int(value), set()).add(contact['number'])
+    return pins
+
+
+def gpio_nc_report(profiles):
+    columns, conflicts = [], []
+    pins = set(CLASSIC_INPUTS)
+    for record in profiles:
+        nc = socket_nc_gpios(record)
+        roles = gpio_roles(record)
+        columns.append((nc, roles))
+        if nc is None:
+            continue
+        pins.update(nc)
+        for pin in sorted(nc.keys() & roles.keys()):
+            contacts = ', '.join(map(str, sorted(nc[pin])))
+            conflicts.append(f"{record['id']} GPIO {pin} (socket {contacts}): "
+                             f"NC vs {', '.join(roles[pin])}")
+
+    labels = [f"P{i+1}" for i in range(len(columns))]
+    lines = ['| GPIO | ' + ' | '.join(labels) + ' |',
+             '| ---: |' + ' :---: |' * len(columns)]
+    for pin in sorted(pins):
+        cells = []
+        for nc, roles in columns:
+            status = 'NC' if nc is not None and pin in nc else '?'
+            if pin in roles:
+                status += '+P'
+            cells.append(status)
+        lines.append(f"| {pin} | " + ' | '.join(cells) + ' |')
+    lines.append('')
+    for label, record, (nc, _) in zip(labels, profiles, columns):
+        count = 'keine Sockeldaten' if nc is None else f'{len(nc)} NC-GPIOs'
+        lines.append(f"- **{label}** `{record['id']}` ({count})")
+    lines.extend(['', 'NC = ausdrücklich unbeschaltet, ? = kein eindeutiger NC-Nachweis, '
+                  '+P = im Profil belegt. **NC+P** kennzeichnet einen Widerspruch.'])
+    return '\n'.join(lines), conflicts
+
+
 def records():
     values = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
     values.sort(key=lambda r: ORDER.index((r['boardProfile'],r['identityRevision'])) if (r['boardProfile'],r['identityRevision']) in ORDER else len(ORDER))
@@ -133,11 +187,11 @@ def port_map_bytes(r):
         [[0 if x['slot']=='A' else 1,x['identityAddress'],x['aux1'],x['aux2'],x['cs'],x['fiveVolt']] for x in p['moduleSlots']],
         [p['spiBus'][k] for k in ('clock','miso','mosi')]])
 
-def generate():
+def generate(profiles=None):
     runtime, identity, maps = HEADER, HEADER, HEADER
     outputs, catalog, provisioning_catalog = {}, [], []
     resource_symbols = {}
-    for i,r in enumerate(records()):
+    for i,r in enumerate(records() if profiles is None else profiles):
         symbol = f'Hardware{i}'
         p=r['provisioning']
         resource_start=len(runtime)
@@ -220,11 +274,24 @@ if __name__=='__main__':
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--gpio-matrix', action='store_true',
                       help='Validate Classic GPIO assignments and print Markdown without writing files')
+    mode.add_argument('--gpio-nc-matrix', action='store_true',
+                      help='Print socket NC and provisioning matrix without writing files')
+    mode.add_argument('--check-gpio-nc', action='store_true',
+                      help='Fail on socket NC conflicts without writing files')
     args = parser.parse_args()
+    profiles = records()
     if args.gpio_matrix:
-        print(gpio_matrix(records()))
+        print(gpio_matrix(profiles))
         raise SystemExit(0)
-    for name,content in generate().items():
+    matrix, conflicts = gpio_nc_report(profiles)
+    for conflict in conflicts:
+        print('GPIO conflict:', conflict, file=sys.stderr)
+    if args.gpio_nc_matrix:
+        print(matrix)
+        raise SystemExit(0)
+    if args.check_gpio_nc:
+        raise SystemExit(1 if conflicts else 0)
+    for name,content in generate(profiles).items():
         path=ROOT/name
         if args.check:
             if not path.exists() or (path.read_bytes() if isinstance(content,bytes) else path.read_text())!=content: raise SystemExit('Out of date: '+name)
