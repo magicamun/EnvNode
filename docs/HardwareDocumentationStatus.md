@@ -38,7 +38,7 @@ Noch ältere vorhandene PDFs bleiben dort ebenfalls erreichbar.
 
 | Board | Stand |
 | --- | --- |
-| SX1262-Remote | [Rev. 0.1 und Integration auf Sense Uno S3](../hardware/kicad/Modules/FullSize/SX1262-Remote/Integration.md) dokumentiert, Anwenderanleitung offen |
+| SX1262-Remote | [Bring-up Rev. 0.3 mit Carrier Rev. 0.2](bringup/SX1262-Remote-Rev0.3.md) auf Sense Uno S3 dokumentiert, Anwenderanleitung offen |
 | SolarRadiation | Eigenständige Anleitung fehlt |
 | RemoteNode | Revisions-/Dokumentationsumfang und Anleitung fehlen |
 

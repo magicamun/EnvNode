@@ -1,6 +1,6 @@
 # EnvNode FullSize SX1262 Remote Radio Module
 
-This KiCad 10 project implements a Revision 0.1 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
+This KiCad 10 project implements a Revision 0.3 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
 
 The board uses the 38 mm × 64 mm FullSize outline, bottom-mounted 2 × 7 THT module connector, two M2.5 support holes and the standard module-identification EEPROM circuit.
 
@@ -8,7 +8,13 @@ For supported operation, the module-identification EEPROM and its decoupling cap
 
 See the [Sense Uno S3 integration and release checks](Integration.md) and [InvenTree BOM worksheet](BOM.csv).
 
-[Bring-up und Prüfprotokoll für Sense Uno S3](../../../../../docs/bringup/SX1262-Remote-Rev0.1.md)
+[Bring-up und Prüfprotokoll für Sense Uno S3](../../../../../docs/bringup/SX1262-Remote-Rev0.3.md)
+
+## Assembly
+
+Fit J1 underneath and J2 on top. Use two 1×11 female strips for J2 and block position 21 marked 21 KEY. Secure the FullSize board before inserting the [E22-Carrier Rev. 0.2](../../../Adapter/EBYTE%20E22-Carrier/README.md). Match the pin 1 marks and remove all power before mating.
+
+InvenTree assembly ENK-00068 uses bare PCB ENP-00217. The BOM counts two individual 1×11 sockets at J2, five contact pairs at JDBG1 and three positions at JRF1. The carrier is a separate subassembly (ENK-00067). Its U2, C1 and C2 must be counted only once. JDBG1 and JRF1 may remain bare test pads.
 
 ## Host interface
 
@@ -37,23 +43,10 @@ The inverter uses a 1 kΩ base resistor and a 10 kΩ RXEN pull-up. This hardware
 
 ## Power supply
 
-The E22 and PCA9536 operate from +3V3_SYS. Place the 100 nF ceramic bypass capacitors close to their supply pins. The E22 additionally uses a local 22 µF ceramic bulk capacitor to support its approximately 120–140 mA transmit-current peaks.
+Supply both boards from +3V3_SYS. On the FullSize board C1 has been removed, C2 (22 µF) is optional and marked DNP, and C3/C4 (100 nF) are required. On the carrier both C1 and C2 are required.
 
 ## Antenna options
 
-Use exactly one antenna connection:
+Connect a suitable antenna to the E22 IPEX socket before transmitting. J2.21 is reserved for keying. JRF1 carries logic signals only.
 
-1. Connect a suitable 868/915 MHz antenna or coaxial pigtail to the IPEX/U.FL-compatible socket on the E22. In this configuration E22 pin 21 (ANT) remains deliberately unconnected.
-2. Connect a quarter-wave wire monopole to E22 pin 21. For 868 MHz, start with approximately 86 mm of straight insulated wire measured from the feed point. The carrier ground plane acts as the counterpoise. Keep the wire away from the PCB, batteries, cables and metal parts, and do not use the E22 IPEX socket simultaneously.
-
-A wire antenna is installation-dependent and should be verified in the final enclosure. For production hardware, RF impedance and radiated performance should be measured and the antenna length or matching adjusted as required.
-
-## Design notes
-
-- Supply and logic levels are 3.3 V; do not apply 5 V to the E22.
-- Connect every E22 GND pad to a low-impedance ground plane.
-- Keep the radio and antenna away from switching regulators, fast clocks and high-current traces.
-- Keep SPI traces short and route any connection from ANT pin 21 as a controlled 50 Ω RF path.
-- Run KiCad ERC after schematic changes and DRC after PCB changes.
-
-See the [module-interface hardware specification](../../../../../docs/EnvNode_Module_Interface_Hardware_Specification.md) for the authoritative EnvNode connector and mechanical requirements.
+See the [module interface specification](../../../../../docs/EnvNode_Module_Interface_Hardware_Specification.md).

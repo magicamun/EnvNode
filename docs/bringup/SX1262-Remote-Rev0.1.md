@@ -3,9 +3,7 @@
 Prüfanleitung für das FullSize-Hostmodul in Slot A, Stand df9e424.
 Für jedes Exemplar ein eigenes Protokoll führen. Alle Schritte sind zunächst ungeprüft.
 
-[Stückliste](../../hardware/kicad/Modules/FullSize/SX1262-Remote/BOM.csv) ·
-[Einbau und Schaltplanprüfung](../../hardware/kicad/Modules/FullSize/SX1262-Remote/Integration.md) ·
-[Antennenoptionen](../../hardware/kicad/Modules/FullSize/SX1262-Remote/README.md#antenna-options)
+Diese Anleitung gilt nur für die direkt bestückte Rev. 0.1. Stückliste und Layout dazu stehen im Git-Stand 6d25067. Für die steckbare Ausführung gilt die [Anleitung Rev. 0.3 mit Carrier Rev. 0.2](SX1262-Remote-Rev0.3.md).
 
 ## 1. Bestückung und Einbau ohne Versorgung
 

@@ -1,12 +1,14 @@
 Reference,Quantity,Value,Footprint,IPN,MPN,Notes
-"C1,C3,C4",3,100nF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,,
-C2,1,22uF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,,Verify effective capacitance at 3.3 V
-J1,1,Conn_02x07_Odd_Even,EnvNode-Footprints:PinHeader_2x07_P2.54mm_Vertical_Bottom,,,Bottom mount; verify mating height
-JDBG1,1,Conn_02x05_Odd_Even,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,,,Confirm header or bare test pads
-JRF1,1,Conn_01x03_Pin,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,,RF control logic only; confirm header or bare test pads
-Q1,1,BC817,Package_TO_SOT_SMD:SOT-23,,,
-"R1,R2,R4",3,10kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,,
-R3,1,1kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,,
-U1,1,PCA9536D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,,
-U2,1,EBYTE_E22-900M22S,EnvNode-Footprints:EBYTE_E22-900M22S,,,EBYTE; verify exact variant and antenna
-U3,1,24LC32,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,,Required; provision for slot A
+PCB,1,SX1262-Remote Rev. 0.3,,ENP-00217,,Bare PCB
+C2,1,22uF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,ENP-00163,,Optional buffer. DNP by default
+"C3,C4",2,100nF,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,ENP-00006,,
+J1,1,Conn_02x07_Odd_Even,EnvNode-Footprints:PinHeader_2x07_P2.54mm_Vertical_Bottom,ENP-00059,,Bottom mount. Mate with host J5
+J2,2,E22_Carrier_2x11,EnvNode-Footprints:E22_Carrier_2x11_P2.54mm_W25.4mm,ENP-00218,,Two 1x11 female strips on top. Block position 21
+JDBG1,5,Conn_02x05_Odd_Even,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,ENP-00146,,Optional. Five contact pairs for one 2x5 debug header
+JRF1,3,Conn_01x03_Pin,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,ENP-00145,,Optional. Three positions for one 1x3 logic header
+Q1,1,BC817,Package_TO_SOT_SMD:SOT-23,ENP-00035,,
+"R1,R2,R4",3,10kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,ENP-00018,,
+R3,1,1kOhm,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,ENP-00099,,
+U1,1,PCA9536D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,ENP-00162,,
+U3,1,24LC32,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,ENP-00102,,Required. Verify descriptor at 0x52 in slot A
+Carrier,1,EBYTE E22-Carrier Rev. 0.2,,ENK-00067,,Complete subassembly for J2. Includes U2 and local capacitors

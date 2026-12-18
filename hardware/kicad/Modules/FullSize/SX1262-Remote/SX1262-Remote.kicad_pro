@@ -72,6 +72,30 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
+          "courtyards_overlap|127106000|82105000|05c4635e-1ca1-4622-9f1b-a9032b138016|eecd0ab9-9328-499a-b1c2-94be87e63121",
+          ""
+        ],
+        [
+          "courtyards_overlap|128106000|79605000|05c4635e-1ca1-4622-9f1b-a9032b138016|8f5c535f-6fd2-4035-954b-837ab9a00286",
+          ""
+        ],
+        [
+          "courtyards_overlap|131726000|70565000|05c4635e-1ca1-4622-9f1b-a9032b138016|b2cca5e1-01d5-4a66-8fa9-f78362511fc9",
+          ""
+        ],
+        [
+          "courtyards_overlap|131883579|76325000|05c4635e-1ca1-4622-9f1b-a9032b138016|6e9a763e-e59e-47a3-9d5c-76ca27936f30",
+          ""
+        ],
+        [
+          "courtyards_overlap|136539334|88675619|05c4635e-1ca1-4622-9f1b-a9032b138016|0cc99855-3e81-469b-940c-6de262703a00",
+          ""
+        ],
+        [
+          "npth_inside_courtyard|136779000|91262000|dcbbee3b-932d-4658-910e-14b2d6b10452|05c4635e-1ca1-4622-9f1b-a9032b138016",
+          ""
+        ],
+        [
           "text_height|121750000|54080000|62e4708e-d32e-43a1-8482-ae6a02743f9f|00000000-0000-0000-0000-000000000000",
           ""
         ],
@@ -583,7 +607,7 @@
     "netclass_patterns": [
       {
         "netclass": "+3V3_SYS",
-        "pattern": "/+3V3_SYS"
+        "pattern": "*+3V3_SYS"
       }
     ]
   },
@@ -591,7 +615,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "Gerber",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
@@ -728,7 +752,7 @@
         "uuid": "d4f5e987-f509-4ce4-9428-d20b1343f07d"
       }
     ],
-    "used_designators": "TP1-2,JS1,JRF1,H1-2,JDBG1,R1-4,J1-2,#PWR1-19,Q1-2,C1-4,U1-3,#FLG1-2",
+    "used_designators": "TP1-2,JS1,JRF1,JDBG1,H1-2,R1-4,J1-2,#PWR1-19,U1-3,C1-4,Q1-2,#FLG1-2",
     "variants": []
   },
   "sheets": [
