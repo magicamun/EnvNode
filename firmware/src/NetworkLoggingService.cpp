@@ -1,5 +1,6 @@
 // EnvNode-owned: see repository LICENSE.
 #include "NetworkLoggingService.h"
+#include "DeviceIdentity.h"
 #include "UdpLogging.h"
 #include "FirmwareBuildInfo.h"
 #include <WiFi.h>
@@ -72,7 +73,7 @@ String status(const UdpStreamStats& s) {
 }
 void beginNetworkLogging(const Configuration& c,ILogTimeProvider& clock,const RecentLogStore& recent) {
     if(buffer)return;
-    snprintf(identity.device,sizeof(identity.device),"%012llx",static_cast<unsigned long long>(ESP.getEfuseMac()&UINT64_C(0xffffffffffff)));
+    snprintf(identity.device,sizeof(identity.device),"%012llx",static_cast<unsigned long long>(deviceMac48()));
     // Fresh random identity on every boot; no flash writes or NVS dependency.
     uint8_t boot[16];esp_fill_random(boot,sizeof(boot));
     for(size_t i=0;i<sizeof(boot);++i)snprintf(identity.boot+2*i,3,"%02x",boot[i]);

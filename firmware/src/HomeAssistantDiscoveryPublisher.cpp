@@ -1,4 +1,5 @@
 #include "HomeAssistantDiscoveryPublisher.h"
+#include "DeviceIdentity.h"
 
 #include <Arduino.h>
 
@@ -154,7 +155,7 @@ HomeAssistantDiscoveryPublisher::HomeAssistantDiscoveryPublisher(
 
 String HomeAssistantDiscoveryPublisher::stableDeviceId() const {
     char identifier[32];
-    const uint64_t mac = ESP.getEfuseMac() & 0x0000FFFFFFFFFFFFULL;
+    const uint64_t mac = deviceMac48();
     snprintf(identifier, sizeof(identifier), "weatherstation_%012llx",
         static_cast<unsigned long long>(mac));
     return String(identifier);
