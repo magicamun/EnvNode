@@ -66,7 +66,7 @@ def generate():
     header += 'static const FixtureDefinition FixtureRevision01 = {\n    "controller0.1-input0.1-module0.1",\n'
     header += '    {' + ',\n     '.join(pairs(v) for v in [inputs,outputs['gpio'],outputs['i2c'],outputs['module'],[(255,0),(255,0)]]) + '},\n'
     header += '    ' + ', '.join(numbers(controls[k]) for k in ('inputSelect','inputEnable','outputSelect','outputEnable')) + ',\n'
-    header += '    %d, %d, %d, %d\n};\n' % tuple(controls[k] for k in ('sense','drive','sda','scl'))
+    header += '    %d, %d, %d, %d, MaxInputs\n};\n' % tuple(controls[k] for k in ('sense','drive','sda','scl'))
     definition = dict(schema=1,sourceCommit=commit,id='controller0.1-input0.1-module0.1',sources=sources,
         channelNumbering='zero-based; device indexes input U4/U5/U6, output U1/U2',
         inputs=inputs,outputs=outputs,gpios=controls,

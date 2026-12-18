@@ -8,10 +8,12 @@ String buildTestPage(Locale locale, bool physicalAvailable) {
     html += de ? "Messmodus wird geladen" : "Loading measurement mode";
     html += "</strong><p id='test-mode-note'></p></div><section class='card'><h2>";
     html += de?"Testhardware":"Test hardware";
-    html += "</h2><label>Controller<select id='fixture-controller'><option value='controller-0.1'>Test-Controller 0.1 (Legacy)</option><option value='controller-0.2'>Test-Controller 0.2 (TP2)</option></select></label><label>Adapter<select id='fixture-adapter'><option value='input-0.1'>Input-Adapter 0.1 (Legacy)</option><option value='esp32-devkitc-0.3'>ESP32 DevKitC Adapter 0.3</option></select></label><label><input type='checkbox' id='fixture-confirm'>";
+    html += "</h2><label>Controller<select id='fixture-controller'><option value='controller-0.1'>Test-Controller 0.1 (Legacy)</option><option value='controller-0.2'>Test-Controller 0.2 (TP2)</option></select></label><label>Adapter<select id='fixture-adapter'><option value='input-0.1'>Input-Adapter 0.1 (Legacy)</option><option value='esp32-devkitc-0.3'>ESP32 DevKitC Adapter 0.3</option><option value='esp32-s3-devkitc-0.1'>ESP32-S3 DevKitC Adapter 0.1</option></select></label><label><input type='checkbox' id='fixture-confirm'>";
     html += de?"Prüfling getrennt; tatsächlichen Controller und Adapter ausgewählt. Wechsel verwirft Prüf- und Selbsttestergebnisse.":"Target disconnected; actual controller and adapter selected. Changing clears test and self-test results.";
     html += "</label><button id='fixture-apply'>";html += de?"Hardware übernehmen":"Apply hardware";
-    html += "</button><p id='fixture-current' class='help'></p></section><section class='card'><label>";
+    html += "</button><p id='fixture-current' class='help'></p><a href='/selftest'>";
+    html += de?"Zum Hardware-Selbsttest":"Open hardware self-test";
+    html += "</a></section><section class='card'><label>";
     html += de ? "Betriebsart (Wechsel verwirft Ergebnisse)" : "Mode (changing clears results)";
     html += "<select id='test-mode'><option value='physical'";
     if(!physicalAvailable)html += " disabled";

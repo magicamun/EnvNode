@@ -23,10 +23,10 @@ struct SelfTestResult {
     uint16_t isolationSamples[8] = {};
 
 };
-// Controller 0.1 + original produced Input-Adapter 0.1 only. Not a DUT profile.
+// Fixture self-test order: standard outputs, active adapter inputs, optional reset pair.
 class GuidedSelfTest {
 public:
-    static constexpr size_t OutputCount = 22, ResetStart = OutputCount + MaxInputs, Count = ResetStart + 2;
+    static constexpr size_t OutputCount = 22, Count = OutputCount + FixtureRouting::Capacity + 2;
     static constexpr uint16_t LowMaximum = 200, HighMinimum = 1000, HighMaximum = 3800;
     explicit GuidedSelfTest(IDiagnosticIo& io,FixtureSelection* selection=nullptr) : selection_(selection),io_(io) {}
     bool start(size_t index, uint32_t now, uint16_t settleMs = 15);
@@ -36,8 +36,11 @@ public:
     bool running() const { return running_; }
     size_t selected() const { return selected_; }
     const SelfTestResult& result(size_t index) const { return results_[index]; }
-    static bool inputTest(size_t index) { return index>=OutputCount && index<ResetStart; }
-    size_t count() const { return definition().routing.reset[0].device<2 ? Count : ResetStart; }
+    static bool inputTest(size_t index, const FixtureDefinition& fixture=fixtureRevision01()) {
+        return index>=OutputCount && index<OutputCount+fixture.inputCount;
+    }
+    size_t resetStart() const { return OutputCount + definition().inputCount; }
+    size_t count() const { return resetStart() + (definition().routing.reset[0].device<2 ? 2 : 0); }
     static MuxAddress output(size_t index, const FixtureDefinition& fixture=fixtureRevision01());
 private:
     void switchStep(uint32_t now);

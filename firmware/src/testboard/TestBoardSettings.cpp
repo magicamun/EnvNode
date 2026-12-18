@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "TestBoardSettings.h"
+#include "testing/FixtureRouting.h"
 namespace EnvNode {
 namespace {
 // Independent of weather/weather0/weather1/weather_meta and their snapshots.
@@ -18,11 +19,11 @@ bool TestBoardSettings::load() {
     settings_.validateIdentityAndNetwork();
     settings_.validateTime();
     fixtureProfile_=storage_.preferences().getUInt("fixtureProfile",0);
-    if(fixtureProfile_>3)fixtureProfile_=0;
+    if(!Testing::FixtureSelection::validCode(fixtureProfile_))fixtureProfile_=0;
     return true;
 }
 bool TestBoardSettings::saveFixtureProfile(uint32_t code) {
-    if(code>3||!storage_.persistUInt("fixtureProfile",code))return false;
+    if(!Testing::FixtureSelection::validCode(code)||!storage_.persistUInt("fixtureProfile",code))return false;
     fixtureProfile_=code;return true;
 }
 bool TestBoardSettings::reset() {

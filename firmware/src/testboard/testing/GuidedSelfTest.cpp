@@ -3,7 +3,8 @@
 namespace EnvNode { namespace Testing {
 MuxAddress GuidedSelfTest::output(size_t index, const FixtureDefinition& fixture) {
     const auto& r = fixture.routing;
-    if(index>=ResetStart && index<Count) return r.reset[index-ResetStart];
+    const size_t reset=OutputCount+fixture.inputCount;
+    if(index>=reset && index<reset+2) return r.reset[index-reset];
     if(index>=OutputCount && index<OutputCount+2) return r.reset[index-OutputCount];
     if(index>=OutputCount) return {255,0};
     return index < 4 ? r.gpio[index] : index < 8 ? r.i2c[index-4] : r.module[index-8];
@@ -23,7 +24,7 @@ void GuidedSelfTest::cancel() {
     io_.releaseDiagnostic();
 }
 void GuidedSelfTest::switchStep(uint32_t now) {
-    const bool isInput = inputTest(selected_);
+    const bool isInput = inputTest(selected_,definition());
     const auto& r = definition().routing;
     DiagnosticPath p{isInput ? r.module[1] : output(selected_,definition()), -1, 0, step_ != 0};
     if(isInput&&selection_&&selection_->controller().directTestDrive)p.output.device=255;
@@ -69,9 +70,9 @@ void GuidedSelfTest::tick(uint32_t now) {
         failed_ |= maximum_ > LowMaximum;
     }
     ++step_;
-    const bool isInput = inputTest(selected_);
-    const size_t channels = isInput ? MaxInputs : (count()==Count ? OutputCount+2 : OutputCount);
-    const size_t selectedChannel = isInput ? selected_-OutputCount : selected_>=ResetStart ? OutputCount+selected_-ResetStart : selected_;
+    const bool isInput = inputTest(selected_,definition());
+    const size_t channels = isInput ? definition().inputCount : OutputCount + count() - resetStart();
+    const size_t selectedChannel = isInput ? selected_-OutputCount : selected_>=resetStart() ? OutputCount+selected_-resetStart() : selected_;
     // Skip the connected channel while testing all other mapped channels.
     if (step_ >= 3 && step_-3 == selectedChannel) ++step_;
     if (step_ >= 3+channels) {

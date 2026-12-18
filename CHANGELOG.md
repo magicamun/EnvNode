@@ -36,6 +36,11 @@
 
 ## Unreleased
 
+- Tester 0.21.0 supports the ESP32-S3 DevKitC adapter 0.1 with test
+  controller 0.2 in the guided hardware self-test. The S3 path has 70 steps
+  and rejects Classic fixture checks. Classic adapters keep their 64 steps.
+  Physical validation and the Sense Uno S3 board profile are pending.
+
 - Updated TP1 test positions and ORing Power Classic 0.2 guide.
 
 - EnvNode 0.8.15: use the full available web content width, improve sensor

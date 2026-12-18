@@ -18,7 +18,7 @@ void test_fixture_profiles_are_independent_and_resolve_all_40_inputs() {
         TEST_ASSERT_EQUAL(code%2?1:7,r.socket[14].channel);
     }
     TEST_ASSERT_FALSE(selection.select("unknown","input-0.1"));TEST_ASSERT_EQUAL(3,selection.code());
-    TEST_ASSERT_FALSE(selection.selectCode(4));TEST_ASSERT_EQUAL(3,selection.code());
+    TEST_ASSERT_FALSE(selection.selectCode(5));TEST_ASSERT_EQUAL(3,selection.code());
 }
 void test_fixture_selection_changes_physical_routing_without_boot_gpio_effects() {
     struct Io : IDiagnosticIo {unsigned switches=0;DiagnosticPath path{{0,0},-1,0,false};
@@ -57,6 +57,33 @@ void test_fixture_profile_settings_survive_reload_and_factory_reset() {
     TestBoardSettings first;TEST_ASSERT_TRUE(first.load());TEST_ASSERT_EQUAL(0,first.fixtureProfile());
     TEST_ASSERT_TRUE(first.saveFixtureProfile(3));TestBoardSettings second;TEST_ASSERT_TRUE(second.load());TEST_ASSERT_EQUAL(3,second.fixtureProfile());
     Preferences::failUIntKey()="fixtureProfile";TEST_ASSERT_FALSE(second.saveFixtureProfile(1));TEST_ASSERT_EQUAL(3,second.fixtureProfile());
-    Preferences::failUIntKey()=String();TEST_ASSERT_FALSE(second.saveFixtureProfile(4));
+    Preferences::failUIntKey()=String();TEST_ASSERT_FALSE(second.saveFixtureProfile(5));
+    TEST_ASSERT_TRUE(second.saveFixtureProfile(4));
+    TestBoardSettings third;TEST_ASSERT_TRUE(third.load());TEST_ASSERT_EQUAL(4,third.fixtureProfile());
     TEST_ASSERT_TRUE(second.reset());TestBoardSettings reset;TEST_ASSERT_TRUE(reset.load());TEST_ASSERT_EQUAL(0,reset.fixtureProfile());
+}
+
+void test_s3_fixture_selection_and_classic_interlock() {
+    Fixture f;
+    FixtureSelection selection;
+    TEST_ASSERT_FALSE(selection.select("controller-0.1","esp32-s3-devkitc-0.1"));
+    TEST_ASSERT_EQUAL(0,selection.code());
+    f.routes.attachSelection(selection,[](){},[](unsigned code){return code==4;});
+    TEST_ASSERT_TRUE(f.runner.load(weatherBoard()));
+    f.server().arguments={{"action","fixture"},{"generation",String(f.runner.generation())},
+        {"controller","controller-0.2"},{"adapter","esp32-s3-devkitc-0.1"},{"confirm","yes"}};
+    f.request("/test/action",HTTP_POST);
+    TEST_ASSERT_EQUAL(200,f.server().responseStatus);
+    TEST_ASSERT_EQUAL(4,selection.code());
+    TEST_ASSERT_EQUAL_STRING("J3",selection.adapter().socketReference);
+    TEST_ASSERT_NOT_NULL(strstr(f.server().responseBody.c_str(),"\"adapterCompatible\":false"));
+    f.server().arguments={{"action","start"},{"generation",String(f.runner.generation())},{"fault","none"},{"confirm","yes"}};
+    f.request("/test/action",HTTP_POST);
+    TEST_ASSERT_EQUAL(409,f.server().responseStatus);
+    TEST_ASSERT_EQUAL(0,f.runner.completed());
+    MuxAddress source{},dest{};
+    TEST_ASSERT_FALSE(resolveFixturePath(selection.definition(),Pigtail::Gpio,1,47,source,dest));
+    TEST_ASSERT_TRUE(selection.selectCode(3));
+    TEST_ASSERT_FALSE(resolveFixturePath(selection.definition(),Pigtail::Gpio,1,41,source,dest));
+    TEST_ASSERT_TRUE(selection.supports(weatherBoard()));
 }

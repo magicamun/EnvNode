@@ -4,7 +4,7 @@
   "id": "controller-0.2",
   "revision": "0.2",
   "source": "hardware/kicad/MainBoards/Test-Controller/Test-Controller.kicad_pcb",
-  "sha256": "54f346a9bd8d84590356683723dcc649b2601897429a01b7920e011ac3eb759f",
+  "sha256": "e81711f58fc62a5273752f05d514e9a97c9cf0a53775e0dfa49098c6b76c23f5",
   "gpios": {
     "inputSelect": [
       32,

@@ -104,3 +104,54 @@ void test_controller02_input_selftest_drives_tp2_with_output_muxes_disabled() {
     TEST_ASSERT_EQUAL(unsigned(SelfTestVerdict::Passed),unsigned(test.result(22+14).verdict));
     TEST_ASSERT_EQUAL(2370,test.result(22+14).high);
 }
+
+void test_s3_all_70_bridges_and_isolation_paths() {
+    FixtureSelection selection;
+    TEST_ASSERT_TRUE(selection.selectCode(4));
+    TEST_ASSERT_EQUAL_STRING("controller-0.2",selection.controller().id);
+    TEST_ASSERT_EQUAL_STRING("esp32-s3-devkitc-0.1",selection.adapter().id);
+    const auto& fixture=selection.definition();
+    TEST_ASSERT_EQUAL(46,fixture.inputCount);
+    struct Bridge : IDiagnosticIo {
+        DiagnosticPath path{{0,0},-1,0,false};
+        bool input=false,active=false;
+        MuxAddress expected{};
+        unsigned visits[3][16]={};
+        void selectDiagnostic(const DiagnosticPath& p) override {
+            active=true; path=p;
+            if(input) TEST_ASSERT_EQUAL(255,p.output.device);
+            if(p.inputDevice>=0 && p.high) {
+                TEST_ASSERT_TRUE(p.inputDevice<3 && p.inputChannel<16);
+                ++visits[p.inputDevice][p.inputChannel];
+            }
+        }
+        void releaseDiagnostic() override { active=false; }
+        uint16_t sampleDiagnostic() override {
+            if(!path.high)return 0;
+            const bool hit=input ? path.inputDevice==expected.device && path.inputChannel==expected.channel
+                                 : path.output.device==expected.device && path.output.channel==expected.channel;
+            return hit ? 2100 : 0;
+        }
+    };
+    for(size_t i=0;i<70;++i) {
+        Bridge io;
+        GuidedSelfTest test(io,&selection);
+        TEST_ASSERT_EQUAL(70,test.count());
+        TEST_ASSERT_FALSE(test.start(70,0));
+        io.input=i>=22 && i<68;
+        if(i>=66 && i<68) io.expected={2,uint8_t(i==66?0:15)};
+        else if(io.input) {
+            // J3 runs down the left side, then up the right side.
+            const unsigned row=i<44?i-22:65-i;
+            io.expected={uint8_t(row/8),uint8_t(i<44?7-row%8:8+row%8)};
+        } else if(i>=68) io.expected={0,uint8_t(i==68?0:15)};
+        else io.expected=GuidedSelfTest::output(i,fixture);
+        TEST_ASSERT_TRUE(test.start(i,0,100));
+        finish(test);
+        TEST_ASSERT_FALSE(io.active);
+        TEST_ASSERT_EQUAL(unsigned(SelfTestVerdict::Passed),unsigned(test.result(i).verdict));
+        TEST_ASSERT_EQUAL((io.input?46:24)*8,test.result(i).isolationTotalSamples);
+        if(io.input) for(unsigned d=0;d<3;++d)for(unsigned ch=0;ch<16;++ch)
+            TEST_ASSERT_EQUAL(d==2 && (ch==1 || ch==14)?0:1,io.visits[d][ch]);
+    }
+}

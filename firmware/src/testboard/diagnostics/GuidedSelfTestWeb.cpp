@@ -12,15 +12,15 @@ bool indexValue(const String& text, uint32_t& value) {
     }
     return true;
 }
-String outputLabel(size_t index,bool modern=false) {
-    if(index>=Testing::GuidedSelfTest::ResetStart) return String("RST1/RST2 · Pin ")+String(unsigned(index-Testing::GuidedSelfTest::ResetStart+1));
+String outputLabel(size_t index,bool modern,size_t resetStart) {
+    if(index>=resetStart) return String("RST1/RST2 · Pin ")+String(unsigned(index-resetStart+1));
     if(modern&&index<8) return String(index<4?"GPIO1/GPIO2 · Pin ":"I2C1/I2C2 · Pin ")+String(unsigned(index<4?index+1:index-3));
     return String(index<4 ? "J1 · Pin " : index<8 ? "J2 · Pin " : "J3 · Pin ")+
         String(unsigned(index<4 ? index+1 : index<8 ? index-3 : index-7));
 }
-String inputLabel(size_t index,const char* reference="J4") {
-    if(index<38) return String("Adapter ")+reference+" · Pin "+String(unsigned(index+1));
-    return index==38 ? "Input-Adapter TP1 · Pin 2 (MB_3V3_SYS)" : "Input-Adapter TP1 · Pin 1 (MB_GND)";
+String inputLabel(size_t index,const char* reference,size_t pins) {
+    if(index<pins) return String("Adapter ")+reference+" · Pin "+String(unsigned(index+1));
+    return index==pins ? "Input-Adapter TP1 · Pin 2 (MB_3V3_SYS)" : "Input-Adapter TP1 · Pin 1 (MB_GND)";
 }
 }
 void HardwareDiagnostics::selfTestState() {
@@ -114,15 +114,18 @@ void HardwareDiagnostics::selfTestPage() {
 <p>Output-Gruppe: Adapter und weitere Brücken abziehen, Kontakt direkt gegen den angegebenen COM_IN-Anschluss. Input-Gruppe: Adapter anschließen und die angegebene TEST_DRIVE- beziehungsweise J3/2-Brücke setzen. GND ist Controller-Masse und wird nicht mit Prüflingskontakten gebrückt. TP1 benennt die späteren Mainboard-Referenzkontakte und darf hier an keinem Mainboard hängen.</p>
 <p><a href='/diagnostics'>Manuelle Hardwarediagnose</a></p></section><script>(()=>{)HTML";
     html+="const fixtureId='"+String(selection_?selection_->definition().id:Testing::fixtureRevision01().id)+"';const cases=[";
+    const auto& fixture=selection_?selection_->definition():Testing::fixtureRevision01();
+    const auto* socketRef=selection_?selection_->adapter().socketReference:"J4";
     for(size_t i=0;i<selfTest_.count();++i) {
         if(i)html+=',';
-        const bool in=GuidedSelfTest::inputTest(i);
-        String label=in?inputLabel(i-GuidedSelfTest::OutputCount,selection_?selection_->adapter().socketReference:"J4"):outputLabel(i,direct);
+        const bool in=GuidedSelfTest::inputTest(i,fixture);
+        String label=in ? inputLabel(i-GuidedSelfTest::OutputCount,socketRef,fixture.inputCount-2)
+                        : outputLabel(i,direct,selfTest_.resetStart());
         String instruction=in?inputSource+" ↔ "+label:
             String("Controller ")+label+" ↔ "+outputSense+". Adapter abziehen.";
-        auto source=GuidedSelfTest::output(in?9:i,selection_?selection_->definition():Testing::fixtureRevision01());
+        auto source=GuidedSelfTest::output(in?9:i,fixture);
         if(in&&direct)source.device=255;
-        const auto input=in?(selection_?selection_->definition():Testing::fixtureRevision01()).routing.socket[i-GuidedSelfTest::OutputCount]:Testing::MuxAddress{0,0};
+        const auto input=in?fixture.routing.socket[i-GuidedSelfTest::OutputCount]:Testing::MuxAddress{0,0};
         html+=String("{input:")+(in?"true":"false")+",sourceDevice:"+String(unsigned(source.device))+",sourceChannel:"+String(unsigned(source.channel))+
             ",inputDevice:"+String(in?int(input.device):-1)+",inputChannel:"+String(unsigned(input.channel))+",label:'"+label+"',instruction:'"+instruction+"'}";
     }

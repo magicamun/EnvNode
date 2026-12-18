@@ -4,7 +4,7 @@
   "id": "esp32-devkitc-0.3",
   "revision": "0.3",
   "source": "hardware/kicad/Adapter/Adapter ESP32 DevKitC/Adapter ESP32 DevKitC.kicad_pcb",
-  "sha256": "690462aa0233847e88de4612d28afd77e36be17e3710c710956899d09baf2758",
+  "sha256": "e79b126e6b6b8fafc7416f4537f5eba0403ae7940118d40acfcde1a8c83d6b53",
   "socketReference": "J2",
   "inputs": [
     [

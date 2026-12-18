@@ -24,11 +24,11 @@ struct Io : IDiagnosticIo {
         ++reads;
         if(fault==2)return 2400; // foreign voltage / short to high
         if(!enabled||!current.high||fault==1)return 0;
-        const auto target=GuidedSelfTest::output(GuidedSelfTest::inputTest(test)?9:test,*wiring);
+        const auto target=GuidedSelfTest::output(GuidedSelfTest::inputTest(test,*wiring)?9:test,*wiring);
         bool connected=current.output.device==target.device&&current.output.channel==target.channel;
-        if(!GuidedSelfTest::inputTest(test))connected &= current.inputDevice==-1;
+        if(!GuidedSelfTest::inputTest(test,*wiring))connected &= current.inputDevice==-1;
         else {
-            const auto in=fixtureRevision01().routing.socket[test-GuidedSelfTest::OutputCount];
+            const auto in=wiring->routing.socket[test-GuidedSelfTest::OutputCount];
             connected &= current.inputDevice==in.device&&current.inputChannel==in.channel;
         }
         if(fault==5&&(current.output.device==255||current.inputDevice<0))connected=true;
@@ -41,7 +41,7 @@ void finish(GuidedSelfTest& runner,uint32_t start=0) {
     TEST_ASSERT_FALSE(runner.running());
 }
 void test_all_contacts_use_the_committed_routing_and_release_outputs() {
-    for(size_t i=0;i<GuidedSelfTest::ResetStart;++i) {
+    for(size_t i=0;i<62;++i) {
         Io io;io.test=i;GuidedSelfTest runner(io);
         TEST_ASSERT_TRUE(runner.start(i,0));finish(runner);
         TEST_ASSERT_EQUAL(unsigned(SelfTestVerdict::Passed),unsigned(runner.result(i).verdict));
@@ -53,11 +53,11 @@ void test_all_contacts_use_the_committed_routing_and_release_outputs() {
 void test_reset_outputs_are_gated_by_controller_and_selftest_isolates_all_paths() {
     Io io; GuidedSelfTest legacy(io);
     TEST_ASSERT_EQUAL(62,legacy.count());
-    TEST_ASSERT_FALSE(legacy.start(GuidedSelfTest::ResetStart,0));
+    TEST_ASSERT_FALSE(legacy.start(62,0));
     TEST_ASSERT_TRUE(io.selections.empty());
     FixtureSelection selection; TEST_ASSERT_TRUE(selection.select("controller-0.2","esp32-devkitc-0.3"));
     for(size_t pin=0;pin<2;++pin) {
-        Io loop; loop.test=GuidedSelfTest::ResetStart+pin;loop.wiring=&selection.definition();
+        Io loop; loop.test=62+pin;loop.wiring=&selection.definition();
         GuidedSelfTest test(loop,&selection);TEST_ASSERT_EQUAL(64,test.count());
         TEST_ASSERT_TRUE(test.start(loop.test,0,100));finish(test);
         TEST_ASSERT_EQUAL(unsigned(SelfTestVerdict::Passed),unsigned(test.result(loop.test).verdict));
@@ -108,6 +108,7 @@ void test_results_remain_independent_and_clear_is_inactive_only() {
 #include "physical_checks.inc"
 #include "esp32_io_checks.inc"
 int main() { UNITY_BEGIN();
+    RUN_TEST(test_s3_all_70_bridges_and_isolation_paths);
     RUN_TEST(test_controller02_input_selftest_drives_tp2_with_output_muxes_disabled);
     RUN_TEST(test_selectable_settling_waits_without_changing_sampling_or_decisions);
     RUN_TEST(test_isolation_single_spike_records_channel_samples_and_unchanged_failure);

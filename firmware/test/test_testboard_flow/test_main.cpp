@@ -499,6 +499,7 @@ int main() {
     // Directed-path regressions are independent of the physical ADC driver.
 
     UNITY_BEGIN();
+    RUN_TEST(test_s3_fixture_selection_and_classic_interlock);
     RUN_TEST(test_fixture_profiles_are_independent_and_resolve_all_40_inputs);
     RUN_TEST(test_fixture_selection_changes_physical_routing_without_boot_gpio_effects);
     RUN_TEST(test_fixture_web_change_requires_confirmation_clears_results_and_handles_persistence_failure);

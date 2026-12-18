@@ -102,6 +102,8 @@ void TestWebRoutes::state() {
     json+=",\"controllerProfile\":";appendJsonString(json,selection_?selection_->controller().id:"controller-0.1");
     json+=",\"adapterProfile\":";appendJsonString(json,selection_?selection_->adapter().id:"input-0.1");
     json+=",\"fixtureSelectable\":";json+=selection_?"true":"false";
+    json+=",\"adapterCompatible\":";
+    json+=(!selection_ || (runner_.board() && selection_->supports(*runner_.board())))?"true":"false";
     json += ",\"runId\":";
     appendJsonString(json, runner_.runId());
     json += ",\"boardIdentity\":";
@@ -222,6 +224,10 @@ void TestWebRoutes::action() {
         const auto* board = findBoard(server.arg("board").c_str());
         ok = profiles_ ? profiles_->load(server.arg("board").c_str(),runner_) : board && runner_.load(*board);
     } else if (command == "start" && (runner_.phase() == Phase::AwaitingConnection || runner_.phase() == Phase::Review)) {
+        if(selection_ && (!runner_.board() || !selection_->supports(*runner_.board()))) {
+            server.send(409,"application/json","{\"error\":\"Adapter and target socket do not match\"}");
+            return;
+        }
         const String fault = server.arg("fault");
         const bool simulation=!measurement_||measurement_->simulated();
         if(!simulation&&server.arg("confirm")!="yes") {server.send(400,"application/json","{\"error\":\"Confirm unpowered DUT, removed ESP32 and disconnected provisioning cable\"}");return;}

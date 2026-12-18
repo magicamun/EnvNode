@@ -22,7 +22,8 @@ const BoardDefinition* findBoard(const char* id);
 // Fixture routing belongs to the fixture revision, never to a DUT profile.
 struct MuxAddress { uint8_t device; uint8_t channel; };
 struct FixtureRouting {
-    MuxAddress socket[MaxInputs];
+    static constexpr size_t Capacity = 46;
+    MuxAddress socket[Capacity];
     MuxAddress gpio[4], i2c[4], module[MaxContacts];
     MuxAddress reset[2]; // Unsupported on legacy controllers.
 };

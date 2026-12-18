@@ -5,7 +5,7 @@ Prüflinge, Module und das externe Provisioning-Kabel abziehen. Die Messversorgu
 muss stabil anliegen. Kontakte am freien Referenzkabel sind hier Messpunkte;
 `MB_GND` darf nicht mit der echten Controllermasse verwechselt werden.
 
-Die Anweisungen für Controller 0.2 und den neuen ESP32-Adapter stehen unter
+Die Anweisungen für Controller 0.2 mit ESP32- oder ESP32-S3-Adapter stehen unter
 [Hardwareprofile und TP2-Selbsttest](hardwareprofile.md). Die nachstehenden
 J3/2- und J8/9-Beispiele gelten für den Legacy-Controller 0.1. Auf der geführten
 Seite werden Anschluss und Multiplexerkanal passend zur aktiven Auswahl angezeigt.
@@ -46,6 +46,8 @@ Freigabe und Wartezeit direkt unter dem ausgewählten Kontakt in der Tabelle.
 Die ausführlichen Einzelwerte und Gegenmessung sind dort aufklappbar.
 „Nächster Kontakt“ verschiebt die Bedienung zur nächsten Zeile; die gewählte
 Wartezeit bleibt innerhalb der Seite erhalten.
+
+**Beispiel für Controller 0.1 mit Legacy-Adapter**
 
 | Gruppe | Verbindung für den jeweiligen Lauf |
 | --- | --- |
