@@ -1,4 +1,5 @@
 #include "BoardProfile.h"
+#include "EnvNodeI2CConfiguration.h"
 #include "GpioCapabilities.h"
 #include "GpioRestrictions.h"
 #include <initializer_list>
@@ -51,7 +52,9 @@ bool boardPortMapRuntimeSupported(const BoardPortMap& p,DescriptorSemanticVersio
         const uint64_t pins=(UINT64_C(1)<<b.sda)|(UINT64_C(1)<<b.scl);
         if((pins&busPins)||(pins&gpioPins))return false;
         busPins|=pins;buses|=1<<b.bus;
-        if(b.bus==0)identityBus=b.sda==21&&b.scl==22;
+        if (b.bus == static_cast<uint8_t>(EnvNodeIdentityI2C.bus)) {
+            identityBus = b.sda == EnvNodeIdentityI2C.sda && b.scl == EnvNodeIdentityI2C.scl;
+        }
     }
     for(size_t i=0;i<p.slotCount;++i){const auto& s=p.slots[i];
         if(s.slot>1||s.address!=(s.slot?0x53:0x52)||(slots&(1<<s.slot))
