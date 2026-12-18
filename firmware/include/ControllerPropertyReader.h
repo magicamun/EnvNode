@@ -24,6 +24,19 @@ private:
 namespace EnvNode {
 struct ControllerRuntimeInfo;
 class LocaleFormatter;
+class SelectorPropertyReader : public IPropertyReader {
+public:
+    SelectorPropertyReader(const ControllerRuntimeInfo& info, const IPropertyReader* values)
+        : info_(info), values_(values) {}
+    static const char* const* keys(size_t& count);
+    bool describe(const PropertyReference&, PropertyDescription&) const override;
+    PropertyReadResult read(const PropertyReference&, PropertySnapshot&) const override;
+private:
+    bool matches(const PropertyReference&) const;
+    const ControllerRuntimeInfo& info_;
+    const IPropertyReader* values_;
+};
+
 // Borrowed copied runtime snapshot; no driver dependency or hardware side effects.
 class RainDetectorPropertyReader : public IPropertyReader {
 public:

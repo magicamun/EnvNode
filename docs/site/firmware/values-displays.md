@@ -89,6 +89,24 @@ Die Auswahl speichert eine Referenz auf die Komponente. Das Umbenennen ist keine
 neue Messung; Austausch oder Entfernen einer Komponente kann eine unpassende
 Referenz zurücklassen. Danach Quellen und Vorschau erneut kontrollieren.
 
+## Auswahlcontroller
+
+Für einen Auswahlcontroller in Steckplatz 2 stehen fünf Anzeigequellen bereit.
+Für andere Steckplätze ersetzt du die `2` durch die jeweilige Controller-ID.
+
+| Quelle | Anzeige mit `%s` |
+| --- | --- |
+| `controller/2/mode` | Aktuelle Betriebsart mit der Bezeichnung aus dem verknüpften Value |
+| `controller/2/decision` | Schaltwunsch nach der Auswahl zwischen Automatik und Handbetrieb (`on`, `off`, `unknown`) |
+| `controller/2/running` | Läuft der Controller? |
+| `controller/2/target_available` | Ist der Zielaktor verfügbar und initialisiert? |
+| `controller/2/pending` | Steht die Umsetzung des Schaltwunsches noch aus? |
+
+Für die Zeile `%s / %s` wählst du zuerst `mode` und dann `decision`.
+Mit eigenen Zustandstexten erhältst du beispielsweise `AUTO / EIN`.
+Bei fehlender Automatikentscheidung kann der Aktor seinen bisherigen Zustand
+behalten. Den logischen Schaltzustand zeigt die Quelle `state` des Aktors.
+
 ## Bool- und Enum-Texte
 
 Bei einer Bool-Quelle lassen sich die Texte für Wahr/Ein und Falsch/Aus

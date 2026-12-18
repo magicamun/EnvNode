@@ -29,9 +29,12 @@ bool PropertyResolver::describe(const PropertyReference& reference, PropertyDesc
         case PropertyComponentKind::Controller: {
             for (size_t i=0;i<controllers_.runtimeCount();++i) {
                 ControllerRuntimeInfo info;
-                if (controllers_.runtimeInfo(i,info) && info.id==reference.componentId
-                    && info.implementation==ControllerImplementation::RainDetector)
-                    return RainDetectorPropertyReader(info,locale_).describe(reference,result);
+                if (!controllers_.runtimeInfo(i, info) || info.id != reference.componentId) continue;
+                if (info.implementation == ControllerImplementation::Selector)
+                    return SelectorPropertyReader(info, values_).describe(reference, result);
+                if (info.implementation == ControllerImplementation::RainDetector)
+                    return RainDetectorPropertyReader(info, locale_).describe(reference, result);
+                break;
             }
             const IThresholdReasonProvider* provider = controllers_.reasonProvider(reference.componentId);
             if (provider == nullptr) return false;
@@ -59,9 +62,12 @@ PropertyReadResult PropertyResolver::read(const PropertyReference& reference, Pr
         case PropertyComponentKind::Controller: {
             for (size_t i=0;i<controllers_.runtimeCount();++i) {
                 ControllerRuntimeInfo info;
-                if (controllers_.runtimeInfo(i,info) && info.id==reference.componentId
-                    && info.implementation==ControllerImplementation::RainDetector)
-                    return RainDetectorPropertyReader(info,locale_).read(reference,result);
+                if (!controllers_.runtimeInfo(i, info) || info.id != reference.componentId) continue;
+                if (info.implementation == ControllerImplementation::Selector)
+                    return SelectorPropertyReader(info, values_).read(reference, result);
+                if (info.implementation == ControllerImplementation::RainDetector)
+                    return RainDetectorPropertyReader(info, locale_).read(reference, result);
+                break;
             }
             const IThresholdReasonProvider* provider = controllers_.reasonProvider(reference.componentId);
             if (provider == nullptr) return PropertyReadResult::UnknownReference;

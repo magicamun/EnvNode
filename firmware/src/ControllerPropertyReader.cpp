@@ -85,6 +85,73 @@ PropertyReadResult ControllerPropertyReader::read(const PropertyReference& refer
 #include "LocaleFormatter.h"
 namespace EnvNode {
 namespace {
+const char* const SelectorKeys[] = {"decision", "mode", "running", "target_available", "pending"};
+}
+
+const char* const* SelectorPropertyReader::keys(size_t& count) {
+    count = sizeof(SelectorKeys) / sizeof(SelectorKeys[0]);
+    return SelectorKeys;
+}
+
+bool SelectorPropertyReader::matches(const PropertyReference& ref) const {
+    return ref.componentKind == PropertyComponentKind::Controller && ref.componentId == info_.id
+        && isValidControllerId(info_.id) && info_.implementation == ControllerImplementation::Selector
+        && ref.propertyKey != nullptr;
+}
+
+bool SelectorPropertyReader::describe(const PropertyReference& ref, PropertyDescription& result) const {
+    result = {};
+    if (!matches(ref)) return false;
+    const char* key = ref.propertyKey;
+    if (!strcmp(key, "mode")) {
+        // Keep the configured codes, labels and ownership of the enum metadata.
+        if (!values_ || !values_->describe({PropertyComponentKind::Value, info_.modeValueId, "state"}, result))
+            return false;
+        result.stableKey = "mode";
+        result.displayName = "Selector mode";
+    } else if (!strcmp(key, "decision")) {
+        result.stableKey = "decision";
+        result.displayName = "Selector decision";
+        result.valueKind = PropertyValueKind::Enumeration;
+        result.enumOptions = Decisions;
+        result.enumOptionCount = DecisionCount;
+    } else {
+        if (!strcmp(key, "running")) {
+            result.stableKey = "running";
+            result.displayName = "Running";
+        } else if (!strcmp(key, "target_available")) {
+            result.stableKey = "target_available";
+            result.displayName = "Target available";
+        } else if (!strcmp(key, "pending")) {
+            result.stableKey = "pending";
+            result.displayName = "Output application pending";
+        } else return false;
+        result.valueKind = PropertyValueKind::Boolean;
+    }
+    return true;
+}
+
+PropertyReadResult SelectorPropertyReader::read(const PropertyReference& ref, PropertySnapshot& result) const {
+    result = {};
+    if (!matches(ref)) return PropertyReadResult::UnknownReference;
+    const char* key = ref.propertyKey;
+    if (!strcmp(key, "mode")) {
+        return values_ ? values_->read({PropertyComponentKind::Value, info_.modeValueId, "state"}, result)
+                       : PropertyReadResult::UnknownReference;
+    }
+    if (!strcmp(key, "decision")) {
+        const auto index = static_cast<size_t>(info_.thresholdDecision);
+        if (index >= DecisionCount) return PropertyReadResult::NoValue;
+        result.value = PropertyValue::enumeration(Decisions[index]);
+    } else if (!strcmp(key, "running")) result.value = MeasurementValue::boolean(info_.running);
+    else if (!strcmp(key, "target_available")) result.value = MeasurementValue::boolean(info_.targetAvailable);
+    else if (!strcmp(key, "pending")) result.value = MeasurementValue::boolean(info_.outputApplicationPending);
+    else return PropertyReadResult::UnknownReference;
+    result.valid = true;
+    return PropertyReadResult::Available;
+}
+
+namespace {
 const PropertyEnumOption RainStates[] = {
     {"unknown", "Unknown"}, {"active", "Rain active"}, {"end_estimated", "Rain end estimated"}
 };

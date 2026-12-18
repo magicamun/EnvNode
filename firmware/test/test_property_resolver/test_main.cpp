@@ -2,6 +2,7 @@
 #include <unity.h>
 #include <cstring>
 #include "PropertyResolver.h"
+#include "DisplayPageFormatter.h"
 #include "ConfigurationService.h"
 #include "ValuePropertyReader.h"
 #include "PropertyWebView.h"
@@ -307,8 +308,77 @@ void test_rain_timestamp_properties_use_text_and_no_value_before_event_or_sync()
     ref.propertyKey="rain_end_detected"; info.rainEndDetected=info.rainEnd; info.rainEndDetected.timestamp+=60;
     TEST_ASSERT_TRUE(reader.read(ref,value)==PropertyReadResult::Available); TEST_ASSERT_EQUAL(1800000070,value.timestamp);
 }
+void test_selector_display_tracks_mode_decision_and_output_independently() {
+    Fixture f;
+    Preferences().clear();
+    ConfigurationService cfg; cfg.loadConfiguration();
+    ValueRuntime modes(cfg); modes.begin();
+    EnumValueConfiguration def;
+    def.id = 1; def.name = "Mode"; def.defaultCode = "auto";
+    def.options = {{"auto", "Automatic"}, {"cistern", "Zisterne"}, {"mains", "Hauswasser"}};
+    TEST_ASSERT_TRUE(modes.saveDefinition(def, true));
+    ValuePropertyReader values(modes);
+    ControllerFactory factory(f.measurements, f.actuators, f.clock, f.log, &modes);
+    ControllerRuntime controllers(factory, f.log);
+    auto& threshold = f.controllerSlots[0].implementationConfiguration.threshold;
+    threshold.decisionOnly = true; threshold.targetActuatorId = 0;
+    auto& slot = f.controllerSlots[1];
+    slot.enabled = true; slot.name = "Selector"; slot.implementation = ControllerImplementation::Selector;
+    auto& config = slot.implementationConfiguration.selector;
+    config.modeValueId = 1; config.automaticControllerId = 1; config.targetActuatorId = 1;
+    config.automaticCode = "auto"; config.onCode = "cistern"; config.offCode = "mains";
+    TEST_ASSERT_TRUE(controllers.initialize(f.controllerSlots));
+    PropertyResolver resolver(f.sensors, f.measurements, f.actuators, controllers, nullptr, &values);
+    const auto kind = PropertyComponentKind::Controller;
+    PropertyDescription description;
+    size_t count;
+    const auto keys = SelectorPropertyReader::keys(count);
+    TEST_ASSERT_EQUAL_UINT(5, count);
+    for (size_t i = 0; i < count; ++i) {
+        TEST_ASSERT_TRUE(resolver.describe({kind, 2, keys[i]}, description));
+        TEST_ASSERT_EQUAL_STRING(keys[i], description.stableKey);
+    }
+    TEST_ASSERT_FALSE(resolver.describe({kind, 2, "reason"}, description));
+    TEST_ASSERT_FALSE(resolver.describe({kind, 1, "mode"}, description));
+    TEST_ASSERT_TRUE(resolver.describe({kind, 2, "mode"}, description));
+    TEST_ASSERT_EQUAL_UINT(3, description.enumOptionCount);
+    TEST_ASSERT_EQUAL_STRING("cistern", description.enumOptions[1].stableCode);
+    TEST_ASSERT_EQUAL_STRING("Zisterne", description.enumOptions[1].displayText);
+    DisplayPage page;
+    page.formats[0] = "%s %s";
+    page.sources[0][0] = "controller/2/mode";
+    page.sources[0][1] = "controller/2/decision";
+    DisplayEnumTranslation label;
+    label.code = "auto"; label.text = "AUTO"; page.enumTranslations.push_back(label);
+    label.source = 1; label.code = "on"; label.text = "EIN"; page.enumTranslations.push_back(label);
+    page.formats[1] = "%s %s %s";
+    page.sources[1][0] = "controller/2/running";
+    page.sources[1][1] = "controller/2/target_available";
+    page.sources[1][2] = "controller/2/pending";
+    for (size_t i = 0; i < 3; ++i) { page.labels[1][i].trueText = "1"; page.labels[1][i].falseText = "0"; }
+    TEST_ASSERT_EQUAL_STRING("AUTO Unknown", formatDisplayLine(resolver, page, 0).value.text);
+    f.sample(27); controllers.loop();
+    const auto writes = gpioWrites;
+    TEST_ASSERT_EQUAL_STRING("AUTO EIN", formatDisplayLine(resolver, page, 0).value.text);
+    TEST_ASSERT_EQUAL_STRING("1 1 0", formatDisplayLine(resolver, page, 1).value.text);
+    TEST_ASSERT_EQUAL_UINT(writes, gpioWrites);
+    TEST_ASSERT_TRUE(modes.set(1, "mains") == ValueCommandResult::Changed);
+    controllers.loop();
+    TEST_ASSERT_EQUAL_STRING("Hauswasser Off", formatDisplayLine(resolver, page, 0).value.text);
+    f.actuatorSlots[0].enabled = false;
+    TEST_ASSERT_TRUE(f.actuators.rebuild(f.actuatorSlots));
+    TEST_ASSERT_TRUE(modes.set(1, "cistern") == ValueCommandResult::Changed);
+    controllers.loop();
+    TEST_ASSERT_EQUAL_STRING("Zisterne EIN", formatDisplayLine(resolver, page, 0).value.text);
+    TEST_ASSERT_EQUAL_STRING("1 0 1", formatDisplayLine(resolver, page, 1).value.text);
+    controllers.stopController(2);
+    TEST_ASSERT_EQUAL_STRING("0 0 0", formatDisplayLine(resolver, page, 1).value.text);
+    TEST_ASSERT_EQUAL_STRING("Zisterne Unknown", formatDisplayLine(resolver, page, 0).value.text);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_selector_display_tracks_mode_decision_and_output_independently);
     RUN_TEST(test_rain_timestamp_properties_use_text_and_no_value_before_event_or_sync);
     RUN_TEST(test_rain_controller_properties_are_typed_and_status_survives_invalid_input);
     RUN_TEST(test_rain_controller_values_route_through_shared_resolver);
