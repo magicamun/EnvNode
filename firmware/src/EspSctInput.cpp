@@ -5,6 +5,7 @@
 #include <driver/adc.h>
 #include <esp_adc_cal.h>
 #include <esp_timer.h>
+#include "MonotonicTime.h"
 #include "SctSignal/LowPass.h"
 #include "SctSignal/RmsWindow.h"
 
@@ -33,7 +34,7 @@ void acquire(void* context) {
     auto& c=*static_cast<Channel*>(context);
     xSemaphoreTake(c.lock,portMAX_DELAY);
     if (c.running) {
-        const int64_t now=esp_timer_get_time();
+        const int64_t now=EnvNode::monotonicTimeUs();
         if (!c.full.count) c.windowStart=now;
         if (c.previous) c.timing.interval(now-c.previous);
         c.previous=now;

@@ -8,7 +8,7 @@
 
 #if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_IDF_TARGET_ESP32)
 #include <driver/pcnt.h>
-#include <esp_timer.h>
+#include "MonotonicTime.h"
 #include <soc/pcnt_struct.h>
 namespace {
 // Main-loop-owned resource pool; each live input owns a distinct PCNT unit.
@@ -81,7 +81,7 @@ bool Esp32RainFrequencyInput::startWindow() {
     const auto unit = static_cast<pcnt_unit_t>(unit_);
     if (pcnt_counter_clear(unit) != ESP_OK) return false;
     PCNT.int_clr.val = 1U << unit_;
-    startUs_ = static_cast<uint64_t>(esp_timer_get_time());
+    startUs_ = static_cast<uint64_t>(monotonicTimeUs());
     return pcnt_counter_resume(unit) == ESP_OK;
 #else
     return false;
@@ -99,11 +99,11 @@ RainFrequencyPoll Esp32RainFrequencyInput::poll(RainFrequencyWindow& result) {
         gateOpen_ = true;
         return RainFrequencyPoll::Pending;
     }
-    const uint64_t nowUs = static_cast<uint64_t>(esp_timer_get_time());
+    const uint64_t nowUs = static_cast<uint64_t>(monotonicTimeUs());
     if (nowUs - startUs_ < WindowUs) return RainFrequencyPoll::Pending;
     const auto unit = static_cast<pcnt_unit_t>(unit_);
     if (pcnt_counter_pause(unit) != ESP_OK) { stop(); return RainFrequencyPoll::Failed; }
-    const uint64_t endUs = static_cast<uint64_t>(esp_timer_get_time());
+    const uint64_t endUs = static_cast<uint64_t>(monotonicTimeUs());
     int16_t count = 0;
     if (pcnt_get_counter_value(unit, &count) != ESP_OK || count < 0) {
         stop(); return RainFrequencyPoll::Failed;

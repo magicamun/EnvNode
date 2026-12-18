@@ -1,6 +1,8 @@
 // EnvNode: see repository LICENSE.
 #include <unity.h>
 #include "SystemInfo.h"
+#include "MonotonicTime.h"
+#include <type_traits>
 #include "DeviceIdentity.h"
 #include "GeneralHeap.h"
 #include "ResetReason.h"
@@ -71,8 +73,27 @@ void test_generated_instance_uuid_has_version_four_and_rfc_variant() {
     TEST_ASSERT_EQUAL_HEX8(0x80, uuid[8] & 0xC0);
 }
 
+static int64_t timerUs = 0;
+int64_t esp_timer_get_time() { return timerUs; }
+
+void test_monotonic_time_preserves_signed_64_bit_microseconds() {
+    static_assert(std::is_same<decltype(EnvNode::monotonicTimeUs()), int64_t>::value,
+                  "Keep the signed 64-bit timer type");
+    timerUs = 5000000000000LL;
+    TEST_ASSERT_EQUAL_INT64(timerUs, EnvNode::monotonicTimeUs());
+}
+
+void test_monotonic_time_advances_across_32_bit_boundary() {
+    timerUs = 4294967295LL;
+    const int64_t before = EnvNode::monotonicTimeUs();
+    ++timerUs;
+    TEST_ASSERT_EQUAL_INT64(1, EnvNode::monotonicTimeUs() - before);
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_monotonic_time_preserves_signed_64_bit_microseconds);
+    RUN_TEST(test_monotonic_time_advances_across_32_bit_boundary);
     RUN_TEST(test_random_bytes_respect_requested_range);
     RUN_TEST(test_generated_instance_uuid_has_version_four_and_rfc_variant);
     RUN_TEST(test_brownout_is_detected);
