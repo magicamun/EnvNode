@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "FirmwareBuildInfo.h"
 #include "SystemInfo.h"
+#include "GeneralHeap.h"
 #include <Arduino.h>
 
 namespace EnvNode {
@@ -57,7 +58,7 @@ void Application::beginIntegrations() {
     logger_.debugf("Chip model: %s", chipModel());
     logger_.debugf("CPU frequency: %u MHz", cpuFrequencyMHz());
     logger_.debugf("Flash size: %u KB", flashSizeBytes() / 1024);
-    logger_.debugf("Free heap: %u bytes", ESP.getFreeHeap());
+    logger_.debugf("Free heap: %u bytes", freeHeap());
 }
 
 void Application::loop() {

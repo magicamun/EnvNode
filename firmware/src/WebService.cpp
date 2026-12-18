@@ -2,6 +2,7 @@
 #include "DiagnosticWebView.h"
 #include "SystemDiagnostics.h"
 #include "SystemInfo.h"
+#include "GeneralHeap.h"
 
 #include "BoardIdentityProfiles.h"
 #include "TextUpload.h"
@@ -746,7 +747,7 @@ void WebService::handleStatus() {
     const String macAddress = setupAccessPoint ? WiFi.softAPmacAddress() : WiFi.macAddress();
     String c;
     c.reserve(2300);
-    c = (String("<div class='summary-grid primary'><section class='card'><h2>") + uiText(TextId::Device) + "</h2><div class='kv'><span>" + uiText(TextId::Name) + "</span><span>") + escapeHtml(cfg.device.name) + (String("</span><span>") + uiText(TextId::Firmware) + "</span><span>") + FirmwareBuildInfo::SemanticVersion + "</span><span>Build</span><span>" + FirmwareBuildInfo::CompactIdentity + (String("</span><span>") + uiText(TextId::Uptime) + "</span><span>") + localeFormatter_.formatNumber(millis()/1000UL, 0) + (((String("") + String(" ") + uiText(TextId::Seconds) + "</span><span>")) + uiText(TextId::FreeHeap) + "</span><span>") + localeFormatter_.formatNumber(ESP.getFreeHeap(), 0) + (String("") + String(" ") + uiText(TextId::Bytes) + "</span><span>Flash</span><span>") + localeFormatter_.formatNumber(flashSizeBytes()/1024UL, 0) + " KB</span></div></section>";
+    c = (String("<div class='summary-grid primary'><section class='card'><h2>") + uiText(TextId::Device) + "</h2><div class='kv'><span>" + uiText(TextId::Name) + "</span><span>") + escapeHtml(cfg.device.name) + (String("</span><span>") + uiText(TextId::Firmware) + "</span><span>") + FirmwareBuildInfo::SemanticVersion + "</span><span>Build</span><span>" + FirmwareBuildInfo::CompactIdentity + (String("</span><span>") + uiText(TextId::Uptime) + "</span><span>") + localeFormatter_.formatNumber(millis()/1000UL, 0) + (((String("") + String(" ") + uiText(TextId::Seconds) + "</span><span>")) + uiText(TextId::FreeHeap) + "</span><span>") + localeFormatter_.formatNumber(freeHeap(), 0) + (String("") + String(" ") + uiText(TextId::Bytes) + "</span><span>Flash</span><span>") + localeFormatter_.formatNumber(flashSizeBytes()/1024UL, 0) + " KB</span></div></section>";
     c += (String("<section class='card'><h2>") + uiText(TextId::Network) + (String("</h2><div class='kv'><span>") + uiText(TextId::Status) + "</span><span>")) + (connected?badge(uiText(TextId::Connected),"good"):setupAccessPoint?badge(uiText(TextId::SetupAP),"warn"):badge(uiText(TextId::Disconnected),"bad")) + "</span>";
     c += (String("<span>") + uiText(TextId::ConnectionMode) + "</span><span>") + effectiveConnectionMode(setupAccessPoint, configurationService_.getLocale()) + (String("</span><span>") + uiText(TextId::Hostname) + "</span><span>") + availableValue(hostname) + "</span><span>SSID</span><span>" + availableValue(ssid) + "</span>";
     c += (String("<span>") + uiText(TextId::IPv4Address) + "</span><span>") + availableValue(ipv4Address) + (String("</span><span>") + uiText(TextId::SubnetMask) + "</span><span>") + availableValue(subnetMask) + (String("</span><span>") + uiText(TextId::DefaultGateway) + "</span><span>") + availableValue(gateway) + "</span>";
@@ -837,7 +838,7 @@ void WebService::handleConfigurationUploadData() {
         configurationUploadFailed_ = configurationUploadFailed_ || preparation != TextUploadResult::Success;
         logger_.infof("Configuration backup upload started field=%s expected=%s result=%s heap=%u largest=%u",
             upload.name.c_str(), hint.isEmpty() ? "unknown" : hint.c_str(), textUploadResultName(preparation),
-            static_cast<unsigned>(ESP.getFreeHeap()), static_cast<unsigned>(ESP.getMaxAllocHeap()));
+            static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
     } else if (upload.status == UPLOAD_FILE_WRITE && !configurationUploadFailed_) {
         const size_t offset = configurationUpload_.length();
         const TextUploadResult result = appendTextUpload(configurationUpload_, upload.buf,
@@ -845,7 +846,7 @@ void WebService::handleConfigurationUploadData() {
         if (result != TextUploadResult::Success) {
             logger_.warnf("Configuration backup upload rejected result=%s offset=%u chunk=%u heap=%u largest=%u",
                 textUploadResultName(result), static_cast<unsigned>(offset), static_cast<unsigned>(upload.currentSize),
-                static_cast<unsigned>(ESP.getFreeHeap()), static_cast<unsigned>(ESP.getMaxAllocHeap()));
+                static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
             configurationUploadFailed_ = true; configurationUpload_ = String();
         }
     } else if (upload.status == UPLOAD_FILE_END) {
@@ -856,7 +857,7 @@ void WebService::handleConfigurationUploadData() {
             || (expected && expected != configurationUpload_.length())) configurationUploadFailed_ = true;
         logger_.infof("Configuration backup upload complete bytes=%u rejected=%u heap=%u largest=%u",
             static_cast<unsigned>(configurationUpload_.length()), configurationUploadFailed_ ? 1u : 0u,
-            static_cast<unsigned>(ESP.getFreeHeap()), static_cast<unsigned>(ESP.getMaxAllocHeap()));
+            static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
     } else if (upload.status == UPLOAD_FILE_ABORTED) {
         logger_.warn("Configuration backup upload aborted by client");
         configurationUploadFailed_ = false; configurationUploadComplete_ = false; configurationUpload_ = String();
@@ -869,7 +870,7 @@ void WebService::handleConfigurationPreview() {
     restoreCandidate_.reset();
     logger_.infof("Configuration preview decoding bytes=%u heap=%u largest=%u",
         static_cast<unsigned>(configurationUpload_.length()),
-        static_cast<unsigned>(ESP.getFreeHeap()), static_cast<unsigned>(ESP.getMaxAllocHeap()));
+        static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
     bool valid = !otaService_.busy() && !configurationUploadFailed_ && configurationUploadComplete_
         && decodeConfigurationBackupCandidate(configurationUpload_,
             configurationService_.getConfiguration(), restoreCandidate_, restoreIncludesPasswords_);
@@ -878,7 +879,7 @@ void WebService::handleConfigurationPreview() {
     configurationUpload_ = String(); configurationUploadFailed_ = false; configurationUploadComplete_ = false;
     logger_.infof("Configuration preview decoded=%u elapsed=%u heap=%u largest=%u",
         valid ? 1u : 0u, static_cast<unsigned>(millis() - startedAt),
-        static_cast<unsigned>(ESP.getFreeHeap()), static_cast<unsigned>(ESP.getMaxAllocHeap()));
+        static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
     if (valid) valid = configurationService_.validateRestore(*restoreCandidate_);
     logger_.infof("Configuration preview validated=%u elapsed=%u", valid ? 1u : 0u,
         static_cast<unsigned>(millis() - startedAt));
@@ -923,8 +924,8 @@ void WebService::handleConfigurationPreview() {
     server_.sendHeader("Cache-Control", "no-store");
     sendPage(uiText(TextId::RestorePreview), "/configuration", html);
     logger_.infof("Configuration preview response sent elapsed=%u heap=%u largest=%u",
-        static_cast<unsigned>(millis() - startedAt), static_cast<unsigned>(ESP.getFreeHeap()),
-        static_cast<unsigned>(ESP.getMaxAllocHeap()));
+        static_cast<unsigned>(millis() - startedAt), static_cast<unsigned>(freeHeap()),
+        static_cast<unsigned>(largestHeapBlock()));
 }
 
 void WebService::handleConfigurationRestore() {
@@ -2232,7 +2233,7 @@ void WebService::renderDiagnostics() {
     String c;
     const BoardProfile& board = currentBoardProfile();
     c.reserve(1800 + sensorManager_.sensorCount() * 450);
-    c = (String("<div class='grid'><section class='card'><h2>") + uiText(TextId::System) + "</h2><div class='kv'><span>" + uiText(TextId::Uptime) + "</span><span>")+localeFormatter_.formatNumber(millis()/1000UL,0)+(String(" s</span><span>") + uiText(TextId::FreeHeap) + "</span><span>")+localeFormatter_.formatNumber(ESP.getFreeHeap(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Hardware) + "</h2><div class='kv'><span>" + uiText(TextId::Board) + "</span><span>") + escapeHtml(board.displayName) + (String("</span><span>") + uiText(TextId::BoardRevision) + "</span><span>") + String(board.revision.major) + "." + String(board.revision.minor) + "</span><span>MCU</span><span>" + escapeHtml(chipModel()) + (String("</span><span>") + uiText(TextId::CPUFrequency) + "</span><span>") + localeFormatter_.formatNumber(cpuFrequencyMHz(), 0) + (String(" MHz</span><span>") + uiText(TextId::FlashSize) + "</span><span>")+localeFormatter_.formatNumber(flashSizeBytes(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Services) + "</h2><div class='kv'><span>WiFi</span><span>")+(wifiService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::MQTT) + "</span><span>")+(mqttService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::Time) + "</span><span>")+(timeService_.synchronized()?uiText(TextId::Synchronized):uiText(TextId::Pending))+"</span></div></section></div>";
+    c = (String("<div class='grid'><section class='card'><h2>") + uiText(TextId::System) + "</h2><div class='kv'><span>" + uiText(TextId::Uptime) + "</span><span>")+localeFormatter_.formatNumber(millis()/1000UL,0)+(String(" s</span><span>") + uiText(TextId::FreeHeap) + "</span><span>")+localeFormatter_.formatNumber(freeHeap(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Hardware) + "</h2><div class='kv'><span>" + uiText(TextId::Board) + "</span><span>") + escapeHtml(board.displayName) + (String("</span><span>") + uiText(TextId::BoardRevision) + "</span><span>") + String(board.revision.major) + "." + String(board.revision.minor) + "</span><span>MCU</span><span>" + escapeHtml(chipModel()) + (String("</span><span>") + uiText(TextId::CPUFrequency) + "</span><span>") + localeFormatter_.formatNumber(cpuFrequencyMHz(), 0) + (String(" MHz</span><span>") + uiText(TextId::FlashSize) + "</span><span>")+localeFormatter_.formatNumber(flashSizeBytes(),0)+(((String("") + String(" ") + uiText(TextId::Bytes) + "</span></div></section><section class='card'><h2>")) + uiText(TextId::Services) + "</h2><div class='kv'><span>WiFi</span><span>")+(wifiService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::MQTT) + "</span><span>")+(mqttService_.connected()?uiText(TextId::Connected):uiText(TextId::Disconnected))+(String("</span><span>") + uiText(TextId::Time) + "</span><span>")+(timeService_.synchronized()?uiText(TextId::Synchronized):uiText(TextId::Pending))+"</span></div></section></div>";
     c += wifiDiagnostics(wifiService_, webLocale() == Locale::GermanGermany);
     c += (String("<section class='card'><h2>") + uiText(TextId::ICDiagnostics) + "</h2>");
     if (board.i2cBusCount == 0) {

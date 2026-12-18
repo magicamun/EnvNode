@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE.
 #ifdef ARDUINO
 #include "HttpsProfileTransport.h"
+#include "GeneralHeap.h"
 #include "DocsRootCertificate.h"
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>
@@ -13,7 +14,7 @@ bool HttpsProfileTransport::fetch(const char* filename, size_t maximum, const ch
     std::unique_ptr<uint8_t[]>& output, size_t& size) {
     output.reset();size=0;
     if(!safeProfileFilename(filename) || maximum>MaximumProfileBytes
-        || ESP.getFreeHeap()<70000 || ESP.getMaxAllocHeap()<24000) return false;
+        || freeHeap()<70000 || largestHeapBlock()<24000) return false;
     WiFiClientSecure client;client.setCACert(DocsRootCertificate);client.setHandshakeTimeout(2);
     HTTPClient http;http.setConnectTimeout(1500);http.setTimeout(1500);http.useHTTP10(true);
     // Redirects are deliberately disabled: every request stays on the fixed origin.
