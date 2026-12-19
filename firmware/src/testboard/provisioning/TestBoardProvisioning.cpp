@@ -35,11 +35,8 @@ BoardIdentityReadResult TestBoardProvisioning::refresh() {
         current_ = store_.read();
         if(maps_) {
             BoardPortMap map;const auto read=maps_->read(map);const auto raw=store_.read(false);
-            if(read.status==BoardPortMapStatus::Valid
-                &&(raw.status==BoardIdentityStatus::Valid||raw.status==BoardIdentityStatus::UnassignedSerial)
-                &&map.profileId==encodeBoardProfileId(raw.identity.profileId)
-                &&map.revision.major==raw.identity.revision.major&&map.revision.minor==raw.identity.revision.minor
-                &&!strcmp(map.serial.value,raw.identity.serialNumber.value)) {
+            if ((raw.status == BoardIdentityStatus::Valid || raw.status == BoardIdentityStatus::UnassignedSerial)
+                && read.matchesIdentity(map, raw.identity)) {
                 current_=raw;memcpy(batch_,map.productionBatch,sizeof(batch_));memcpy(date_,map.productionDate,sizeof(date_));
             }
         }

@@ -10,6 +10,7 @@
 #include "GpioCapabilities.h"
 #include "TargetGpio.h"
 #include "IdentityRecordCrc.h"
+#include "LegacyWeatherMap.h"
 using namespace EnvNode;
 HardwareSerial Serial;
 void HardwareSerial::begin(unsigned long) {}
@@ -335,26 +336,75 @@ void test_old_maps_require_explicit_reprovisioning() {
         BoardIdentityStore enid(m);
         BoardPortMapStore maps(m);
         BoardProvisioningService writer(enid,&maps,TargetGpio::HardwareTargetId);
-        auto p = mini();
-        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, writer.provision(identity(p),true).status);
+        BoardIdentity id{BoardProfileId::EnvNodeWeather,{0,4},{"WX04"}};
+        TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,enid.ensureUuid(id.uuid));
+        TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,enid.write(id));
         auto* header = m.bytes+0x800;
-        auto* data = header+24;
-        unsigned length = header[6]+256*header[7]-(version==1 ? 4 : 1);
-        data[0] = 0x89+version;
-        data[1] = version;
-        header[6] = length;
-        header[7] = length>>8;
-        auto put = [](uint8_t* out,uint32_t crc){for(unsigned i=0;i<4;i++) out[i]=crc>>(8*i);};
-        put(header+12,calculateIdentityRecordCrc32(data,length));
-        put(header+16,calculateIdentityRecordCrc32(header,16));
-        int before = m.writes;
-        auto boot = resolve(m);
-        TEST_ASSERT_EQUAL(BoardPortMapStatus::ReprovisionRequired,boot.portMapStatus);
+        const auto length = LegacyWeatherMap::install(header,version);
+        const int before = m.writes;
+        BoardPortMap legacy;
+        TEST_ASSERT_FALSE(BoardPortMapCodec::decode(header+24,length,legacy));
+        TEST_ASSERT_EQUAL(BoardPortMapStatus::ReprovisionRequired,maps.read(legacy).status);
+        TEST_ASSERT_FALSE(boardPortMapRuntimeSupported(legacy,legacy.minimumFirmware));
+        TEST_ASSERT_EQUAL(BoardPortMapStatus::InvalidMap,maps.write(legacy).status);
+        BoardIdentityResolver resolver(enid,BoardProfileId::EnvNodeMainboard,&maps);
+        const auto& boot = resolver.resolve();
         TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning,boot.source);
         TEST_ASSERT_FALSE(boot.normalRuntimeAllowed);
+        TEST_ASSERT_NULL(resolver.portMap());
+        ProvisioningSnapshot old;
+        TEST_ASSERT_TRUE(writer.snapshot(old));
+        TEST_ASSERT_EQUAL(ProvisioningSnapshotStatus::Valid,old.status);
+        TEST_ASSERT_EQUAL_STRING("WX04",old.serial);
+        TEST_ASSERT_EQUAL_STRING(version==2 ? "B42" : "",old.batch);
+        TEST_ASSERT_EQUAL_STRING(version==2 ? "2026-10-29" : "",old.date);
+        TEST_ASSERT_EQUAL_STRING(old.batch,boot.productionBatch);
+        TEST_ASSERT_EQUAL_STRING(old.date,boot.productionDate);
+        TEST_ASSERT_EQUAL_UINT8_ARRAY(id.uuid,old.uuid,sizeof(id.uuid));
+        const auto* profile = boardIdentityProfile(id.profileId,id.revision);
+        TEST_ASSERT_NOT_NULL(profile);
+        BoardPortMap fresh;
+        TEST_ASSERT_TRUE(BoardPortMapCodec::decode(profile->portMap,profile->portMapSize,fresh));
+        fresh.serial = id.serialNumber;
+        strcpy(fresh.productionBatch,old.batch);
+        strcpy(fresh.productionDate,old.date);
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::ConfirmationRequired,writer.provision(id,false,&fresh).status);
         TEST_ASSERT_EQUAL(before,m.writes);
-        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,writer.provision(identity(p),true).status);
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,writer.provision(id,true,&fresh).status);
         TEST_ASSERT_TRUE(resolve(m).normalRuntimeAllowed);
+        ProvisioningSnapshot after;
+        TEST_ASSERT_TRUE(writer.snapshot(after));
+        TEST_ASSERT_EQUAL(ProvisioningSnapshotStatus::Valid,after.status);
+        TEST_ASSERT_EQUAL_UINT8_ARRAY(id.uuid,after.uuid,sizeof(id.uuid));
+        TEST_ASSERT_EQUAL_STRING(old.batch,after.batch);
+        TEST_ASSERT_EQUAL_STRING(old.date,after.date);
+        TEST_ASSERT_EQUAL_STRING(old.serial,after.serial);
+    }
+}
+void test_invalid_legacy_data_is_never_offered_for_adoption() {
+    Memory m;
+    BoardIdentityStore enid(m);
+    BoardIdentity id{BoardProfileId::EnvNodeWeather,{0,4},{"WX04"}};
+    TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,enid.write(id));
+    auto* header = m.bytes+0x800;
+    auto* data = header+24;
+    for (int fault=0; fault<6; ++fault) {
+        auto n = LegacyWeatherMap::install(header,2);
+        switch (fault) {
+            case 0: --n; break;
+            case 1: data[n++] = 0; break;
+            case 2: data[n-1] = 0; break;
+            case 3: data[2] = 2; break;
+            case 4: data[5] = 3; break;
+            case 5: data[27] = 'Z'; break;
+        }
+        LegacyWeatherMap::seal(header,n);
+        ProvisioningSnapshot snapshot;
+        TEST_ASSERT_TRUE(enid.snapshot(snapshot));
+        TEST_ASSERT_EQUAL(ProvisioningSnapshotStatus::Corrupt,snapshot.status);
+        TEST_ASSERT_EQUAL_STRING("",snapshot.batch);
+        TEST_ASSERT_EQUAL_STRING("",snapshot.date);
+        TEST_ASSERT_FALSE(resolve(m).normalRuntimeAllowed);
     }
 }
 int main(int,char**) {
@@ -362,6 +412,7 @@ int main(int,char**) {
     RUN_TEST(test_blank_board_provisions_only_after_confirmation);
     RUN_TEST(test_foreign_target_blocks_local_write_and_runtime);
     RUN_TEST(test_old_maps_require_explicit_reprovisioning);
+    RUN_TEST(test_invalid_legacy_data_is_never_offered_for_adoption);
     RUN_TEST(test_classic_target_permissions_match_b10_for_every_pin_byte);
     RUN_TEST(test_devkitc_reservations_are_independent_of_chip_capabilities);
     RUN_TEST(test_classic_gpio_capabilities_cover_every_pin_byte);

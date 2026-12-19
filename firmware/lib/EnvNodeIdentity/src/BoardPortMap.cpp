@@ -14,9 +14,7 @@ bool text(CompactCborReader& r,char* out,size_t capacity) {
     for(size_t i=0;i<n;++i)if(static_cast<uint8_t>(p[i])<32||p[i]==127)return false;
     memcpy(out,p,n);out[n]=0;return true;
 }
-}
-bool BoardPortMapCodec::validate(const BoardPortMap& p) {
-    if (!p.hardwareTargetId || p.hardwareTargetId == 65535) return false;
+bool validFields(const BoardPortMap& p) {
     if(!memchr(p.name,0,sizeof(p.name))||!memchr(p.serial.value,0,sizeof(p.serial.value)))return false;
     if(!memchr(p.productionBatch,0,sizeof(p.productionBatch))||!memchr(p.productionDate,0,sizeof(p.productionDate)))return false;
     for(const char* field:{p.productionBatch,p.productionDate})
@@ -41,6 +39,12 @@ bool BoardPortMapCodec::validate(const BoardPortMap& p) {
     return p.spiClock!=255&&p.spiMiso!=255&&p.spiMosi!=255
         &&p.spiClock!=p.spiMiso&&p.spiClock!=p.spiMosi&&p.spiMiso!=p.spiMosi;
 }
+}
+
+bool BoardPortMapCodec::validate(const BoardPortMap& p) {
+    return p.hardwareTargetId && p.hardwareTargetId != 65535 && validFields(p);
+}
+
 bool BoardPortMapCodec::encode(const BoardPortMap& p,uint8_t* bytes,size_t capacity,size_t& size) {
     size=0;if(!validate(p))return false;
     CompactCborWriter w(bytes,capacity);w.beginArray(12);w.writeUnsigned(3);w.writeUnsigned(p.profileId);
@@ -60,10 +64,17 @@ bool BoardPortMapCodec::encode(const BoardPortMap& p,uint8_t* bytes,size_t capac
     size=w.size();return w.status()==CompactCborStatus::Success&&size<=MaximumBytes;
 }
 bool BoardPortMapCodec::decode(const uint8_t* bytes,size_t size,BoardPortMap& p) {
+    return decodePayload(bytes, size, p, false);
+}
+
+bool BoardPortMapCodec::decodePayload(const uint8_t* bytes, size_t size, BoardPortMap& p, bool allowLegacy) {
     if(!bytes||!size||size>MaximumBytes)return false;
     p=BoardPortMap();CompactCborReader r(bytes,size);uint64_t version=0;
     size_t fields=0;
-    if(!r.enterArray(fields)||!r.readUnsigned(version)||version!=3||fields!=12||!number(r,p.profileId)||!array(r,2)
+    if (!r.enterArray(fields) || !r.readUnsigned(version)) return false;
+    const bool legacy = (version == 1 && fields == 10) || (version == 2 && fields == 11);
+    if (!(allowLegacy && legacy) && !(version == 3 && fields == 12)) return false;
+    if(!number(r,p.profileId)||!array(r,2)
         ||!number(r,p.revision.major)||!number(r,p.revision.minor)||!text(r,p.name,sizeof(p.name))||!array(r,3))return false;
     uint16_t* versions[]={&p.minimumFirmware.major,&p.minimumFirmware.minor,&p.minimumFirmware.patch};
     for(auto* v:versions){uint64_t n=0;if(!r.readUnsigned(n)||n>65535)return false;*v=n;}
@@ -74,7 +85,11 @@ bool BoardPortMapCodec::decode(const uint8_t* bytes,size_t size,BoardPortMap& p)
     if(!r.enterArray(p.slotCount)||p.slotCount>2)return false;
     for(size_t i=0;i<p.slotCount;++i){auto& s=p.slots[i];if(!array(r,6)||!number(r,s.slot)||!number(r,s.address)||!number(r,s.aux1)||!number(r,s.aux2)||!number(r,s.cs)||!r.readBoolean(s.fiveVolt))return false;}
     if(!array(r,3)||!number(r,p.spiClock)||!number(r,p.spiMiso)||!number(r,p.spiMosi))return false;
-    if(!array(r,2)||!text(r,p.productionBatch,sizeof(p.productionBatch))||!text(r,p.productionDate,sizeof(p.productionDate)))return false;
+    if (version >= 2 && (!array(r,2) || !text(r,p.productionBatch,sizeof(p.productionBatch))
+        || !text(r,p.productionDate,sizeof(p.productionDate)))) return false;
+    // Keep hardwareTargetId zero. Legacy data cannot pass validate(), be
+    // encoded as a new profile or authorize a runtime pin configuration.
+    if (legacy) return !r.remaining() && validFields(p);
     uint64_t target = 0;
     if (!r.readUnsigned(target) || !target || target >= 65535) return false;
     p.hardwareTargetId = static_cast<uint16_t>(target);

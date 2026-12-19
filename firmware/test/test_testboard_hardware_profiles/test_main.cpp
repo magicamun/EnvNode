@@ -12,6 +12,7 @@
 #include "CompactCborCodec.h"
 #include "HardwareProvisioningWebRoutes.h"
 #include "provisioning/TestBoardProvisioning.h"
+#include "LegacyWeatherMap.h"
 #include "provisioning/ProvisioningI2C.h"
 #include "IdentityEeprom24LC32.h"
 #include "HardwareDescriptorCodec.h"
@@ -250,6 +251,27 @@ void test_shared_manufacturing_rejects_oversized_board_fields_without_i2c() {
     Fixture f(true);f.server.arguments={{"boardProfileKey","1:0.2"},{"confirmRemoteProvisioning","1"},{"remoteSerial","BOARD-NEW"},{"remoteBatch",String(std::string(65,'B').c_str())}};
     f.server.request("/hardware/board-identity/write",HTTP_POST);TEST_ASSERT_EQUAL(400,f.pages.status);TEST_ASSERT_EQUAL(0,Wire.begins);
 }
+void test_tester_reads_legacy_manufacturing_without_writing() {
+    Fixture f(true);
+    BoardIdentity id{BoardProfileId::EnvNodeWeather,{0,4},{"WX04"}};
+    f.bus.begin();
+    TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,f.enid.ensureUuid(id.uuid));
+    TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,f.enid.write(id));
+    f.bus.end();
+    auto& storage = Wire.storage(0x50);
+    LegacyWeatherMap::install(storage.data()+0x800,2);
+    const auto before = storage;
+    f.admin.refresh();
+    TEST_ASSERT_EQUAL_STRING("B42",f.admin.provisioningBoardBatch());
+    TEST_ASSERT_EQUAL_STRING("2026-10-29",f.admin.provisioningBoardDate());
+    f.server.arguments={{"kind","board"}};
+    TEST_ASSERT_TRUE(f.server.request("/hardware/eeprom",HTTP_GET));
+    TEST_ASSERT_EQUAL(200,f.server.responseStatus);
+    for (auto value : {"WX04","B42","2026-10-29"})
+        TEST_ASSERT_NOT_NULL(strstr(f.server.responseBody.c_str(),value));
+    TEST_ASSERT_TRUE(before==storage);
+}
+
 void test_snapshot_reports_empty_valid_corrupt_and_cannot_write_or_touch_other_targets() {
     Fixture f(true);ProvisioningSnapshot snapshot;
     const auto boardBefore=Wire.storage(0x50),aBefore=Wire.storage(0x52),bBefore=Wire.storage(0x53);
@@ -313,6 +335,7 @@ void test_sd_card_catalog_profile_provisions_without_runtime_driver() {
 }
 int main(){UNITY_BEGIN();
     RUN_TEST(test_sd_card_catalog_profile_provisions_without_runtime_driver);
+    RUN_TEST(test_tester_reads_legacy_manufacturing_without_writing);
     RUN_TEST(test_snapshot_reports_empty_valid_corrupt_and_cannot_write_or_touch_other_targets);
     RUN_TEST(test_changed_snapshot_stops_builtin_and_remote_board_writes_and_fresh_read_allows_retry);
     RUN_TEST(test_module_snapshot_binds_slot_and_reads_manufacturing_after_write);

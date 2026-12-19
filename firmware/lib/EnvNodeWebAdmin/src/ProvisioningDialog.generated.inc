@@ -76,17 +76,23 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
       find('remote-profile-serial').value = snapshot.serial || '';find('remote-profile-batch').value = snapshot.batch || '';find('remote-profile-date').value = snapshot.date || '';manufacturingChanged();
     });
     const signature = e => [e.kind, e.name, e.revision.join('.')].join('|');
+    const builtInBoards = new Set(local.filter(e => !e.kind).map(signature));
+    function compatible(entry) {
+      // Modules use their own descriptor format. Board catalogs do not expose
+      // the PortMap version. v3 requires at least 0.10.0, verified again on upload.
+      if (entry.kind) return true;
+      const [major, minor] = entry.minimum;
+      return (major > 0 || minor >= 10) && !builtInBoards.has(signature(entry));
+    }
     const entries = () => {
-      const remote = new Set(online.map(signature));
-      return local.filter(e => !remote.has(signature(e))).concat(online);
+      const remoteModules = new Set(online.filter(e => e.kind).map(signature));
+      return local.filter(e => !e.kind || !remoteModules.has(signature(e))).concat(online);
     };
     function manufacturingChanged() {
       confirmation.checked = false; comparison();
       const entry = entries().find(e => e.key === select.value);
       if (!entry) return;
-      let minimum = entry.minimum;
-      if (!entry.kind && (find('remote-profile-batch').value || find('remote-profile-date').value)
-          && minimum[0] === 0 && (minimum[1] < 8 || (minimum[1] === 8 && minimum[2] < 5))) minimum = [0,8,5];
+      const minimum = entry.minimum;
       find('remote-profile-minimum').textContent = entry.name + ' ' + entry.revision.join('.') + ' · ' + (de ? 'Betriebs-Firmware ab ' : 'Runtime firmware ≥ ') + minimum.join('.');
     }
     for (const id of ['remote-profile-serial','remote-profile-batch','remote-profile-date']) find(id).addEventListener('input', manufacturingChanged);
@@ -140,7 +146,7 @@ static const char ProvisioningDialogScript[] = R"ENUI(// EnvNode: see repository
       } catch (error) { confirmation.checked=false;find('provision-result').textContent=(de?'Schreibergebnis unklar. EEPROM erneut lesen: ':'Write result unknown. Read EEPROM again: ')+error.message;token.value=''; }
       finally { submit.disabled = !canWrite(); }
     });
-    root.provisioning = {canWrite, changed, invalidate() { token.value='';confirmation.checked=false;submit.disabled=true; }, report(message) { find('provision-result').textContent = message; }, online(values) { const previous = entries().find(e => e.key === select.value); online = values; render(previous); }};
+    root.provisioning = {canWrite, changed, invalidate() { token.value='';confirmation.checked=false;submit.disabled=true; }, report(message) { find('provision-result').textContent = message; }, online(values) { const previous = entries().find(e => e.key === select.value); online = values.filter(compatible); render(previous); }};
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();

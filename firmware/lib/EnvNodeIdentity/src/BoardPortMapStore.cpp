@@ -28,6 +28,14 @@ BoardPortMapStore::Bank BoardPortMapStore::inspect(uint16_t address) {
         if(!storage_.read(address+24+offset,chunk,n)){b.available=false;return b;}crc.update(chunk,n);offset+=n;}
     b.valid=crc.value()==u32(header+12);return b;
 }
+bool BoardPortMapResult::matchesIdentity(const BoardPortMap& map, const BoardIdentity& identity) const {
+    return (status == BoardPortMapStatus::Valid || status == BoardPortMapStatus::ReprovisionRequired)
+        && map.profileId == encodeBoardProfileId(identity.profileId)
+        && map.revision.major == identity.revision.major
+        && map.revision.minor == identity.revision.minor
+        && !strcmp(map.serial.value, identity.serialNumber.value);
+}
+
 BoardPortMapResult BoardPortMapStore::read(BoardPortMap& map) {
     const Bank a=inspect(Addresses[0]),b=inspect(Addresses[1]);BoardPortMapResult result;
     if(!a.available||!b.available){result.status=BoardPortMapStatus::Unavailable;return result;}
@@ -37,12 +45,11 @@ BoardPortMapResult BoardPortMapStore::read(BoardPortMap& map) {
     uint8_t bytes[BoardPortMapCodec::MaximumBytes];
     result.generation=selected.generation;
     if(!storage_.read(Addresses[second?1:0]+24,bytes,selected.length)){result.status=BoardPortMapStatus::Unavailable;return result;}
-    if (selected.length >= 2 && ((bytes[0] == 0x8a && bytes[1] == 1)
-        || (bytes[0] == 0x8b && bytes[1] == 2))) {
-        result.status = BoardPortMapStatus::ReprovisionRequired;
-        return result;
+    if (!BoardPortMapCodec::decodePayload(bytes, selected.length, map, true)) {
+        result.status = BoardPortMapStatus::InvalidMap;
+    } else {
+        result.status = map.hardwareTargetId ? BoardPortMapStatus::Valid : BoardPortMapStatus::ReprovisionRequired;
     }
-    result.status=BoardPortMapCodec::decode(bytes,selected.length,map)?BoardPortMapStatus::Valid:BoardPortMapStatus::InvalidMap;
     return result;
 }
 BoardPortMapResult BoardPortMapStore::write(const BoardPortMap& map) {

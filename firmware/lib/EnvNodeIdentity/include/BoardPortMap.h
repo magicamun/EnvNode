@@ -27,9 +27,17 @@ public:
     static bool validate(const BoardPortMap&);
     static bool encode(const BoardPortMap&, uint8_t*, size_t, size_t&);
     static bool decode(const uint8_t*, size_t, BoardPortMap&);
+private:
+    friend class BoardPortMapStore;
+    static bool decodePayload(const uint8_t*, size_t, BoardPortMap&, bool allowLegacy);
 };
 enum class BoardPortMapStatus : uint8_t { Valid, NotProvisioned, Unavailable, ReprovisionRequired, Corrupt, InvalidMap, WriteFailed, VerificationFailed };
-struct BoardPortMapResult { BoardPortMapStatus status = BoardPortMapStatus::NotProvisioned; uint32_t generation = 0; };
+struct BoardPortMapResult {
+    BoardPortMapStatus status = BoardPortMapStatus::NotProvisioned;
+    uint32_t generation = 0;
+    // Legacy maps are evidence for the provisioning dialog only.
+    bool matchesIdentity(const BoardPortMap&, const BoardIdentity&) const;
+};
 class BoardPortMapStore {
 public:
     explicit BoardPortMapStore(IIdentityStorage& storage) : storage_(storage) {}

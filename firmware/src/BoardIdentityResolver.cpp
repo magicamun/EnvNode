@@ -40,20 +40,18 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
             resolution_.identity = identity.identity;
             resolution_.recordStatus = identity.status;
             const auto& map = *portMap_;
-            const bool matched = mapResult.status == BoardPortMapStatus::Valid
-                && (identity.status == BoardIdentityStatus::Valid
-                    || identity.status == BoardIdentityStatus::UnassignedSerial)
-                && map.profileId == encodeBoardProfileId(identity.identity.profileId)
-                && map.revision.major == identity.identity.revision.major
-                && map.revision.minor == identity.identity.revision.minor
-                && !strcmp(map.serial.value, identity.identity.serialNumber.value);
-            if (mapResult.status == BoardPortMapStatus::ReprovisionRequired
-                && (identity.status == BoardIdentityStatus::Valid
-                    || identity.status == BoardIdentityStatus::UnassignedSerial)) {
-                resolution_.source = BoardIdentitySource::Provisioning;
-                return resolution_;
+            const bool matched = (identity.status == BoardIdentityStatus::Valid
+                || identity.status == BoardIdentityStatus::UnassignedSerial)
+                && mapResult.matchesIdentity(map, identity.identity);
+            if (matched) {
+                memcpy(resolution_.productionBatch, map.productionBatch, sizeof(map.productionBatch));
+                memcpy(resolution_.productionDate, map.productionDate, sizeof(map.productionDate));
+                if (mapResult.status == BoardPortMapStatus::ReprovisionRequired) {
+                    resolution_.source = BoardIdentitySource::Provisioning;
+                    portMap_.reset();
+                    return resolution_;
+                }
             }
-            if(matched){memcpy(resolution_.productionBatch,map.productionBatch,sizeof(map.productionBatch));memcpy(resolution_.productionDate,map.productionDate,sizeof(map.productionDate));}
             resolution_.normalRuntimeAllowed = matched
                 && boardPortMapRuntimeSupported(map, currentFirmwareDescriptorVersion());
             resolution_.source = resolution_.normalRuntimeAllowed

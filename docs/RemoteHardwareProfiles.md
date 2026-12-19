@@ -22,21 +22,24 @@ Seit EnvNode 0.8.5 / Tester 0.8.2 gibt es einen gemeinsamen Dialog: zuerst
 **Board** oder **Modul**, danach genau eine nach Typ gefilterte, alphabetisch sortierte Profilauswahl
 (mit natürlicher Sortierung der Revisionsnummern).
 Bild, Revision und Betriebsmindestversion stehen neben den Fertigungsfeldern;
-auf schmalen Displays untereinander. Onlineprofile ersetzen passende eingebaute
-Einträge derselben Art, Bezeichnung und Revision. Quelle und Offline-Rückfall
-bleiben erkennbar; zusätzliche Onlineprodukte erscheinen ohne zweite Auswahl.
+auf schmalen Displays untereinander. Bei gleicher Bezeichnung und Revision hat das
+eingebaute Boardprofil Vorrang, auch wenn der Browser den Katalog erst nach
+der Auswahl lädt. Bei Modulen hat weiterhin das passende Onlineprofil Vorrang.
+Der Katalog enthält keine PortMap-Version. Der Dialog blendet zusätzliche
+Online-Boardprofile mit Mindestversion unter 0.10.0 aus. Eine höhere
+Mindestversion allein belegt keine Kompatibilität. Die Firmware prüft das
+übertragene Profil vor dem Schreiben.
 Die Bestätigung wird bei Profilwechsel oder geänderten Fertigungsangaben gelöscht.
 Anschlusshinweise und Katalogaktionen sind aufklappbar. Der Tester adressiert
 weiterhin den externen Prüfling, die normale Firmware das eigene Board.
 
 Boardseriennummern behalten die ENID-Grenze von 17 Zeichen, Module bis zu 64;
 Charge ist auf 64 und das ISO-Datum auf 10 Bytes begrenzt. Alle Felder sind
-optional. Mit Board-Charge oder -Datum wird ENPM-Payload v2 geschrieben und die
-effektive Mindestversion auf mindestens EnvNode 0.8.5 angehoben. Die Anzeige
-berücksichtigt dies bereits während der Eingabe. Ohne diese Angaben bleibt
-Payload v1 erhalten; alte Datensätze werden weiterhin gelesen. Gelesene
-Board-Fertigungsdaten erscheinen zusammenhängend im Dialog. Die normale
-Firmware zeigt dabei den beim Start gelesenen Stand; Änderungen gelten nach Neustart.
+optional. Die Architektur-Firmware schreibt für Boards immer eine PortMap v3
+mit Hardwarezielkennung, auch wenn die Fertigungsfelder leer bleiben.
+PortMaps v1 und v2 lassen sich für die [Neuprovisionierung](FirmwareArchitectureB-Abschluss3.1.md)
+auslesen. Nur v2 und v3 enthalten Felder für Charge und Fertigungsdatum.
+Nach dem Schreiben wird die neue Belegung beim nächsten Start aktiv.
 
 Beim ersten Öffnen der Seite erfolgt ein begrenzter Abruf von
 `https://docs.envnode.de/assets/hardware/v1/provisioning-catalog.cbor`.
