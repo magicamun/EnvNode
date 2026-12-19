@@ -66,7 +66,29 @@ void test_unmapped_adc_pins_are_rejected() {
     }
 }
 
+void test_adc_lookup_uses_supplied_routes_and_their_order() {
+    constexpr AdcChannelMap::Route routes[] = {{39, {2, 5}}, {7, {1, 9}}};
+    AdcChannel adc{};
+    uint8_t index = 255;
+    TEST_ASSERT_TRUE(AdcChannelMap::lookup(routes, 39, adc, &index));
+    TEST_ASSERT_EQUAL_UINT8(2, adc.unit);
+    TEST_ASSERT_EQUAL_UINT8(5, adc.channel);
+    TEST_ASSERT_EQUAL_UINT8(0, index);
+    TEST_ASSERT_TRUE(AdcChannelMap::lookup(routes, 7, adc, &index));
+    TEST_ASSERT_EQUAL_UINT8(1, adc.unit);
+    TEST_ASSERT_EQUAL_UINT8(9, adc.channel);
+    TEST_ASSERT_EQUAL_UINT8(1, index);
+    TEST_ASSERT_FALSE(AdcChannelMap::lookup(routes, 34, adc, &index));
+    TEST_ASSERT_EQUAL_UINT8(1, adc.unit);
+    TEST_ASSERT_EQUAL_UINT8(9, adc.channel);
+    TEST_ASSERT_EQUAL_UINT8(1, index);
+    TEST_ASSERT_TRUE(AdcChannelMap::lookup(routes, 39, adc));
+    TEST_ASSERT_EQUAL_UINT8(5, adc.channel);
+    TEST_ASSERT_FALSE(resolveAdcChannel(7, adc));
+}
+
 int main(){UNITY_BEGIN();
     RUN_TEST(test_classic_adc_routes_and_context_indices);
     RUN_TEST(test_unmapped_adc_pins_are_rejected);
+    RUN_TEST(test_adc_lookup_uses_supplied_routes_and_their_order);
     RUN_TEST(test_interval_boundaries);RUN_TEST(test_calibrated_gate_and_faults);return UNITY_END();}
