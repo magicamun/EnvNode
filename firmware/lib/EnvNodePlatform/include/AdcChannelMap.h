@@ -1,12 +1,10 @@
 // EnvNode: see repository LICENSE.
 #pragma once
 #include "AdcChannelLookup.h"
-#ifdef ARDUINO_ARCH_ESP32
-#include <sdkconfig.h>
-#endif
+#include "ProcessorPlatform.h"
 
 // Native tests and the DMA recovery harness model the Classic ESP32.
-#if !defined(ARDUINO_ARCH_ESP32) || defined(CONFIG_IDF_TARGET_ESP32)
+#if defined(ENVNODE_PROCESSOR_CLASSIC)
 #include "ClassicAdcChannels.h"
 namespace EnvNode {
 namespace AdcChannelMap {
@@ -14,7 +12,7 @@ using ClassicAdcChannels::Routes;
 }
 }
 #else
-#error "No ADC channel map selected for this processor"
+#error "No SCT ADC channel map selected for this processor"
 #endif
 
 namespace EnvNode {

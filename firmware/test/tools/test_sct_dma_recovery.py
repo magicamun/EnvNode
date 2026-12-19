@@ -305,7 +305,7 @@ with tempfile.TemporaryDirectory(prefix="sct-dma-test-") as d:
 struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type1;};
 """)
     for flags in ([], ["-DSYNTHETIC_FORMAT"]):
-        subprocess.run(["c++", "-std=c++17", *flags, "-I", d, "-I", str(r/"firmware/test/tools/sct_sdk"), "-I",
+        subprocess.run(["c++", "-std=c++17", "-DENVNODE_NATIVE_CLASSIC", *flags, "-I", d, "-I", str(r/"firmware/test/tools/sct_sdk"), "-I",
                         str(r/"firmware/lib/EnvNodePlatform/include"),
                         str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)

@@ -4,7 +4,7 @@
 
 namespace EnvNode {
 namespace TargetGpio {
-#if defined(ENVNODE_TARGET_CLASSIC_DEVKITC)
+#if defined(ENVNODE_TARGET_CLASSIC_DEVKITC) && defined(ENVNODE_PROCESSOR_CLASSIC)
 // 38-pin ESP32-DevKitC, WROOM pinout. Keep UART0 available for serial I/O.
 constexpr uint64_t Uart0 = (UINT64_C(1) << 1) | (UINT64_C(1) << 3);
 constexpr uint64_t SpiFlash = UINT64_C(0x3f) << 6; // GPIO6 through GPIO11

@@ -1,0 +1,102 @@
+# EnvNode: see repository LICENSE.
+"""Host-only checks for processor selection and the profile generator."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+FIRMWARE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FIRMWARE / "scripts"))
+from gpio_platforms import CLASSIC, S3
+
+
+class ProcessorTests(unittest.TestCase):
+    def test_generator_parity(self):
+        for name, chip in (("CLASSIC", CLASSIC), ("S3", S3)):
+            rows = self.probe(r'''
+#include "GpioCapabilities.h"
+#include "ProcessorAdc.h"
+#include <cstdio>
+using namespace EnvNode;
+int main() {
+    printf("%zu\n", sizeof(ProcessorAdc::Routes) / sizeof(ProcessorAdc::Routes[0]));
+    for (int p = 0; p < 256; ++p) {
+        AdcChannel adc{};
+        bool found = resolveProcessorAdc(p, adc);
+        printf("%d %d %d %d %d %d %d\n", supportsDigitalInput(p), supportsDigitalOutput(p),
+               supportsInternalPullup(p), supportsAnalogInput(p), found, adc.unit, adc.channel);
+    }
+}
+''', "ENVNODE_NATIVE_" + name).splitlines()
+            pins = chip.adc[0] + chip.adc[1]
+            self.assertEqual(len(set(pins)), len(pins))
+            self.assertTrue(set(pins) <= chip.inputs)
+            self.assertEqual(int(rows.pop(0)), len(pins))
+            self.assertEqual(len(rows), 256)
+            for pin, row in enumerate(rows):
+                adc = chip.adc_channel(pin)
+                analog = chip.analog if chip is CLASSIC else chip.adc[0]
+                expected = (pin in chip.inputs, pin in chip.outputs, pin in chip.pullups,
+                            pin in analog, adc is not None, *(adc or (0, 0)))
+                self.assertEqual(tuple(map(int, row.split())), expected, (name, pin))
+
+    def test_s3_has_no_classic_board_or_sct_fallback(self):
+        self.probe('#include "TargetGpio.h"\nint main() {}', "ENVNODE_NATIVE_S3",
+                   "ENVNODE_TARGET_CLASSIC_DEVKITC", error="Select GPIO reservations")
+        self.probe('#include "AdcChannelMap.h"\nint main() {}', "ENVNODE_NATIVE_S3",
+                   error="No SCT ADC channel map")
+
+    def test_s3_gpio(self):
+        rows = self.probe('''
+#include "GpioCapabilities.h"
+#include <cstdio>
+using namespace EnvNode;
+int main() {
+    for (int p = 0; p < 256; ++p)
+        printf("%d%d%d%d\\n", supportsDigitalInput(p), supportsDigitalOutput(p),
+               supportsInternalPullup(p), supportsAnalogInput(p));
+}
+''', "ENVNODE_NATIVE_S3").splitlines()
+        self.assertEqual(len(rows), 256)
+        for pin, row in enumerate(rows):
+            io = pin <= 21 or 26 <= pin <= 48
+            self.assertEqual(row, str(int(io)) * 3 + str(int(1 <= pin <= 10)), pin)
+
+    def probe(self, source, *defines, error=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / "probe"
+            (Path(tmp) / "sdkconfig.h").touch()
+            cmd = ["c++", "-std=c++11", "-I", tmp, "-I", str(FIRMWARE / "include"), "-I", str(FIRMWARE / "lib/EnvNodePlatform/include"),
+                   *["-D" + flag for flag in defines], "-x", "c++", "-", "-o", str(binary)]
+            result = subprocess.run(cmd, input=source, text=True, capture_output=True)
+            if error:
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(error, result.stderr)
+                return
+            self.assertEqual(0, result.returncode, result.stderr)
+            return subprocess.check_output([binary], text=True)
+
+    def test_selection(self):
+        for model, sdk in (("CLASSIC", "ESP32"), ("S3", "ESP32S3")):
+            source = f'''#include "ProcessorPlatform.h"
+#ifndef ENVNODE_PROCESSOR_{model}
+#error Wrong processor
+#endif
+int main() {{}}
+'''
+            self.probe(source, "ENVNODE_NATIVE_" + model)
+            self.probe(source, "ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_" + sdk)
+
+    def test_invalid_selection(self):
+        source = '#include "ProcessorPlatform.h"\nint main() {}'
+        for flags in ([], ["ENVNODE_TESTER"], ["ENVNODE_TARGET_CLASSIC_DEVKITC"],
+                      ["ENVNODE_NATIVE_CLASSIC", "ENVNODE_NATIVE_S3"],
+                      ["ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32C3"],
+                      ["ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32", "CONFIG_IDF_TARGET_ESP32S3"],
+                      ["ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32", "ENVNODE_NATIVE_S3"]):
+            self.probe(source, *flags, error="Select exactly one processor")
+
+
+if __name__ == "__main__":
+    unittest.main()

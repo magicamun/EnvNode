@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #pragma once
+#include "ProcessorPlatform.h"
 #include <stdint.h>
 #ifdef ARDUINO_ARCH_ESP32
 #include <driver/gpio.h>
@@ -7,22 +8,24 @@
 
 namespace EnvNode {
 namespace GpioCapabilities {
-#ifdef ARDUINO_ARCH_ESP32
-constexpr uint64_t SdkInputMask = SOC_GPIO_VALID_GPIO_MASK;
-constexpr uint64_t SdkOutputMask = SOC_GPIO_VALID_OUTPUT_GPIO_MASK;
-#else
-// Native tests model the Classic ESP32, including pins reserved by the board.
-constexpr uint64_t SdkInputMask = (UINT64_C(0xFF) << 32) | UINT64_C(0x0EFFFFFF);
-constexpr uint64_t SdkOutputMask = SdkInputMask & ((UINT64_C(1) << 34) - 1);
+#if defined(ENVNODE_PROCESSOR_CLASSIC)
+// GPIO20 appears in the Classic SDK mask but has no physical pin.
+constexpr uint64_t InputMask = (UINT64_C(0xff) << 32) | UINT64_C(0x0eefffff);
+constexpr uint64_t OutputMask = InputMask & ((UINT64_C(1) << 34) - 1);
+constexpr uint64_t PullupMask = OutputMask;
+constexpr uint64_t AnalogMask = UINT64_C(0xff) << 32;
+#elif defined(ENVNODE_PROCESSOR_S3)
+// Physical IO only. Module flash, PSRAM and board wiring can reserve pins.
+constexpr uint64_t InputMask = ((UINT64_C(1) << 49) - 1) & ~(UINT64_C(0xf) << 22);
+constexpr uint64_t OutputMask = InputMask;
+constexpr uint64_t PullupMask = InputMask;
+constexpr uint64_t AnalogMask = UINT64_C(0x3ff) << 1;
 #endif
 
-#if !defined(ARDUINO_ARCH_ESP32) || defined(CONFIG_IDF_TARGET_ESP32)
-// The Classic SDK mask includes GPIO20, which has no physical pin.
-constexpr uint64_t InputMask = SdkInputMask & ~(UINT64_C(1) << 20);
-#else
-constexpr uint64_t InputMask = SdkInputMask;
+#ifdef ARDUINO_ARCH_ESP32
+static_assert((InputMask & SOC_GPIO_VALID_GPIO_MASK) == InputMask, "Unsupported input GPIO");
+static_assert((OutputMask & SOC_GPIO_VALID_OUTPUT_GPIO_MASK) == OutputMask, "Unsupported output GPIO");
 #endif
-constexpr uint64_t OutputMask = SdkOutputMask & InputMask;
 }
 
 // Port maps can contain any byte. Check the shift count before reading a mask.
@@ -34,13 +37,12 @@ constexpr bool supportsDigitalOutput(uint8_t gpio) {
     return gpio < 64 && (GpioCapabilities::OutputMask & (UINT64_C(1) << gpio)) != 0;
 }
 
-// Classic PortMap analog range, not a list of every ADC channel on the chip.
+// Port maps use ADC1 only. Physical ADC2 routes do not grant permission.
 constexpr bool supportsAnalogInput(uint8_t gpio) {
-    return gpio >= 32 && gpio <= 39;
+    return gpio < 64 && (GpioCapabilities::AnalogMask & (UINT64_C(1) << gpio)) != 0;
 }
 
-// On Classic the internal pull-up and output masks coincide.
 constexpr bool supportsInternalPullup(uint8_t gpio) {
-    return supportsDigitalOutput(gpio);
+    return gpio < 64 && (GpioCapabilities::PullupMask & (UINT64_C(1) << gpio)) != 0;
 }
 }
