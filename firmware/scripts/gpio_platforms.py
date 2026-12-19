@@ -14,9 +14,9 @@ class GpioPlatform:
     allowed: frozenset[int]
 
 
-# Frozen Classic comparison baseline (B9, 605d736). Never infer runtime
-# permissions from the union of profiles known to the generator.
-_inputs = frozenset(range(40)) - {24, 28, 29, 30, 31}
+# Classic has no physical GPIO20 despite the SDK mask. The B9 port-map
+# permissions remain independent of the profiles known to the generator.
+_inputs = frozenset(range(40)) - {20, 24, 28, 29, 30, 31}
 _outputs = _inputs & set(range(34))
 CLASSIC = GpioPlatform(
     name='Classic',

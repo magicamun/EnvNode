@@ -58,12 +58,18 @@ class GpioProfilesTest(unittest.TestCase):
 
     def test_classic_b9_baseline(self):
         classic = profiles.CLASSIC
-        self.assertEqual(set(range(40)) - {24, 28, 29, 30, 31}, classic.inputs)
+        self.assertEqual(set(range(40)) - {20, 24, 28, 29, 30, 31}, classic.inputs)
         self.assertEqual(classic.inputs - set(range(34, 40)), classic.outputs)
         self.assertEqual(classic.outputs, classic.pullups)
         self.assertEqual(set(range(32, 40)), classic.analog)
-        self.assertEqual(classic.inputs - {1, 3, 6, 7, 8, 9, 10, 11, 20, 37, 38},
+        self.assertEqual(classic.inputs - {1, 3, 6, 7, 8, 9, 10, 11, 37, 38},
                          classic.allowed)
+
+    def test_gpio20_is_absent_even_if_policy_allows_it(self):
+        other = replace(profiles.CLASSIC, allowed=profiles.CLASSIC.allowed | {20})
+        self.p['gpios'][0]['gpio'] = 20
+        with self.assertRaisesRegex(ValueError, 'GPIO 20 .*invalid Classic GPIO'):
+            profiles.gpio_roles(self.record, other)
 
     def test_reserved_and_nonexistent_are_distinguished(self):
         for pin in range(256):

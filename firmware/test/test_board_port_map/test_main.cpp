@@ -54,7 +54,7 @@ void test_classic_platform_permissions_match_b10_for_every_pin_byte() {
 
 void test_classic_gpio_capabilities_cover_every_pin_byte() {
     for (unsigned pin = 0; pin < 256; ++pin) {
-        const bool input = pin < 24 || (pin >= 25 && pin <= 27) || (pin >= 32 && pin <= 39);
+        const bool input = (pin < 24 && pin != 20) || (pin >= 25 && pin <= 27) || (pin >= 32 && pin <= 39);
         TEST_ASSERT_EQUAL(input, supportsDigitalInput(pin));
         TEST_ASSERT_EQUAL(input && pin < 34, supportsDigitalOutput(pin));
         TEST_ASSERT_EQUAL(input && pin < 34, supportsInternalPullup(pin));
