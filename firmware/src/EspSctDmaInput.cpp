@@ -6,7 +6,7 @@
 #include "SctSignal/LowPass.h"
 #include "SctSignal/RmsWindow.h"
 #include <driver/adc.h>
-#include <esp_adc_cal.h>
+#include "AdcCalibration.h"
 #include "AdcDmaFormat.h"
 #include "AdcDmaControl.h"
 namespace EnvNode {
@@ -15,7 +15,7 @@ constexpr unsigned Rate=20000, Group=10;
 constexpr uint32_t PoolBytes=8192;
 EspSctInput* owner=nullptr;
 bool uploadPaused=false;
-esp_adc_cal_characteristics_t calibration;
+AdcCalibration calibration;
 uint32_t cutoff, sum, n, lastPoll, lastErrorReport;
 constexpr uint32_t RecoveryIntervalMs=5000;
 AdcDmaControl dma;
@@ -42,7 +42,7 @@ void invalidate() {
 void accept(uint16_t code) {
     sum+=code;
     if(++n<Group)return;
-    const double mv=esp_adc_cal_raw_to_voltage((sum+Group/2)/Group,&calibration);
+    const double mv=calibration.millivolts((sum+Group/2)/Group);
     n=sum=0;
     if(!full.count)first=mv;
     full.add(mv);
@@ -85,7 +85,7 @@ bool EspSctInput::begin(uint8_t gpio,uint32_t hz){
     if(owner)return owner==this && channel_==ch && cutoff==hz;
     if(!uploadPaused && startDma(ch)!=ESP_OK){dma.release();return false;}
     recovering=attemptedRecovery=false;lastRecovery=lastErrorReport=0;
-    esp_adc_cal_characterize(ADC_UNIT_1,ADC_ATTEN_DB_12,ADC_WIDTH_BIT_12,1100,&calibration);
+    calibration.begin();
     channel_=ch;cutoff=hz;owner=this;result={};resetWindow();lastPoll=millis();
     if(uploadPaused){invalidate();result.pausedForUpload=true;}
     return true;

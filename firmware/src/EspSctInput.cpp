@@ -4,7 +4,7 @@
 #ifdef ARDUINO_ARCH_ESP32
 #include "AdcChannelMap.h"
 #include <driver/adc.h>
-#include <esp_adc_cal.h>
+#include "AdcCalibration.h"
 #include <esp_timer.h>
 #include "MonotonicTime.h"
 #include "SctSignal/LowPass.h"
@@ -18,7 +18,7 @@ struct Channel {
     esp_timer_handle_t timer=nullptr;
     bool running=false;
     adc1_channel_t channel{};
-    esp_adc_cal_characteristics_t calibration{};
+    EnvNode::AdcCalibration calibration{};
     uint32_t hz=0;
     EnvNode::SctTiming timing;
     int64_t windowStart=0;
@@ -38,7 +38,7 @@ void acquire(void* context) {
         if (c.previous) c.timing.interval(now-c.previous);
         c.previous=now;
         const int code=adc1_get_raw(c.channel);
-        const auto mv=esp_adc_cal_raw_to_voltage(code<0?0:code,&c.calibration);
+        const auto mv=c.calibration.millivolts(code<0?0:code);
         if (!c.full.count) c.first=mv;
         c.full.add(mv);
         const double ac=mv-c.first;
@@ -94,7 +94,7 @@ bool EspSctInput::begin(uint8_t gpio,uint32_t cutoff) {
             adc1_config_channel_atten(c.channel,ADC_ATTEN_DB_12)==ESP_OK;
     }
     if (ok) {
-        esp_adc_cal_characterize(ADC_UNIT_1,ADC_ATTEN_DB_12,ADC_WIDTH_BIT_12,1100,&c.calibration);
+        c.calibration.begin();
         c.full={}; c.raw={}; c.filtered={}; c.completed={}; c.previous=0; c.timing={};
         c.hz=cutoff; c.filter=LowPass(cutoff?cutoff:200,2000);
         ok=esp_timer_start_periodic(c.timer,500)==ESP_OK;

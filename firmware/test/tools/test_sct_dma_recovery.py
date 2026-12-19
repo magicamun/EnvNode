@@ -35,7 +35,7 @@ constexpr unsigned expectedFormat=42, width=4, pollLimit=102;
 #include "AdcDmaFormat.h"
 constexpr unsigned expectedFormat=ADC_DIGI_OUTPUT_FORMAT_TYPE1, width=2, pollLimit=204;
 #endif
-struct esp_adc_cal_characteristics_t{};
+#include <esp_adc_cal.h>
 unsigned mask=0,channel=255;
 // I = initialize, C = configure, S = start, T = stop, D = deinitialize.
 std::string calls;
@@ -60,8 +60,6 @@ int adc_digi_controller_configure(adc_digi_configuration_t* cfg){
 int adc_digi_start(){calls+='S';++starts;queued=0;return startError;}
 int adc_digi_stop(){calls+='T';++stops;return stopError;}
 int adc_digi_deinitialize(){calls+='D';++deinits;return deinitError;}
-void esp_adc_cal_characterize(int,int,int,int,esp_adc_cal_characteristics_t*){}
-unsigned esp_adc_cal_raw_to_voltage(unsigned x,esp_adc_cal_characteristics_t*){return x;}
 unsigned sampleChannel=7;
 bool truncateBlock=false, emptySuccess=false;
 int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int timeout){
@@ -85,6 +83,7 @@ int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int timeout){
     return 0;
 }
 #include "AdcDmaControl.h"
+#include "AdcCalibration.h"
 namespace EnvNode {
 struct SctWindow{bool pausedForUpload=false;unsigned readErrors=0,channelErrors=0,pollErrors=0,lengthErrors=0,recoveryAttempts=0,recoverySuccesses=0,revision=0,endMs=0,timingErrors=0;int lastReadError=0,unexpectedChannel=-1,lastRecoveryError=0;float bias=0,minimum=0,maximum=0,rawMv=0,filteredMv=0;};
 class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static void resumeAfterUploadFailure();~EspSctInput();bool begin(uint8_t,uint32_t);bool latest(SctWindow&);};
@@ -92,6 +91,30 @@ class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static voi
 '''
 h+='\n#include "'+str(r/'firmware/include/SctSignal/LowPass.h')+'"\n#include "'+str(r/'firmware/include/SctSignal/RmsWindow.h')+'"\n'
 t='''
+void checkDmaCalibration(){
+    using namespace EnvNode;
+    EspSctInput probe;
+    startError=77;
+    assert(!probe.begin(35,200) && !calibrations);
+    startError=0;
+    assert(probe.begin(35,200) && probe.begin(35,200) && calibrations==1);
+    for(unsigned code=0;code<4096;++code){
+        resetWindow();
+        for(int i=0;i<10;++i)accept(code);
+        assert(conversions==code+1 && lastCode==code && lastContext==1);
+        assert(full.count==1 && full.mean==testMillivolts(code));
+    }
+    // Means of 1000.4 and 1000.5 must round before the single conversion.
+    for(unsigned extra=4;extra<=5;++extra){
+        resetWindow();
+        unsigned before=conversions;
+        for(int i=0;i<9;++i)accept(800);
+        assert(conversions==before);
+        accept(2800+extra);
+        assert(conversions==before+1 && lastCode==(extra==4 ? 1000 : 1001));
+        assert(full.mean==testMillivolts(extra==4 ? 1000 : 1001));
+    }
+}
 void checkDmaControl(){
     using namespace EnvNode;
     for(int fault=0;fault<3;++fault){
@@ -186,6 +209,7 @@ void checkDmaReads(){
     truncateBlock=false;
 }
 int main(){using namespace EnvNode;
+checkDmaCalibration();
 checkDmaControl();
 checkDmaReads();
 #ifndef SYNTHETIC_FORMAT
@@ -281,7 +305,7 @@ with tempfile.TemporaryDirectory(prefix="sct-dma-test-") as d:
 struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type1;};
 """)
     for flags in ([], ["-DSYNTHETIC_FORMAT"]):
-        subprocess.run(["c++", "-std=c++17", *flags, "-I", d, "-I",
+        subprocess.run(["c++", "-std=c++17", *flags, "-I", d, "-I", str(r/"firmware/test/tools/sct_sdk"), "-I",
                         str(r/"firmware/lib/EnvNodePlatform/include"),
                         str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
