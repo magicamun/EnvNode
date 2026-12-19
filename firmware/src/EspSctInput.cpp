@@ -1,5 +1,6 @@
-#ifndef ENVNODE_SCT_DMA
 // SPDX-License-Identifier: LicenseRef-EnvNode-Use-and-Redistribution-1.0
+#include "AcquisitionModeSelection.h"
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_TIMER_MODE
 #include "Sct013Sensor.h"
 #ifdef ARDUINO_ARCH_ESP32
 #include "AdcChannelMap.h"

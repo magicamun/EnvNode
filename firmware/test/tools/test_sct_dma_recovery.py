@@ -12,6 +12,7 @@ h='''#include "AdcChannelMap.h"
 #include <algorithm>
 #include <string>
 #define ENVNODE_SCT_DMA
+#include "AcquisitionModeSelection.h"
 using esp_err_t=int;
 using adc_digi_output_format_t=unsigned;
 constexpr int ESP_OK=0,ESP_ERR_TIMEOUT=1,ESP_ERR_INVALID_STATE=259;

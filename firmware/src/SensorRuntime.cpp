@@ -38,7 +38,8 @@ bool SensorRuntime::construct(
         sensors[index] = nullptr;
         SensorFactoryResult result;
         sensors[index] = factory.create(index, slots[index], result);
-        if (result == SensorFactoryResult::NoRuntimeSensor) continue;
+        if (result == SensorFactoryResult::NoRuntimeSensor
+            || result == SensorFactoryResult::DriverUnavailable) continue;
         if (result != SensorFactoryResult::Created || sensors[index] == nullptr) {
             failureReason = "Sensor construction failed";
             factory.destroyAll();

@@ -7,7 +7,7 @@
 namespace EnvNode {
 
 enum class SensorSlotSaveStatus {
-    Saved, InvalidConfiguration, PressureTemperatureSource, ControllerDependency, StorageFailure
+    Saved, InvalidConfiguration, PressureTemperatureSource, ControllerDependency, StorageFailure, DriverUnavailable
 };
 
 struct SensorSlotSaveOutcome {

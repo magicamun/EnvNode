@@ -22,7 +22,7 @@ SensorOperationResult Sct013Sensor::service(IMeasurementSink&) {
     auto& recorder=diagnosticRecorder();
     DiagnosticSource source(DiagnosticSourceKind::Sensor,id_);
     if (recorder.enabled(source)) {
-#ifdef ENVNODE_SCT_DMA
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
         if(w.pausedForUpload) {
             DiagnosticEvent paused("sct013_ota_pause");
             paused.text("state","paused");
@@ -56,7 +56,7 @@ SensorOperationResult Sct013Sensor::service(IMeasurementSink&) {
             w.minimum<150 || w.maximum>2450?"range":"none");
         event.text("state",!w.valid()?"invalid":active_?"active":"zero");
         recorder.record(source,event);
-#ifdef ENVNODE_SCT_DMA
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
         DiagnosticEvent timing("sct013_dma");
         timing.text("acquisition","adc_dma");
         timing.integer("revision",w.revision);

@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #include "EnvNodeFirmware.h"
+#include "AcquisitionModeSelection.h"
 #include "ResetReason.h"
 #include "FirmwareBuildInfo.h"
 #include "Application.h"
@@ -179,7 +180,7 @@ static U8g2TextDisplay oled(i2cBusManager, logger);
 static U8g2TextDisplay secondOled(i2cBusManager, logger);
 static DisplayService displayService(configurationService.getConfiguration().display,
     presentedDisplayProperties, oled, monotonicClock, logger, &secondOled);
-#ifdef ENVNODE_SCT_DMA
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
 class SctUploadGuard final : public IOTAUploadGuard {
 public:
     bool pauseForUpload() override { return EspSctInput::pauseForUpload(); }

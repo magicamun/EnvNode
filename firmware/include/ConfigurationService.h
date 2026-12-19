@@ -54,6 +54,7 @@ private:
     void initializeDefaults();
     void loadFromPreferences();
     void validateConfiguration();
+    bool validateStoredConfiguration(const Configuration& candidate) const;
     void ensurePreferencesStarted();
     bool persistString(const char* key, const String& value);
     bool persistUInt(const char* key, uint32_t value);

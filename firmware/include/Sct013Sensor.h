@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-EnvNode-Use-and-Redistribution-1.0
 #pragma once
+#include "AcquisitionModeSelection.h"
 #include "ISensor.h"
 #include "IMonotonicClock.h"
 #include "Sct013Settings.h"
@@ -14,7 +15,7 @@ struct SctTiming {
     }
 };
 struct SctWindow {
-#ifdef ENVNODE_SCT_DMA
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
     bool pausedForUpload=false;
     uint32_t readErrors=0, channelErrors=0, pollErrors=0, lengthErrors=0;
     uint32_t recoveryAttempts=0, recoverySuccesses=0;
@@ -32,10 +33,11 @@ public:
     virtual bool begin(uint8_t gpio,uint32_t cutoff)=0;
     virtual bool latest(SctWindow& window)=0;
 };
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
 class EspSctInput final : public ISctInput {
 public:
     ~EspSctInput();
-#ifdef ENVNODE_SCT_DMA
+#if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
     static bool pauseForUpload();
     static void resumeAfterUploadFailure();
 #endif
@@ -44,6 +46,7 @@ public:
 private:
     int channel_=-1;
 };
+#endif
 class Sct013Sensor final : public ISensor {
 public:
     Sct013Sensor(SensorId id,uint8_t gpio,const Sct013Settings& settings,ISctInput& input,IMonotonicClock& clock)

@@ -45,6 +45,12 @@ ISensor* SensorFactory::create(
         result = SensorFactoryResult::UnknownImplementation;
         return nullptr;
     }
+    if (!sensorDriverAvailable(slot.implementation)) {
+        logger_.warnf("Sensor slot %u (%s) skipped: driver unavailable",
+            static_cast<unsigned>(slot.slotId), metadata->stableId);
+        result = SensorFactoryResult::DriverUnavailable;
+        return nullptr;
+    }
     if (BoardCapabilities::current().validate(metadata->interfaceKind, slot.hardware,
             metadata->requiredGpioCapabilities)
         != HardwareResourceValidationResult::Valid) {
@@ -119,6 +125,7 @@ ISensor* SensorFactory::create(
                 monotonicClock_,
                 logger_);
             break;
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
         case SensorImplementation::SCT013: {
             if (!slot.implementationConfiguration.sct013.valid() ||
                 !supportsSctPort(slot.hardware.gpio.number)) {
@@ -127,11 +134,14 @@ ISensor* SensorFactory::create(
             sensor = &(new (target) SctInstance(slot,monotonicClock_))->sensor;
             break;
         }
+#endif
+#if ENVNODE_RAIN_FREQUENCY_AVAILABLE
         case SensorImplementation::RainDetector: {
             auto* instance = new (target) RainDetectorInstance(slot.slotId, slot.hardware.gpio.number, monotonicClock_);
             sensor = &instance->sensor;
             break;
         }
+#endif
         case SensorImplementation::RainGauge:
             sensor = new (target) RainGaugeSensor(
                 slot.slotId,
@@ -202,12 +212,16 @@ void SensorFactory::destroy(size_t storageIndex) {
         case SensorImplementation::AM2302:
             static_cast<AM2302Sensor*>(target)->~AM2302Sensor();
             break;
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
         case SensorImplementation::SCT013:
             static_cast<SctInstance*>(target)->~SctInstance();
             break;
+#endif
+#if ENVNODE_RAIN_FREQUENCY_AVAILABLE
         case SensorImplementation::RainDetector:
             static_cast<RainDetectorInstance*>(target)->~RainDetectorInstance();
             break;
+#endif
         case SensorImplementation::RainGauge:
             static_cast<RainGaugeSensor*>(target)->~RainGaugeSensor();
             break;

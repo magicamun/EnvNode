@@ -12,6 +12,63 @@ from gpio_platforms import CLASSIC, S3
 
 
 class ProcessorTests(unittest.TestCase):
+    def test_driverless_configuration(self):
+        self.probe('''
+#include "SensorDriverAvailability.h"
+#include <cassert>
+using namespace EnvNode;
+using S = SensorImplementation;
+struct Slot { S implementation; bool enabled; };
+int main() {
+    Slot slots[] = {{S::SCT013, false}, {S::RainDetector, false}, {S::RainGauge, true}};
+    assert(sensorDriversAvailableForRestore(slots));
+    for (int i = 0; i < 2; ++i) {
+        slots[i].enabled = true;
+        assert(!sensorDriversAvailableForRestore(slots));
+        assert(!sensorActivationAllowed(slots[i].implementation, true));
+        assert(sensorActivationAllowed(S::Ads1115, true));
+        slots[i].enabled = false;
+    }
+    assert(sensorDriversAvailableForRestore(slots));
+}
+''', "ENVNODE_NATIVE_S3")
+
+    def test_sct_off_excludes_both_backends(self):
+        source = '''
+#include "EspSctInput.cpp"
+#include "EspSctDmaInput.cpp"
+static_assert(ENVNODE_SCT_MODE == ENVNODE_SCT_OFF, "unexpected fallback");
+int main() {}
+'''
+        self.probe(source, "ENVNODE_NATIVE_S3")
+        self.probe(source, "ENVNODE_NATIVE_S3", "ENVNODE_SCT_DMA")
+        self.probe('''
+#include "DriverSelection.h"
+#undef ENVNODE_SCT_DMA_DRIVER
+#define ENVNODE_SCT_DMA_DRIVER ENVNODE_DRIVER_NONE
+''' + source, "ENVNODE_NATIVE_CLASSIC", "ENVNODE_SCT_DMA")
+
+    def test_sensor_drivers(self):
+        for model, dma, mode, rain in (("CLASSIC", False, "TIMER_MODE", "true"),
+                                       ("CLASSIC", True, "DMA_MODE", "true"),
+                                       ("S3", False, "OFF", "false"),
+                                       ("S3", True, "OFF", "false")):
+            flags = ["ENVNODE_NATIVE_" + model]
+            if dma:
+                flags.append("ENVNODE_SCT_DMA")
+            self.probe(f'''
+#include "SensorDriverAvailability.h"
+using namespace EnvNode;
+using S = SensorImplementation;
+static_assert(ENVNODE_SCT_MODE == ENVNODE_SCT_{mode}, "mode");
+static_assert(sensorDriverAvailable(S::SCT013) == {str(mode != "OFF").lower()}, "SCT");
+static_assert(sensorDriverAvailable(S::RainDetector) == {rain}, "PCNT");
+static_assert(sensorDriverAvailable(S::RainGauge), "rain gauge");
+static_assert(sensorDriverAvailable(S::Ads1115), "external ADC");
+static_assert(sensorDriverAvailable(S::SimulatedPressure), "simulation");
+int main() {{}}
+''', *flags)
+
     def test_unavailable_counter_reports_failure(self):
         source = '''
 #include "Esp32RainFrequencyInput.cpp"
@@ -112,6 +169,7 @@ int main() {
             (Path(tmp) / "sdkconfig.h").touch()
             cmd = ["c++", "-std=c++11", "-I", tmp, "-I", str(FIRMWARE / "include"),
                    "-I", str(FIRMWARE / "src"), "-I", str(FIRMWARE / "lib/EnvNodePlatform/include"),
+                   "-I", str(FIRMWARE / "lib/EnvNodeI2C/include"),
                    *["-D" + flag for flag in defines], "-x", "c++", "-", "-o", str(binary)]
             result = subprocess.run(cmd, input=source, text=True, capture_output=True)
             if error:

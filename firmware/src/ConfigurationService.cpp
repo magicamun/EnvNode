@@ -7,6 +7,7 @@
 #include <Preferences.h>
 #include "BaseConfigurationValidation.h"
 #include "SensorImplementationRegistry.h"
+#include "SensorDriverAvailability.h"
 #include "ActuatorImplementationRegistry.h"
 #include "ControllerImplementationRegistry.h"
 #include "HardwareResources.h"
@@ -555,7 +556,7 @@ void ConfigurationService::loadConfiguration() {
         std::unique_ptr<Configuration> candidate(new (std::nothrow) Configuration);
         if (candidate && storage_.preferences().getBytes("cfg_snapshot", bytes.data(), length) == length
             && decodeConfigurationRecord(bytes, configuration_, *candidate)
-            && validateRestore(*candidate)) configuration_ = *candidate;
+            && validateStoredConfiguration(*candidate)) configuration_ = *candidate;
     }
     loadFromPreferences();
     loadingConfiguration_ = false;
@@ -1125,6 +1126,8 @@ SensorSlotSaveOutcome ConfigurationService::saveSensorSlotWithStatus(
     const SensorSlotConfiguration& slot) {
     const SensorSlotSaveOutcome invalid{SensorSlotSaveStatus::InvalidConfiguration, InvalidControllerId};
     if (!isValidSensorId(slot.slotId) || slot.slotId > MaxSensorSlotCount) return invalid;
+    if (!sensorActivationAllowed(slot.implementation, slot.enabled))
+        return {SensorSlotSaveStatus::DriverUnavailable, InvalidControllerId};
     SensorSlotConfiguration candidate[MaxSensorSlotCount];
     for (size_t index = 0; index < MaxSensorSlotCount; ++index) {
         candidate[index] = configuration_.sensorSlots[index];
@@ -1351,6 +1354,11 @@ bool ConfigurationService::saveEnumValueCode(ValueId id, const String& code) {
 }
 
 bool ConfigurationService::validateRestore(const Configuration& c) const {
+    return sensorDriversAvailableForRestore(c.sensorSlots) && validateStoredConfiguration(c);
+}
+
+// A missing driver must not discard an otherwise valid snapshot during boot.
+bool ConfigurationService::validateStoredConfiguration(const Configuration& c) const {
     return validPressureReduction(c.pressureReduction, c.sensorSlots) && validGeoPosition(c.geoPosition) && validateDeviceName(c.device.name) && validateNetworkConfiguration(c.network)
         && validateMqttServer(c.mqtt.server) && validateMqttPort(c.mqtt.port)
         && validateMqttUsername(c.mqtt.username) && validateMqttPassword(c.mqtt.password)

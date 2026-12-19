@@ -45,6 +45,7 @@
 #include "FirmwareBuildInfo.h"
 #include "UnitConverter.h"
 #include "SensorImplementationRegistry.h"
+#include "SensorDriverAvailability.h"
 #include "SensorSlotConfiguration.h"
 #include "ActuatorImplementationRegistry.h"
 #include "ControllerImplementationRegistry.h"
@@ -880,6 +881,13 @@ void WebService::handleConfigurationPreview() {
     logger_.infof("Configuration preview decoded=%u elapsed=%u heap=%u largest=%u",
         valid ? 1u : 0u, static_cast<unsigned>(millis() - startedAt),
         static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
+    if (valid && !sensorDriversAvailableForRestore(restoreCandidate_->sensorSlots)) {
+        restoreCandidate_.reset();
+        restoreToken_ = String();
+        sendResult(uiText(TextId::RestoreFailed), "/configuration",
+            uiText(TextId::SensorDriverUnavailable), false);
+        return;
+    }
     if (valid) valid = configurationService_.validateRestore(*restoreCandidate_);
     logger_.infof("Configuration preview validated=%u elapsed=%u", valid ? 1u : 0u,
         static_cast<unsigned>(millis() - startedAt));
@@ -1679,6 +1687,8 @@ void WebService::handleSensorEdit() {
     for (size_t index = 0; index < SensorImplementationRegistry::count(); ++index) {
         const SensorImplementationMetadata* metadata = SensorImplementationRegistry::at(index);
         if (metadata == nullptr) continue;
+        if (!sensorDriverAvailable(metadata->implementation)
+            && metadata->implementation != slot.implementation) continue;
         options += "<option value='" + String(metadata->stableId) + "' data-interface='";
         options += hardwareInterfaceKindName(metadata->interfaceKind);
         options += "' data-description='" + escapeHtml(webSensorDescription(configurationService_.getLocale(), metadata->implementation))
@@ -1689,7 +1699,10 @@ void WebService::handleSensorEdit() {
             + String(static_cast<unsigned>(metadata->requiredGpioCapabilities))
             + "' data-interval='" + String(metadata->defaultSchedule.sampleIntervalMs) + "'";
         if (metadata->implementation == slot.implementation) options += " selected";
-        options += ">" + escapeHtml(webSensorImplementationName(configurationService_.getLocale(), metadata->implementation)) + "</option>";
+        options += ">" + escapeHtml(webSensorImplementationName(configurationService_.getLocale(), metadata->implementation));
+        if (!sensorDriverAvailable(metadata->implementation))
+            options += String(" (") + uiText(TextId::SensorDriverUnavailable) + ")";
+        options += "</option>";
     }
     String gpioOptions;
     String i2cBusOptions;
@@ -2451,7 +2464,7 @@ void WebService::handleSensorSave() {
     bool ok = requestedSlot >= 1
         && requestedSlot <= static_cast<long>(MaxSensorSlotCount)
         && metadata != nullptr;
-    const char* calibrationError = nullptr;
+    const char* sensorSaveError = nullptr;
     SensorSlotConfiguration slot;
     if (ok) {
         slot = configurationService_.getConfiguration().sensorSlots[requestedSlot - 1];
@@ -2496,7 +2509,7 @@ void WebService::handleSensorSave() {
                 cal.source = static_cast<SensorId>(id);
                 if (!cal.valid()) {
                     ok = false;
-                    calibrationError = configurationService_.getLocale() == Locale::GermanGermany
+                    sensorSaveError = configurationService_.getLocale() == Locale::GermanGermany
                         ? "Zisternenkalibrierung: Leer- und Vollspannung müssen zwischen 300 und 3300 mV liegen. Voll muss bei Spannung und Litern über Leer liegen."
                         : "Cistern calibration: empty and full voltage must be between 300 and 3300 mV. Full must exceed empty for both voltage and volume.";
                 }
@@ -2591,14 +2604,17 @@ void WebService::handleSensorSave() {
     RuntimeAction requiredAction=RuntimeAction::RestartSensorManager;
     if (ok) {
         requiredAction=runtimeActionForChange(configurationService_.getConfiguration().sensorSlots[requestedSlot-1],slot);
-        ok=configurationService_.setSensorSlotConfiguration(slot);
+        const auto status = configurationService_.saveSensorSlotWithStatus(slot).status;
+        ok = status == SensorSlotSaveStatus::Saved;
+        if (status == SensorSlotSaveStatus::DriverUnavailable)
+            sensorSaveError = uiText(TextId::SensorDriverUnavailable);
     }
     sendConfigurationResult(
         ConfigurationSaveResult{ok,ok?requiredAction:RuntimeAction::None},
         uiText(TextId::SensorSlotSaved),
         uiText(TextId::SensorSlotSaveFailed),
         "/sensors",
-        calibrationError ? calibrationError : uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
+        sensorSaveError ? sensorSaveError : uiText(TextId::InvalidSlotConfigurationScheduleHardwareResourceOrResource));
 }
 void WebService::handleSensorApply() {
     if (runtimeManager_.pendingAction() != RuntimeAction::RestartSensorManager) {

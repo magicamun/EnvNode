@@ -18,6 +18,7 @@
 #include "SimulatedTemperatureSensor.h"
 #include "SensorSlotConfiguration.h"
 #include "RainGaugeSensor.h"
+#include "SensorDriverAvailability.h"
 #include "RainDetectorSensor.h"
 #include "Sct013Sensor.h"
 #include "Esp32RainFrequencyInput.h"
@@ -34,6 +35,7 @@ enum class SensorFactoryResult {
     StorageOccupied,
     UnknownImplementation,
     InvalidResource,
+    DriverUnavailable,
 };
 
 class SensorFactory {
@@ -51,18 +53,22 @@ public:
     void destroyAll();
 
 private:
+#if ENVNODE_RAIN_FREQUENCY_AVAILABLE
     struct RainDetectorInstance {
         Esp32RainFrequencyInput input;
         RainDetectorSensor sensor;
         RainDetectorInstance(SensorId id, uint8_t gpio, IMonotonicClock& clock)
             : input(), sensor(id,gpio,input,clock) {}
     };
+#endif
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
     struct SctInstance {
         EspSctInput input;
         Sct013Sensor sensor;
         SctInstance(const SensorSlotConfiguration& slot, IMonotonicClock& clock)
             : sensor(slot.slotId,slot.hardware.gpio.number,slot.implementationConfiguration.sct013,input,clock) {}
     };
+#endif
     using SensorStorage = typename std::aligned_union<0,
         SimulatedTemperatureSensor,
         SimulatedHumiditySensor,
@@ -74,7 +80,13 @@ private:
         Ads1115Sensor,
         SolarPositionSensor,
         CisternVolumeSensor,
-        RainGaugeSensor, SctInstance, RainDetectorInstance>::type;
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
+        SctInstance,
+#endif
+#if ENVNODE_RAIN_FREQUENCY_AVAILABLE
+        RainDetectorInstance,
+#endif
+        RainGaugeSensor>::type;
 
     void destroy(size_t storageIndex);
 
