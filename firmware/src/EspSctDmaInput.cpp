@@ -7,7 +7,7 @@
 #include "SctSignal/RmsWindow.h"
 #include <driver/adc.h>
 #include <esp_adc_cal.h>
-#include <cstring>
+#include "AdcDmaFormat.h"
 namespace EnvNode {
 namespace {
 constexpr unsigned Rate=20000, Group=10;
@@ -45,7 +45,7 @@ esp_err_t startDma(int ch) {
     adc_digi_configuration_t cfg{};
     cfg.conv_limit_en=true;cfg.conv_limit_num=250;
     cfg.sample_freq_hz=Rate;cfg.conv_mode=ADC_CONV_SINGLE_UNIT_1;
-    cfg.format=ADC_DIGI_OUTPUT_FORMAT_TYPE1;cfg.pattern_num=1;cfg.adc_pattern=&pattern;
+    cfg.format=AdcDmaFormat::OutputFormat;cfg.pattern_num=1;cfg.adc_pattern=&pattern;
     err=adc_digi_controller_configure(&cfg);
     if(err==ESP_OK)err=adc_digi_start();
     running=err==ESP_OK;
@@ -138,7 +138,7 @@ bool EspSctInput::latest(SctWindow& w){
     // Never wait on the main loop. If the consumer fell behind, discard
     // queued frames and the partial window rather than publishing stale data.
     alignas(4) uint8_t buf[512];uint32_t bytes;
-    bool discard=uint32_t(now-lastPoll)>=PoolBytes*1000/(Rate*sizeof(adc_digi_output_data_t));
+    bool discard=uint32_t(now-lastPoll)>=PoolBytes*1000/(Rate*AdcDmaFormat::SampleBytes);
     if (discard) ++result.pollErrors;
     lastPoll=now;
     for(unsigned i=0;i<32;++i){
@@ -146,13 +146,13 @@ bool EspSctInput::latest(SctWindow& w){
         auto ret=adc_digi_read_bytes(buf,sizeof(buf),&bytes,0);
         if(ret==ESP_ERR_TIMEOUT)break;
         if(ret!=ESP_OK){++result.readErrors;result.lastReadError=ret;discard=true;break;}
-        if(bytes%sizeof(adc_digi_output_data_t)){++result.lengthErrors;discard=true;}
+        if(bytes%AdcDmaFormat::SampleBytes){++result.lengthErrors;discard=true;}
         if(!bytes)break;
         if(discard)continue;
-        for(unsigned j=0;j<bytes;j+=sizeof(adc_digi_output_data_t)){
-            adc_digi_output_data_t v;memcpy(&v,buf+j,sizeof(v));
-            if(v.type1.channel!=channel_){++result.channelErrors;result.unexpectedChannel=v.type1.channel;discard=true;break;}
-            accept(v.type1.data);
+        for(unsigned j=0;j<bytes;j+=AdcDmaFormat::SampleBytes){
+            const auto sample = AdcDmaFormat::decode(buf + j);
+            if(sample.channel!=channel_){++result.channelErrors;result.unexpectedChannel=sample.channel;discard=true;break;}
+            accept(sample.data);
         }
     }
     if(discard){invalidate();recovering=true;}

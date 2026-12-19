@@ -13,17 +13,31 @@ h='''#include "AdcChannelMap.h"
 #define ENVNODE_SCT_DMA
 using esp_err_t=int;
 constexpr int ESP_OK=0,ESP_ERR_TIMEOUT=1,ESP_ERR_INVALID_STATE=259;
-constexpr int ADC_ATTEN_DB_12=3,ADC_CONV_SINGLE_UNIT_1=0,ADC_DIGI_OUTPUT_FORMAT_TYPE1=0,ADC_UNIT_1=0,ADC_WIDTH_BIT_12=12;
+constexpr int ADC_ATTEN_DB_12=3,ADC_CONV_SINGLE_UNIT_1=0,ADC_DIGI_OUTPUT_FORMAT_TYPE1=11,ADC_UNIT_1=0,ADC_WIDTH_BIT_12=12;
 uint32_t tick=0; uint32_t millis(){return tick;}
 int reads=0,starts=0,stops=0,deinits=0,queued=0,readError=0,startError=0;
 struct adc_digi_init_config_t{unsigned max_store_buf_size,conv_num_each_intr,adc1_chan_mask;};
 struct adc_digi_pattern_config_t{unsigned atten,channel,unit,bit_width;};
 struct adc_digi_configuration_t{bool conv_limit_en;unsigned conv_limit_num,sample_freq_hz,conv_mode,format,pattern_num;adc_digi_pattern_config_t* adc_pattern;};
-struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type1;};
+#ifdef SYNTHETIC_FORMAT
+// Deliberately different layout and format ID. No SDK bitfields here.
+namespace EnvNode { namespace AdcDmaFormat {
+struct Sample {uint8_t channel; uint16_t data;};
+constexpr unsigned OutputFormat=42, SampleBytes=4;
+Sample decode(const uint8_t* b) {
+    return {b[0], static_cast<uint16_t>((b[2]<<8)|b[3])};
+}
+}}
+constexpr unsigned expectedFormat=42, width=4, pollLimit=102;
+#else
+#include "AdcDmaFormat.h"
+constexpr unsigned expectedFormat=ADC_DIGI_OUTPUT_FORMAT_TYPE1, width=2, pollLimit=204;
+#endif
 struct esp_adc_cal_characteristics_t{};
 unsigned mask=0,channel=255;
 int adc_digi_initialize(adc_digi_init_config_t* cfg){mask=cfg->adc1_chan_mask;return 0;}
 int adc_digi_controller_configure(adc_digi_configuration_t* cfg){
+    assert(cfg->format==expectedFormat);
     assert(cfg->pattern_num==1 && cfg->adc_pattern->unit==0);
     channel=cfg->adc_pattern->channel;
     return 0;
@@ -33,7 +47,26 @@ int adc_digi_stop(){++stops;return 0;}
 int adc_digi_deinitialize(){++deinits;return 0;}
 void esp_adc_cal_characterize(int,int,int,int,esp_adc_cal_characteristics_t*){}
 unsigned esp_adc_cal_raw_to_voltage(unsigned x,esp_adc_cal_characteristics_t*){return x;}
-int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int){++reads;*n=0;if(readError)return readError;if(!queued)return ESP_ERR_TIMEOUT;unsigned count=std::min(unsigned(queued),len/2);auto p=reinterpret_cast<adc_digi_output_data_t*>(b);for(unsigned i=0;i<count;++i){p[i].type1.channel=7;p[i].type1.data=1600;}queued-=count;*n=count*2;return 0;}
+unsigned sampleChannel=7;
+bool truncateBlock=false;
+int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int){
+    ++reads; *n=0;
+    if(readError)return readError;
+    if(!queued)return ESP_ERR_TIMEOUT;
+    unsigned count=std::min(unsigned(queued),len/width);
+    for(unsigned i=0;i<count;++i){
+#ifdef SYNTHETIC_FORMAT
+        b[0]=sampleChannel; b[1]=0xa5; b[2]=6; b[3]=64; // 1600
+#else
+        uint16_t word=(sampleChannel<<12)|1600;
+        memcpy(b,&word,sizeof(word));
+#endif
+        b+=width;
+    }
+    queued-=count;
+    *n=count*width-(truncateBlock ? width/2 : 0);
+    return 0;
+}
 namespace EnvNode {
 struct SctWindow{bool pausedForUpload=false;unsigned readErrors=0,channelErrors=0,pollErrors=0,lengthErrors=0,recoveryAttempts=0,recoverySuccesses=0,revision=0,endMs=0,timingErrors=0;int lastReadError=0,unexpectedChannel=-1,lastRecoveryError=0;float bias=0,minimum=0,maximum=0,rawMv=0,filteredMv=0;};
 class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static void resumeAfterUploadFailure();~EspSctInput();bool begin(uint8_t,uint32_t);bool latest(SctWindow&);};
@@ -42,6 +75,54 @@ class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static voi
 h+='\n#include "'+str(r/'firmware/include/SctSignal/LowPass.h')+'"\n#include "'+str(r/'firmware/include/SctSignal/RmsWindow.h')+'"\n'
 t='''
 int main(){using namespace EnvNode;
+#ifndef SYNTHETIC_FORMAT
+// Compare all Classic words with the former SDK bitfield access.
+for(unsigned word=0;word<65536;++word){
+    const uint16_t raw=word;
+    uint8_t bytes[3]={};
+    memcpy(bytes+1,&raw,sizeof(raw));
+    adc_digi_output_data_t old;
+    memcpy(&old,bytes+1,sizeof(old));
+    const auto sample=AdcDmaFormat::decode(bytes+1);
+    assert(sample.channel==old.type1.channel && sample.data==old.type1.data);
+    assert(sample.channel==(word>>12) && sample.data==(word&4095));
+}
+#endif
+for(int fault=0;fault<3;++fault){
+    EspSctInput probe;
+    SctWindow w;
+    tick=0;
+    assert(probe.begin(35,200));
+    tick=pollLimit-1;
+    queued=3;
+    probe.latest(w);
+    assert(!w.pollErrors && !w.channelErrors && !w.lengthErrors);
+    sampleChannel=fault==0 ? 6 : 7;
+    truncateBlock=fault==1;
+    tick+=fault==2 ? pollLimit : 1;
+    queued=2;
+    assert(probe.latest(w) && w.timingErrors);
+    assert(w.channelErrors==(fault==0) && w.lengthErrors==(fault==1) && w.pollErrors==(fault==2));
+    if(fault==0)assert(w.unexpectedChannel==6);
+    sampleChannel=7; truncateBlock=false;
+    probe.latest(w);
+    assert(w.recoverySuccesses==1 && w.timingErrors);
+    for(int i=0;i<10;++i){
+        tick+=100;
+        queued=i==9 ? 1999 : 2000;
+        probe.latest(w);
+        assert(!queued && w.timingErrors);
+    }
+    // Discard the partial group from before the error. Require 20000 fresh samples.
+    queued=1;
+    probe.latest(w);
+    assert(!queued && !w.timingErrors && w.bias==1600);
+}
+tick=0;
+starts=stops=deinits=0;
+#ifdef SYNTHETIC_FORMAT
+return 0;
+#else
 const unsigned pins[]={34,35,36,39}, expected[]={6,7,0,3};
 for(unsigned i=0;i<4;++i){
     EspSctInput probe;
@@ -70,6 +151,7 @@ EspSctInput::resumeAfterUploadFailure();input.latest(w);assert(!w.pausedForUploa
 queued=10000;for(int i=0;i<2;++i){tick+=100;input.latest(w);}assert(w.timingErrors);
 queued=10000;for(int i=0;i<2;++i){tick+=100;input.latest(w);}assert(!w.timingErrors);
 EspSctInput::resumeAfterUploadFailure();assert(starts==pausedStarts+1);
+#endif
 }
 '''
 import subprocess
@@ -78,6 +160,15 @@ with tempfile.TemporaryDirectory(prefix="sct-dma-test-") as d:
     source=Path(d)/"test.cpp"
     binary=Path(d)/"test"
     source.write_text(h+s+t)
-    subprocess.run(["c++", "-std=c++17", "-I", str(r/"firmware/lib/EnvNodePlatform/include"), str(source), "-o", str(binary)],check=True)
-    subprocess.run([str(binary)],check=True)
-print("DMA recovery fault-injection checks passed")
+    driver=Path(d)/"driver"
+    driver.mkdir()
+    (driver/"adc.h").write_text("""
+#define CONFIG_IDF_TARGET_ESP32 1
+struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type1;};
+""")
+    for flags in ([], ["-DSYNTHETIC_FORMAT"]):
+        subprocess.run(["c++", "-std=c++17", *flags, "-I", d, "-I",
+                        str(r/"firmware/lib/EnvNodePlatform/include"),
+                        str(source), "-o", str(binary)], check=True)
+        subprocess.run([str(binary)], check=True)
+print("DMA Classic decoding, synthetic format and recovery checks passed")
