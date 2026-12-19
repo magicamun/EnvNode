@@ -4,6 +4,20 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+class TargetReservations:
+    uart0: frozenset[int]
+    spi_flash: frozenset[int]
+    not_exposed: frozenset[int]
+
+
+CLASSIC_DEVKITC = TargetReservations(
+    uart0=frozenset({1, 3}),
+    spi_flash=frozenset(range(6, 12)),
+    not_exposed=frozenset({37, 38}),
+)
+
+
+@dataclass(frozen=True)
 class GpioPlatform:
     name: str
     inputs: frozenset[int]
@@ -11,7 +25,11 @@ class GpioPlatform:
     pullups: frozenset[int]
     analog: frozenset[int]
     policy: str
-    allowed: frozenset[int]
+    target: TargetReservations
+
+    @property
+    def allowed(self):
+        return self.inputs - self.target.uart0 - self.target.spi_flash - self.target.not_exposed
 
 
 # Classic has no physical GPIO20 despite the SDK mask. The B9 port-map
@@ -25,6 +43,5 @@ CLASSIC = GpioPlatform(
     pullups=_outputs,
     analog=frozenset(range(32, 40)),  # B9 port-map analog range
     policy='B9',
-    allowed=frozenset({0, 2, 4, 5, *range(12, 20), 21, 22, 23, 25, 26, 27,
-                       32, 33, 34, 35, 36, 39}),
+    target=CLASSIC_DEVKITC,
 )

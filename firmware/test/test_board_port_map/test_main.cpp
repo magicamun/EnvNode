@@ -8,7 +8,7 @@
 #include "BoardIdentityResolver.h"
 #include "BoardProfile.h"
 #include "GpioCapabilities.h"
-#include "GpioRestrictions.h"
+#include "TargetGpio.h"
 #include "IdentityRecordCrc.h"
 using namespace EnvNode;
 HardwareSerial Serial;
@@ -40,7 +40,7 @@ BoardIdentityResolution resolve(Memory& m) {
     BoardIdentityResolver resolver(enid,BoardProfileId::EnvNodeMainboard,&maps);
     return resolver.resolve();
 }
-void test_classic_platform_permissions_match_b10_for_every_pin_byte() {
+void test_classic_target_permissions_match_b10_for_every_pin_byte() {
     const uint8_t allowed[] = {
         0, 2, 4, 5, 12, 13, 14, 15, 16, 17, 18, 19,
         21, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39
@@ -48,7 +48,20 @@ void test_classic_platform_permissions_match_b10_for_every_pin_byte() {
     bool expected[256] = {};
     for (auto pin : allowed) expected[pin] = true;
     for (unsigned pin = 0; pin < 256; ++pin) {
-        TEST_ASSERT_EQUAL(expected[pin], isPlatformGpioAllowed(pin));
+        TEST_ASSERT_EQUAL(expected[pin], isTargetGpioAllowed(pin));
+    }
+}
+
+void test_devkitc_reservations_are_independent_of_chip_capabilities() {
+    for (unsigned pin = 0; pin < 64; ++pin) {
+        const auto bit = UINT64_C(1) << pin;
+        TEST_ASSERT_EQUAL(pin == 1 || pin == 3, (TargetGpio::Uart0 & bit) != 0);
+        TEST_ASSERT_EQUAL(pin >= 6 && pin <= 11, (TargetGpio::SpiFlash & bit) != 0);
+        TEST_ASSERT_EQUAL(pin == 37 || pin == 38, (TargetGpio::NotExposed & bit) != 0);
+        if (TargetGpio::Reserved & bit) {
+            TEST_ASSERT_TRUE(supportsDigitalInput(pin));
+            TEST_ASSERT_FALSE(isTargetGpioAllowed(pin));
+        }
     }
 }
 
@@ -96,7 +109,7 @@ void test_port_map_matches_b16_for_every_pin_and_capability_byte() {
         for (unsigned bits = 0; bits < 256; ++bits) {
             map.gpios[0].capabilities = bits;
             // Frozen B16 rule with SDA/SCL occupied and no module slots.
-            const bool expected = isPlatformGpioAllowed(pin) && pin != 21 && pin != 22
+            const bool expected = isTargetGpioAllowed(pin) && pin != 21 && pin != 22
                 && bits != 0 && bits <= 31 && (!(bits & 10) || pin < 34)
                 && (!(bits & 16) || pin >= 32);
             TEST_ASSERT_EQUAL(expected, boardPortMapRuntimeSupported(map, map.minimumFirmware));
@@ -280,7 +293,8 @@ void test_invalid_board_manufacturing_does_not_write() {
 }
 int main(int,char**) {
     UNITY_BEGIN();
-    RUN_TEST(test_classic_platform_permissions_match_b10_for_every_pin_byte);
+    RUN_TEST(test_classic_target_permissions_match_b10_for_every_pin_byte);
+    RUN_TEST(test_devkitc_reservations_are_independent_of_chip_capabilities);
     RUN_TEST(test_classic_gpio_capabilities_cover_every_pin_byte);
     RUN_TEST(test_port_map_keeps_classic_digital_permissions);
     RUN_TEST(test_port_map_matches_b16_for_every_pin_and_capability_byte);

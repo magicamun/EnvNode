@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 import generate_hardware_profiles as profiles
+from gpio_platforms import TargetReservations
 
 
 class GpioProfilesTest(unittest.TestCase):
@@ -65,11 +66,23 @@ class GpioProfilesTest(unittest.TestCase):
         self.assertEqual(classic.inputs - {1, 3, 6, 7, 8, 9, 10, 11, 37, 38},
                          classic.allowed)
 
-    def test_gpio20_is_absent_even_if_policy_allows_it(self):
-        other = replace(profiles.CLASSIC, allowed=profiles.CLASSIC.allowed | {20})
+    def test_gpio20_is_absent_without_target_reservations(self):
+        other = replace(profiles.CLASSIC, target=TargetReservations(frozenset(), frozenset(), frozenset()))
         self.p['gpios'][0]['gpio'] = 20
         with self.assertRaisesRegex(ValueError, 'GPIO 20 .*invalid Classic GPIO'):
             profiles.gpio_roles(self.record, other)
+
+    def test_devkitc_reservations_can_change_without_changing_chip(self):
+        classic = profiles.CLASSIC
+        self.assertEqual({1, 3}, classic.target.uart0)
+        self.assertEqual(set(range(6, 12)), classic.target.spi_flash)
+        self.assertEqual({37, 38}, classic.target.not_exposed)
+        other = replace(classic, target=replace(classic.target, not_exposed=frozenset()))
+        self.assertEqual(classic.allowed | {37, 38}, other.allowed)
+        self.p['gpios'][0]['gpio'] = 37
+        self.assertIn(37, profiles.gpio_roles(self.record, other))
+        with self.assertRaisesRegex(ValueError, 'outside B9'):
+            profiles.gpio_roles(self.record, classic)
 
     def test_reserved_and_nonexistent_are_distinguished(self):
         for pin in range(256):
@@ -88,7 +101,7 @@ class GpioProfilesTest(unittest.TestCase):
     def test_alternate_pin_range_and_policy_in_both_reports(self):
         classic = profiles.CLASSIC
         other = replace(classic, name='Probe', policy='Test',
-                        inputs=classic.inputs | {48}, allowed=classic.allowed | {48})
+                        inputs=classic.inputs | {48})
         self.p['gpios'][0]['gpio'] = 48
         with self.assertRaisesRegex(ValueError, 'invalid Classic GPIO'):
             profiles.gpio_roles(self.record)
@@ -116,7 +129,8 @@ class GpioProfilesTest(unittest.TestCase):
             profiles.gpio_roles(self.record, other)
 
     def test_generation_checks_policy_with_and_without_preloaded_records(self):
-        other = replace(profiles.CLASSIC, policy='Test', allowed=profiles.CLASSIC.allowed - {5})
+        target = replace(profiles.CLASSIC.target, not_exposed=frozenset({5}))
+        other = replace(profiles.CLASSIC, policy='Test', target=target)
         for records in (None, profiles.records()):
             with self.assertRaisesRegex(ValueError, 'GPIO 5 .*outside Test'):
                 profiles.generate(records, other)

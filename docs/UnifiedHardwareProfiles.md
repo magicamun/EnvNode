@@ -85,6 +85,10 @@ Seit [B15](FirmwareArchitectureB15.md) bezieht der Generator die GPIO-Regeln
 aus [gpio_platforms.py](../firmware/scripts/gpio_platforms.py). Die CLI prüft
 alle Profile mit der Classic-Beschreibung und der PortMap-Freigabe aus B9.
 
+Seit [B20](FirmwareArchitectureB20.md) ergeben sich die Classic-Freigaben
+aus den Chipfähigkeiten abzüglich der Reservierungen des DevKitC-Ziels
+für UART0, SPI-Flash und die beiden fehlenden Anschlüsse GPIO37 und 38.
+
 ## Physische Belegung und Anzeige
 
 Erkannte, valide Moduldeskriptoren reservieren die genannten AUX-/CS-Ports auch

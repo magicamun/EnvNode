@@ -2,7 +2,7 @@
 #pragma once
 #include "I2CBusTypes.h"
 #include "GpioCapabilities.h"
-#include "GpioRestrictions.h"
+#include "TargetGpio.h"
 
 namespace EnvNode {
 // Available before the EEPROM identifies the active EnvNode board profile.
@@ -11,7 +11,7 @@ constexpr I2CBusConfiguration EnvNodeIdentityI2C = {
 };
 static_assert(EnvNodeIdentityI2C.sda != EnvNodeIdentityI2C.scl,
               "Identity SDA and SCL must be distinct");
-static_assert(isPlatformGpioAllowed(EnvNodeIdentityI2C.sda) && supportsDigitalOutput(EnvNodeIdentityI2C.sda)
-           && isPlatformGpioAllowed(EnvNodeIdentityI2C.scl) && supportsDigitalOutput(EnvNodeIdentityI2C.scl),
+static_assert(isTargetGpioAllowed(EnvNodeIdentityI2C.sda) && supportsDigitalOutput(EnvNodeIdentityI2C.sda)
+           && isTargetGpioAllowed(EnvNodeIdentityI2C.scl) && supportsDigitalOutput(EnvNodeIdentityI2C.scl),
               "Identity I2C requires two permitted output pins");
 }

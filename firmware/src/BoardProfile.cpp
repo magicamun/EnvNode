@@ -1,7 +1,7 @@
 #include "BoardProfile.h"
 #include "EnvNodeI2CConfiguration.h"
 #include "GpioCapabilities.h"
-#include "GpioRestrictions.h"
+#include "TargetGpio.h"
 #include <initializer_list>
 #include <new>
 #include <cstring>
@@ -26,7 +26,7 @@ bool selectionFrozen = false;
 
 namespace {
 bool usablePin(uint8_t pin, bool output) {
-    return isPlatformGpioAllowed(pin)
+    return isTargetGpioAllowed(pin)
         && (output ? supportsDigitalOutput(pin) : supportsDigitalInput(pin));
 }
 struct OwnedBoardProfile {
