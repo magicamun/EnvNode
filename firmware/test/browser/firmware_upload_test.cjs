@@ -14,7 +14,7 @@ function fixture(installed,de){
     const actions=[{},{}], requests=[];
     let now=0, result=null;
     const document={
-        currentScript:{dataset:{installed,lang:de?'de':'en'}},
+        currentScript:{dataset:{installed,chip:'0',deviceMarker:'EnvNode:Device1',testerMarker:'EnvNode:Tester1',lang:de?'de':'en'}},
         getElementById:id=>controls[id],
         querySelectorAll:()=>actions,
         querySelector:()=>({replaceWith:value=>{result=value;}}),
@@ -42,10 +42,11 @@ function fixture(installed,de){
         window:{addEventListener(){},scrollTo(){}},document,XMLHttpRequest:Request,FormData,
         performance:{now:()=>now}
     });
-    async function select(type){
+    async function select(type,chip=0,edit=()=>{}){
         const header=Buffer.alloc(304);
         header[0]=233;
         header.write(type==='Tester'?'EnvNode:Tester1':'EnvNode:Device1',288);
+        header.writeUInt16LE(chip,12);edit(header);
         controls.firmwareFile.files=[{size:1680000,slice:()=>new Blob([header])}];
         await controls.firmwareFile.onchange();
     }
@@ -60,6 +61,24 @@ function fixture(installed,de){
 (async()=>{
     for(const installed of ['Tester','EnvNode']){
         const other=installed==='Tester'?'EnvNode':'Tester';
+        for(const type of [installed,other]){
+            const f=fixture(installed,installed==='EnvNode'),c=f.controls;
+            for(const chip of [9,256,65535]){
+                await f.select(type,chip);
+                assert.equal(c.otaError.hidden,false);
+                assert.match(c.otaError.textContent,/Prozessor|processor/);
+                assert.equal(c.otaWarning.hidden,true);
+                c.otaConfirm.checked=true;c.otaConfirm.onchange();
+                assert(c.otaSend.disabled);
+                f.submit();assert.equal(f.requests.length,0);
+            }
+            for(const edit of [h=>h[0]=0,h=>h[303]=1,h=>h[288]=0]){
+                await f.select(type,0,edit);
+                assert(!c.otaError.hidden && c.otaSend.disabled);
+                f.submit();assert.equal(f.requests.length,0);
+            }
+            await f.select(installed);f.submit();assert.equal(f.requests.length,1);
+        }
         for(const outcome of ['success','rejected','error','timeout','abort','invalid']){
             const de=installed==='EnvNode';
             const f=fixture(installed,de),c=f.controls;
@@ -98,6 +117,6 @@ function fixture(installed,de){
                 await f.select(installed);f.submit();assert.equal(f.requests.length,2);
             }
         }
-        console.log(installed+' upload UI: 6 scenarios passed');
+        console.log(installed+' upload UI: 6 upload scenarios and target checks passed');
     }
 })();

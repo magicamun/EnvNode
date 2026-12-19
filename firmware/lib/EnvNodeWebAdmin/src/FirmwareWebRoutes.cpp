@@ -12,19 +12,20 @@ namespace EnvNode {
 #endif
 extern "C" const char envnodeOtaTarget[FirmwareTargetSize] OTA_DESCRIPTOR =
 #ifdef ENVNODE_TESTER
-    "EnvNode:Tester1";
+    ENVNODE_TESTER_MARKER;
 #else
-    "EnvNode:Device1";
+    ENVNODE_DEVICE_MARKER;
 #endif
 #undef OTA_DESCRIPTOR
 
 namespace {
 const char FirmwareUploadScript[] PROGMEM = R"OTA((()=>{
-const {installed,lang}=document.currentScript.dataset;
+const {installed,lang,chip,deviceMarker,testerMarker}=document.currentScript.dataset;
 const de=lang==='de';
 const el=id=>document.getElementById(id),form=el('otaForm'),file=el('firmwareFile'),
       confirm=el('otaConfirm'),send=el('otaSend'),warning=el('otaWarning'),error=el('otaError');
 const panel=el('otaProgress'),bar=el('otaBar'),phase=el('otaPhase'),check=el('otaCheck');
+const invalidImage=error.textContent;
 let checkedFile=null,target='',generation=0,busy=false;
 function ready(){
     return !busy && checkedFile && checkedFile===file.files[0] && (target===installed || confirm.checked);
@@ -33,17 +34,20 @@ async function inspect(){
     if(busy)return;
     const current=++generation,selected=file.files[0];
     checkedFile=null;target='';confirm.checked=false;send.disabled=true;
-    form.elements.switchTo.value='';warning.hidden=true;error.hidden=true;
+    form.elements.switchTo.value='';warning.hidden=true;error.hidden=true;error.textContent=invalidImage;
     if(!selected)return;
     try{
         const header=new Uint8Array(await selected.slice(0,304).arrayBuffer());
         if(current!==generation)return;
+        if(header.length!==304 || header[0]!==233){error.hidden=false;return;}
         const marker=String.fromCharCode(...header.slice(288));
-        if(header[0]===233 && header.length===304){
-            if(marker==='EnvNode:Device1\0')target='EnvNode';
-            if(marker==='EnvNode:Tester1\0')target='Tester';
-        }
+        if(marker===deviceMarker+'\0')target='EnvNode';
+        if(marker===testerMarker+'\0')target='Tester';
         if(!target){error.hidden=false;return;}
+        if(String(header[12] | (header[13]<<8))!==chip){
+            error.textContent=de?'Firmware für einen anderen Prozessor.':'Firmware is for a different processor.';
+            error.hidden=false;return;
+        }
         checkedFile=selected;
         el('otaSelected').textContent=target;
         warning.hidden=target===installed;
@@ -223,7 +227,10 @@ void FirmwareWebRoutes::handleFirmware() {
         c += de ? "Firmware-Status prüfen" : "Check firmware status";
         c += "</a></div></section><script defer src='/firmware-upload.js' data-installed='";
         c += installed;
-        c += de ? "' data-lang='de'></script>" : "' data-lang='en'></script>";
+        c += de ? "' data-lang='de'" : "' data-lang='en'";
+        c += " data-device-marker='" ENVNODE_DEVICE_MARKER "' data-tester-marker='" ENVNODE_TESTER_MARKER "' data-chip='";
+        c += String(static_cast<unsigned>(InstalledFirmwareChip));
+        c += "'></script>";
     }
     c += (String("<section class='card'><h2>") + uiText(TextId::Restart) + (String("</h2><form method='post' action='/restart' onsubmit='return confirm(globalThis.EnvNodeUi.RestartTheDeviceNow)'><button>") + uiText(TextId::RestartNow) + "</button></form></section><section class='card'><h2>") + uiText(TextId::FactoryReset) + (String("</h2><p>") + uiText(TextId::ThisPermanentlyRemovesAllStoredConfigurationAndRestarts) + "</p><form method='post' action='/factory-reset' onsubmit='return confirm(globalThis.EnvNodeUi.EraseALLConfigurationAndRestart)'><button class='danger'>") + uiText(TextId::FactoryReset) + "</button></form></section>");
     pages_.sendPage(uiText(TextId::Firmware), "/firmware", std::move(c));
@@ -260,13 +267,16 @@ void FirmwareWebRoutes::handleFirmwareUploadData() {
     if (upload.status == UPLOAD_FILE_WRITE) {
         // The SDK emits a full first multipart block or the final short block.
         if (otaService_.bytesReceived() == 0) {
-            const char* target = imageFirmwareType(upload.buf, upload.currentSize);
+            const auto decision = checkFirmwareUpload(upload.buf, upload.currentSize,
+                                                      server_.arg("switchTo").c_str());
             const bool de = pages_.webLocale() == Locale::GermanGermany;
-            if (!target) {
+            if (decision == FirmwareUploadDecision::InvalidImage) {
                 otaService_.abortUpload(de ? "Ungültige oder fehlende Firmware-Kennung." :
                     "Invalid or missing firmware identifier.");
-            } else if (strcmp(target, firmwareType(envnodeOtaTarget)) != 0 &&
-                       server_.arg("switchTo") != target) {
+            } else if (decision == FirmwareUploadDecision::WrongChip) {
+                otaService_.abortUpload(de ? "Firmware für einen anderen Prozessor." :
+                    "Firmware is for a different processor.");
+            } else if (decision == FirmwareUploadDecision::ConfirmationRequired) {
                 otaService_.abortUpload(de ? "Firmwarewechsel nicht bestätigt." :
                     "Firmware type change was not confirmed.");
             }

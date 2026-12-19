@@ -12,21 +12,38 @@ static void checkFirmwareSwitch(WebServer& server, OTAService& ota,
         upload.status=status;
         server.uploadEvent("/firmware/upload");
     };
-    for(int attempt=0;attempt<6;++attempt){
-        server.arguments["switchTo"]=attempt==0?"":attempt==1?"true":
-            attempt==2?firmwareType(envnodeOtaTarget):otherType;
+    auto submit=[&](const char* marker, uint16_t chip, const char* confirmation, size_t length){
+        server.arguments["switchTo"]=confirmation;
         upload.buf[0]=0xe9;
-        upload.currentSize=attempt==4?300:512;
-        memcpy(upload.buf+FirmwareTargetOffset,attempt==3?"EnvNode:Other01":otherMarker,16);
+        upload.buf[12]=chip & 0xff;
+        upload.buf[13]=chip >> 8;
+        upload.currentSize=length;
+        memcpy(upload.buf+FirmwareTargetOffset,marker,16);
         event(UPLOAD_FILE_START);
         event(UPLOAD_FILE_WRITE);
         event(UPLOAD_FILE_END);
-        if(attempt<5){
-            TEST_ASSERT_EQUAL(OTAState::Failed,ota.state());
-            TEST_ASSERT_EQUAL(0,ota.bytesReceived());
-            TEST_ASSERT_FALSE(ota.restartRequired());
-        }
+    };
+    auto rejected=[&](){
+        TEST_ASSERT_EQUAL(OTAState::Failed,ota.state());
+        TEST_ASSERT_EQUAL(0,ota.bytesReceived());
+        TEST_ASSERT_FALSE(ota.restartRequired());
+    };
+    const char* installed=firmwareType(envnodeOtaTarget);
+    for(const char* confirmation : {"","true",installed}){
+        submit(otherMarker,0,confirmation,512);
+        rejected();
     }
+    submit("EnvNode:Other01",0,otherType,512);
+    rejected();
+    submit(otherMarker,0,otherType,303);
+    rejected();
+    for(uint16_t chip : {9,256,65535}){
+        submit(envnodeOtaTarget,chip,installed,512);
+        rejected();
+        submit(otherMarker,chip,otherType,512);
+        rejected();
+    }
+    submit(otherMarker,0,otherType,512);
     TEST_ASSERT_TRUE(ota.firmwareStaged());
     TEST_ASSERT_EQUAL(512,ota.bytesReceived());
     TEST_ASSERT_TRUE(ota.restartRequired());

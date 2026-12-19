@@ -56,6 +56,7 @@ void test_page_and_route_inventory(){
     TEST_ASSERT_TRUE(f.pages.moved);
     TEST_ASSERT_LESS_THAN_UINT32(4096, f.pages.content.length());
     TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"src='/firmware-upload.js' data-installed='EnvNode' data-lang='en'"));
+    TEST_ASSERT_NOT_NULL(strstr(f.pages.content.c_str(),"data-device-marker='EnvNode:Device1' data-tester-marker='EnvNode:Tester1' data-chip='0'"));
     TEST_ASSERT_NULL(strstr(f.pages.content.c_str(),"xhr.upload.onprogress"));
     TEST_ASSERT_TRUE(f.server.request("/firmware-upload.js",HTTP_GET));
     TEST_ASSERT_NOT_NULL(f.pages.script);

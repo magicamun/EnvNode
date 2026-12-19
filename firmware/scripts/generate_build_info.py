@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-import shutil
+import sys
 import subprocess
 
 
@@ -104,26 +104,29 @@ if not generated_header.exists() or generated_header.read_text(encoding="utf-8")
 
 env.Append(CPPPATH=[str(generated_dir), str(version_header.parent)])
 
-# Keep local builds and published OTA downloads consistently named.
-firmware_name = "tester" if env["PIOENV"] == "testboard" else "envnode"
-env.Replace(PROGNAME="{}-{}".format(firmware_name, version))
+# Load the same export checks used by the standalone artifact tests.
+sys.path.insert(0, str(project_dir / "scripts"))
+try:
+    from ota_artifacts import EXPORT_TARGETS, artifact_stem, export_binary
+finally:
+    sys.path.pop(0)
 
+target_spec = EXPORT_TARGETS.get(env["PIOENV"])
+if target_spec:
+    product, mcu = target_spec
+    if env.BoardConfig().get("build.mcu") != mcu:
+        raise RuntimeError("OTA processor differs from the selected PlatformIO board")
+    env.Replace(PROGNAME=artifact_stem(product, version, mcu))
 
-# Export the two OTA targets to a Finder-visible directory after a successful build.
-if env["PIOENV"] in ("esp32dev", "testboard"):
     def export_ota_binary(source, target, env):
         binary = Path(env.subst("$BUILD_DIR/${PROGNAME}.bin"))
-        expected = b"EnvNode:Tester1" if env["PIOENV"] == "testboard" else b"EnvNode:Device1"
-        with binary.open("rb") as stream:
-            stream.seek(24 + 8 + 256)
-            if stream.read(16) != expected.ljust(16, b"\0"):
-                raise RuntimeError("Missing or misplaced OTA device identifier")
-        destination = project_dir / "bin" / binary.name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(binary, destination)
+        destination = export_binary(binary, project_dir / "bin", product, version, mcu)
         print("OTA image: {}".format(destination))
 
     export_target = env.Alias(
         "export_ota_binary", "$BUILD_DIR/${PROGNAME}.bin", export_ota_binary)
     env.AlwaysBuild(export_target)
     env.Default(export_target)
+else:
+    # Non-exporting builds such as serial diagnostics retain their local name.
+    env.Replace(PROGNAME="envnode-{}".format(version))
