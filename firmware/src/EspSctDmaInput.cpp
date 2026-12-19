@@ -8,6 +8,7 @@
 #include <driver/adc.h>
 #include <esp_adc_cal.h>
 #include "AdcDmaFormat.h"
+#include "AdcDmaControl.h"
 namespace EnvNode {
 namespace {
 constexpr unsigned Rate=20000, Group=10;
@@ -17,39 +18,11 @@ bool uploadPaused=false;
 esp_adc_cal_characteristics_t calibration;
 uint32_t cutoff, sum, n, lastPoll, lastErrorReport;
 constexpr uint32_t RecoveryIntervalMs=5000;
-bool initialized=false, running=false, recovering=false, attemptedRecovery=false;
+AdcDmaControl dma;
+bool recovering=false, attemptedRecovery=false;
 uint32_t lastRecovery=0;
-esp_err_t releaseDma() {
-    if(running) {
-        const auto err=adc_digi_stop();
-        if(err!=ESP_OK && err!=ESP_ERR_INVALID_STATE)return err;
-        running=false;
-    }
-    if(initialized) {
-        const auto err=adc_digi_deinitialize();
-        if(err!=ESP_OK)return err;
-        initialized=false;
-    }
-    return ESP_OK;
-}
-esp_err_t startDma(int ch) {
-    auto err=releaseDma();
-    if(err!=ESP_OK)return err;
-    adc_digi_init_config_t init{};
-    init.max_store_buf_size=PoolBytes;init.conv_num_each_intr=256;init.adc1_chan_mask=1U<<ch;
-    err=adc_digi_initialize(&init);
-    if(err!=ESP_OK)return err;
-    initialized=true;
-    adc_digi_pattern_config_t pattern{};
-    pattern.atten=ADC_ATTEN_DB_12;pattern.channel=ch;pattern.unit=0;pattern.bit_width=12;
-    adc_digi_configuration_t cfg{};
-    cfg.conv_limit_en=true;cfg.conv_limit_num=250;
-    cfg.sample_freq_hz=Rate;cfg.conv_mode=ADC_CONV_SINGLE_UNIT_1;
-    cfg.format=AdcDmaFormat::OutputFormat;cfg.pattern_num=1;cfg.adc_pattern=&pattern;
-    err=adc_digi_controller_configure(&cfg);
-    if(err==ESP_OK)err=adc_digi_start();
-    running=err==ESP_OK;
-    return err;
+esp_err_t startDma(uint8_t channel) {
+    return dma.start(channel, Rate, PoolBytes, AdcDmaFormat::OutputFormat);
 }
 RmsWindow full,raw,filtered;
 LowPass lp(200,2000);
@@ -89,7 +62,7 @@ bool EspSctInput::pauseForUpload() {
         result.pausedForUpload=true;
         ++result.revision;
     }
-    return releaseDma()==ESP_OK;
+    return dma.release()==ESP_OK;
 }
 void EspSctInput::resumeAfterUploadFailure() {
     if(!uploadPaused)return;
@@ -103,14 +76,14 @@ void EspSctInput::resumeAfterUploadFailure() {
     }
 }
 EspSctInput::~EspSctInput(){
-    if(owner==this){releaseDma();owner=nullptr;}
+    if(owner==this){dma.release();owner=nullptr;}
 }
 bool EspSctInput::begin(uint8_t gpio,uint32_t hz){
     AdcChannel adc;
     if (!resolveAdcChannel(gpio, adc) || adc.unit != 1) return false;
     const int ch = adc.channel;
     if(owner)return owner==this && channel_==ch && cutoff==hz;
-    if(!uploadPaused && startDma(ch)!=ESP_OK){releaseDma();return false;}
+    if(!uploadPaused && startDma(ch)!=ESP_OK){dma.release();return false;}
     recovering=attemptedRecovery=false;lastRecovery=lastErrorReport=0;
     esp_adc_cal_characterize(ADC_UNIT_1,ADC_ATTEN_DB_12,ADC_WIDTH_BIT_12,1100,&calibration);
     channel_=ch;cutoff=hz;owner=this;result={};resetWindow();lastPoll=millis();

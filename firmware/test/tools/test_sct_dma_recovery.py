@@ -10,8 +10,10 @@ h='''#include "AdcChannelMap.h"
 #include <cassert>
 #include <cmath>
 #include <algorithm>
+#include <string>
 #define ENVNODE_SCT_DMA
 using esp_err_t=int;
+using adc_digi_output_format_t=unsigned;
 constexpr int ESP_OK=0,ESP_ERR_TIMEOUT=1,ESP_ERR_INVALID_STATE=259;
 constexpr int ADC_ATTEN_DB_12=3,ADC_CONV_SINGLE_UNIT_1=0,ADC_DIGI_OUTPUT_FORMAT_TYPE1=11,ADC_UNIT_1=0,ADC_WIDTH_BIT_12=12;
 uint32_t tick=0; uint32_t millis(){return tick;}
@@ -35,16 +37,29 @@ constexpr unsigned expectedFormat=ADC_DIGI_OUTPUT_FORMAT_TYPE1, width=2, pollLim
 #endif
 struct esp_adc_cal_characteristics_t{};
 unsigned mask=0,channel=255;
-int adc_digi_initialize(adc_digi_init_config_t* cfg){mask=cfg->adc1_chan_mask;return 0;}
-int adc_digi_controller_configure(adc_digi_configuration_t* cfg){
-    assert(cfg->format==expectedFormat);
-    assert(cfg->pattern_num==1 && cfg->adc_pattern->unit==0);
-    channel=cfg->adc_pattern->channel;
-    return 0;
+// I = initialize, C = configure, S = start, T = stop, D = deinitialize.
+std::string calls;
+int initError=0,configError=0,stopError=0,deinitError=0;
+int adc_digi_initialize(adc_digi_init_config_t* cfg){
+    calls+='I';
+    assert(cfg->max_store_buf_size==8192 && cfg->conv_num_each_intr==256);
+    mask=cfg->adc1_chan_mask;
+    return initError;
 }
-int adc_digi_start(){++starts;queued=0;return startError;}
-int adc_digi_stop(){++stops;return 0;}
-int adc_digi_deinitialize(){++deinits;return 0;}
+int adc_digi_controller_configure(adc_digi_configuration_t* cfg){
+    calls+='C';
+    assert(cfg->format==expectedFormat);
+    assert(cfg->conv_limit_en && cfg->conv_limit_num==250);
+    assert(cfg->sample_freq_hz==20000 && cfg->conv_mode==ADC_CONV_SINGLE_UNIT_1);
+    assert(cfg->pattern_num==1 && cfg->adc_pattern->unit==0);
+    assert(cfg->adc_pattern->atten==ADC_ATTEN_DB_12 && cfg->adc_pattern->bit_width==12);
+    channel=cfg->adc_pattern->channel;
+    assert(mask==(1U<<channel));
+    return configError;
+}
+int adc_digi_start(){calls+='S';++starts;queued=0;return startError;}
+int adc_digi_stop(){calls+='T';++stops;return stopError;}
+int adc_digi_deinitialize(){calls+='D';++deinits;return deinitError;}
 void esp_adc_cal_characterize(int,int,int,int,esp_adc_cal_characteristics_t*){}
 unsigned esp_adc_cal_raw_to_voltage(unsigned x,esp_adc_cal_characteristics_t*){return x;}
 unsigned sampleChannel=7;
@@ -67,6 +82,7 @@ int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int){
     *n=count*width-(truncateBlock ? width/2 : 0);
     return 0;
 }
+#include "AdcDmaControl.h"
 namespace EnvNode {
 struct SctWindow{bool pausedForUpload=false;unsigned readErrors=0,channelErrors=0,pollErrors=0,lengthErrors=0,recoveryAttempts=0,recoverySuccesses=0,revision=0,endMs=0,timingErrors=0;int lastReadError=0,unexpectedChannel=-1,lastRecoveryError=0;float bias=0,minimum=0,maximum=0,rawMv=0,filteredMv=0;};
 class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static void resumeAfterUploadFailure();~EspSctInput();bool begin(uint8_t,uint32_t);bool latest(SctWindow&);};
@@ -74,7 +90,67 @@ class EspSctInput{int channel_=-1;public:static bool pauseForUpload();static voi
 '''
 h+='\n#include "'+str(r/'firmware/include/SctSignal/LowPass.h')+'"\n#include "'+str(r/'firmware/include/SctSignal/RmsWindow.h')+'"\n'
 t='''
+void checkDmaControl(){
+    using namespace EnvNode;
+    for(int fault=0;fault<3;++fault){
+        calls.clear();
+        {
+            EspSctInput probe;
+            int& error=fault==0 ? initError : fault==1 ? configError : startError;
+            error=77;
+            assert(!probe.begin(35,200));
+            assert(calls==(fault==0 ? "I" : fault==1 ? "ICD" : "ICSD"));
+            error=0;
+            calls.clear();
+            assert(probe.begin(35,200) && probe.begin(35,200));
+            assert(calls=="ICS");
+        }
+        assert(calls=="ICSTD");
+    }
+    for(int fault=0;fault<3;++fault){
+        calls.clear();
+        {
+            EspSctInput probe;
+            assert(probe.begin(35,200));
+            stopError=fault==0 ? 77 : fault==1 ? ESP_ERR_INVALID_STATE : 0;
+            deinitError=fault==2 ? 78 : 0;
+            assert(EspSctInput::pauseForUpload()==(fault==1));
+            assert(calls==(fault==0 ? "ICST" : "ICSTD"));
+            stopError=deinitError=0;
+            calls.clear();
+            EspSctInput::resumeAfterUploadFailure();
+            SctWindow w;
+            probe.latest(w);
+            assert(w.recoverySuccesses==1 && w.timingErrors);
+            assert(calls==(fault==0 ? "TDICS" : fault==1 ? "ICS" : "DICS"));
+            calls.clear();
+        }
+        assert(calls=="TD");
+    }
+    calls.clear();
+    {
+        EspSctInput probe;
+        SctWindow w;
+        assert(probe.begin(35,200));
+        readError=77;
+        probe.latest(w);
+        readError=0;
+        configError=78;
+        probe.latest(w);
+        assert(calls=="ICSTDIC" && w.lastRecoveryError==78);
+        configError=0;
+        tick+=4999;
+        probe.latest(w);
+        assert(calls=="ICSTDIC");
+        ++tick;
+        probe.latest(w);
+        assert(calls=="ICSTDICDICS" && w.recoverySuccesses==1);
+    }
+    assert(calls=="ICSTDICDICSTD");
+    tick=0;
+}
 int main(){using namespace EnvNode;
+checkDmaControl();
 #ifndef SYNTHETIC_FORMAT
 // Compare all Classic words with the former SDK bitfield access.
 for(unsigned word=0;word<65536;++word){
@@ -163,6 +239,7 @@ with tempfile.TemporaryDirectory(prefix="sct-dma-test-") as d:
     driver=Path(d)/"driver"
     driver.mkdir()
     (driver/"adc.h").write_text("""
+#pragma once
 #define CONFIG_IDF_TARGET_ESP32 1
 struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type1;};
 """)
@@ -171,4 +248,4 @@ struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type
                         str(r/"firmware/lib/EnvNodePlatform/include"),
                         str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
-print("DMA Classic decoding, synthetic format and recovery checks passed")
+print("DMA control, Classic decoding, synthetic format and recovery checks passed")
