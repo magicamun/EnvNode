@@ -1,5 +1,7 @@
 # System Architecture
 
+[Firmware roadmap and merge strategy for Classic, ESP32-S3 and Remote (German)](FirmwareArchitectureRoadmap.md)
+
 ## Purpose
 
 EnvNode is an open-source embedded measurement platform designed for home automation systems.
