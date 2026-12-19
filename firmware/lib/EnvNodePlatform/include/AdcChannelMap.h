@@ -1,16 +1,10 @@
 // EnvNode: see repository LICENSE.
 #pragma once
+#include "DriverSelection.h"
 #include "AdcChannelLookup.h"
-#include "ProcessorPlatform.h"
 
-// Native tests and the DMA recovery harness model the Classic ESP32.
-#if defined(ENVNODE_PROCESSOR_CLASSIC)
-#include "ClassicAdcChannels.h"
-namespace EnvNode {
-namespace AdcChannelMap {
-using ClassicAdcChannels::Routes;
-}
-}
+#if ENVNODE_SCT_DMA_DRIVER == ENVNODE_DRIVER_AVAILABLE || ENVNODE_SCT_TIMER_DRIVER == ENVNODE_DRIVER_AVAILABLE
+#include ENVNODE_PLATFORM_HEADER(SctChannels.h)
 #else
 #error "No SCT ADC channel map selected for this processor"
 #endif

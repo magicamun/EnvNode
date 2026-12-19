@@ -12,6 +12,83 @@ from gpio_platforms import CLASSIC, S3
 
 
 class ProcessorTests(unittest.TestCase):
+    def test_isolated_processor_package(self):
+        # Only the public headers are copied. Neither real processor is on the include path.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for header in (FIRMWARE / "lib/EnvNodePlatform/include").glob("*.h"):
+                (root / header.name).write_bytes(header.read_bytes())
+            # Add the host registration only to the temporary copy of the selector.
+            selector = root / "ProcessorPlatform.h"
+            selection = selector.read_text().replace(
+                "(defined(ENVNODE_NATIVE_CLASSIC) + defined(ENVNODE_NATIVE_S3))",
+                "(defined(ENVNODE_NATIVE_CLASSIC) + defined(ENVNODE_NATIVE_S3) + defined(ENVNODE_NATIVE_PROBE))")
+            selector.write_text(selection.replace(
+                "#define ENVNODE_PLATFORM_DIR esp32s3",
+                "#define ENVNODE_PLATFORM_DIR esp32s3\n#elif defined(ENVNODE_NATIVE_PROBE)\n"
+                "#define ENVNODE_PLATFORM_DIR probe"))
+            package = root / "probe"
+            package.mkdir()
+            (package / "Gpio.h").write_text("""
+#include <stdint.h>
+namespace EnvNode { namespace GpioCapabilities {
+constexpr uint64_t InputMask = UINT64_C(1) << 51;
+constexpr uint64_t OutputMask = 0, PullupMask = 0, AnalogMask = InputMask;
+}}
+""")
+            (package / "AdcChannels.h").write_text("""
+namespace EnvNode { namespace ProcessorAdc {
+constexpr AdcChannelMap::Route Routes[] = {{51, {1, 7}}};
+}}
+""")
+            (package / "SctChannels.h").write_text("""
+#include "ProcessorAdc.h"
+namespace EnvNode { namespace AdcChannelMap {
+constexpr Route Routes[] = {ProcessorAdc::Routes[0]};
+}}
+""")
+            (package / "AdcCalibration.h").write_text("""
+namespace EnvNode { struct AdcCalibration {
+    unsigned millivolts(unsigned raw) const { return raw * 3; }
+}; }
+""")
+            drivers = """
+#define ENVNODE_ADC_CALIBRATION_DRIVER ENVNODE_DRIVER_AVAILABLE
+#define ENVNODE_SCT_TIMER_DRIVER ENVNODE_DRIVER_AVAILABLE
+#define ENVNODE_SCT_DMA_DRIVER ENVNODE_DRIVER_NONE
+#define ENVNODE_PCNT_DRIVER ENVNODE_DRIVER_NONE
+"""
+            (package / "Drivers.h").write_text(drivers)
+            source = '''
+#include "ProcessorPlatform.h"
+#if defined(ENVNODE_PROCESSOR_CLASSIC) || defined(ENVNODE_PROCESSOR_S3)
+#error Unexpected fallback
+#endif
+#include "GpioCapabilities.h"
+#include "AcquisitionModeSelection.h"
+#include "AdcChannelMap.h"
+#include "AdcCalibration.h"
+#include "PulseCounter.h"
+using namespace EnvNode;
+static_assert(supportsDigitalInput(51) && !supportsDigitalOutput(51), "GPIO");
+static_assert(!supportsDigitalInput(1) && supportsAnalogInput(51), "masks");
+static_assert(ENVNODE_SCT_MODE == ENVNODE_SCT_TIMER_MODE, "timer");
+static_assert(!ENVNODE_RAIN_FREQUENCY_AVAILABLE, "PCNT");
+int main() {
+    AdcChannel adc{};
+    return !(resolveAdcChannel(51, adc) && adc.channel == 7 &&
+             AdcCalibration{}.millivolts(20) == 60);
+}
+'''
+            cmd = ["c++", "-std=c++11", "-DENVNODE_NATIVE_PROBE", "-I", tmp,
+                   "-x", "c++", "-", "-o", str(root / "test")]
+            subprocess.run(cmd, input=source, text=True, check=True)
+            subprocess.run([str(root / "test")], check=True)
+            (package / "Drivers.h").write_text(drivers + "#undef ENVNODE_PCNT_DRIVER\n")
+            result = subprocess.run(cmd, input=source, text=True, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Incomplete processor driver selection", result.stderr)
+
     def test_driverless_configuration(self):
         self.probe('''
 #include "SensorDriverAvailability.h"
@@ -100,12 +177,13 @@ int main() {
                    error="No ADC calibration selected")
 
     def test_driver_selection(self):
-        for model, sdk, driver in (("CLASSIC", "ESP32", "CLASSIC"), ("S3", "ESP32S3", "NONE")):
+        for model, sdk, driver in (("CLASSIC", "ESP32", "AVAILABLE"), ("S3", "ESP32S3", "NONE")):
             source = f'''
 #include "DriverSelection.h"
-static_assert(ENVNODE_DRIVER_NONE != ENVNODE_DRIVER_CLASSIC, "ambiguous backend");
+static_assert(ENVNODE_DRIVER_NONE != ENVNODE_DRIVER_AVAILABLE, "ambiguous backend");
 static_assert(ENVNODE_ADC_CALIBRATION_DRIVER == ENVNODE_DRIVER_{driver}, "calibration");
 static_assert(ENVNODE_SCT_DMA_DRIVER == ENVNODE_DRIVER_{driver}, "DMA");
+static_assert(ENVNODE_SCT_TIMER_DRIVER == ENVNODE_DRIVER_{driver}, "timer");
 static_assert(ENVNODE_PCNT_DRIVER == ENVNODE_DRIVER_{driver}, "PCNT");
 int main() {{}}
 '''

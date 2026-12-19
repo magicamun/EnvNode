@@ -3,7 +3,7 @@
 #include "ProcessorAdc.h"
 
 namespace EnvNode {
-namespace ClassicAdcChannels {
+namespace AdcChannelMap {
 // SCT routes only. Order determines timer context indices.
 constexpr AdcChannelMap::Route Routes[] = {
     ProcessorAdc::Routes[6], // GPIO34

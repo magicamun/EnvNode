@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: LicenseRef-EnvNode-Use-and-Redistribution-1.0
-// One SCT slot owns the classic ESP32 ADC DMA / I2S0.
+// One SCT slot owns the selected ADC DMA controller.
 #include "AcquisitionModeSelection.h"
 #if ENVNODE_SCT_MODE == ENVNODE_SCT_DMA_MODE
 #include "Sct013Sensor.h"
 #include "AdcChannelMap.h"
 #include "SctSignal/LowPass.h"
 #include "SctSignal/RmsWindow.h"
-#include <driver/adc.h>
 #include "AdcCalibration.h"
 #include "AdcDmaFormat.h"
 #include "AdcDmaControl.h"

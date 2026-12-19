@@ -2,21 +2,12 @@
 #pragma once
 #include "ProcessorPlatform.h"
 
-// Implemented EnvNode drivers, independent of physical chip capabilities.
-// DMA control and sample format must always select the same backend.
+// The selected package owns the implementation. These flags describe availability.
 #define ENVNODE_DRIVER_NONE 0
-#define ENVNODE_DRIVER_CLASSIC 1
+#define ENVNODE_DRIVER_AVAILABLE 1
+#include ENVNODE_PLATFORM_HEADER(Drivers.h)
 
-#if defined(ENVNODE_PROCESSOR_CLASSIC)
-#define ENVNODE_ADC_CALIBRATION_DRIVER ENVNODE_DRIVER_CLASSIC
-#define ENVNODE_SCT_DMA_DRIVER ENVNODE_DRIVER_CLASSIC
-#define ENVNODE_SCT_TIMER_DRIVER ENVNODE_DRIVER_CLASSIC
-#define ENVNODE_PCNT_DRIVER ENVNODE_DRIVER_CLASSIC
-#elif defined(ENVNODE_PROCESSOR_S3)
-#define ENVNODE_ADC_CALIBRATION_DRIVER ENVNODE_DRIVER_NONE
-#define ENVNODE_SCT_DMA_DRIVER ENVNODE_DRIVER_NONE
-#define ENVNODE_SCT_TIMER_DRIVER ENVNODE_DRIVER_NONE
-#define ENVNODE_PCNT_DRIVER ENVNODE_DRIVER_NONE
-#else
-#error "Missing processor driver selection"
+#if !defined(ENVNODE_ADC_CALIBRATION_DRIVER) || !defined(ENVNODE_SCT_DMA_DRIVER) || \
+    !defined(ENVNODE_SCT_TIMER_DRIVER) || !defined(ENVNODE_PCNT_DRIVER)
+#error "Incomplete processor driver selection"
 #endif

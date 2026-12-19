@@ -4,7 +4,7 @@
 #include "Sct013Sensor.h"
 #ifdef ARDUINO_ARCH_ESP32
 #include "AdcChannelMap.h"
-#include <driver/adc.h>
+#include ENVNODE_PLATFORM_HEADER(AdcTimer.h)
 #include "AdcCalibration.h"
 #include <esp_timer.h>
 #include "MonotonicTime.h"
@@ -18,7 +18,7 @@ struct Channel {
     SemaphoreHandle_t lock=nullptr;
     esp_timer_handle_t timer=nullptr;
     bool running=false;
-    adc1_channel_t channel{};
+    EnvNode::AdcTimer adc;
     EnvNode::AdcCalibration calibration{};
     uint32_t hz=0;
     EnvNode::SctTiming timing;
@@ -38,7 +38,7 @@ void acquire(void* context) {
         if (!c.full.count) c.windowStart=now;
         if (c.previous) c.timing.interval(now-c.previous);
         c.previous=now;
-        const int code=adc1_get_raw(c.channel);
+        const int code=c.adc.readRaw();
         const auto mv=c.calibration.millivolts(code<0?0:code);
         if (!c.full.count) c.first=mv;
         c.full.add(mv);
@@ -89,11 +89,7 @@ bool EspSctInput::begin(uint8_t gpio,uint32_t cutoff) {
         args.callback=acquire; args.arg=&c; args.name="sct013"; args.skip_unhandled_events=true;
         ok=esp_timer_create(&args,&c.timer)==ESP_OK;
     }
-    if (ok) {
-        c.channel=static_cast<adc1_channel_t>(adc.channel);
-        ok=adc1_config_width(ADC_WIDTH_BIT_12)==ESP_OK &&
-            adc1_config_channel_atten(c.channel,ADC_ATTEN_DB_12)==ESP_OK;
-    }
+    if (ok) ok=c.adc.configure(adc);
     if (ok) {
         c.calibration.begin();
         c.full={}; c.raw={}; c.filtered={}; c.completed={}; c.previous=0; c.timing={};
