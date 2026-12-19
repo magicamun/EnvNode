@@ -70,6 +70,7 @@ enum class GpioCapability : uint8_t {
     Interrupt = 1U << 2,
     InternalPullup = 1U << 3,
     AnalogInput = 1U << 4,
+    SctInput = 1U << 5,
 };
 
 constexpr GpioCapability operator|(GpioCapability left, GpioCapability right) {

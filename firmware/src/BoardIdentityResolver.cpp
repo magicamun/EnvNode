@@ -47,6 +47,12 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
                 && map.revision.major == identity.identity.revision.major
                 && map.revision.minor == identity.identity.revision.minor
                 && !strcmp(map.serial.value, identity.identity.serialNumber.value);
+            if (mapResult.status == BoardPortMapStatus::ReprovisionRequired
+                && (identity.status == BoardIdentityStatus::Valid
+                    || identity.status == BoardIdentityStatus::UnassignedSerial)) {
+                resolution_.source = BoardIdentitySource::Provisioning;
+                return resolution_;
+            }
             if(matched){memcpy(resolution_.productionBatch,map.productionBatch,sizeof(map.productionBatch));memcpy(resolution_.productionDate,map.productionDate,sizeof(map.productionDate));}
             resolution_.normalRuntimeAllowed = matched
                 && boardPortMapRuntimeSupported(map, currentFirmwareDescriptorVersion());
@@ -57,9 +63,23 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
         portMap_.reset();
     }
 
-    const BoardIdentityReadResult readResult = store_.read();
+    const BoardIdentityReadResult readResult = store_.read(!maps_);
     resolution_.recordStatus = readResult.status;
     resolution_.identity = readResult.identity;
+
+    if (maps_ && resolution_.portMapStatus == BoardPortMapStatus::NotProvisioned
+        && (readResult.status == BoardIdentityStatus::NotProvisioned
+            || readResult.status == BoardIdentityStatus::Valid
+            || readResult.status == BoardIdentityStatus::UnassignedSerial)) {
+        resolution_.source = BoardIdentitySource::Provisioning;
+        return resolution_;
+    }
+    // A bare development board has neither an identity nor a map device.
+    if (maps_ && (resolution_.portMapStatus != BoardPortMapStatus::Unavailable
+        || readResult.status != BoardIdentityStatus::StorageUnavailable)) {
+        resolution_.source = BoardIdentitySource::InvalidPortMap;
+        return resolution_;
+    }
 
     if (readResult.status == BoardIdentityStatus::Valid
         || readResult.status == BoardIdentityStatus::UnassignedSerial) {
@@ -78,7 +98,11 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
     }
 
     const BoardProfile* fallbackProfile = boardProfile(buildFallbackProfileId_);
-    if (fallbackProfile == nullptr) {
+    const auto* compiled = fallbackProfile
+        ? boardIdentityProfile(fallbackProfile->id, fallbackProfile->revision) : nullptr;
+    BoardPortMap fallbackMap;
+    if (!compiled || !BoardPortMapCodec::decode(compiled->portMap, compiled->portMapSize, fallbackMap)
+        || !boardPortMapRuntimeSupported(fallbackMap, currentFirmwareDescriptorVersion())) {
         resolution_.source = BoardIdentitySource::UnsupportedIdentity;
         return resolution_;
     }
@@ -99,10 +123,6 @@ bool BoardIdentityResolver::fallbackAllowed(BoardIdentityStatus status) const {
     switch (status) {
         case BoardIdentityStatus::StorageUnavailable:
         case BoardIdentityStatus::NotProvisioned:
-        case BoardIdentityStatus::InvalidMagic:
-        case BoardIdentityStatus::UnsupportedFormat:
-        case BoardIdentityStatus::InvalidLength:
-        case BoardIdentityStatus::InvalidCRC:
             return true;
         default:
             return false;
@@ -111,6 +131,7 @@ bool BoardIdentityResolver::fallbackAllowed(BoardIdentityStatus status) const {
 
 const char* boardIdentitySourceName(BoardIdentitySource source) {
     switch (source) {
+        case BoardIdentitySource::Provisioning: return "Provisioning";
         case BoardIdentitySource::EEPROM: return "EEPROM";
         case BoardIdentitySource::PortMap: return "PortMap";
         case BoardIdentitySource::InvalidPortMap: return "InvalidPortMap";

@@ -7,7 +7,7 @@
   "boardProfile": "EnvNodeWeather",
   "boardProfileId": 1,
   "identityRevision": "0.2",
-  "minimumRuntimeFirmwareVersion": "0.8.2",
+  "minimumRuntimeFirmwareVersion": "0.10.0",
   "image": "https://docs.envnode.de/assets/images/weather-assembly/page-03-view-2.png",
   "provisioning": {
     "identityBus": "I2C0",
@@ -139,28 +139,32 @@
         "gpio": 34,
         "name": "ADC1",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 35,
         "name": "ADC2",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 36,
         "name": "ADC3",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 39,
         "name": "ADC4",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       }
     ],

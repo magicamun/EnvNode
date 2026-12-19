@@ -10,17 +10,17 @@ namespace EnvNode {
 #else
 #define OTA_DESCRIPTOR
 #endif
-extern "C" const char envnodeOtaTarget[FirmwareTargetSize] OTA_DESCRIPTOR =
+extern "C" const char envnodeOtaTarget[FirmwareDescriptorSize] OTA_DESCRIPTOR =
 #ifdef ENVNODE_TESTER
-    ENVNODE_TESTER_MARKER;
+    ENVNODE_TESTER_MARKER "\0" ENVNODE_OTA_TARGET_MARKER;
 #else
-    ENVNODE_DEVICE_MARKER;
+    ENVNODE_DEVICE_MARKER "\0" ENVNODE_OTA_TARGET_MARKER;
 #endif
 #undef OTA_DESCRIPTOR
 
 namespace {
 const char FirmwareUploadScript[] PROGMEM = R"OTA((()=>{
-const {installed,lang,chip,deviceMarker,testerMarker}=document.currentScript.dataset;
+const {installed,lang,chip,hardware,deviceMarker,testerMarker}=document.currentScript.dataset;
 const de=lang==='de';
 const el=id=>document.getElementById(id),form=el('otaForm'),file=el('firmwareFile'),
       confirm=el('otaConfirm'),send=el('otaSend'),warning=el('otaWarning'),error=el('otaError');
@@ -37,15 +37,19 @@ async function inspect(){
     form.elements.switchTo.value='';warning.hidden=true;error.hidden=true;error.textContent=invalidImage;
     if(!selected)return;
     try{
-        const header=new Uint8Array(await selected.slice(0,304).arrayBuffer());
+        const header=new Uint8Array(await selected.slice(0,312).arrayBuffer());
         if(current!==generation)return;
-        if(header.length!==304 || header[0]!==233){error.hidden=false;return;}
-        const marker=String.fromCharCode(...header.slice(288));
+        if(header.length!==312 || header[0]!==233){error.hidden=false;return;}
+        const marker=String.fromCharCode(...header.slice(288,304));
         if(marker===deviceMarker+'\0')target='EnvNode';
         if(marker===testerMarker+'\0')target='Tester';
         if(!target){error.hidden=false;return;}
         if(String(header[12] | (header[13]<<8))!==chip){
             error.textContent=de?'Firmware für einen anderen Prozessor.':'Firmware is for a different processor.';
+            error.hidden=false;return;
+        }
+        if(String.fromCharCode(...header.slice(304))!==hardware+'\0'){
+            error.textContent=de?'Hardwareziel fehlt oder passt nicht.':'Missing or incompatible hardware target.';
             error.hidden=false;return;
         }
         checkedFile=selected;
@@ -228,7 +232,7 @@ void FirmwareWebRoutes::handleFirmware() {
         c += "</a></div></section><script defer src='/firmware-upload.js' data-installed='";
         c += installed;
         c += de ? "' data-lang='de'" : "' data-lang='en'";
-        c += " data-device-marker='" ENVNODE_DEVICE_MARKER "' data-tester-marker='" ENVNODE_TESTER_MARKER "' data-chip='";
+        c += " data-hardware='" ENVNODE_OTA_TARGET_MARKER "' data-device-marker='" ENVNODE_DEVICE_MARKER "' data-tester-marker='" ENVNODE_TESTER_MARKER "' data-chip='";
         c += String(static_cast<unsigned>(InstalledFirmwareChip));
         c += "'></script>";
     }
@@ -276,6 +280,9 @@ void FirmwareWebRoutes::handleFirmwareUploadData() {
             } else if (decision == FirmwareUploadDecision::WrongChip) {
                 otaService_.abortUpload(de ? "Firmware für einen anderen Prozessor." :
                     "Firmware is for a different processor.");
+            } else if (decision == FirmwareUploadDecision::WrongHardware) {
+                otaService_.abortUpload(de ? "Hardwareziel fehlt oder passt nicht." :
+                    "Missing or incompatible hardware target.");
             } else if (decision == FirmwareUploadDecision::ConfirmationRequired) {
                 otaService_.abortUpload(de ? "Firmwarewechsel nicht bestätigt." :
                     "Firmware type change was not confirmed.");

@@ -6,8 +6,8 @@
 
 namespace EnvNode {
 
-BoardProvisioningService::BoardProvisioningService(BoardIdentityStore& store, BoardPortMapStore* maps)
-    : store_(store), maps_(maps) {
+BoardProvisioningService::BoardProvisioningService(BoardIdentityStore& store, BoardPortMapStore* maps, uint16_t localTarget)
+    : store_(store), maps_(maps), localTarget_(localTarget) {
 }
 
 BoardProvisioningResult BoardProvisioningService::provision(
@@ -38,7 +38,8 @@ BoardProvisioningResult BoardProvisioningService::provision(
             }
             owned->serial=identity.serialNumber; map=owned.get();
         }
-        if (!BoardPortMapCodec::validate(*map) || map->profileId!=encodeBoardProfileId(identity.profileId)
+        if ((localTarget_ && map->hardwareTargetId != localTarget_)
+            || !BoardPortMapCodec::validate(*map) || map->profileId!=encodeBoardProfileId(identity.profileId)
             ||map->revision.major!=identity.revision.major||map->revision.minor!=identity.revision.minor
             ||strcmp(map->serial.value,identity.serialNumber.value)) {
             result.status = BoardProvisioningStatus::InvalidIdentity; return result;

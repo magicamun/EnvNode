@@ -26,7 +26,7 @@ durch die Zieldefinition allein noch nicht zu einem Boardanschluss.
 `ENVNODE_TARGET_CLASSIC_DEVKITC_WROOM_38`. Dieser Schalter ersetzt
 `ENVNODE_TARGET_CLASSIC_DEVKITC`. Die bisherigen produktiven Build-Flags
 für SDA und SCL entfallen. Der generierte
-[Header](../firmware/include/HardwareTargets.generated.h) liefert die Masken
+[Header](../firmware/lib/EnvNodePlatform/include/HardwareTargets.generated.h) liefert die Masken
 und die Startpins. Genau ein bekanntes Ziel muss ausgewählt sein und zum
 Prozessor passen. Das EEPROM wird weiterhin auf I²C0 an Adresse 0x50
 erwartet, beim DevKitC mit SDA 21 und SCL 22. Nur der native Test

@@ -4,6 +4,7 @@
 #include "I2CBusManager.h"
 #include "IdentityEeprom24LC32.h"
 #include "BoardProfile.h"
+#include "TargetGpio.h"
 #include <cstring>
 using namespace EnvNode;
 #ifdef ENVNODE_TEST_IDENTITY_SDA
@@ -42,6 +43,7 @@ void test_identity_eeprom_starts_on_configured_i2c0() {
 
 void test_port_map_requires_matching_i2c0_even_when_listed_second() {
     BoardPortMap map{};
+    map.hardwareTargetId = TargetGpio::HardwareTargetId;
     map.gpioCount = 1;
     map.gpios[0].pin = 4;
     map.gpios[0].capabilities = static_cast<uint8_t>(GpioCapability::DigitalInput);

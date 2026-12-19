@@ -107,6 +107,7 @@ env.Append(CPPPATH=[str(generated_dir), str(version_header.parent)])
 # Load the same export checks used by the standalone artifact tests.
 sys.path.insert(0, str(project_dir / "scripts"))
 try:
+    from hardware_targets import load_targets
     from ota_artifacts import EXPORT_TARGETS, artifact_stem, export_binary
 finally:
     sys.path.pop(0)
@@ -116,11 +117,15 @@ if target_spec:
     product, mcu = target_spec
     if env.BoardConfig().get("build.mcu") != mcu:
         raise RuntimeError("OTA processor differs from the selected PlatformIO board")
+    flags = env.ParseFlags(env["BUILD_FLAGS"])["CPPDEFINES"]
+    selected = [t for t in load_targets().values() if t.selector in flags]
+    if len(selected) != 1:
+        raise RuntimeError("Select exactly one OTA hardware target")
     env.Replace(PROGNAME=artifact_stem(product, version, mcu))
 
     def export_ota_binary(source, target, env):
         binary = Path(env.subst("$BUILD_DIR/${PROGNAME}.bin"))
-        destination = export_binary(binary, project_dir / "bin", product, version, mcu)
+        destination = export_binary(binary, project_dir / "bin", product, version, mcu, selected[0].target_id)
         print("OTA image: {}".format(destination))
 
     export_target = env.Alias(
@@ -129,4 +134,8 @@ if target_spec:
     env.Default(export_target)
 else:
     # Non-exporting builds such as serial diagnostics retain their local name.
+    flags = env.ParseFlags(env["BUILD_FLAGS"])["CPPDEFINES"]
+    selected = [t for t in load_targets().values() if t.selector in flags]
+    if len(selected) != 1:
+        raise RuntimeError("Select exactly one OTA hardware target")
     env.Replace(PROGNAME="envnode-{}".format(version))

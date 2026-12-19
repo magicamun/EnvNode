@@ -55,7 +55,7 @@ const SensorImplementationMetadata* implementations() {
             "GPIO frequency input; 250-ms local acquisition independent of publication interval"},
         {SensorImplementation::SCT013, "sct013", "SCT013 AC RMS",
             SensorProvenance::Physical, {MeasurementType::ElectricCurrent}, 1,
-            HardwareInterfaceKind::ADC, GpioCapability::AnalogInput, "ADC1 voltage output SCT013Head",
+            HardwareInterfaceKind::ADC, GpioCapability::AnalogInput | GpioCapability::SctInput, "ADC1 voltage output SCT013Head",
             SensorSchedule::periodic(5000), "Rated current and voltage, calibration, filter and gate"},
         {SensorImplementation::Ads1115, "ads1115", "ADS1115",
             SensorProvenance::Physical, {MeasurementType::InputVoltage}, 1,

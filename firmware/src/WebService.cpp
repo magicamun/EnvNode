@@ -503,11 +503,19 @@ String WebService::slotResetForm(const char* route, uint16_t id, bool moduleOver
 }
 
 void WebService::begin() {
-    if (boostTestController_) {
+    const bool provisioningOnly = boardIdentityResolution_.source == BoardIdentitySource::Provisioning;
+    if (!provisioningOnly && boostTestController_) {
         boostTestRoutes_.reset(new (std::nothrow) BoostTestWebRoutes(server_,*this,*boostTestController_));
         if (boostTestRoutes_) webHost_.registerRoutes(*boostTestRoutes_);
     }
-    webHost_.registerRoutes(*this);
+    if (provisioningOnly) {
+        server_.on("/", HTTP_GET, [this]() {
+            server_.sendHeader("Location", "/hardware");
+            server_.send(302, "text/plain", "");
+        });
+    } else {
+        webHost_.registerRoutes(*this);
+    }
     webHost_.registerRoutes(networkRoutes_);
     webHost_.registerRoutes(logRoutes_);
     if (!firmwareRoutes_) {
@@ -523,15 +531,21 @@ void WebService::begin() {
     else logger_.error("Insufficient memory to initialize firmware web routes");
     // Keep this administration object out of the ESP32's constrained static DRAM.
     if (!provisioningRoutes_) {
+        ProvisioningWebOptions options;
+        options.modules = !provisioningOnly;
         provisioningRoutes_.reset(new (std::nothrow) HardwareProvisioningWebRoutes(
             server_, *this, logger_, *this,
-            [this]() { return renderHardwareOverview(); }));
+            [this]() { return renderHardwareOverview(); }, options));
     }
     if (provisioningRoutes_) {
         provisioningRoutes_->enableRemoteProfiles();
         webHost_.registerRoutes(*provisioningRoutes_);
     }
     else logger_.error("Insufficient memory to initialize provisioning web routes");
+    if (provisioningOnly) {
+        webHost_.begin();
+        return;
+    }
     if (!settingsRoutes_) {
         settingsRoutes_.reset(new (std::nothrow) CommonSettingsWebRoutes(webHost_, *this, *this,
             configurationService_, timeService_, localeFormatter_,
@@ -2965,6 +2979,12 @@ void WebService::sendResult(const char* title, const char* route, const char* me
 
 String WebService::renderHardwareOverview() {
     String c;
+    if (boardIdentityResolution_.source == BoardIdentitySource::Provisioning) {
+        return String("<div class='notice'>") + boardPortMapStatusName(boardIdentityResolution_.portMapStatus)
+            + (configurationService_.getLocale() == Locale::GermanGermany
+                ? " · Boardprofil schreiben und neu starten. Sensoren und Aktoren sind deaktiviert."
+                : " · Write a board profile and restart. Sensors and actuators are disabled.") + "</div>";
+    }
     c.reserve(1500);
     const BoardProfile& board = currentBoardProfile();
     const BoardIdentity& identity = boardIdentityResolution_.identity;

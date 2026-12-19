@@ -76,7 +76,7 @@ void test_unassigned_serial_remains_usable_eeprom_identity() {
     TEST_ASSERT_TRUE(result.normalRuntimeAllowed);
 }
 
-void test_blank_unavailable_and_corrupt_records_use_visible_fallback() {
+void test_legacy_fallback_excludes_corruption() {
     MemoryStorage blank;
     BoardIdentityResolution result = resolve(blank);
     TEST_ASSERT_EQUAL_INT(
@@ -101,8 +101,9 @@ void test_blank_unavailable_and_corrupt_records_use_visible_fallback() {
     corrupt.setIdentity({BoardProfileId::EnvNodeMainboard, {0, 3}, {"MB-12"}});
     corrupt.bytes[10] ^= 1;
     result = resolve(corrupt);
+    TEST_ASSERT_FALSE(result.normalRuntimeAllowed);
     TEST_ASSERT_EQUAL_INT(
-        static_cast<int>(BoardIdentitySource::BuildFallback),
+        static_cast<int>(BoardIdentitySource::UnsupportedIdentity),
         static_cast<int>(result.source));
     TEST_ASSERT_EQUAL_INT(
         static_cast<int>(BoardIdentityStatus::InvalidCRC),
@@ -181,7 +182,7 @@ int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_valid_eeprom_identity_wins);
     RUN_TEST(test_unassigned_serial_remains_usable_eeprom_identity);
-    RUN_TEST(test_blank_unavailable_and_corrupt_records_use_visible_fallback);
+    RUN_TEST(test_legacy_fallback_excludes_corruption);
     RUN_TEST(test_unknown_profile_and_unsupported_revision_never_fall_back);
     RUN_TEST(test_resolution_is_read_and_frozen_once);
     RUN_TEST(test_weather_eeprom_identity_wins_over_mainboard_fallback);

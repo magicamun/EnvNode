@@ -7,7 +7,7 @@
   "boardProfile": "EnvNodeMini",
   "boardProfileId": 2,
   "identityRevision": "0.11",
-  "minimumRuntimeFirmwareVersion": "0.9.0",
+  "minimumRuntimeFirmwareVersion": "0.10.0",
   "image": "https://docs.envnode.de/assets/board-views/flex-duo-0.11/3d-front.png",
   "provisioning": {
     "identityBus": "I2C0",
@@ -139,14 +139,16 @@
         "gpio": 34,
         "name": "ADC1",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 35,
         "name": "ADC2",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {

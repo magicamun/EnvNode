@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "hardwareTargetId": 1,
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "classic-devkitc-wroom-38",
   "processor": "esp32",

@@ -37,6 +37,11 @@ BoardPortMapResult BoardPortMapStore::read(BoardPortMap& map) {
     uint8_t bytes[BoardPortMapCodec::MaximumBytes];
     result.generation=selected.generation;
     if(!storage_.read(Addresses[second?1:0]+24,bytes,selected.length)){result.status=BoardPortMapStatus::Unavailable;return result;}
+    if (selected.length >= 2 && ((bytes[0] == 0x8a && bytes[1] == 1)
+        || (bytes[0] == 0x8b && bytes[1] == 2))) {
+        result.status = BoardPortMapStatus::ReprovisionRequired;
+        return result;
+    }
     result.status=BoardPortMapCodec::decode(bytes,selected.length,map)?BoardPortMapStatus::Valid:BoardPortMapStatus::InvalidMap;
     return result;
 }
@@ -69,6 +74,7 @@ const char* boardPortMapStatusName(BoardPortMapStatus status) {
     case BoardPortMapStatus::Valid:return "Valid";
     case BoardPortMapStatus::NotProvisioned:return "NotProvisioned";
     case BoardPortMapStatus::Unavailable:return "Unavailable";
+    case BoardPortMapStatus::ReprovisionRequired:return "ReprovisionRequired";
     case BoardPortMapStatus::Corrupt:return "Corrupt";
     case BoardPortMapStatus::InvalidMap:return "InvalidMap";
     case BoardPortMapStatus::WriteFailed:return "WriteFailed";

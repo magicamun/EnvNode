@@ -23,7 +23,8 @@ struct BoardProvisioningResult {
 
 class BoardProvisioningService {
 public:
-    explicit BoardProvisioningService(BoardIdentityStore& store, BoardPortMapStore* maps = nullptr);
+    explicit BoardProvisioningService(BoardIdentityStore& store, BoardPortMapStore* maps = nullptr,
+        uint16_t localTarget = 0);
 
     bool snapshot(ProvisioningSnapshot& out) { return store_.snapshot(out); }
     BoardProvisioningResult provision(
@@ -33,6 +34,7 @@ public:
 private:
     BoardIdentityStore& store_;
     BoardPortMapStore* maps_;
+    uint16_t localTarget_; // Zero for external fixtures provisioning a separate board.
 };
 
 const char* boardProvisioningStatusName(BoardProvisioningStatus status);

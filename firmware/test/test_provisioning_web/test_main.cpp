@@ -3,6 +3,8 @@
 #include "HardwareProvisioningWebRoutes.h"
 #include "HardwareDescriptorCodec.h"
 #include "InstanceUuidWebText.h"
+#include "BoardIdentityResolver.h"
+#include "TargetGpio.h"
 #include <cstring>
 #include <string>
 #include <vector>
@@ -28,7 +30,7 @@ struct Pages : IWebPagePresenter {
     void sendPage(const char* t,const char*,const String& c,int s,bool) override {title=t;content=c;status=s;}
 };
 struct Storage : IIdentityStorage {
-    uint8_t data[0x40]={};int writes=0;bool failWrite=false;
+    uint8_t data[4096]={};int writes=0;bool failWrite=false;
     bool read(uint16_t address,uint8_t* output,size_t size) override {std::memcpy(output,data+address,size);return true;}
     bool write(uint16_t address,const uint8_t* input,size_t size) override {
         ++writes;if(failWrite)return false;std::memcpy(data+address,input,size);return true;
@@ -67,6 +69,47 @@ struct Fixture {
     void boardForm(bool confirmed=true){server.arguments={{"boardProfileId","2"},{"serialNumber","MINI-NEW"}};if(confirmed)server.arguments["confirmProvisioning"]="1";}
     void moduleForm(bool confirmed=true){server.arguments={{"descriptorModuleSlot","B"},{"descriptorTemplate","duo-relay-0.3"},{"descriptorSerialNumber","RELAY-1"},{"descriptorProductionBatch","batch-2"},{"descriptorProductionDate","2026-10-25"}};if(confirmed)server.arguments["confirmModuleDescriptorProvisioning"]="1";}
 };
+void test_empty_eeprom_web_provisioning_then_normal_boot() {
+    struct LocalBoard : Administration {
+        BoardPortMapStore maps{storage};
+        BoardProvisioningService local{store, &maps, TargetGpio::HardwareTargetId};
+        bool readProvisioningSnapshot(bool module, ModuleSlot, ProvisioningSnapshot& out) override {
+            return !module && local.snapshot(out);
+        }
+        BoardProvisioningResult provisionBoardPortMap(const BoardPortMap& map, bool confirmed) override {
+            return local.provision({static_cast<BoardProfileId>(map.profileId),map.revision,map.serial},confirmed,&map);
+        }
+    } board;
+    BoardIdentityResolver boot(board.store,BoardProfileId::EnvNodeMainboard,&board.maps);
+    TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning,boot.resolve().source);
+    WebServer server{80};
+    Pages pages;
+    Logger logger;
+    ProvisioningWebOptions options;
+    options.modules = false;
+    HardwareProvisioningWebRoutes routes(server,pages,logger,board,[](){return String("Provisioning");},options);
+    routes.enableRemoteProfiles();
+    routes.registerRoutes(server);
+    TEST_ASSERT_TRUE(server.request("/hardware",HTTP_GET));
+    TEST_ASSERT_EQUAL(200,pages.status);
+    TEST_ASSERT_FALSE(server.request("/hardware/module-descriptor/write",HTTP_POST));
+    ProvisioningSnapshot snapshot;
+    TEST_ASSERT_TRUE(board.local.snapshot(snapshot));
+    TEST_ASSERT_EQUAL(ProvisioningSnapshotStatus::Empty,snapshot.status);
+    server.arguments={{"boardProfileKey","2:0.8"},{"remoteSerial","FIRST"},{"remoteBatch",""},
+                      {"snapshotToken",snapshot.token}};
+    server.request("/hardware/board-identity/write",HTTP_POST);
+    TEST_ASSERT_EQUAL(0,board.storage.writes);
+    server.arguments["confirmRemoteProvisioning"]="1";
+    server.request("/hardware/board-identity/write",HTTP_POST);
+    TEST_ASSERT_EQUAL(200,pages.status);
+    TEST_ASSERT_NOT_NULL(strstr(pages.content.c_str(),"action='/restart'"));
+    TEST_ASSERT_FALSE(boot.resolve().normalRuntimeAllowed);
+    BoardIdentityResolver reboot(board.store,BoardProfileId::EnvNodeMainboard,&board.maps);
+    TEST_ASSERT_TRUE(reboot.resolve().normalRuntimeAllowed);
+    TEST_ASSERT_EQUAL_STRING("FIRST",reboot.resolve().identity.serialNumber.value);
+}
+
 void test_hardware_page_preserves_forms_and_application_inventory() {
     Fixture f;TEST_ASSERT_EQUAL(7,f.server.routes.size());
     TEST_ASSERT_TRUE(f.server.request("/hardware",HTTP_GET));
@@ -177,6 +220,7 @@ void test_hydro_profile_is_available_and_can_be_provisioned() {
 }
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_empty_eeprom_web_provisioning_then_normal_boot);
     RUN_TEST(test_hardware_page_preserves_forms_and_application_inventory);
     RUN_TEST(test_board_write_verifies_mini_identity_without_changing_active_identity);
     RUN_TEST(test_board_write_requires_confirmation_including_legacy_alias);

@@ -12,6 +12,7 @@ enum class BoardIdentitySource : uint8_t {
     UnsupportedIdentity,
     PortMap,
     InvalidPortMap,
+    Provisioning,
 };
 
 struct BoardIdentityResolution {

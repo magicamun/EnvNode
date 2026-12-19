@@ -55,7 +55,9 @@ bool BoardIdentityStore::snapshot(ProvisioningSnapshot& out) {
         if(map.profileId!=encodeBoardProfileId(identity.identity.profileId)||map.revision.major!=identity.identity.revision.major||map.revision.minor!=identity.identity.revision.minor||strcmp(map.serial.value,identity.identity.serialNumber.value))return true;
         strcpy(out.name,map.name);strcpy(out.batch,map.productionBatch);strcpy(out.date,map.productionDate);
     }else{
-        if(portmap.status!=BoardPortMapStatus::NotProvisioned)return true;
+        // For retired payloads show only the separately validated identity.
+        if (portmap.status != BoardPortMapStatus::NotProvisioned
+            && portmap.status != BoardPortMapStatus::ReprovisionRequired) return true;
         const auto* profile=boardIdentityProfile(identity.identity.profileId,identity.identity.revision);if(!profile)return true;
         snprintf(out.name,sizeof(out.name),"%s",profile->displayName);
     }

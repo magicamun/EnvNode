@@ -12,6 +12,21 @@ CLASSIC = profiles.TARGETS['classic-devkitc-wroom-38']
 
 
 class GpioProfilesTest(unittest.TestCase):
+    def test_classic_sct_permissions(self):
+        for record in profiles.records():
+            expected = {34, 35}
+            if record['boardProfile'] == 'EnvNodeWeather':
+                expected.update((36, 39))
+            self.assertEqual(expected, {p['gpio'] for p in record['provisioning']['gpios']
+                                        if 'GpioCapability::SctInput' in p['capabilities']}, record['id'])
+
+    def test_sct_requires_analog_permission(self):
+        record = profiles.records()[0]
+        gpio = next(g for g in record['provisioning']['gpios'] if g['gpio'] == 34)
+        gpio['capabilities'] = ['GpioCapability::SctInput']
+        with self.assertRaisesRegex(ValueError, 'SCT requires ADC1'):
+            profiles.gpio_roles(record)
+
     def test_existing_identity_wiring(self):
         for record in profiles.records():
             p = record['provisioning']

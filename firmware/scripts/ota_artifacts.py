@@ -10,7 +10,7 @@ EXPORT_TARGETS = {
 MARKERS = {"envnode": b"EnvNode:Device1\0", "tester": b"EnvNode:Tester1\0"}
 CHIP_IDS = {"esp32": 0, "esp32s3": 9}
 MARKER_OFFSET = 24 + 8 + 256
-HEADER_BYTES = MARKER_OFFSET + 16
+HEADER_BYTES = MARKER_OFFSET + 24
 
 
 def artifact_stem(product, version, mcu):
@@ -21,7 +21,7 @@ def artifact_stem(product, version, mcu):
     return f"{product}{suffix}-{version}"
 
 
-def export_binary(binary, directory, product, version, mcu):
+def export_binary(binary, directory, product, version, mcu, target_id):
     destination = Path(directory) / (artifact_stem(product, version, mcu) + ".bin")
     with Path(binary).open("rb") as stream:
         header = stream.read(HEADER_BYTES)
@@ -29,8 +29,10 @@ def export_binary(binary, directory, product, version, mcu):
         raise ValueError("Invalid or incomplete ESP image header")
     if int.from_bytes(header[12:14], "little") != CHIP_IDS[mcu]:
         raise ValueError(f"Wrong OTA processor for {mcu}")
-    if header[MARKER_OFFSET:] != MARKERS[product]:
+    if header[MARKER_OFFSET:MARKER_OFFSET + 16] != MARKERS[product]:
         raise ValueError(f"Missing, misplaced or incorrect OTA identifier for {product}")
+    if not 1 <= target_id < 65535 or header[-8:] != f"HT:{target_id:04X}\0".encode("ascii"):
+        raise ValueError("Missing or incompatible OTA hardware target")
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(binary, destination)
     return destination

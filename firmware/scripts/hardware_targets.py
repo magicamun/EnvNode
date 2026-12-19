@@ -11,12 +11,13 @@ else:
     from gpio_platforms import PROCESSORS, Processor
 
 DIRECTORY = Path(__file__).resolve().parents[1] / 'hardware-targets'
-HEADER_PATH = 'firmware/include/HardwareTargets.generated.h'
+HEADER_PATH = 'firmware/lib/EnvNodePlatform/include/HardwareTargets.generated.h'
 
 
 @dataclass(frozen=True)
 class HardwareTarget:
     id: str
+    target_id: int
     processor: Processor
     policy: str
     not_exposed: frozenset[int]
@@ -39,6 +40,9 @@ def parse_target(data):
         raise ValueError('Invalid hardware target id')
     if type(data.get('schemaVersion')) is not int or data['schemaVersion'] != 1:
         raise ValueError(f'{name}: invalid target schema')
+    target_id = data.get('hardwareTargetId')
+    if type(target_id) is not int or not 1 <= target_id < 65535:
+        raise ValueError(f'{name}: invalid numeric hardware target')
     processor = data.get('processor')
     chip = PROCESSORS.get(processor) if isinstance(processor, str) else None
     if chip is None:
@@ -63,7 +67,7 @@ def parse_target(data):
         raise ValueError(f'{name}: expected identity I2C0')
     sda, scl = bus.get('sda'), bus.get('scl')
     pair = pins([sda, scl])
-    target = HardwareTarget(name, chip, data.get('policy', name), hidden, reserved, sda, scl)
+    target = HardwareTarget(name, target_id, chip, data.get('policy', name), hidden, reserved, sda, scl)
     if not pair <= (chip.outputs & target.allowed):
         raise ValueError(f'{name}: identity I2C0 needs two permitted output pins')
     return target
@@ -75,6 +79,8 @@ def load_targets(directory=DIRECTORY):
         target = parse_target(json.loads(path.read_text()))
         if path.stem != target.id or target.id in targets:
             raise ValueError(f'{path}: duplicate or mismatched hardware target id')
+        if any(other.target_id == target.target_id for other in targets.values()):
+            raise ValueError(f'{path}: duplicate numeric hardware target')
         targets[target.id] = target
     if not targets:
         raise ValueError('No hardware targets')
@@ -93,7 +99,9 @@ def target_header(targets):
     for t in entries:
         lines.extend([f'#elif defined({t.selector})', f'#if !defined({t.processor.selector})',
                       '#error "Select GPIO reservations for the matching processor"', '#endif',
-                      'namespace EnvNode {', 'namespace TargetGpio {'])
+                      f'#define ENVNODE_OTA_TARGET_MARKER "HT:{t.target_id:04X}"',
+                      'namespace EnvNode {', 'namespace TargetGpio {',
+                      f'constexpr uint16_t HardwareTargetId = {t.target_id};'])
         masks = ['NotExposed']
         for key, values in sorted(t.reserved.items()):
             masks.append(key[0].upper() + key[1:])

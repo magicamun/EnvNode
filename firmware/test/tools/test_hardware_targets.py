@@ -22,7 +22,8 @@ class TargetTests(unittest.TestCase):
         self.assertEqual((FIRMWARE.parent / HEADER_PATH).read_text(), target_header(load_targets()))
 
     def test_invalid_target_data(self):
-        for change in (dict(processor='unknown'), dict(notExposed=[20]), dict(notExposed=[64]),
+        for change in (dict(hardwareTargetId=0), dict(hardwareTargetId=True), dict(hardwareTargetId=65535),
+                       dict(processor='unknown'), dict(notExposed=[20]), dict(notExposed=[64]),
                        dict(reserved={'flash': [4, 4]}), dict(reserved={'uart': [True]}),
                        dict(reserved={'usb': [21]}), dict(notExposed=[22]),
                        dict(identityI2C=dict(bus=1, sda=21, scl=22)),
@@ -30,6 +31,14 @@ class TargetTests(unittest.TestCase):
                        dict(identityI2C=dict(bus=0, sda=34, scl=22))):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 parse_target(dict(self.data, **change))
+
+    def test_duplicate_numeric_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('first', 'second'):
+                (root / (name + '.json')).write_text(json.dumps(dict(self.data, id=name)))
+            with self.assertRaisesRegex(ValueError, 'duplicate numeric'):
+                load_targets(root)
 
     def test_unknown_and_missing_target(self):
         record = profiles.records()[0]
@@ -56,7 +65,7 @@ class TargetTests(unittest.TestCase):
             profiles.gpio_roles(record)
 
     def test_second_pinout_from_data_only(self):
-        data = dict(self.data, id='probe-38', notExposed=[4],
+        data = dict(self.data, id='probe-38', hardwareTargetId=2, notExposed=[4],
                     identityI2C=dict(bus=0, sda=16, scl=17))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -93,7 +102,7 @@ int main() {
                 self.assertIn('Select exactly one EnvNode hardware target', result.stderr)
 
     def test_mixed_processor_generation(self):
-        probe = parse_target(dict(self.data, id='probe-s3', processor='esp32s3', policy='Probe',
+        probe = parse_target(dict(self.data, id='probe-s3', hardwareTargetId=3, processor='esp32s3', policy='Probe',
                                   reserved={'usb': [19, 20]}, notExposed=[46],
                                   identityI2C=dict(bus=0, sda=8, scl=9)))
         targets = {**profiles.TARGETS, probe.id: probe}

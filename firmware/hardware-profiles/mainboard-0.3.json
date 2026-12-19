@@ -7,7 +7,7 @@
   "boardProfile": "EnvNodeMainboard",
   "boardProfileId": 0,
   "identityRevision": "0.3",
-  "minimumRuntimeFirmwareVersion": "0.8.2",
+  "minimumRuntimeFirmwareVersion": "0.10.0",
   "image": null,
   "provisioning": {
     "identityBus": "I2C0",
@@ -129,14 +129,16 @@
         "gpio": 34,
         "name": "GPIO34",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 35,
         "name": "GPIO35",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {

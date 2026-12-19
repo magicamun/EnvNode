@@ -778,7 +778,9 @@ bool ConfigurationService::validateSensorSlot(const SensorSlotConfiguration& slo
     }
     if (slot.implementation == SensorImplementation::SCT013)
         return slot.implementationConfiguration.sct013.valid() && slot.schedule.acquisitionMode == AcquisitionMode::Periodic
-            && supportsSctPort(slot.hardware.gpio.number);
+            // The registry already checked both profile flags. Preserve stored
+            // slots on driverless builds, where activation is separately blocked.
+            && (!sensorDriverAvailable(slot.implementation) || supportsSctPort(slot.hardware.gpio.number));
     if (slot.implementation == SensorImplementation::RainDetector) {
         return slot.hardware.kind == HardwareResourceKind::GPIO;
     }

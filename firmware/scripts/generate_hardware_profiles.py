@@ -53,7 +53,7 @@ def gpio_roles(record, targets=TARGETS):
 
     p = record['provisioning']
     codes = {'DigitalInput': 'I', 'DigitalOutput': 'O', 'AnalogInput': 'A',
-             'Interrupt': 'T', 'InternalPullup': 'P'}
+             'Interrupt': 'T', 'InternalPullup': 'P', 'SctInput': 'S'}
     for gpio in p['gpios']:
         names = gpio['capabilities']
         caps = {name.removeprefix('GpioCapability::') for name in names
@@ -62,6 +62,8 @@ def gpio_roles(record, targets=TARGETS):
             raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: invalid capabilities")
         if 'AnalogInput' in caps and type(gpio['gpio']) is int and gpio['gpio'] not in platform.analog:
             raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside {target.policy} analog range")
+        if 'SctInput' in caps and ('AnalogInput' not in caps or gpio['gpio'] not in platform.adc[0]):
+            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: SCT requires ADC1 analog input")
         label = ''.join(code for cap, code in codes.items() if cap in caps)
         pin = gpio['gpio']
         add(pin, label, 'DigitalOutput' in caps)
@@ -210,7 +212,7 @@ def records(targets=TARGETS):
             if not (ROOT/'docs/site/assets'/relative).is_file(): raise ValueError('Missing documentation image')
     return values
 
-def port_map_bytes(r):
+def port_map_bytes(r, targets=TARGETS):
     spec = importlib.util.spec_from_file_location('test_cbor', ROOT/'firmware/scripts/generate_testboard_profile.py')
     helper = importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
     # The legacy test encoder distinguishes bools as integers; encode these explicitly.
@@ -221,13 +223,13 @@ def port_map_bytes(r):
             head=bytes([0x80+n]) if n<24 else bytes([0x98,n])
             return head+b''.join(cbor(x) for x in v)
         return helper.cbor(v)
-    p=r['provisioning'];capabilities={'DigitalInput':1,'DigitalOutput':2,'Interrupt':4,'InternalPullup':8,'AnalogInput':16}
-    return cbor([1,r['boardProfileId'],[int(x) for x in r['identityRevision'].split('.')],r['name'],
+    p=r['provisioning'];capabilities={'DigitalInput':1,'DigitalOutput':2,'Interrupt':4,'InternalPullup':8,'AnalogInput':16,'SctInput':32}
+    return cbor([3,r['boardProfileId'],[int(x) for x in r['identityRevision'].split('.')],r['name'],
         [int(x) for x in r['minimumRuntimeFirmwareVersion'].split('.')],'',
         [[g['gpio'],sum(capabilities[x.split('::')[1]] for x in g['capabilities'])] for g in p['gpios']],
         [[int(b['bus'][-1]),b['sda'],b['scl']] for b in p['i2cBuses']],
         [[0 if x['slot']=='A' else 1,x['identityAddress'],x['aux1'],x['aux2'],x['cs'],x['fiveVolt']] for x in p['moduleSlots']],
-        [p['spiBus'][k] for k in ('clock','miso','mosi')]])
+        [p['spiBus'][k] for k in ('clock','miso','mosi')], ['', ''], resolve_target(r, targets).target_id])
 
 def validate_module_slots(record):
     """Check board declarations after gpio_roles has checked platform constraints."""
@@ -305,13 +307,14 @@ def generate(profiles=None, targets=TARGETS):
             resource_symbols[resource_key]=symbol
         resource_symbol=resource_symbols[resource_key]
         runtime+=f'const BoardProfile {symbol}Profile = {{static_cast<BoardProfileId>({r["boardProfileId"]}), {json.dumps(r["name"])}, {rev}, {resource_symbol}Gpios, {len(p["gpios"])}, {resource_symbol}Buses, {len(p["i2cBuses"])}, {resource_symbol}Slots, {len(p["moduleSlots"])}, GpioResource({p["spiBus"]["clock"]}), GpioResource({p["spiBus"]["miso"]}), GpioResource({p["spiBus"]["mosi"]})}};\n'
-        data=port_map_bytes(r)
+        data=port_map_bytes(r, targets)
         maps+=f'const uint8_t {symbol}PortMap[] = {{'+','.join(str(b) for b in data)+'};\n'
         map_hash=hashlib.sha256(data).hexdigest()
         map_name=r['id']+'.'+map_hash+'.portmap.cbor'
         outputs['docs/site/assets/hardware/v1/'+map_name]=data
         identity+=f'    {{static_cast<BoardProfileId>({r["boardProfileId"]}),{json.dumps(r["name"])},{rev},{version},{image},{symbol}PortMap,sizeof({symbol}PortMap)}} ,\n'
         public={k:v for k,v in r.items() if k not in ('testGeneration', 'hardwareTarget')}
+        public['hardwareTargetId'] = resolve_target(r, targets).target_id
         content=json.dumps(public,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n'
         digest=hashlib.sha256(content.encode()).hexdigest()
         name=r['id']+'.'+digest+'.json'

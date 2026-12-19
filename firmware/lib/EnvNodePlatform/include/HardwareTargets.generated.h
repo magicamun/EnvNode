@@ -8,8 +8,10 @@
 #if !defined(ENVNODE_PROCESSOR_CLASSIC)
 #error "Select GPIO reservations for the matching processor"
 #endif
+#define ENVNODE_OTA_TARGET_MARKER "HT:0001"
 namespace EnvNode {
 namespace TargetGpio {
+constexpr uint16_t HardwareTargetId = 1;
 constexpr uint64_t SpiFlash = UINT64_C(0x0000000000000fc0);
 constexpr uint64_t Uart0 = UINT64_C(0x000000000000000a);
 constexpr uint64_t NotExposed = UINT64_C(0x0000006000000000);

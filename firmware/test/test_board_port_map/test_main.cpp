@@ -96,7 +96,7 @@ void test_port_map_keeps_classic_digital_permissions() {
     }
 }
 
-void test_port_map_matches_b16_for_every_pin_and_capability_byte() {
+void test_port_map_checks_sct_and_b16_for_every_pin_and_capability_byte() {
     auto map = mini();
     map.gpioCount = 1;
     map.slotCount = 0;
@@ -108,9 +108,9 @@ void test_port_map_matches_b16_for_every_pin_and_capability_byte() {
         map.gpios[0].pin = pin;
         for (unsigned bits = 0; bits < 256; ++bits) {
             map.gpios[0].capabilities = bits;
-            // Frozen B16 rule with SDA/SCL occupied and no module slots.
+            // B16 permissions plus SCT flag with SDA/SCL occupied and no module slots.
             const bool expected = isTargetGpioAllowed(pin) && pin != 21 && pin != 22
-                && bits != 0 && bits <= 31 && (!(bits & 10) || pin < 34)
+                && bits != 0 && bits <= 63 && (!(bits & 32) || (bits & 16)) && (!(bits & 10) || pin < 34)
                 && (!(bits & 16) || pin >= 32);
             TEST_ASSERT_EQUAL(expected, boardPortMapRuntimeSupported(map, map.minimumFirmware));
         }
@@ -125,8 +125,8 @@ void test_all_generated_maps_round_trip_with_original_pin_mappings() {
         TEST_ASSERT_TRUE(boardPortMapRuntimeSupported(p,p.minimumFirmware));
         if((record->id==BoardProfileId::EnvNodeMini&&record->revision.minor==10)||
            (record->id==BoardProfileId::EnvNodeWeather&&record->revision.minor==4)) {
-            TEST_ASSERT_EQUAL(0,p.minimumFirmware.major);TEST_ASSERT_EQUAL(8,p.minimumFirmware.minor);
-            TEST_ASSERT_EQUAL(11,p.minimumFirmware.patch);
+            TEST_ASSERT_EQUAL(0,p.minimumFirmware.major);TEST_ASSERT_EQUAL(10,p.minimumFirmware.minor);
+            TEST_ASSERT_EQUAL(0,p.minimumFirmware.patch);
             TEST_ASSERT_FALSE(boardPortMapRuntimeSupported(p,{0,8,10}));
         }
         TEST_ASSERT_EQUAL(original->gpioCount,p.gpioCount);TEST_ASSERT_EQUAL(original->i2cBusCount,p.busCount);
@@ -167,9 +167,9 @@ void test_unknown_revision_and_family_resolve_without_builtin_tables() {
     // Older readers remain strict and cannot silently operate an unknown family.
     TEST_ASSERT_EQUAL(BoardIdentityStatus::UnknownBoardProfile,enid.read().status);
 }
-void test_legacy_identity_only_keeps_existing_boot_path() {
+void test_legacy_identity_only_requires_provisioning() {
     Memory m;BoardIdentityStore enid(m);auto p=mini();TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success,enid.write(identity(p)));
-    const auto result=resolve(m);TEST_ASSERT_EQUAL(BoardIdentitySource::EEPROM,result.source);TEST_ASSERT_TRUE(result.normalRuntimeAllowed);
+    const auto result=resolve(m);TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning,result.source);TEST_ASSERT_FALSE(result.normalRuntimeAllowed);
 }
 void test_corrupt_or_mismatched_map_never_falls_back_to_compiled_mapping() {
     Memory m;BoardIdentityStore enid(m);BoardPortMapStore maps(m);BoardProvisioningService writer(enid,&maps);auto p=mini();
@@ -265,13 +265,17 @@ void test_generation_wraparound_selects_the_newest_committed_bank() {
 }
 void test_runtime_owns_loaded_data_after_decode_buffer_is_released() {
     auto p=mini();p.profileId=42;p.revision={0,77};p.slots[0].aux1=17;
+    for (size_t i=0; i<p.gpioCount; ++i)
+        if (p.gpios[i].pin == 35) p.gpios[i].capabilities &= ~32;
     TEST_ASSERT_TRUE(selectCurrentBoardPortMap(p));
+    TEST_ASSERT_TRUE(supportsSctPort(34));
+    TEST_ASSERT_FALSE(supportsSctPort(35));
     strcpy(p.name,"Overwritten");p.slots[0].aux1=4;
     TEST_ASSERT_EQUAL_STRING("EnvNode Mini",currentBoardProfile().displayName);
     TEST_ASSERT_EQUAL(17,boardModuleSlot(currentBoardProfile(),ModuleSlot::A)->auxGpio1.number);
     TEST_ASSERT_EQUAL(42,encodeBoardProfileId(currentBoardProfile().id));
 }
-void test_board_manufacturing_survives_eeprom_and_boot_with_legacy_maps_unchanged() {
+void test_board_manufacturing_survives_eeprom_and_boot_with_v3() {
     Memory memory;BoardIdentityStore identityStore(memory);BoardPortMapStore maps(memory);BoardProvisioningService service(identityStore,&maps);
     auto map=mini();memset(map.productionBatch,'B',64);map.productionBatch[64]=0;strcpy(map.productionDate,"2026-10-29");
     TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,service.provision(identity(map),true,&map).status);
@@ -279,11 +283,11 @@ void test_board_manufacturing_survives_eeprom_and_boot_with_legacy_maps_unchange
     TEST_ASSERT_EQUAL_STRING(map.productionBatch,read.productionBatch);TEST_ASSERT_EQUAL_STRING(map.productionDate,read.productionDate);
     auto boot=resolve(memory);TEST_ASSERT_TRUE(boot.normalRuntimeAllowed);TEST_ASSERT_EQUAL_STRING(map.productionBatch,boot.productionBatch);TEST_ASSERT_EQUAL_STRING(map.productionDate,boot.productionDate);
     uint8_t bytes[1024];size_t n=0;TEST_ASSERT_TRUE(BoardPortMapCodec::encode(map,bytes,sizeof(bytes),n));
-    TEST_ASSERT_EQUAL_HEX8(0x8b,bytes[0]);TEST_ASSERT_EQUAL(2,bytes[1]);
+    TEST_ASSERT_EQUAL_HEX8(0x8c,bytes[0]);TEST_ASSERT_EQUAL(3,bytes[1]);
     for(size_t cut=0;cut<n;++cut)TEST_ASSERT_FALSE(BoardPortMapCodec::decode(bytes,cut,read));
-    bytes[1]=3;TEST_ASSERT_FALSE(BoardPortMapCodec::decode(bytes,n,read));
+    bytes[1]=2;TEST_ASSERT_FALSE(BoardPortMapCodec::decode(bytes,n,read));
     map.productionBatch[0]=map.productionDate[0]=0;TEST_ASSERT_TRUE(BoardPortMapCodec::encode(map,bytes,sizeof(bytes),n));
-    TEST_ASSERT_EQUAL_HEX8(0x8a,bytes[0]);TEST_ASSERT_EQUAL(1,bytes[1]);TEST_ASSERT_TRUE(BoardPortMapCodec::decode(bytes,n,read));
+    TEST_ASSERT_EQUAL_HEX8(0x8c,bytes[0]);TEST_ASSERT_EQUAL(3,bytes[1]);TEST_ASSERT_TRUE(BoardPortMapCodec::decode(bytes,n,read));
     TEST_ASSERT_EQUAL_STRING("",read.productionBatch);TEST_ASSERT_EQUAL_STRING("",read.productionDate);
 }
 void test_invalid_board_manufacturing_does_not_write() {
@@ -291,20 +295,85 @@ void test_invalid_board_manufacturing_does_not_write() {
     TEST_ASSERT_EQUAL(BoardPortMapStatus::InvalidMap,maps.write(map).status);TEST_ASSERT_EQUAL(0,memory.writes);
     map=mini();strcpy(map.productionDate,"bad\nvalue");TEST_ASSERT_EQUAL(BoardPortMapStatus::InvalidMap,maps.write(map).status);TEST_ASSERT_EQUAL(0,memory.writes);
 }
+void test_blank_board_provisions_only_after_confirmation() {
+    for (int fill : {0, 255}) {
+        Memory m;
+        memset(m.bytes, fill, sizeof(m.bytes));
+        auto boot = resolve(m);
+        TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning, boot.source);
+        TEST_ASSERT_FALSE(boot.normalRuntimeAllowed);
+        BoardIdentityStore enid(m);
+        BoardPortMapStore maps(m);
+        BoardProvisioningService local(enid, &maps, TargetGpio::HardwareTargetId);
+        auto p = mini();
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::ConfirmationRequired, local.provision(identity(p),false).status);
+        TEST_ASSERT_EQUAL(0,m.writes);
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, local.provision(identity(p),true).status);
+        TEST_ASSERT_TRUE(resolve(m).normalRuntimeAllowed);
+    }
+}
+void test_foreign_target_blocks_local_write_and_runtime() {
+    Memory m;
+    BoardIdentityStore enid(m);
+    BoardPortMapStore maps(m);
+    BoardProvisioningService local(enid, &maps, TargetGpio::HardwareTargetId);
+    auto p = mini();
+    for (unsigned id : {0, 2, 65535}) {
+        p.hardwareTargetId = id;
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::InvalidIdentity, local.provision(identity(p),true,&p).status);
+        TEST_ASSERT_FALSE(boardPortMapRuntimeSupported(p,p.minimumFirmware));
+    }
+    TEST_ASSERT_EQUAL(0,m.writes);
+    BoardProvisioningService fixture(enid, &maps);
+    p.hardwareTargetId = 2;
+    TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, fixture.provision(identity(p),true,&p).status);
+    TEST_ASSERT_FALSE(resolve(m).normalRuntimeAllowed);
+}
+void test_old_maps_require_explicit_reprovisioning() {
+    for (unsigned version : {1,2}) {
+        Memory m;
+        BoardIdentityStore enid(m);
+        BoardPortMapStore maps(m);
+        BoardProvisioningService writer(enid,&maps,TargetGpio::HardwareTargetId);
+        auto p = mini();
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success, writer.provision(identity(p),true).status);
+        auto* header = m.bytes+0x800;
+        auto* data = header+24;
+        unsigned length = header[6]+256*header[7]-(version==1 ? 4 : 1);
+        data[0] = 0x89+version;
+        data[1] = version;
+        header[6] = length;
+        header[7] = length>>8;
+        auto put = [](uint8_t* out,uint32_t crc){for(unsigned i=0;i<4;i++) out[i]=crc>>(8*i);};
+        put(header+12,calculateIdentityRecordCrc32(data,length));
+        put(header+16,calculateIdentityRecordCrc32(header,16));
+        int before = m.writes;
+        auto boot = resolve(m);
+        TEST_ASSERT_EQUAL(BoardPortMapStatus::ReprovisionRequired,boot.portMapStatus);
+        TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning,boot.source);
+        TEST_ASSERT_FALSE(boot.normalRuntimeAllowed);
+        TEST_ASSERT_EQUAL(before,m.writes);
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,writer.provision(identity(p),true).status);
+        TEST_ASSERT_TRUE(resolve(m).normalRuntimeAllowed);
+    }
+}
 int main(int,char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_blank_board_provisions_only_after_confirmation);
+    RUN_TEST(test_foreign_target_blocks_local_write_and_runtime);
+    RUN_TEST(test_old_maps_require_explicit_reprovisioning);
     RUN_TEST(test_classic_target_permissions_match_b10_for_every_pin_byte);
     RUN_TEST(test_devkitc_reservations_are_independent_of_chip_capabilities);
     RUN_TEST(test_classic_gpio_capabilities_cover_every_pin_byte);
     RUN_TEST(test_port_map_keeps_classic_digital_permissions);
-    RUN_TEST(test_port_map_matches_b16_for_every_pin_and_capability_byte);
-    RUN_TEST(test_board_manufacturing_survives_eeprom_and_boot_with_legacy_maps_unchanged);
+    RUN_TEST(test_port_map_checks_sct_and_b16_for_every_pin_and_capability_byte);
+    RUN_TEST(test_board_manufacturing_survives_eeprom_and_boot_with_v3);
     RUN_TEST(test_invalid_board_manufacturing_does_not_write);
     RUN_TEST(test_all_generated_maps_round_trip_with_original_pin_mappings);
     RUN_TEST(test_map_store_preserves_identity_and_unrelated_regions);
     RUN_TEST(test_each_interrupted_bank_write_keeps_previous_map);
     RUN_TEST(test_unknown_revision_and_family_resolve_without_builtin_tables);
-    RUN_TEST(test_legacy_identity_only_keeps_existing_boot_path);
+    RUN_TEST(test_legacy_identity_only_requires_provisioning);
     RUN_TEST(test_corrupt_or_mismatched_map_never_falls_back_to_compiled_mapping);
     RUN_TEST(test_provisioning_does_not_require_runtime_version_or_usable_pins);
     RUN_TEST(test_invalid_map_and_missing_confirmation_do_not_write);

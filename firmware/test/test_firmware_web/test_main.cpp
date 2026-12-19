@@ -111,6 +111,7 @@ void test_successful_upload_stages_without_restart(){
     f.start();
     f.server.uploadState.currentSize=512;
     f.server.uploadState.buf[0]=0xe9;
+    memcpy(f.server.uploadState.buf+FirmwareHardwareOffset,ENVNODE_OTA_TARGET_MARKER,FirmwareHardwareSize);
     memcpy(f.server.uploadState.buf+FirmwareTargetOffset,"EnvNode:Device1",16);
     f.event(UPLOAD_FILE_WRITE);
     f.event(UPLOAD_FILE_END);

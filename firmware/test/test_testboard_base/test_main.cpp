@@ -159,8 +159,10 @@ void test_ota_stages_without_executing_restart() {
     f.server().uploadEvent("/firmware/upload");
     f.server().uploadState.currentSize = 512;
     f.server().uploadState.buf[0]=0xe9;
+    memcpy(f.server().uploadState.buf+FirmwareHardwareOffset,ENVNODE_OTA_TARGET_MARKER,FirmwareHardwareSize);
     memcpy(f.server().uploadState.buf+FirmwareTargetOffset,"EnvNode:Device1",16);
     TEST_ASSERT_EQUAL_STRING("EnvNode",imageFirmwareType(f.server().uploadState.buf,512));
+    memcpy(f.server().uploadState.buf+FirmwareHardwareOffset,ENVNODE_OTA_TARGET_MARKER,FirmwareHardwareSize);
     memcpy(f.server().uploadState.buf+FirmwareTargetOffset,"EnvNode:Tester1",16);
     f.server().uploadState.status = UPLOAD_FILE_WRITE;
     f.server().uploadEvent("/firmware/upload");

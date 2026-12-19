@@ -14,7 +14,7 @@ function fixture(installed,de){
     const actions=[{},{}], requests=[];
     let now=0, result=null;
     const document={
-        currentScript:{dataset:{installed,chip:'0',deviceMarker:'EnvNode:Device1',testerMarker:'EnvNode:Tester1',lang:de?'de':'en'}},
+        currentScript:{dataset:{installed,chip:'0',hardware:'HT:0001',deviceMarker:'EnvNode:Device1',testerMarker:'EnvNode:Tester1',lang:de?'de':'en'}},
         getElementById:id=>controls[id],
         querySelectorAll:()=>actions,
         querySelector:()=>({replaceWith:value=>{result=value;}}),
@@ -43,7 +43,8 @@ function fixture(installed,de){
         performance:{now:()=>now}
     });
     async function select(type,chip=0,edit=()=>{}){
-        const header=Buffer.alloc(304);
+        const header=Buffer.alloc(312);
+        header.write('HT:0001',304);
         header[0]=233;
         header.write(type==='Tester'?'EnvNode:Tester1':'EnvNode:Device1',288);
         header.writeUInt16LE(chip,12);edit(header);
@@ -72,7 +73,7 @@ function fixture(installed,de){
                 assert(c.otaSend.disabled);
                 f.submit();assert.equal(f.requests.length,0);
             }
-            for(const edit of [h=>h[0]=0,h=>h[303]=1,h=>h[288]=0]){
+            for(const edit of [h=>h[0]=0,h=>h[303]=1,h=>h[288]=0,h=>h[310]=50,h=>h[311]=1]){
                 await f.select(type,0,edit);
                 assert(!c.otaError.hidden && c.otaSend.disabled);
                 f.submit();assert.equal(f.requests.length,0);

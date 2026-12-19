@@ -7,7 +7,7 @@
   "boardProfile": "EnvNodeMini",
   "boardProfileId": 2,
   "identityRevision": "0.8",
-  "minimumRuntimeFirmwareVersion": "0.8.2",
+  "minimumRuntimeFirmwareVersion": "0.10.0",
   "image": "https://docs.envnode.de/assets/images/mini-assembly/page-03-view-1.png",
   "provisioning": {
     "identityBus": "I2C0",
@@ -139,14 +139,16 @@
         "gpio": 34,
         "name": "ADC1",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {
         "gpio": 35,
         "name": "ADC2",
         "capabilities": [
-          "GpioCapability::AnalogInput"
+          "GpioCapability::AnalogInput",
+          "GpioCapability::SctInput"
         ]
       },
       {

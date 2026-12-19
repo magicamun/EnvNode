@@ -52,6 +52,7 @@
 #include "SystemLogTimeProvider.h"
 #include "IdentityEeprom24LC32.h"
 #include "BoardIdentityResolver.h"
+#include "TargetGpio.h"
 #include "ModuleDiscoveryService.h"
 #include "HardwareDescriptorStore.h"
 #include "ModuleDescriptorProvisioningService.h"
@@ -82,7 +83,7 @@ static BoardIdentityStore boardIdentityStore(boardIdentityEeprom);
 static BoardPortMapStore boardPortMapStore(boardIdentityEeprom);
 static BoardIdentityResolver boardIdentityResolver(
     boardIdentityStore, buildFallbackBoardProfileId(), &boardPortMapStore);
-static BoardProvisioningService boardProvisioningService(boardIdentityStore, &boardPortMapStore);
+static BoardProvisioningService boardProvisioningService(boardIdentityStore, &boardPortMapStore, TargetGpio::HardwareTargetId);
 static IdentityEeprom24LC32 slotAModuleEeprom(
     i2cBusManager, ModuleDiscoveryService::SlotAEepromAddress, EnvNodeIdentityI2C.bus);
 static IdentityEeprom24LC32 slotBModuleEeprom(
@@ -193,6 +194,7 @@ static OTAService otaService(logger, runtimeManager);
 #endif
 static WebService webService(logger, configurationService, valueRuntime, wifiService, mqttService, timeService, localeFormatter, sensorManager, actuatorRuntime, controllerRuntime, measurementSnapshotCache, recentLogStore, homeAssistantDiscoveryPublisher, runtimeManager, otaService, i2cBusManager, boardIdentityResolver.resolution(), boardProvisioningService, moduleDiscoveryService, moduleDescriptorProvisioningService, &boostTestController);
 static Application app(logger, configurationService, wifiService, webService, mqttService, timeService, sensorManager, actuatorRuntime, controllerRuntime, runtimeManager, homeAssistantDiscoveryPublisher, mqttMessageRouter, actuatorMqttAdapter, actuatorStatePublisher, controllerMqttAdapter, controllerStatePublisher, mqttDescriptionPublisher, displayService, valueMqttAdapter, valueStatePublisher);
+static bool provisioningStarted = false;
 static bool normalRuntimeStarted = false;
 
 } // namespace
@@ -218,6 +220,14 @@ void setupEnvNodeFirmware() {
         logger.infof("Board port map minimum firmware=%u.%u.%u runtime=%s",
             minimum.major, minimum.minor, minimum.patch,
             identityResolution.normalRuntimeAllowed ? "allowed" : "blocked");
+    }
+    if (identityResolution.source == BoardIdentitySource::Provisioning) {
+        logger.warn("Board provisioning required at /hardware. Normal runtime disabled until restart.");
+        configurationService.loadConfiguration();
+        wifiService.begin();
+        webService.begin();
+        provisioningStarted = true;
+        return;
     }
     if (!identityResolution.normalRuntimeAllowed
         || !(boardIdentityResolver.portMap() ? selectCurrentBoardPortMap(*boardIdentityResolver.portMap())
@@ -290,6 +300,11 @@ void setupEnvNodeFirmware() {
 }
 
 void loopEnvNodeFirmware() {
+    if (provisioningStarted) {
+        wifiService.loop();
+        webService.loop();
+        return;
+    }
     if (normalRuntimeStarted) {
         const uint32_t applicationStartUs=micros();
         static const bool allowProbeSupply = !wasBrownoutReset();

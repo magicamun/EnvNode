@@ -1,5 +1,6 @@
 // EnvNode: see repository LICENSE.
 #pragma once
+#include "HardwareTargets.generated.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -31,10 +32,14 @@ struct FirmwareTarget {
 // .rodata_custom_desc. The build verifies this location in the exported BIN.
 constexpr size_t FirmwareTargetOffset = 24 + 8 + 256;
 constexpr size_t FirmwareTargetSize = 16;
-constexpr size_t FirmwareHeaderBytes = FirmwareTargetOffset + FirmwareTargetSize;
+constexpr size_t FirmwareHardwareOffset = FirmwareTargetOffset + FirmwareTargetSize;
+constexpr size_t FirmwareHardwareSize = sizeof(ENVNODE_OTA_TARGET_MARKER);
+static_assert(FirmwareHardwareSize == 8, "Unexpected OTA hardware marker");
+constexpr size_t FirmwareDescriptorSize = FirmwareTargetSize + FirmwareHardwareSize;
+constexpr size_t FirmwareHeaderBytes = FirmwareTargetOffset + FirmwareDescriptorSize;
 static_assert(sizeof(ENVNODE_DEVICE_MARKER) == FirmwareTargetSize &&
               sizeof(ENVNODE_TESTER_MARKER) == FirmwareTargetSize, "Invalid OTA marker length");
-extern "C" const char envnodeOtaTarget[FirmwareTargetSize];
+extern "C" const char envnodeOtaTarget[FirmwareDescriptorSize];
 
 inline const char* firmwareType(const char* marker) {
     if (!memcmp(marker, ENVNODE_DEVICE_MARKER, FirmwareTargetSize)) return "EnvNode";
@@ -55,7 +60,7 @@ inline FirmwareTarget imageFirmwareTarget(const uint8_t* data, size_t length) {
     return {type, chip};
 }
 
-enum class FirmwareUploadDecision { Accept, InvalidImage, WrongChip, ConfirmationRequired };
+enum class FirmwareUploadDecision { Accept, InvalidImage, WrongChip, WrongHardware, ConfirmationRequired };
 
 inline FirmwareUploadDecision checkFirmwareUpload(const uint8_t* data, size_t length,
                                                   const char* confirmedType) {
@@ -63,6 +68,8 @@ inline FirmwareUploadDecision checkFirmwareUpload(const uint8_t* data, size_t le
     const char* installed = firmwareType(envnodeOtaTarget);
     if (!target.type || !installed) return FirmwareUploadDecision::InvalidImage;
     if (target.chip != InstalledFirmwareChip) return FirmwareUploadDecision::WrongChip;
+    if (memcmp(data + FirmwareHardwareOffset, ENVNODE_OTA_TARGET_MARKER, FirmwareHardwareSize))
+        return FirmwareUploadDecision::WrongHardware;
     if (strcmp(target.type, installed) && (!confirmedType || strcmp(target.type, confirmedType)))
         return FirmwareUploadDecision::ConfirmationRequired;
     return FirmwareUploadDecision::Accept;

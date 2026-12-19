@@ -8,6 +8,7 @@ struct PortMapGpio { uint8_t pin = 0, capabilities = 0; };
 struct PortMapI2c { uint8_t bus = 0, sda = 0, scl = 0; };
 struct PortMapSlot { uint8_t slot = 0, address = 0, aux1 = 0, aux2 = 0, cs = 0; bool fiveVolt = false; };
 struct BoardPortMap {
+    uint16_t hardwareTargetId = 0;
     uint8_t profileId = 0;
     BoardRevision revision = {};
     BoardSerialNumber serial = {};
@@ -27,7 +28,7 @@ public:
     static bool encode(const BoardPortMap&, uint8_t*, size_t, size_t&);
     static bool decode(const uint8_t*, size_t, BoardPortMap&);
 };
-enum class BoardPortMapStatus : uint8_t { Valid, NotProvisioned, Unavailable, Corrupt, InvalidMap, WriteFailed, VerificationFailed };
+enum class BoardPortMapStatus : uint8_t { Valid, NotProvisioned, Unavailable, ReprovisionRequired, Corrupt, InvalidMap, WriteFailed, VerificationFailed };
 struct BoardPortMapResult { BoardPortMapStatus status = BoardPortMapStatus::NotProvisioned; uint32_t generation = 0; };
 class BoardPortMapStore {
 public:

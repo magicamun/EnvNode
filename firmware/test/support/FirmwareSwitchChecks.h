@@ -12,6 +12,7 @@ static void checkFirmwareSwitch(WebServer& server, OTAService& ota,
         upload.status=status;
         server.uploadEvent("/firmware/upload");
     };
+    memcpy(upload.buf+FirmwareHardwareOffset,ENVNODE_OTA_TARGET_MARKER,FirmwareHardwareSize);
     auto submit=[&](const char* marker, uint16_t chip, const char* confirmation, size_t length){
         server.arguments["switchTo"]=confirmation;
         upload.buf[0]=0xe9;
@@ -37,6 +38,14 @@ static void checkFirmwareSwitch(WebServer& server, OTAService& ota,
     rejected();
     submit(otherMarker,0,otherType,303);
     rejected();
+    submit(otherMarker,0,otherType,FirmwareHeaderBytes-1);
+    rejected();
+    upload.buf[FirmwareHardwareOffset+6]='2';
+    submit(otherMarker,0,otherType,512);
+    rejected();
+    submit(envnodeOtaTarget,0,installed,512);
+    rejected();
+    upload.buf[FirmwareHardwareOffset+6]='1';
     for(uint16_t chip : {9,256,65535}){
         submit(envnodeOtaTarget,chip,installed,512);
         rejected();

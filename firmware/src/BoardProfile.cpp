@@ -2,6 +2,10 @@
 #include "EnvNodeI2CConfiguration.h"
 #include "GpioCapabilities.h"
 #include "TargetGpio.h"
+#include "AcquisitionModeSelection.h"
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
+#include "AdcChannelMap.h"
+#endif
 #include <initializer_list>
 #include <new>
 #include <cstring>
@@ -36,6 +40,7 @@ struct OwnedBoardProfile {
 };
 }
 bool boardPortMapRuntimeSupported(const BoardPortMap& p,DescriptorSemanticVersion fw) {
+    if (p.hardwareTargetId != TargetGpio::HardwareTargetId) return false;
     const auto& min=p.minimumFirmware;
     if(fw.major<min.major||(fw.major==min.major&&(fw.minor<min.minor||(fw.minor==min.minor&&fw.patch<min.patch))))return false;
     if(!p.gpioCount||p.gpioCount>32||!p.busCount||p.busCount>2||p.slotCount>2)return false;
@@ -43,7 +48,8 @@ bool boardPortMapRuntimeSupported(const BoardPortMap& p,DescriptorSemanticVersio
     bool identityBus=false;
     for(size_t i=0;i<p.gpioCount;++i){const auto& g=p.gpios[i];
         const auto caps = static_cast<GpioCapability>(g.capabilities);
-        if (!g.capabilities || (g.capabilities & ~31)
+        if (!g.capabilities || (g.capabilities & ~63)
+            || (hasGpioCapabilities(caps, GpioCapability::SctInput) && !hasGpioCapabilities(caps, GpioCapability::AnalogInput))
             || !usablePin(g.pin, hasGpioCapabilities(caps, GpioCapability::DigitalOutput))
             || (hasGpioCapabilities(caps, GpioCapability::InternalPullup) && !supportsInternalPullup(g.pin))
             || (hasGpioCapabilities(caps, GpioCapability::AnalogInput) && !supportsAnalogInput(g.pin))
@@ -95,10 +101,14 @@ bool selectCurrentBoardPortMap(const BoardPortMap& p) {
 }
 
 bool supportsSctPort(uint8_t pin) {
-    if (pin==34 || pin==35) return true;
-    const auto* gpio=BoardCapabilities::current().gpio(GpioResource(pin));
-    return gpio && ((pin==36 && !strcmp(gpio->displayName,"ADC3")) ||
-        (pin==39 && !strcmp(gpio->displayName,"ADC4")));
+#if ENVNODE_SCT_MODE != ENVNODE_SCT_OFF
+    const auto* gpio = BoardCapabilities::current().gpio(GpioResource(pin));
+    AdcChannel adc{};
+    return gpio && hasGpioCapabilities(gpio->capabilities, GpioCapability::AnalogInput | GpioCapability::SctInput)
+        && resolveAdcChannel(pin, adc) && adc.unit == 1;
+#else
+    return false;
+#endif
 }
 
 const BoardProfile& currentBoardProfile() {
