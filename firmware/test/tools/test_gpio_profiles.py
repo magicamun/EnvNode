@@ -7,14 +7,24 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 import generate_hardware_profiles as profiles
-from gpio_platforms import TargetReservations
+
+CLASSIC = profiles.TARGETS['classic-devkitc-wroom-38']
 
 
 class GpioProfilesTest(unittest.TestCase):
+    def test_existing_identity_wiring(self):
+        for record in profiles.records():
+            p = record['provisioning']
+            self.assertEqual(('I2C0', 0x50), (p['identityBus'], p['identityAddress']))
+            target = profiles.TARGETS[record['hardwareTarget']]
+            self.assertEqual([(target.sda, target.scl)], [(b['sda'], b['scl'])
+                                                        for b in p['i2cBuses'] if b['bus'] == 'I2C0'])
+
     def setUp(self):
         self.record = {
-            'id': 'probe',
+            'id': 'probe', 'hardwareTarget': CLASSIC.id,
             'provisioning': {
+                'identityBus': 'I2C0', 'identityAddress': 0x50,
                 'gpios': [{'gpio': 4, 'capabilities': ['GpioCapability::DigitalInput']}],
                 'i2cBuses': [{'bus': 'I2C0', 'sda': 21, 'scl': 22}],
                 'moduleSlots': [{'slot': 'A', 'aux1': 34, 'aux2': 35, 'cs': 5}],
@@ -24,13 +34,13 @@ class GpioProfilesTest(unittest.TestCase):
         self.p = self.record['provisioning']
 
     def test_all_profiles_and_unused_pins(self):
-        records = profiles.records()
+        records = [r for r in profiles.records() if r['hardwareTarget'] == CLASSIC.id]
         report = profiles.gpio_matrix(records)
         used = set()
         for record in records:
             self.assertIn(f"`{record['id']}`", report)
             used.update(profiles.gpio_roles(record))
-        self.assertEqual({0, 2, 12}, profiles.CLASSIC.allowed - used)
+        self.assertEqual({0, 2, 12}, CLASSIC.allowed - used)
 
     def test_input_only_allowed_for_aux_miso_and_input(self):
         self.p['gpios'][0]['gpio'] = 39
@@ -58,82 +68,81 @@ class GpioProfilesTest(unittest.TestCase):
                     item[key] = old
 
     def test_classic_b9_baseline(self):
-        classic = profiles.CLASSIC
-        self.assertEqual(set(range(40)) - {20, 24, 28, 29, 30, 31}, classic.inputs)
-        self.assertEqual(classic.inputs - set(range(34, 40)), classic.outputs)
-        self.assertEqual(classic.outputs, classic.pullups)
-        self.assertEqual(set(range(32, 40)), classic.analog)
-        self.assertEqual(classic.inputs - {1, 3, 6, 7, 8, 9, 10, 11, 37, 38},
+        classic = CLASSIC
+        self.assertEqual(set(range(40)) - {20, 24, 28, 29, 30, 31}, classic.processor.inputs)
+        self.assertEqual(classic.processor.inputs - set(range(34, 40)), classic.processor.outputs)
+        self.assertEqual(classic.processor.outputs, classic.processor.pullups)
+        self.assertEqual(set(range(32, 40)), classic.processor.analog)
+        self.assertEqual(classic.processor.inputs - {1, 3, 6, 7, 8, 9, 10, 11, 37, 38},
                          classic.allowed)
 
     def test_gpio20_is_absent_without_target_reservations(self):
-        other = replace(profiles.CLASSIC, target=TargetReservations(frozenset(), frozenset(), frozenset()))
+        other = replace(CLASSIC, not_exposed=frozenset(), reserved={})
         self.p['gpios'][0]['gpio'] = 20
         with self.assertRaisesRegex(ValueError, 'GPIO 20 .*invalid Classic GPIO'):
-            profiles.gpio_roles(self.record, other)
+            profiles.gpio_roles(self.record, {other.id: other})
 
     def test_devkitc_reservations_can_change_without_changing_chip(self):
-        classic = profiles.CLASSIC
-        self.assertEqual({1, 3}, classic.target.uart0)
-        self.assertEqual(set(range(6, 12)), classic.target.spi_flash)
-        self.assertEqual({37, 38}, classic.target.not_exposed)
-        other = replace(classic, target=replace(classic.target, not_exposed=frozenset()))
+        classic = CLASSIC
+        self.assertEqual({1, 3}, classic.reserved['uart0'])
+        self.assertEqual(set(range(6, 12)), classic.reserved['spiFlash'])
+        self.assertEqual({37, 38}, classic.not_exposed)
+        other = replace(classic, not_exposed=frozenset())
         self.assertEqual(classic.allowed | {37, 38}, other.allowed)
         self.p['gpios'][0]['gpio'] = 37
-        self.assertIn(37, profiles.gpio_roles(self.record, other))
+        self.assertIn(37, profiles.gpio_roles(self.record, {other.id: other}))
         with self.assertRaisesRegex(ValueError, 'outside B9'):
-            profiles.gpio_roles(self.record, classic)
+            profiles.gpio_roles(self.record, {classic.id: classic})
 
     def test_reserved_and_nonexistent_are_distinguished(self):
         for pin in range(256):
             output = pin < 34
             self.p['gpios'][0]['gpio'] = pin
-            if pin not in profiles.CLASSIC.inputs:
+            if pin not in CLASSIC.processor.inputs:
                 with self.assertRaisesRegex(ValueError, 'invalid Classic GPIO'):
                     profiles.gpio_roles(self.record)
-            elif pin not in profiles.CLASSIC.allowed:
+            elif pin not in CLASSIC.allowed:
                 with self.assertRaisesRegex(ValueError, 'outside B9'):
                     profiles.gpio_roles(self.record)
             else:
                 self.assertIn(pin, profiles.gpio_roles(self.record))
-                self.assertEqual(output, pin in profiles.CLASSIC.outputs)
+                self.assertEqual(output, pin in CLASSIC.processor.outputs)
 
     def test_alternate_pin_range_and_policy_in_both_reports(self):
-        classic = profiles.CLASSIC
-        other = replace(classic, name='Probe', policy='Test',
-                        inputs=classic.inputs | {48})
+        classic = CLASSIC
+        other = replace(classic, policy='Test', processor=replace(classic.processor,
+                        name='Probe', inputs=classic.processor.inputs | {48}))
         self.p['gpios'][0]['gpio'] = 48
         with self.assertRaisesRegex(ValueError, 'invalid Classic GPIO'):
             profiles.gpio_roles(self.record)
-        matrix = profiles.gpio_matrix([self.record], other)
+        matrix = profiles.gpio_matrix([self.record], {other.id: other})
         self.assertIn('| Chip | Test |', matrix)
         self.assertIn('| 48 | I | I | I |', matrix)
-        nc, conflicts = profiles.gpio_nc_report([self.record], other)
+        nc, conflicts = profiles.gpio_nc_report([self.record], {other.id: other})
         self.assertIn('| 48 | ?+P |', nc)
         self.assertFalse(conflicts)
 
     def test_analog_is_a_set_not_a_threshold(self):
-        other = replace(profiles.CLASSIC, analog=frozenset({4}))
+        other = replace(CLASSIC, processor=replace(CLASSIC.processor, analog=frozenset({4})))
         self.p['gpios'][0]['capabilities'] = ['GpioCapability::AnalogInput']
-        self.assertEqual(['A'], profiles.gpio_roles(self.record, other)[4])
+        self.assertEqual(['A'], profiles.gpio_roles(self.record, {other.id: other})[4])
         self.p['gpios'][0]['gpio'] = 32
         with self.assertRaisesRegex(ValueError, 'analog range'):
-            profiles.gpio_roles(self.record, other)
+            profiles.gpio_roles(self.record, {other.id: other})
 
     def test_pullup_independent_of_output(self):
-        other = replace(profiles.CLASSIC, outputs=profiles.CLASSIC.outputs - {4})
+        other = replace(CLASSIC, processor=replace(CLASSIC.processor, outputs=CLASSIC.processor.outputs - {4}))
         self.p['gpios'][0]['capabilities'] = ['GpioCapability::InternalPullup']
-        self.assertEqual(['P'], profiles.gpio_roles(self.record, other)[4])
+        self.assertEqual(['P'], profiles.gpio_roles(self.record, {other.id: other})[4])
         self.p['gpios'][0]['capabilities'] = ['GpioCapability::DigitalOutput']
         with self.assertRaisesRegex(ValueError, 'input-only'):
-            profiles.gpio_roles(self.record, other)
+            profiles.gpio_roles(self.record, {other.id: other})
 
     def test_generation_checks_policy_with_and_without_preloaded_records(self):
-        target = replace(profiles.CLASSIC.target, not_exposed=frozenset({5}))
-        other = replace(profiles.CLASSIC, policy='Test', target=target)
+        other = replace(CLASSIC, policy='Test', not_exposed=frozenset({5}))
         for records in (None, profiles.records()):
             with self.assertRaisesRegex(ValueError, 'GPIO 5 .*outside Test'):
-                profiles.generate(records, other)
+                profiles.generate(records, {other.id: other})
 
     def test_invalid_capability_declarations(self):
         for names in ([], ['DigitalOutput'], ['GpioCapability::Unknown'],

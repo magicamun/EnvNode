@@ -9,16 +9,36 @@ import importlib.util
 from pathlib import Path
 
 if __package__:
-    from .gpio_platforms import CLASSIC
+    from .hardware_targets import HEADER_PATH, load_targets, target_header
 else:
-    from gpio_platforms import CLASSIC
+    from hardware_targets import HEADER_PATH, load_targets, target_header
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADER = '// EnvNode: see repository LICENSE. Generated; do not edit.\n'
 ORDER = [('EnvNodeMainboard','0.3'),('EnvNodeWeather','0.2'),('EnvNodeMini','0.8'),('EnvNodeWeather','0.3'),('EnvNodeMini','0.9'),('EnvNodeMini','0.10'),('EnvNodeWeather','0.4')]
 
-def gpio_roles(record, platform=CLASSIC):
+TARGETS = load_targets()
+
+
+def resolve_target(record, targets):
+    key = record.get('hardwareTarget')
+    if not isinstance(key, str) or key not in targets:
+        raise ValueError(f"{record['id']}: unknown hardware target {key!r}")
+    return targets[key]
+
+
+def target_groups(profiles, targets):
+    groups = {}
+    for record in profiles:
+        key = resolve_target(record, targets).id
+        groups.setdefault(key, []).append(record)
+    return groups
+
+
+def gpio_roles(record, targets=TARGETS):
     """Check pin directions like boardPortMapRuntimeSupported, retaining shared roles."""
+    target = resolve_target(record, targets)
+    platform = target.processor
     roles = {}
 
     def add(pin, role, output):
@@ -27,8 +47,8 @@ def gpio_roles(record, platform=CLASSIC):
             raise ValueError(f"{context}: invalid {platform.name} GPIO")
         if output and pin not in platform.outputs:
             raise ValueError(f"{context}: {platform.name} GPIO is input-only")
-        if pin not in platform.allowed:
-            raise ValueError(f"{context}: outside {platform.policy} port-map permissions")
+        if pin not in target.allowed:
+            raise ValueError(f"{context}: outside {target.policy} port-map permissions")
         roles.setdefault(pin, []).append(role)
 
     p = record['provisioning']
@@ -41,15 +61,22 @@ def gpio_roles(record, platform=CLASSIC):
         if not caps or len(caps) != len(names) or not caps.issubset(codes):
             raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: invalid capabilities")
         if 'AnalogInput' in caps and type(gpio['gpio']) is int and gpio['gpio'] not in platform.analog:
-            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside {platform.policy} analog range")
+            raise ValueError(f"{record['id']} GPIO {gpio['gpio']}: outside {target.policy} analog range")
         label = ''.join(code for cap, code in codes.items() if cap in caps)
         pin = gpio['gpio']
         add(pin, label, 'DigitalOutput' in caps)
         if 'InternalPullup' in caps and pin not in platform.pullups:
             raise ValueError(f"{record['id']} GPIO {pin} ({label}): no internal pull-up")
+    buses = [b['bus'] for b in p['i2cBuses']]
+    if any(bus not in ('I2C0', 'I2C1') for bus in buses) or buses.count('I2C1') > 1:
+        raise ValueError(f"{record['id']}: invalid or duplicate I2C bus")
     for bus in p['i2cBuses']:
         for key in ('sda', 'scl'):
             add(bus[key], f"{bus['bus']}.{key.upper()}", True)
+    identity = [(b['sda'], b['scl']) for b in p['i2cBuses'] if b['bus'] == 'I2C0']
+    if (p.get('identityBus') != 'I2C0' or type(p.get('identityAddress')) is not int
+            or p['identityAddress'] != 0x50 or identity != [(target.sda, target.scl)]):
+        raise ValueError(f"{record['id']}: identity I2C0 does not match {target.id} at 0x50")
     for slot in p['moduleSlots']:
         for key in ('aux1', 'aux2', 'cs'):
             add(slot[key], f"{slot['slot']}.{key.upper()}", key == 'cs')
@@ -58,28 +85,35 @@ def gpio_roles(record, platform=CLASSIC):
     return roles
 
 
-def gpio_matrix(profiles, platform=CLASSIC):
+def gpio_matrix(profiles, targets=TARGETS):
+    groups = target_groups(profiles, targets)
+    return '\n\n'.join((f'## {key}\n\n' if len(groups) > 1 else '') +
+                        _gpio_matrix(records, targets, targets[key]) for key, records in groups.items())
+
+
+def _gpio_matrix(profiles, targets, target):
+    platform = target.processor
     columns, groups = [], []
     for record in profiles:
-        roles = gpio_roles(record, platform)
+        roles = gpio_roles(record, targets)
         if roles not in columns:
             columns.append(roles)
             groups.append([])
         groups[columns.index(roles)].append(record['id'])
     used = set().union(*columns)
     labels = [f"G{i+1}" for i in range(len(groups))]
-    lines = [f'| GPIO | Chip | {platform.policy} | ' + ' | '.join(labels) + ' |',
+    lines = [f'| GPIO | Chip | {target.policy} | ' + ' | '.join(labels) + ' |',
              '| ---: | --- | --- |' + ' --- |' * len(columns)]
     for pin in sorted(platform.inputs):
         chip = 'IO' if pin in platform.outputs else 'I'
         cells = [', '.join(c.get(pin, [])) or '–' for c in columns]
-        lines.append(f"| {pin} | {chip} | {chip if pin in platform.allowed else '–'} | " +
+        lines.append(f"| {pin} | {chip} | {chip if pin in target.allowed else '–'} | " +
                      ' | '.join(cells) + ' |')
     lines.append('')
     for label, ids in zip(labels, groups):
         lines.append(f"- **{label}** " + ', '.join(f"`{name}`" for name in ids))
-    unused = ', '.join(map(str, sorted(platform.allowed - used))) or 'keine'
-    lines.extend(['', f"Belegt sind {len(used)} von {len(platform.allowed)} GPIOs. "
+    unused = ', '.join(map(str, sorted(target.allowed - used))) or 'keine'
+    lines.extend(['', f"Belegt sind {len(used)} von {len(target.allowed)} GPIOs. "
                   f"Unbelegt bleiben {unused}."])
     return '\n'.join(lines)
 
@@ -101,12 +135,22 @@ def socket_nc_gpios(record):
     return pins
 
 
-def gpio_nc_report(profiles, platform=CLASSIC):
+def gpio_nc_report(profiles, targets=TARGETS):
+    groups = target_groups(profiles, targets)
+    matrices, conflicts = [], []
+    for key, records in groups.items():
+        matrix, errors = _gpio_nc_report(records, targets, targets[key].processor)
+        matrices.append((f'## {key}\n\n' if len(groups) > 1 else '') + matrix)
+        conflicts.extend(errors)
+    return '\n\n'.join(matrices), conflicts
+
+
+def _gpio_nc_report(profiles, targets, platform):
     columns, conflicts = [], []
     pins = set(platform.inputs)
     for record in profiles:
         nc = socket_nc_gpios(record)
-        roles = gpio_roles(record, platform)
+        roles = gpio_roles(record, targets)
         columns.append((nc, roles))
         if nc is None:
             continue
@@ -136,7 +180,7 @@ def gpio_nc_report(profiles, platform=CLASSIC):
     return '\n'.join(lines), conflicts
 
 
-def records(platform=CLASSIC):
+def records(targets=TARGETS):
     values = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
     values.sort(key=lambda r: ORDER.index((r['boardProfile'],r['identityRevision'])) if (r['boardProfile'],r['identityRevision']) in ORDER else len(ORDER))
     ids, identities = set(), set()
@@ -150,8 +194,7 @@ def records(platform=CLASSIC):
         if len(version)!=3 or any(not x.isdigit() or int(x)>65535 for x in version):
             raise ValueError('Invalid runtime version')
         p = r['provisioning']
-        if p['identityBus']!='I2C0' or p['identityAddress']!=0x50: raise ValueError('Invalid identity bus')
-        gpio_roles(r, platform)
+        gpio_roles(r, targets)
         gpios = [g['gpio'] for g in p['gpios']]
         if len(gpios)!=len(set(gpios)): raise ValueError('Duplicate GPIO in '+r['id'])
         test = r['testing']
@@ -227,10 +270,10 @@ def validate_module_slots(record):
                                  f"(A GPIO {a[role]}, B GPIO {b[role]})")
 
 
-def generate(profiles=None, platform=CLASSIC):
+def generate(profiles=None, targets=TARGETS):
     if profiles is None:
-        profiles = records(platform)
-    _, conflicts = gpio_nc_report(profiles, platform)
+        profiles = records(targets)
+    _, conflicts = gpio_nc_report(profiles, targets)
     if conflicts:
         raise ValueError('GPIO conflict: ' + '\nGPIO conflict: '.join(conflicts))
     for record in profiles:
@@ -268,7 +311,7 @@ def generate(profiles=None, platform=CLASSIC):
         map_name=r['id']+'.'+map_hash+'.portmap.cbor'
         outputs['docs/site/assets/hardware/v1/'+map_name]=data
         identity+=f'    {{static_cast<BoardProfileId>({r["boardProfileId"]}),{json.dumps(r["name"])},{rev},{version},{image},{symbol}PortMap,sizeof({symbol}PortMap)}} ,\n'
-        public={k:v for k,v in r.items() if k!='testGeneration'}
+        public={k:v for k,v in r.items() if k not in ('testGeneration', 'hardwareTarget')}
         content=json.dumps(public,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n'
         digest=hashlib.sha256(content.encode()).hexdigest()
         name=r['id']+'.'+digest+'.json'
@@ -313,12 +356,14 @@ def generate(profiles=None, platform=CLASSIC):
     spec = importlib.util.spec_from_file_location('browser_profiles', ROOT/'firmware/scripts/generate_browser_profile_assets.py')
     browser_profiles = importlib.util.module_from_spec(spec);spec.loader.exec_module(browser_profiles)
     outputs.update({str(path.relative_to(ROOT)): content for path,content in browser_profiles.generate().items()})
+    outputs[HEADER_PATH] = target_header(targets)
     return outputs
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true')
+    mode.add_argument('--targets-only', action='store_true', help='Write only the C++ hardware target header')
     mode.add_argument('--gpio-matrix', action='store_true',
                       help='Validate GPIO assignments and print Markdown without writing files')
     mode.add_argument('--gpio-nc-matrix', action='store_true',
@@ -329,6 +374,9 @@ if __name__=='__main__':
                       help='Check module slot declarations without writing files')
     args = parser.parse_args()
     profiles = records()
+    if args.targets_only:
+        (ROOT / HEADER_PATH).write_text(target_header(TARGETS))
+        raise SystemExit(0)
     if args.gpio_matrix:
         print(gpio_matrix(profiles))
         raise SystemExit(0)

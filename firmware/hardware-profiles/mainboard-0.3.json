@@ -3,6 +3,7 @@
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "mainboard-0.3",
   "name": "EnvNode Mainboard",
+  "hardwareTarget": "classic-devkitc-wroom-38",
   "boardProfile": "EnvNodeMainboard",
   "boardProfileId": 0,
   "identityRevision": "0.3",

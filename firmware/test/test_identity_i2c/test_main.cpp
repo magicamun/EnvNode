@@ -6,6 +6,11 @@
 #include "BoardProfile.h"
 #include <cstring>
 using namespace EnvNode;
+#ifdef ENVNODE_TEST_IDENTITY_SDA
+constexpr uint8_t ExpectedSda = 16, ExpectedScl = 17;
+#else
+constexpr uint8_t ExpectedSda = 21, ExpectedScl = 22;
+#endif
 HardwareSerial Serial;
 void HardwareSerial::begin(unsigned long) {}
 void HardwareSerial::println(const char*) {}
@@ -25,8 +30,8 @@ void test_identity_eeprom_starts_on_configured_i2c0() {
     Logger logger;
     I2CBusManager buses(logger);
     TEST_ASSERT_TRUE(buses.beginIdentityBus());
-    TEST_ASSERT_EQUAL(ENVNODE_IDENTITY_SDA, Wire.sda);
-    TEST_ASSERT_EQUAL(ENVNODE_IDENTITY_SCL, Wire.scl);
+    TEST_ASSERT_EQUAL(ExpectedSda, Wire.sda);
+    TEST_ASSERT_EQUAL(ExpectedScl, Wire.scl);
     TEST_ASSERT_EQUAL(0, Wire1.begins);
     IdentityEeprom24LC32 eeprom(buses, 0x50, EnvNodeIdentityI2C.bus);
     uint8_t byte = 0;
@@ -49,14 +54,14 @@ void test_port_map_requires_matching_i2c0_even_when_listed_second() {
     map.buses[0].scl = 26;
     auto& identity = map.buses[1];
     identity.bus = 0;
-    identity.sda = ENVNODE_IDENTITY_SDA;
-    identity.scl = ENVNODE_IDENTITY_SCL;
+    identity.sda = ExpectedSda;
+    identity.scl = ExpectedScl;
     TEST_ASSERT_TRUE(boardPortMapRuntimeSupported(map, map.minimumFirmware));
-    identity.sda = ENVNODE_IDENTITY_SCL;
-    identity.scl = ENVNODE_IDENTITY_SDA;
+    identity.sda = ExpectedScl;
+    identity.scl = ExpectedSda;
     TEST_ASSERT_FALSE(boardPortMapRuntimeSupported(map, map.minimumFirmware));
-    identity.sda = ENVNODE_IDENTITY_SDA;
-    identity.scl = ENVNODE_IDENTITY_SCL;
+    identity.sda = ExpectedSda;
+    identity.scl = ExpectedScl;
     identity.bus = 1;
     map.buses[0].bus = 0;
     TEST_ASSERT_FALSE(boardPortMapRuntimeSupported(map, map.minimumFirmware));

@@ -3,6 +3,7 @@
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "sense-uno-0.5-pcb0.5",
   "name": "EnvNode Sense Uno",
+  "hardwareTarget": "classic-devkitc-wroom-38",
   "boardProfile": "EnvNodeWeather",
   "boardProfileId": 1,
   "identityRevision": "0.5",

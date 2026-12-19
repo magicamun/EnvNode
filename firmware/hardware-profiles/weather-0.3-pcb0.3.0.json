@@ -3,6 +3,7 @@
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "weather-0.3-pcb0.3.0",
   "name": "EnvNode Weather",
+  "hardwareTarget": "classic-devkitc-wroom-38",
   "boardProfile": "EnvNodeWeather",
   "boardProfileId": 1,
   "identityRevision": "0.3",

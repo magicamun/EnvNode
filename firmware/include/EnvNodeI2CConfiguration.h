@@ -7,7 +7,11 @@
 namespace EnvNode {
 // Available before the EEPROM identifies the active EnvNode board profile.
 constexpr I2CBusConfiguration EnvNodeIdentityI2C = {
-    I2CBus::I2C0, ENVNODE_IDENTITY_SDA, ENVNODE_IDENTITY_SCL
+#if !defined(ARDUINO_ARCH_ESP32) && defined(ENVNODE_TEST_IDENTITY_SDA)
+    I2CBus::I2C0, ENVNODE_TEST_IDENTITY_SDA, ENVNODE_TEST_IDENTITY_SCL
+#else
+    I2CBus::I2C0, TargetGpio::IdentitySda, TargetGpio::IdentityScl
+#endif
 };
 static_assert(EnvNodeIdentityI2C.sda != EnvNodeIdentityI2C.scl,
               "Identity SDA and SCL must be distinct");

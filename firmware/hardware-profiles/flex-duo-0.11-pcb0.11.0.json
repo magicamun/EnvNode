@@ -3,6 +3,7 @@
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "flex-duo-0.11-pcb0.11.0",
   "name": "EnvNode Flex Duo",
+  "hardwareTarget": "classic-devkitc-wroom-38",
   "boardProfile": "EnvNodeMini",
   "boardProfileId": 2,
   "identityRevision": "0.11",

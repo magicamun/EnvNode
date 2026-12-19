@@ -214,14 +214,13 @@ int main() {
             self.assertEqual(len(rows), 256)
             for pin, row in enumerate(rows):
                 adc = chip.adc_channel(pin)
-                analog = chip.analog if chip is CLASSIC else chip.adc[0]
                 expected = (pin in chip.inputs, pin in chip.outputs, pin in chip.pullups,
-                            pin in analog, adc is not None, *(adc or (0, 0)))
+                            pin in chip.analog, adc is not None, *(adc or (0, 0)))
                 self.assertEqual(tuple(map(int, row.split())), expected, (name, pin))
 
     def test_s3_has_no_classic_board_or_sct_fallback(self):
         self.probe('#include "TargetGpio.h"\nint main() {}', "ENVNODE_NATIVE_S3",
-                   "ENVNODE_TARGET_CLASSIC_DEVKITC", error="Select GPIO reservations")
+                   "ENVNODE_TARGET_CLASSIC_DEVKITC_WROOM_38", error="Select GPIO reservations")
         self.probe('#include "AdcChannelMap.h"\nint main() {}', "ENVNODE_NATIVE_S3",
                    error="No SCT ADC channel map")
 
@@ -270,7 +269,7 @@ int main() {{}}
 
     def test_invalid_selection(self):
         source = '#include "ProcessorPlatform.h"\nint main() {}'
-        for flags in ([], ["ENVNODE_TESTER"], ["ENVNODE_TARGET_CLASSIC_DEVKITC"],
+        for flags in ([], ["ENVNODE_TESTER"], ["ENVNODE_TARGET_CLASSIC_DEVKITC_WROOM_38"],
                       ["ENVNODE_NATIVE_CLASSIC", "ENVNODE_NATIVE_S3"],
                       ["ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32C3"],
                       ["ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32", "CONFIG_IDF_TARGET_ESP32S3"],

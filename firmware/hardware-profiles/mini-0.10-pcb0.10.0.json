@@ -3,6 +3,7 @@
   "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
   "id": "mini-0.10-pcb0.10.0",
   "name": "EnvNode Mini",
+  "hardwareTarget": "classic-devkitc-wroom-38",
   "boardProfile": "EnvNodeMini",
   "boardProfileId": 2,
   "identityRevision": "0.10",

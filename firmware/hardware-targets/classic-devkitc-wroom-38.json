@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "license": "LicenseRef-EnvNode-Use-and-Redistribution-1.0",
+  "id": "classic-devkitc-wroom-38",
+  "processor": "esp32",
+  "policy": "B9",
+  "notExposed": [37, 38],
+  "reserved": {
+    "uart0": [1, 3],
+    "spiFlash": [6, 7, 8, 9, 10, 11]
+  },
+  "identityI2C": {"bus": 0, "sda": 21, "scl": 22}
+}
