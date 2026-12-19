@@ -1,11 +1,10 @@
 // EnvNode: see repository LICENSE.
 #pragma once
 #include <stdint.h>
-#if defined(ARDUINO_ARCH_ESP32)
-#include <sdkconfig.h>
-#endif
+#include "DriverSelection.h"
 
-#if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_IDF_TARGET_ESP32)
+// Host tests model a processor but have no physical counter.
+#if defined(ARDUINO_ARCH_ESP32) && ENVNODE_PCNT_DRIVER == ENVNODE_DRIVER_CLASSIC
 #define ENVNODE_HAS_PULSE_COUNTER 1
 #include <driver/pcnt.h>
 #include <soc/pcnt_struct.h>

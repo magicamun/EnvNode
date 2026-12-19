@@ -1,10 +1,12 @@
 // EnvNode: see repository LICENSE.
 #pragma once
+#include "DriverSelection.h"
+
+#if ENVNODE_ADC_CALIBRATION_DRIVER == ENVNODE_DRIVER_CLASSIC
 #include <stdint.h>
 #include <esp_adc_cal.h>
 
 namespace EnvNode {
-#if defined(CONFIG_IDF_TARGET_ESP32)
 // Classic SCT uses ADC1. The default reference applies when no eFuse data is available.
 class AdcCalibration {
 public:
@@ -19,7 +21,7 @@ public:
 private:
     esp_adc_cal_characteristics_t characteristics_{};
 };
+}
 #else
 #error "No ADC calibration selected for this processor"
 #endif
-}

@@ -1,10 +1,12 @@
 // EnvNode: see repository LICENSE.
 #pragma once
+#include "DriverSelection.h"
+
+#if ENVNODE_SCT_DMA_DRIVER == ENVNODE_DRIVER_CLASSIC
 #include <driver/adc.h>
 #include <stdint.h>
 
 namespace EnvNode {
-#if defined(CONFIG_IDF_TARGET_ESP32)
 // One controller owns the Classic ADC1 DMA resources (I2S0).
 class AdcDmaControl {
 public:
@@ -79,7 +81,7 @@ private:
     bool initialized_ = false;
     bool running_ = false;
 };
+}
 #else
 #error "No ADC DMA controller selected for this processor"
 #endif
-}

@@ -12,6 +12,49 @@ from gpio_platforms import CLASSIC, S3
 
 
 class ProcessorTests(unittest.TestCase):
+    def test_unavailable_counter_reports_failure(self):
+        source = '''
+#include "Esp32RainFrequencyInput.cpp"
+#include <cassert>
+#ifdef ENVNODE_HAS_PULSE_COUNTER
+#error Unexpected PCNT backend
+#endif
+int main() {
+    EnvNode::Esp32RainFrequencyInput input;
+    EnvNode::RainFrequencyWindow w;
+    w.fault = EnvNode::RainFrequencyFault::None;
+    assert(!input.begin(4));
+    assert(input.poll(w) == EnvNode::RainFrequencyPoll::Failed);
+    assert(w.fault == EnvNode::RainFrequencyFault::DriverError);
+    input.stop();
+}
+'''
+        self.probe(source, "ENVNODE_NATIVE_CLASSIC")
+        self.probe(source, "ENVNODE_NATIVE_S3")
+        self.probe(source, "ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_ESP32S3")
+
+    def test_s3_rejects_classic_dma(self):
+        for header, component in (("AdcDmaControl", "controller"), ("AdcDmaFormat", "format")):
+            self.probe(f'#include "{header}.h"\nint main() {{}}', "ENVNODE_NATIVE_S3",
+                       "ENVNODE_SCT_DMA", error="No ADC DMA " + component + " selected")
+
+    def test_s3_rejects_classic_calibration(self):
+        self.probe('#include "AdcCalibration.h"\nint main() {}', "ENVNODE_NATIVE_S3",
+                   error="No ADC calibration selected")
+
+    def test_driver_selection(self):
+        for model, sdk, driver in (("CLASSIC", "ESP32", "CLASSIC"), ("S3", "ESP32S3", "NONE")):
+            source = f'''
+#include "DriverSelection.h"
+static_assert(ENVNODE_DRIVER_NONE != ENVNODE_DRIVER_CLASSIC, "ambiguous backend");
+static_assert(ENVNODE_ADC_CALIBRATION_DRIVER == ENVNODE_DRIVER_{driver}, "calibration");
+static_assert(ENVNODE_SCT_DMA_DRIVER == ENVNODE_DRIVER_{driver}, "DMA");
+static_assert(ENVNODE_PCNT_DRIVER == ENVNODE_DRIVER_{driver}, "PCNT");
+int main() {{}}
+'''
+            self.probe(source, "ENVNODE_NATIVE_" + model)
+            self.probe(source, "ARDUINO_ARCH_ESP32", "CONFIG_IDF_TARGET_" + sdk, "ENVNODE_TESTER")
+
     def test_generator_parity(self):
         for name, chip in (("CLASSIC", CLASSIC), ("S3", S3)):
             rows = self.probe(r'''
@@ -67,7 +110,8 @@ int main() {
         with tempfile.TemporaryDirectory() as tmp:
             binary = Path(tmp) / "probe"
             (Path(tmp) / "sdkconfig.h").touch()
-            cmd = ["c++", "-std=c++11", "-I", tmp, "-I", str(FIRMWARE / "include"), "-I", str(FIRMWARE / "lib/EnvNodePlatform/include"),
+            cmd = ["c++", "-std=c++11", "-I", tmp, "-I", str(FIRMWARE / "include"),
+                   "-I", str(FIRMWARE / "src"), "-I", str(FIRMWARE / "lib/EnvNodePlatform/include"),
                    *["-D" + flag for flag in defines], "-x", "c++", "-", "-o", str(binary)]
             result = subprocess.run(cmd, input=source, text=True, capture_output=True)
             if error:
