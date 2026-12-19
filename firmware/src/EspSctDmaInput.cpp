@@ -110,17 +110,21 @@ bool EspSctInput::latest(SctWindow& w){
     }
     // Never wait on the main loop. If the consumer fell behind, discard
     // queued frames and the partial window rather than publishing stale data.
-    alignas(4) uint8_t buf[512];uint32_t bytes;
+    alignas(4) uint8_t buf[512];
     bool discard=uint32_t(now-lastPoll)>=PoolBytes*1000/(Rate*AdcDmaFormat::SampleBytes);
     if (discard) ++result.pollErrors;
     lastPoll=now;
     for(unsigned i=0;i<32;++i){
-        bytes=0;
-        auto ret=adc_digi_read_bytes(buf,sizeof(buf),&bytes,0);
-        if(ret==ESP_ERR_TIMEOUT)break;
-        if(ret!=ESP_OK){++result.readErrors;result.lastReadError=ret;discard=true;break;}
+        const auto block = dma.readAvailable(buf, sizeof(buf));
+        if (block.status == AdcDmaControl::ReadStatus::NoData) break;
+        if (block.status == AdcDmaControl::ReadStatus::Error) {
+            ++result.readErrors;
+            result.lastReadError = block.code;
+            discard = true;
+            break;
+        }
+        const auto bytes = block.bytes;
         if(bytes%AdcDmaFormat::SampleBytes){++result.lengthErrors;discard=true;}
-        if(!bytes)break;
         if(discard)continue;
         for(unsigned j=0;j<bytes;j+=AdcDmaFormat::SampleBytes){
             const auto sample = AdcDmaFormat::decode(buf + j);

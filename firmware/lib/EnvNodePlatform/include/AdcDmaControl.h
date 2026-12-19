@@ -12,6 +12,22 @@ public:
     AdcDmaControl(const AdcDmaControl&) = delete;
     AdcDmaControl& operator=(const AdcDmaControl&) = delete;
 
+    enum class ReadStatus : uint8_t { DataAvailable, NoData, Error };
+    struct ReadResult {
+        ReadStatus status;
+        uint32_t bytes;
+        int code;
+    };
+
+    // Never block the main loop. Only a successful read exposes buffer contents.
+    ReadResult readAvailable(uint8_t* buffer, uint32_t capacity) {
+        uint32_t bytes = 0;
+        const auto code = adc_digi_read_bytes(buffer, capacity, &bytes, 0);
+        if (code == ESP_ERR_TIMEOUT) return {ReadStatus::NoData, 0, code};
+        if (code != ESP_OK) return {ReadStatus::Error, 0, code};
+        return {bytes ? ReadStatus::DataAvailable : ReadStatus::NoData, bytes, code};
+    }
+
     esp_err_t start(uint8_t channel, uint32_t rate, uint32_t poolBytes,
                     adc_digi_output_format_t format) {
         auto err = release();

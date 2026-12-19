@@ -63,9 +63,11 @@ int adc_digi_deinitialize(){calls+='D';++deinits;return deinitError;}
 void esp_adc_cal_characterize(int,int,int,int,esp_adc_cal_characteristics_t*){}
 unsigned esp_adc_cal_raw_to_voltage(unsigned x,esp_adc_cal_characteristics_t*){return x;}
 unsigned sampleChannel=7;
-bool truncateBlock=false;
-int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int){
-    ++reads; *n=0;
+bool truncateBlock=false, emptySuccess=false;
+int adc_digi_read_bytes(uint8_t* b,uint32_t len,uint32_t* n,int timeout){
+    assert(len==512 && timeout==0 && *n==0);
+    ++reads;
+    if(emptySuccess)return ESP_OK;
     if(readError)return readError;
     if(!queued)return ESP_ERR_TIMEOUT;
     unsigned count=std::min(unsigned(queued),len/width);
@@ -149,8 +151,43 @@ void checkDmaControl(){
     assert(calls=="ICSTDICDICSTD");
     tick=0;
 }
+void checkDmaReads(){
+    using namespace EnvNode;
+    EspSctInput probe;
+    SctWindow w;
+    assert(probe.begin(35,200));
+    const int initialReads=reads;
+
+    // Timeout and successful zero-byte read both stop polling without recovery.
+    assert(!probe.latest(w) && reads==initialReads+1);
+    emptySuccess=true;
+    assert(!probe.latest(w) && reads==initialReads+2);
+    emptySuccess=false;
+    assert(!w.readErrors && !w.lengthErrors && !w.timingErrors && !w.recoveryAttempts);
+
+    // One sample beyond the per-poll budget must remain for the next poll.
+    queued=32*(512/width)+1;
+    assert(!probe.latest(w) && reads==initialReads+34 && queued==1);
+    assert(!probe.latest(w) && reads==initialReads+36 && !queued);
+    assert(!w.readErrors && !w.lengthErrors && !w.timingErrors && !w.recoveryAttempts);
+
+    readError=73;
+    assert(probe.latest(w) && reads==initialReads+37);
+    assert(w.readErrors==1 && w.lastReadError==73 && w.timingErrors);
+    readError=0;
+    probe.latest(w);
+    assert(w.recoverySuccesses==1 && reads==initialReads+37);
+
+    // A nonempty partial sample is a length error, not an empty read.
+    truncateBlock=true;
+    queued=1;
+    assert(probe.latest(w) && w.timingErrors);
+    assert(w.lengthErrors==1 && w.readErrors==1 && w.lastReadError==73);
+    truncateBlock=false;
+}
 int main(){using namespace EnvNode;
 checkDmaControl();
+checkDmaReads();
 #ifndef SYNTHETIC_FORMAT
 // Compare all Classic words with the former SDK bitfield access.
 for(unsigned word=0;word<65536;++word){
@@ -248,4 +285,4 @@ struct adc_digi_output_data_t{struct {uint16_t data:12;uint16_t channel:4;} type
                         str(r/"firmware/lib/EnvNodePlatform/include"),
                         str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
-print("DMA control, Classic decoding, synthetic format and recovery checks passed")
+print("DMA control, reads, Classic decoding, synthetic format and recovery checks passed")
