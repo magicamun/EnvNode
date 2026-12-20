@@ -51,10 +51,28 @@
         snapshot = result;
         currentStatus.textContent = statuses[result.status];
         token.value = result.status !== 'Unavailable' ? result.token : '';
+        function field(label, value) {
+          const dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = label; dd.textContent = value || '—';
+          currentFields.appendChild(dt); currentFields.appendChild(dd);
+        }
+        if (requested === 'board') {
+          const version = n => n ? 'v' + n : '';
+          const target = result.hardwareTargetId ? result.hardwareTarget || 'ID ' + result.hardwareTargetId
+            : result.portMapFormat ? (de ? 'Nicht hinterlegt' : 'Not stored') : '';
+          field(de ? 'Identitätsstatus' : 'Identity status', result.identityStatus);
+          field(de ? 'Identitätsformat (ENID)' : 'Identity format (ENID)', version(result.identityFormat));
+          field(de ? 'PortMap-Status' : 'PortMap status', result.portMapStatus === 'ReprovisionRequired'
+            ? (de ? 'Neuprovisionierung erforderlich' : 'Reprovisioning required') : result.portMapStatus);
+          field(de ? 'PortMap-Format' : 'PortMap format', version(result.portMapFormat));
+          field(de ? 'Hardwareziel' : 'Hardware target', target);
+        }
         if (result.status === 'Valid') {
-          for (const [label,value] of [[de?'Hardware':'Hardware',result.name + ' ' + result.revision],['EEPROM-UUID',result.uuid],[de?'Seriennummer':'Serial number',result.serial],[de?'Produktionscharge':'Production batch',result.batch],[de?'Fertigungsdatum':'Production date',result.date]]) {
-            const dt = document.createElement('dt'), dd = document.createElement('dd');dt.textContent=label;dd.textContent=value || '—';currentFields.appendChild(dt);currentFields.appendChild(dd);
-          }
+          field('Hardware', result.name + ' ' + result.revision);
+          field('EEPROM-UUID', result.uuid);
+          field(de ? 'Seriennummer' : 'Serial number', result.serial);
+          field(de ? 'Produktionscharge' : 'Production batch', result.batch);
+          field(de ? 'Fertigungsdatum' : 'Production date', result.date);
           adopt.disabled = false;
         }
       } catch (error) {

@@ -45,7 +45,7 @@ BoardPortMapResult BoardPortMapStore::read(BoardPortMap& map) {
     uint8_t bytes[BoardPortMapCodec::MaximumBytes];
     result.generation=selected.generation;
     if(!storage_.read(Addresses[second?1:0]+24,bytes,selected.length)){result.status=BoardPortMapStatus::Unavailable;return result;}
-    if (!BoardPortMapCodec::decodePayload(bytes, selected.length, map, true)) {
+    if (!BoardPortMapCodec::decodePayload(bytes, selected.length, map, true, &result.formatVersion)) {
         result.status = BoardPortMapStatus::InvalidMap;
     } else {
         result.status = map.hardwareTargetId ? BoardPortMapStatus::Valid : BoardPortMapStatus::ReprovisionRequired;

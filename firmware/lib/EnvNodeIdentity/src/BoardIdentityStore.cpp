@@ -45,6 +45,7 @@ BoardIdentityReadResult BoardIdentityStore::read(bool requireKnownProfile) {
 
     result.status = BoardIdentityCodec::decode(encoded, sizeof(encoded), result.identity, requireKnownProfile);
     if (result.status == BoardIdentityStatus::Valid || result.status == BoardIdentityStatus::UnassignedSerial) {
+        result.formatVersion = encoded[BoardIdentityCodec::FormatOffset];
         const auto uuidStatus = readUuid(result.identity.uuid);
         if (uuidStatus != BoardIdentityStatus::Valid && uuidStatus != BoardIdentityStatus::NotProvisioned)
             result.status = uuidStatus;

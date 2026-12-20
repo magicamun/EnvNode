@@ -45,6 +45,11 @@ bool BoardIdentityStore::snapshot(ProvisioningSnapshot& out) {
     if(!bytes||!capture(storage_,bytes.get(),out,'b'))return false;
     ReadOnlyImage image(bytes.get());BoardIdentityStore identities(image);BoardPortMapStore maps(image);BoardPortMap map;
     const auto identity=identities.read(false);const auto portmap=maps.read(map);
+    out.identityStatus = identity.status;
+    out.identityFormat = identity.formatVersion;
+    out.portMapStatus = portmap.status;
+    out.portMapFormat = portmap.formatVersion;
+    if (portmap.status == BoardPortMapStatus::Valid) out.hardwareTargetId = map.hardwareTargetId;
     out.status=ProvisioningSnapshotStatus::Corrupt;
     if (identity.status == BoardIdentityStatus::NotProvisioned && portmap.status == BoardPortMapStatus::NotProvisioned) {
         if (isBlank(bytes.get())) out.status = ProvisioningSnapshotStatus::Empty;

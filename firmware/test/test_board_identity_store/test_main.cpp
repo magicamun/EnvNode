@@ -152,8 +152,26 @@ void test_readback_failure_and_corruption_are_reported() {
         static_cast<int>(corruptStore.write(MainboardIdentity)));
 }
 
+void test_format_comes_from_validated_record() {
+    MemoryIdentityStorage storage;
+    BoardIdentityStore store(storage);
+    TEST_ASSERT_EQUAL(0, store.read().formatVersion);
+    TEST_ASSERT_EQUAL(BoardIdentityWriteStatus::Success, store.write(MainboardIdentity));
+    TEST_ASSERT_EQUAL(2, store.read().formatVersion);
+    storage.bytes[4] = 1;
+    TEST_ASSERT_EQUAL(0, store.read().formatVersion); // Bad CRC
+    memset(storage.bytes+10, 0, 18);
+    storage.bytes[10] = 7;
+    const auto crc = BoardIdentityCodec::calculateCrc32(storage.bytes, 28);
+    for (unsigned i=0; i<4; ++i) storage.bytes[28+i] = crc >> (8*i);
+    auto legacy = store.read();
+    TEST_ASSERT_EQUAL(1, legacy.formatVersion);
+    TEST_ASSERT_EQUAL_STRING("7", legacy.identity.serialNumber.value);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_format_comes_from_validated_record);
     RUN_TEST(test_read_classifies_blank_and_storage_failure);
     RUN_TEST(test_write_invalidates_magic_writes_body_then_magic_and_reads_back);
     RUN_TEST(test_write_accepts_explicitly_unassigned_serial);

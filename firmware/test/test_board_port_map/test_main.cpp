@@ -302,6 +302,9 @@ void test_blank_board_provisions_only_after_confirmation() {
         memset(m.bytes, fill, sizeof(m.bytes));
         auto boot = resolve(m);
         TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning, boot.source);
+        TEST_ASSERT_EQUAL(0, boot.identityFormat);
+        TEST_ASSERT_EQUAL(0, boot.portMapFormat);
+        TEST_ASSERT_EQUAL(0, boot.hardwareTargetId);
         TEST_ASSERT_FALSE(boot.normalRuntimeAllowed);
         BoardIdentityStore enid(m);
         BoardPortMapStore maps(m);
@@ -352,10 +355,17 @@ void test_old_maps_require_explicit_reprovisioning() {
         TEST_ASSERT_EQUAL(BoardIdentitySource::Provisioning,boot.source);
         TEST_ASSERT_FALSE(boot.normalRuntimeAllowed);
         TEST_ASSERT_NULL(resolver.portMap());
+        TEST_ASSERT_EQUAL(2,boot.identityFormat);
+        TEST_ASSERT_EQUAL(version,boot.portMapFormat);
+        TEST_ASSERT_EQUAL(0,boot.hardwareTargetId);
         ProvisioningSnapshot old;
         TEST_ASSERT_TRUE(writer.snapshot(old));
         TEST_ASSERT_EQUAL(ProvisioningSnapshotStatus::Valid,old.status);
         TEST_ASSERT_EQUAL_STRING("WX04",old.serial);
+        TEST_ASSERT_EQUAL(2,old.identityFormat);
+        TEST_ASSERT_EQUAL(version,old.portMapFormat);
+        TEST_ASSERT_EQUAL(0,old.hardwareTargetId);
+        TEST_ASSERT_EQUAL(BoardPortMapStatus::ReprovisionRequired,old.portMapStatus);
         TEST_ASSERT_EQUAL_STRING(version==2 ? "B42" : "",old.batch);
         TEST_ASSERT_EQUAL_STRING(version==2 ? "2026-10-29" : "",old.date);
         TEST_ASSERT_EQUAL_STRING(old.batch,boot.productionBatch);
@@ -379,6 +389,13 @@ void test_old_maps_require_explicit_reprovisioning() {
         TEST_ASSERT_EQUAL_STRING(old.batch,after.batch);
         TEST_ASSERT_EQUAL_STRING(old.date,after.date);
         TEST_ASSERT_EQUAL_STRING(old.serial,after.serial);
+        const auto reboot = resolve(m);
+        TEST_ASSERT_EQUAL(2,reboot.identityFormat);
+        TEST_ASSERT_EQUAL(3,reboot.portMapFormat);
+        TEST_ASSERT_EQUAL(1,reboot.hardwareTargetId);
+        TEST_ASSERT_EQUAL(3,after.portMapFormat);
+        TEST_ASSERT_EQUAL(1,after.hardwareTargetId);
+        TEST_ASSERT_EQUAL(version,boot.portMapFormat); // Remains the boot-time value.
     }
 }
 void test_invalid_legacy_data_is_never_offered_for_adoption() {

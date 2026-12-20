@@ -5,6 +5,7 @@
 #include "GeneralHeap.h"
 
 #include "BoardIdentityProfiles.h"
+#include "HardwareTargets.generated.h"
 #include "TextUpload.h"
 #include "WebResult.h"
 #include "InstanceUuidWebText.h"
@@ -2988,22 +2989,33 @@ String WebService::renderHardwareOverview() {
     c.reserve(1500);
     const BoardProfile& board = currentBoardProfile();
     const BoardIdentity& identity = boardIdentityResolution_.identity;
-    const bool recordFormatKnown =
-        boardIdentityResolution_.recordStatus == BoardIdentityStatus::Valid
-        || boardIdentityResolution_.recordStatus == BoardIdentityStatus::UnassignedSerial;
+    const auto& records = boardIdentityResolution_;
+    const auto version = [](uint8_t value) {
+        return value ? String("v") + String(static_cast<unsigned>(value)) : String("—");
+    };
+    const char* targetName = hardwareTargetName(records.hardwareTargetId);
+    String target = records.portMapFormat ? uiText(TextId::TargetNotStored) : "—";
+    if (records.hardwareTargetId) {
+        target = targetName ? String(targetName) : String("ID ") + String(records.hardwareTargetId);
+    }
     const String serialNumber = !isBoardSerialNumberAssigned(identity.serialNumber)
         ? String(uiText(TextId::Unassigned))
         : String(identity.serialNumber.value);
     c = String();
     c += (String("<section class='card'><h2>") + uiText(TextId::BoardIdentity) + "</h2><div class='kv'>");
     c += (String("<span>") + uiText(TextId::Source) + "</span><span>") + String(boardIdentitySourceName(boardIdentityResolution_.source)) + "</span>";
-    c += (String("<span>") + uiText(TextId::RecordStatus) + "</span><span>") + String(boardIdentityStatusName(boardIdentityResolution_.recordStatus)) + "</span>";
-    c += "<span>ENPM</span><span>" + String(boardPortMapStatusName(boardIdentityResolution_.portMapStatus)) + "</span>";
+    auto row = [&](TextId label, const String& value) {
+        c += "<span>"; c += uiText(label); c += "</span><span>"; c += escapeHtml(value); c += "</span>";
+    };
+    row(TextId::IdentityStatus, boardIdentityStatusName(records.recordStatus));
+    row(TextId::IdentityFormat, version(records.identityFormat));
+    row(TextId::PortMapStatus, boardPortMapStatusName(records.portMapStatus));
+    row(TextId::PortMapFormat, version(records.portMapFormat));
+    row(TextId::HardwareTarget, target);
     c += (String("<span>") + uiText(TextId::BoardProfile) + "</span><span>") + escapeHtml(board.displayName) + "</span>";
     c += (String("<span>") + uiText(TextId::BoardProfileId) + "</span><span>") + String(static_cast<unsigned int>(identity.profileId)) + "</span>";
     c += (String("<span>") + uiText(TextId::HardwareRevision) + "</span><span>") + String(identity.revision.major) + "." + String(identity.revision.minor) + "</span>";
     c += (String("<span>") + uiText(TextId::SerialNumber) + "</span><span>") + serialNumber + "</span>";
-    c += (String("<span>") + uiText(TextId::EEPROMFormat) + "</span><span>") + String(recordFormatKnown ? "1" : "—") + "</span>";
     c += (String("<span>") + uiText(TextId::NormalRuntime) + "</span><span>") + String(boardIdentityResolution_.normalRuntimeAllowed ? uiText(TextId::Allowed) : uiText(TextId::Blocked)) + "</span>";
     c += "</div>";
     if (boardIdentityResolution_.source == BoardIdentitySource::BuildFallback) {

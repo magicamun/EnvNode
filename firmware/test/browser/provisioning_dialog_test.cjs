@@ -16,7 +16,7 @@ for(const [key,name,kind,revision] of [['board:2:0.9','EnvNode Mini',0,'0.9'],['
  const o=new Element();o.value=key;o.dataset={name,kind:String(kind),revision,minimum:kind?'0.8.2':'0.10.0',image:'https://docs.envnode.de/assets/images/example.png'};items['remote-profile-key'].appendChild(o);
 }
 items['provision-hardware-kind'].value='0';items['remote-profile-slot'].value='A';
-let current={status:'Valid',token:'b:old',uuid:'7ad5606d-90f2-4c70-9df5-4db4fc5e7280',name:'EnvNode Mini',revision:'0.9',serial:'OLD-SERIAL',batch:'OLD-BATCH',date:'2026-10-29'},writes=0,unavailable=false;
+let current={status:'Valid',identityStatus:'Valid',identityFormat:2,portMapStatus:'Valid',portMapFormat:3,hardwareTargetId:1,hardwareTarget:'ESP32 DevKitC WROOM 38',token:'b:old',uuid:'7ad5606d-90f2-4c70-9df5-4db4fc5e7280',name:'EnvNode Mini',revision:'0.9',serial:'OLD-SERIAL',batch:'OLD-BATCH',date:'2026-10-29'},writes=0,unavailable=false;
 const calls=[];
 async function fetch(url,options={}){
  calls.push(url);
@@ -37,6 +37,20 @@ async function settled(){for(let i=0;i<10;i++)await new Promise(r=>setImmediate(
  assert.equal(items['provision-current-status'].textContent,'Gültig');assert.equal(items['provision-snapshot-token'].value,'b:old');
  assert.equal(items['remote-profile-serial'].value,'');assert.equal(items['remote-profile-batch'].value,'');assert.equal(items['provision-adopt'].disabled,false);
  const displayed=items['provision-current-fields'].children.map(field=>field.textContent);
+ for(const value of ['Identitätsformat (ENID)','v2','PortMap-Format','v3','Hardwareziel',current.hardwareTarget])assert.ok(displayed.includes(value));
+ const fields=()=>items['provision-current-fields'].children.map(field=>field.textContent);
+ const original=current;
+ for(const version of [1,2]){
+  current={...original,identityFormat:1,portMapFormat:version,portMapStatus:'ReprovisionRequired',hardwareTargetId:null,hardwareTarget:''};
+  await items['provision-read'].fire('click');await settled();
+  assert.equal(fields()[fields().indexOf('Identitätsformat (ENID)')+1],'v1');
+  assert.equal(fields()[fields().indexOf('PortMap-Format')+1],'v'+version);
+  assert.ok(fields().includes('Nicht hinterlegt'));assert.ok(fields().includes('Neuprovisionierung erforderlich'));
+ }
+ current={...original,hardwareTargetId:513,hardwareTarget:''};
+ await items['provision-read'].fire('click');await settled();
+ assert.ok(fields().includes('ID 513'));assert.ok(!fields().includes(original.hardwareTarget));
+ current=original;await items['provision-read'].fire('click');await settled();
  for(const value of [current.uuid,current.serial,current.batch,current.date])assert.ok(displayed.includes(value));
  assert.equal(items['remote-profile-date'].value,'');
  assert.equal(select.options.length,3);assert.equal(select.value,'');assert.equal(items['remote-profile-submit'].disabled,true);
@@ -71,7 +85,7 @@ async function settled(){for(let i=0;i<10;i++)await new Promise(r=>setImmediate(
  confirm.checked=true;current={...current,token:'b:other',serial:'OTHER-DUT'};await form.fire('submit');await settled();assert.equal(writes,0);assert.equal(confirm.checked,false);assert.equal(items['provision-snapshot-token'].value,'b:other');assert.equal(items['remote-profile-batch'].value,'NEW-BATCH');assert.ok(items['provision-result'].textContent.includes('Nichts geschrieben'));
  confirm.checked=true;await form.fire('submit');assert.equal(writes,1);assert.ok(doc.html.includes('Written'));
  confirm.checked=true;await items['provision-read'].fire('click');await settled();assert.equal(confirm.checked,false);
- kind.value='1';await kind.fire('change');await settled();assert.equal(select.options.length,4);assert.equal(items['provision-snapshot-token'].value,'A:module');assert.equal(items['remote-module-fields'].hidden,false);
+ kind.value='1';await kind.fire('change');await settled();assert.equal(select.options.length,4);assert.equal(items['provision-snapshot-token'].value,'A:module');assert.ok(!fields().includes('PortMap-Format'));assert.equal(items['remote-module-fields'].hidden,false);
  select.value='module:analog-hydro-pressure-0.6';await select.fire('change');assert.equal(items['provision-module-template'].value,'analog-hydro-pressure-0.6');assert.equal(form.action,'/hardware/module-descriptor/write');
  select.value='module:analog-hydro-pressure-0.8';await select.fire('change');assert.equal(items['provision-module-template'].value,'analog-hydro-pressure-0.8');assert.equal(form.action,'/hardware/module-descriptor/write');
  select.value='module:duo-relay-0.3';await select.fire('change');assert.equal(items['provision-module-template'].value,'duo-relay-0.3');assert.equal(form.action,'/hardware/module-descriptor/write');assert.equal(items['remote-profile-serial'].maxLength,64);

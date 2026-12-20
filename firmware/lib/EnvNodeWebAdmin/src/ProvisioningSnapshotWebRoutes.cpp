@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE.
 #include "HardwareProvisioningWebRoutes.h"
 #include "JsonWriter.h"
+#include "HardwareTargets.generated.h"
 #include <cstring>
 namespace EnvNode {
 void HardwareProvisioningWebRoutes::handleEepromSnapshot() {
@@ -12,6 +13,20 @@ void HardwareProvisioningWebRoutes::handleEepromSnapshot() {
     String body="{";
     auto field=[&](const char* key,const char* value){if(body.length()>1)body+=',';appendJsonString(body,key);body+=':';appendJsonString(body,value);};
     field("status",provisioningSnapshotStatusName(snapshot.status));field("token",snapshot.token);field("name",snapshot.name);
+    if (kind == "board") {
+        auto number = [&](const char* key, uint16_t value) {
+            body += ','; appendJsonString(body,key); body += ':';
+            if (value) body += String(static_cast<unsigned>(value));
+            else body += "null";
+        };
+        field("identityStatus",boardIdentityStatusName(snapshot.identityStatus));
+        number("identityFormat",snapshot.identityFormat);
+        field("portMapStatus",boardPortMapStatusName(snapshot.portMapStatus));
+        number("portMapFormat",snapshot.portMapFormat);
+        number("hardwareTargetId",snapshot.hardwareTargetId);
+        const char* name = hardwareTargetName(snapshot.hardwareTargetId);
+        field("hardwareTarget",name ? name : "");
+    }
     field("revision",(String(snapshot.revision.major)+"."+String(snapshot.revision.minor)).c_str());
     field("serial",snapshot.serial);field("batch",snapshot.batch);field("date",snapshot.date);body += ",\"uuid\":";
     if (InstanceUuid::assigned(snapshot.uuid)) {

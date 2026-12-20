@@ -29,12 +29,14 @@ public:
     static bool decode(const uint8_t*, size_t, BoardPortMap&);
 private:
     friend class BoardPortMapStore;
-    static bool decodePayload(const uint8_t*, size_t, BoardPortMap&, bool allowLegacy);
+    static bool decodePayload(const uint8_t*, size_t, BoardPortMap&, bool allowLegacy,
+        uint8_t* storedVersion = nullptr);
 };
 enum class BoardPortMapStatus : uint8_t { Valid, NotProvisioned, Unavailable, ReprovisionRequired, Corrupt, InvalidMap, WriteFailed, VerificationFailed };
 struct BoardPortMapResult {
     BoardPortMapStatus status = BoardPortMapStatus::NotProvisioned;
     uint32_t generation = 0;
+    uint8_t formatVersion = 0; // Validated CBOR payload version, independent of the ENPM bank header.
     // Legacy maps are evidence for the provisioning dialog only.
     bool matchesIdentity(const BoardPortMap&, const BoardIdentity&) const;
 };

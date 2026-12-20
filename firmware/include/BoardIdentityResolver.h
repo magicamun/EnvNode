@@ -22,6 +22,9 @@ struct BoardIdentityResolution {
     char productionBatch[65] = {};
     char productionDate[11] = {};
     bool normalRuntimeAllowed = false;
+    uint8_t identityFormat = 0;
+    uint8_t portMapFormat = 0;
+    uint16_t hardwareTargetId = 0;
     BoardPortMapStatus portMapStatus = BoardPortMapStatus::NotProvisioned;
 };
 

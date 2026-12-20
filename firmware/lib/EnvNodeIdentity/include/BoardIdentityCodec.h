@@ -10,6 +10,7 @@ namespace EnvNode {
 class BoardIdentityCodec {
 public:
     static constexpr size_t EncodedSize = 32;
+    static constexpr size_t FormatOffset = 4;
     static constexpr uint8_t FormatVersion = 2;
     static constexpr uint8_t LegacyNumericFormatVersion = 1;
 

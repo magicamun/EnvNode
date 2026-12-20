@@ -30,6 +30,9 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
         }
         const auto mapResult = maps_->read(*portMap_);
         resolution_.portMapStatus = mapResult.status;
+        resolution_.portMapFormat = mapResult.formatVersion;
+        if (mapResult.status == BoardPortMapStatus::Valid)
+            resolution_.hardwareTargetId = portMap_->hardwareTargetId;
         // An unavailable EEPROM is also the normal development-board case when
         // no identity device is fitted. Let the legacy identity path classify
         // that condition and apply its explicit build fallback. Evidence of a
@@ -39,6 +42,7 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
             const auto identity = store_.read(false);
             resolution_.identity = identity.identity;
             resolution_.recordStatus = identity.status;
+            resolution_.identityFormat = identity.formatVersion;
             const auto& map = *portMap_;
             const bool matched = (identity.status == BoardIdentityStatus::Valid
                 || identity.status == BoardIdentityStatus::UnassignedSerial)
@@ -63,6 +67,7 @@ const BoardIdentityResolution& BoardIdentityResolver::resolve() {
 
     const BoardIdentityReadResult readResult = store_.read(!maps_);
     resolution_.recordStatus = readResult.status;
+    resolution_.identityFormat = readResult.formatVersion;
     resolution_.identity = readResult.identity;
 
     if (maps_ && resolution_.portMapStatus == BoardPortMapStatus::NotProvisioned

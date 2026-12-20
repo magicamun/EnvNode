@@ -24,6 +24,7 @@ class HardwareTarget:
     reserved: dict[str, frozenset[int]]
     sda: int
     scl: int
+    display_name: str
 
     @property
     def allowed(self):
@@ -67,7 +68,10 @@ def parse_target(data):
         raise ValueError(f'{name}: expected identity I2C0')
     sda, scl = bus.get('sda'), bus.get('scl')
     pair = pins([sda, scl])
-    target = HardwareTarget(name, target_id, chip, data.get('policy', name), hidden, reserved, sda, scl)
+    display_name = data.get('displayName', name)
+    if not isinstance(display_name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 ._()-]{0,62}', display_name):
+        raise ValueError(f'{name}: invalid target display name')
+    target = HardwareTarget(name, target_id, chip, data.get('policy', name), hidden, reserved, sda, scl, display_name)
     if not pair <= (chip.outputs & target.allowed):
         raise ValueError(f'{name}: identity I2C0 needs two permitted output pins')
     return target
@@ -110,4 +114,9 @@ def target_header(targets):
                       f"constexpr uint64_t Reserved = {' | '.join(masks)};",
                       f'constexpr uint8_t IdentitySda = {t.sda};',
                       f'constexpr uint8_t IdentityScl = {t.scl};', '}', '}'])
-    return '\n'.join(lines + ['#endif', ''])
+    # The tester may read a different target from the one it runs on.
+    lines.extend(['#endif', '', 'namespace EnvNode {',
+                  'inline const char* hardwareTargetName(uint16_t id) {', '    switch (id) {'])
+    for t in entries:
+        lines.append(f'        case {t.target_id}: return "{t.display_name}";')
+    return '\n'.join(lines + ['        default: return nullptr;', '    }', '}', '}', ''])

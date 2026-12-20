@@ -22,7 +22,7 @@ class TargetTests(unittest.TestCase):
         self.assertEqual((FIRMWARE.parent / HEADER_PATH).read_text(), target_header(load_targets()))
 
     def test_invalid_target_data(self):
-        for change in (dict(hardwareTargetId=0), dict(hardwareTargetId=True), dict(hardwareTargetId=65535),
+        for change in (dict(displayName='<invalid>'), dict(displayName=''), dict(hardwareTargetId=0), dict(hardwareTargetId=True), dict(hardwareTargetId=65535),
                        dict(processor='unknown'), dict(notExposed=[20]), dict(notExposed=[64]),
                        dict(reserved={'flash': [4, 4]}), dict(reserved={'uart': [True]}),
                        dict(reserved={'usb': [21]}), dict(notExposed=[22]),

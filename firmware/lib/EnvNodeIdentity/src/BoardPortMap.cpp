@@ -67,7 +67,7 @@ bool BoardPortMapCodec::decode(const uint8_t* bytes,size_t size,BoardPortMap& p)
     return decodePayload(bytes, size, p, false);
 }
 
-bool BoardPortMapCodec::decodePayload(const uint8_t* bytes, size_t size, BoardPortMap& p, bool allowLegacy) {
+bool BoardPortMapCodec::decodePayload(const uint8_t* bytes, size_t size, BoardPortMap& p, bool allowLegacy, uint8_t* storedVersion) {
     if(!bytes||!size||size>MaximumBytes)return false;
     p=BoardPortMap();CompactCborReader r(bytes,size);uint64_t version=0;
     size_t fields=0;
@@ -89,10 +89,13 @@ bool BoardPortMapCodec::decodePayload(const uint8_t* bytes, size_t size, BoardPo
         || !text(r,p.productionDate,sizeof(p.productionDate)))) return false;
     // Keep hardwareTargetId zero. Legacy data cannot pass validate(), be
     // encoded as a new profile or authorize a runtime pin configuration.
-    if (legacy) return !r.remaining() && validFields(p);
-    uint64_t target = 0;
-    if (!r.readUnsigned(target) || !target || target >= 65535) return false;
-    p.hardwareTargetId = static_cast<uint16_t>(target);
-    return !r.remaining()&&validate(p);
+    if (!legacy) {
+        uint64_t target = 0;
+        if (!r.readUnsigned(target) || !target || target >= 65535) return false;
+        p.hardwareTargetId = static_cast<uint16_t>(target);
+    }
+    if (r.remaining() || !validFields(p)) return false;
+    if (storedVersion) *storedVersion = static_cast<uint8_t>(version);
+    return true;
 }
 }

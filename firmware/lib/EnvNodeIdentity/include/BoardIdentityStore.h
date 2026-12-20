@@ -9,6 +9,7 @@ namespace EnvNode {
 struct BoardIdentityReadResult {
     BoardIdentityStatus status = BoardIdentityStatus::StorageUnavailable;
     BoardIdentity identity = {};
+    uint8_t formatVersion = 0;
 };
 
 enum class BoardIdentityWriteStatus : uint8_t {

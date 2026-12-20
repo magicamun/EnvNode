@@ -21,3 +21,12 @@ constexpr uint8_t IdentityScl = 22;
 }
 }
 #endif
+
+namespace EnvNode {
+inline const char* hardwareTargetName(uint16_t id) {
+    switch (id) {
+        case 1: return "ESP32 DevKitC WROOM 38";
+        default: return nullptr;
+    }
+}
+}

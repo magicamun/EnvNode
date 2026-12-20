@@ -267,11 +267,38 @@ void test_tester_reads_legacy_manufacturing_without_writing() {
     f.server.arguments={{"kind","board"}};
     TEST_ASSERT_TRUE(f.server.request("/hardware/eeprom",HTTP_GET));
     TEST_ASSERT_EQUAL(200,f.server.responseStatus);
-    for (auto value : {"WX04","B42","2026-10-29"})
+    for (auto value : {"WX04","B42","2026-10-29","\"identityFormat\":2","\"portMapFormat\":2",
+                       "\"portMapStatus\":\"ReprovisionRequired\"","\"hardwareTargetId\":null"})
         TEST_ASSERT_NOT_NULL(strstr(f.server.responseBody.c_str(),value));
     TEST_ASSERT_TRUE(before==storage);
 }
 
+void test_snapshot_reports_target_from_eeprom_not_tester() {
+    Fixture f(true);
+    auto c=catalog();
+    auto bytes=file(c->entries[0].filename);
+    BoardPortMap map;
+    TEST_ASSERT_TRUE(BoardPortMapCodec::decode(bytes.data(),bytes.size(),map));
+    f.bus.begin();
+    BoardProvisioningService writer(f.enid,&f.maps);
+    BoardIdentity id{static_cast<BoardProfileId>(map.profileId),map.revision,map.serial};
+    for (unsigned target : {1,513}) {
+        map.hardwareTargetId = target;
+        TEST_ASSERT_EQUAL(BoardProvisioningStatus::Success,writer.provision(id,true,&map).status);
+        f.bus.end();
+        const auto before=Wire.storage(0x50);
+        f.server.arguments={{"kind","board"}};
+        TEST_ASSERT_TRUE(f.server.request("/hardware/eeprom",HTTP_GET));
+        const auto* json=f.server.responseBody.c_str();
+        TEST_ASSERT_NOT_NULL(strstr(json,"\"identityFormat\":2"));
+        TEST_ASSERT_NOT_NULL(strstr(json,"\"portMapFormat\":3"));
+        TEST_ASSERT_NOT_NULL(strstr(json,target==1 ? "\"hardwareTargetId\":1," : "\"hardwareTargetId\":513,"));
+        TEST_ASSERT_NOT_NULL(strstr(json,target==1 ? "ESP32 DevKitC WROOM 38" : "\"hardwareTarget\":\"\""));
+        TEST_ASSERT_TRUE(before==Wire.storage(0x50));
+        f.bus.begin();
+    }
+    f.bus.end();
+}
 void test_snapshot_reports_empty_valid_corrupt_and_cannot_write_or_touch_other_targets() {
     Fixture f(true);ProvisioningSnapshot snapshot;
     const auto boardBefore=Wire.storage(0x50),aBefore=Wire.storage(0x52),bBefore=Wire.storage(0x53);
@@ -335,6 +362,7 @@ void test_sd_card_catalog_profile_provisions_without_runtime_driver() {
 }
 int main(){UNITY_BEGIN();
     RUN_TEST(test_sd_card_catalog_profile_provisions_without_runtime_driver);
+    RUN_TEST(test_snapshot_reports_target_from_eeprom_not_tester);
     RUN_TEST(test_tester_reads_legacy_manufacturing_without_writing);
     RUN_TEST(test_snapshot_reports_empty_valid_corrupt_and_cannot_write_or_touch_other_targets);
     RUN_TEST(test_changed_snapshot_stops_builtin_and_remote_board_writes_and_fresh_read_allows_retry);

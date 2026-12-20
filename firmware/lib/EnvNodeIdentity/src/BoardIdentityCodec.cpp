@@ -61,7 +61,7 @@ BoardIdentityStatus BoardIdentityCodec::encode(
 
     std::memset(output, 0, EncodedSize);
     std::memcpy(output, Magic, sizeof(Magic));
-    output[4] = FormatVersion;
+    output[FormatOffset] = FormatVersion;
     output[5] = static_cast<uint8_t>(EncodedSize);
     writeUint16LittleEndian(output + 6, encodeBoardProfileId(identity.profileId));
     output[8] = identity.revision.major;
@@ -90,7 +90,7 @@ BoardIdentityStatus BoardIdentityCodec::decode(
     if (std::memcmp(input, Magic, sizeof(Magic)) != 0) {
         return BoardIdentityStatus::InvalidMagic;
     }
-    if (input[4] != FormatVersion && input[4] != LegacyNumericFormatVersion) {
+    if (input[FormatOffset] != FormatVersion && input[FormatOffset] != LegacyNumericFormatVersion) {
         return BoardIdentityStatus::UnsupportedFormat;
     }
     if (input[5] != EncodedSize) {
@@ -111,7 +111,7 @@ BoardIdentityStatus BoardIdentityCodec::decode(
     identity.revision.major = input[8];
     identity.revision.minor = input[9];
     std::memset(identity.serialNumber.value, 0, sizeof(identity.serialNumber.value));
-    if (input[4] == LegacyNumericFormatVersion) {
+    if (input[FormatOffset] == LegacyNumericFormatVersion) {
         uint32_t numericSerial = readUint32LittleEndian(input + 10);
         if (numericSerial != 0) {
             char reversed[10];
