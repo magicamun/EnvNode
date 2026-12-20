@@ -300,7 +300,17 @@ void test_threshold_parameters_are_discovered_as_confirmed_numbers() {
     auto& threshold = controller.implementationConfiguration.threshold;
     threshold.decisionOnly = true;
     threshold.source = {7, MeasurementType::TankVolume};
+    assertContains(fixture.publish(), "\"min\":0,\"max\":1000000000,\"step\":0.1,");
+    threshold.onThresholdOptions.step = 0.5F;
+    threshold.offThresholdOptions.step = 0.25F;
+    const std::string fractional = fixture.publish();
+    assertContains(fractional, "\"step\":0.5,");
+    assertContains(fractional, "\"step\":0.25,");
+    threshold.onThresholdOptions.step = threshold.offThresholdOptions.step = 25;
     const std::string payload = fixture.publish();
+    const std::string number = "\"min\":0,\"max\":1000000000,\"step\":25,\"unit_of_measurement\":\"L\"";
+    assertContains(payload, number.c_str());
+    TEST_ASSERT_TRUE(payload.find(number, payload.find(number) + 1) != std::string::npos);
     assertContains(payload, "_controller_1_on_threshold\":{\"p\":\"number\"");
     assertContains(payload, "_controller_1_off_threshold\":{\"p\":\"number\"");
     assertContains(payload, "\"command_topic\":\"envnode/Weather_Station/controller/1/cmd/parameter/on_threshold\"");

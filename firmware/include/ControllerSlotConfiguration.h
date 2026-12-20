@@ -41,6 +41,13 @@ inline bool validThresholdOrdering(
         : direction == ThresholdDirection::OnBelow && onThreshold < offThreshold;
 }
 
+struct NumericParameterOptions {
+    // Zero retains the automatic step. Explicit steps use the parameter's unit.
+    float step = 0.0F;
+
+    bool valid() const { return std::isfinite(step) && step >= 0.0F; }
+};
+
 struct ThresholdControllerConfiguration {
     bool decisionOnly = false;
     MeasurementSourceReference source;
@@ -51,6 +58,8 @@ struct ThresholdControllerConfiguration {
     float offThreshold = 65.0F;
     ThresholdDirection direction = ThresholdDirection::OnAbove;
     uint32_t maxMeasurementAgeMs = 15000;
+    NumericParameterOptions onThresholdOptions;
+    NumericParameterOptions offThresholdOptions;
 };
 
 struct SelectorControllerConfiguration {

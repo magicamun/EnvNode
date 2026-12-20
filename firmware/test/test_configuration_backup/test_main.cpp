@@ -156,6 +156,26 @@ void test_compact_snapshot_preserves_full_configuration() {
     TEST_ASSERT_EQUAL_STRING(before.c_str(), after.c_str());
     record.pop_back(); TEST_ASSERT_FALSE(decodeConfigurationRecord(record, candidate, restored));
 }
+void test_parameter_steps_roundtrip_and_legacy_import() {
+    ConfigurationService service;
+    service.loadConfiguration();
+    Configuration config = service.getConfiguration(), restored;
+    String legacy, backup;
+    bool passwords;
+    TEST_ASSERT_TRUE(encodeConfigurationBackup(config, false, "", legacy));
+    auto& t = config.controllerSlots[0].implementationConfiguration.threshold;
+    t.onThresholdOptions.step = 25;
+    t.offThresholdOptions.step = 0.1F;
+    TEST_ASSERT_TRUE(encodeConfigurationBackup(config, false, "", backup));
+    TEST_ASSERT_TRUE(decodeConfigurationBackup(backup, service.getConfiguration(), restored, passwords));
+    const auto& result = restored.controllerSlots[0].implementationConfiguration.threshold;
+    TEST_ASSERT_EQUAL_FLOAT(25, result.onThresholdOptions.step);
+    TEST_ASSERT_EQUAL_FLOAT(0.1F, result.offThresholdOptions.step);
+    TEST_ASSERT_TRUE(decodeConfigurationBackup(legacy, config, restored, passwords));
+    TEST_ASSERT_EQUAL_FLOAT(0, result.onThresholdOptions.step);
+    TEST_ASSERT_EQUAL_FLOAT(0, result.offThresholdOptions.step);
+}
+
 void test_restore_validates_selector_against_imported_values() {
     ConfigurationService service; service.loadConfiguration();
     Configuration candidate = service.getConfiguration();
@@ -167,6 +187,8 @@ void test_restore_validates_selector_against_imported_values() {
     auto& threshold = source.implementationConfiguration.threshold;
     threshold.decisionOnly = true; threshold.source.sensorId = 1;
     threshold.source.measurementType = MeasurementType::Temperature;
+    threshold.onThresholdOptions.step = 0.5F;
+    threshold.offThresholdOptions.step = 0.25F;
     StoredEnumValue value; value.definition.id = 1; value.definition.name = "Mode";
     value.definition.options = {{"auto", "Automatic"}, {"on", "On"}, {"off", "Off"}};
     value.definition.defaultCode = "auto"; candidate.values.push_back(value);
@@ -179,6 +201,9 @@ void test_restore_validates_selector_against_imported_values() {
     TEST_ASSERT_TRUE(service.restoreConfiguration(candidate));
     ConfigurationService rebooted; rebooted.loadConfiguration();
     TEST_ASSERT_EQUAL(ControllerImplementation::Selector, rebooted.getConfiguration().controllerSlots[0].implementation);
+    const auto& saved = rebooted.getConfiguration().controllerSlots[1].implementationConfiguration.threshold;
+    TEST_ASSERT_EQUAL_FLOAT(0.5F, saved.onThresholdOptions.step);
+    TEST_ASSERT_EQUAL_FLOAT(0.25F, saved.offThresholdOptions.step);
     candidate.values.clear();
     TEST_ASSERT_FALSE(service.validateRestore(candidate));
     TEST_ASSERT_FALSE(service.restoreConfiguration(candidate));
@@ -552,6 +577,7 @@ int main() {
     RUN_TEST(test_failed_staging_and_commit_preserve_old_configuration);
     RUN_TEST(test_hardware_conflicts_rejected_without_changes);
     RUN_TEST(test_compact_snapshot_preserves_full_configuration);
+    RUN_TEST(test_parameter_steps_roundtrip_and_legacy_import);
     RUN_TEST(test_restore_validates_selector_against_imported_values);
     RUN_TEST(test_removing_restored_module_target_survives_reboot);
     RUN_TEST(test_hardware_reassignment_after_restore_loads_complete_candidate);

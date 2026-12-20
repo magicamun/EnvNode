@@ -51,6 +51,7 @@
 #include "ActuatorImplementationRegistry.h"
 #include "ControllerImplementationRegistry.h"
 #include "ControllerWebSupport.h"
+#include "ControllerParameterMetadata.h"
 #include "SelectorWebView.h"
 #include "ElapsedTimeFormatter.h"
 
@@ -1263,9 +1264,9 @@ void WebService::handleControllers() {
                 measurementTypeMetadata(threshold.source.measurementType).canonicalUnit);
             if (unit == nullptr) unit = "";
             c += (String(uiText(TextId::On)) + " ") + String(thresholdOnComparisonSymbol(threshold.direction))
-                + " " + String(threshold.onThreshold, 4) + " " + unit;
+                + " " + parameterNumber(threshold.onThreshold, threshold.onThresholdOptions.step) + " " + unit;
             c += (String("<br>") + uiText(TextId::Off) + " " + "") + String(thresholdOffComparisonSymbol(threshold.direction))
-                + " " + String(threshold.offThreshold, 4) + " " + unit;
+                + " " + parameterNumber(threshold.offThreshold, threshold.offThresholdOptions.step) + " " + unit;
             c += (String("<br>") + uiText(TextId::MaxAge) + " " + "") + String(threshold.maxMeasurementAgeMs) + " ms";
         } else if (slot.implementation == ControllerImplementation::Selector) {
             const auto& selector = slot.implementationConfiguration.selector;
@@ -2161,10 +2162,19 @@ void WebService::handleControllerEdit() {
         + (String(">") + uiText(TextId::OnAtOrAboveTheOnThreshold) + "</option><option value='on_below'")
         + String(threshold.direction == ThresholdDirection::OnBelow ? " selected" : "")
         + (String(">") + uiText(TextId::OnAtOrBelowTheOnThreshold) + "</option></select></label>");
-    c += (String("<label>") + uiText(TextId::OnThreshold) + "<input type='number' step='any' name='onThreshold' value='")
-        + String(threshold.onThreshold, 6) + "'></label>";
-    c += (String("<label>") + uiText(TextId::OffThreshold) + "<input type='number' step='any' name='offThreshold' value='")
-        + String(threshold.offThreshold, 6) + "'></label>";
+    const auto thresholdField = [&](TextId label, TextId stepLabel, const char* name,
+                                    float value, const NumericParameterOptions& options) {
+        const String step = options.step > 0 ? parameterNumber(options.step) : String("");
+        c += String("<label>") + uiText(label) + "<input type='number' step='"
+            + (step.isEmpty() ? String("any") : step) + "' name='" + name + "' value='"
+            + parameterNumber(value, options.step) + "'></label>";
+        c += String("<label>") + uiText(stepLabel) + "<input type='number' step='any' min='0' name='"
+            + name + "Step' value='" + step + "'></label>";
+    };
+    thresholdField(TextId::OnThreshold, TextId::OnThresholdStep, "onThreshold",
+        threshold.onThreshold, threshold.onThresholdOptions);
+    thresholdField(TextId::OffThreshold, TextId::OffThresholdStep, "offThreshold",
+        threshold.offThreshold, threshold.offThresholdOptions);
     c += (String("<label>") + uiText(TextId::MaximumMeasurementAgeMs) + "<input type='number' min='1' max='2147483647' name='maxMeasurementAge' value='")
         + String(threshold.maxMeasurementAgeMs) + "'></label></div>";
     String selectorTargets = thresholdTargetOptions;
@@ -2886,6 +2896,10 @@ void WebService::handleControllerSave() {
             if (ok) {
                 ThresholdControllerConfiguration& threshold =
                     slot.implementationConfiguration.threshold;
+                ok = (!server_.hasArg("onThresholdStep")
+                        || parseParameterStep(server_.arg("onThresholdStep"), threshold.onThresholdOptions))
+                    && (!server_.hasArg("offThresholdStep")
+                        || parseParameterStep(server_.arg("offThresholdStep"), threshold.offThresholdOptions));
                 threshold.decisionOnly = decisionOnly;
                 if (decisionOnly) threshold.targetActuatorId = InvalidActuatorId;
                 if (!currentModuleTarget) slot.moduleTarget = ModuleActuatorReference{};

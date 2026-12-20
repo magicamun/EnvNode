@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Arduino.h>
 #include <cstddef>
 #include <cstdint>
 
@@ -49,6 +50,10 @@ struct ControllerParameterDescriptor {
     bool hasMaximum;
     uint32_t maximum;
 };
+
+struct ControllerSlotConfiguration;
+float configuredParameterStep(const ControllerSlotConfiguration& slot, ControllerParameter parameter);
+String parameterNumber(float value, float step = 0.0F);
 
 const char* controllerParameterValueTypeStableName(
     ControllerParameterValueType valueType);

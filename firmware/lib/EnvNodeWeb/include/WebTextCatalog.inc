@@ -419,6 +419,8 @@ ENVNODE_WEB_TEXT(OnAtOrAboveTheOnThreshold, "On at or above the On threshold", "
 ENVNODE_WEB_TEXT(OnAtOrBelowTheOnThreshold, "On at or below the On threshold", "Ein bis zum Einschaltschwellwert")
 ENVNODE_WEB_TEXT(OnBelowOffAbove, "On below / Off above", "Ein unterhalb / Aus oberhalb")
 ENVNODE_WEB_TEXT(OnDurationMs, "On duration (ms)", "Einschaltdauer (ms)")
+ENVNODE_WEB_TEXT(OnThresholdStep, "On step (blank for automatic)", "Schrittweite Ein (leer für Automatik)")
+ENVNODE_WEB_TEXT(OffThresholdStep, "Off step (blank for automatic)", "Schrittweite Aus (leer für Automatik)")
 ENVNODE_WEB_TEXT(OnThreshold, "On threshold", "Einschaltschwellwert")
 ENVNODE_WEB_TEXT(On2S, "On · 2 s", "Ein · 2 s")
 ENVNODE_WEB_TEXT(On2SRefreshFailed, "On · 2 s · refresh failed", "Ein · 2 s · Aktualisierung fehlgeschlagen")

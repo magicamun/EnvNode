@@ -9,6 +9,7 @@
 
 namespace EnvNode {
 
+bool parseParameterStep(const String& text, NumericParameterOptions& options);
 bool isThresholdCompatibleMeasurementType(MeasurementType type);
 bool sensorSupportsThresholdMeasurement(
     const SensorSlotConfiguration& slot,

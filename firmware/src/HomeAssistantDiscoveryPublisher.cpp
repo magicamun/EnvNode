@@ -215,8 +215,14 @@ uint32_t HomeAssistantDiscoveryPublisher::discoverySignature(
         hashByte(hash, static_cast<uint8_t>(slot.implementation));
         hashByte(hash, static_cast<uint8_t>(index + 1));
         hashText(hash, slot.name.c_str());
-        if (slot.implementation == ControllerImplementation::Threshold)
-            hashByte(hash, static_cast<uint8_t>(slot.implementationConfiguration.threshold.source.measurementType));
+        if (slot.implementation == ControllerImplementation::Threshold) {
+            const auto& t = slot.implementationConfiguration.threshold;
+            hashByte(hash, static_cast<uint8_t>(t.source.measurementType));
+            for (float step : {t.onThresholdOptions.step, t.offThresholdOptions.step}) {
+                const auto* bytes = reinterpret_cast<const unsigned char*>(&step);
+                for (size_t i = 0; i < sizeof(step); ++i) hashByte(hash, bytes[i]);
+            }
+        }
     }
     for (const auto& value : configuration.values) {
         const auto& definition = value.definition;
@@ -456,9 +462,14 @@ String HomeAssistantDiscoveryPublisher::buildPayload(
                     const auto& metadata = measurementTypeMetadata(slot.implementationConfiguration.threshold.source.measurementType);
                     payload += metadata.canonicalUnit == PresentationUnit::Litre ? "0" : "-1000000000";
                     payload += ",\"max\":1000000000,\"step\":";
-                    float step = 1.0F;
-                    for (uint8_t n = 0; n < metadata.recommendedDisplayPrecision; ++n) step /= 10.0F;
-                    payload += String(step, static_cast<unsigned int>(metadata.recommendedDisplayPrecision));
+                    const float step = configuredParameterStep(slot, d.parameter);
+                    if (step > 0) {
+                        payload += parameterNumber(step);
+                    } else {
+                        float automatic = 1.0F;
+                        for (uint8_t n = 0; n < metadata.recommendedDisplayPrecision; ++n) automatic /= 10.0F;
+                        payload += String(automatic, static_cast<unsigned int>(metadata.recommendedDisplayPrecision));
+                    }
                     symbol = UnitConverter::symbol(metadata.canonicalUnit);
                 } else {
                     payload += String(d.minimum) + ",\"max\":" + String(d.maximum) + ",\"step\":1";

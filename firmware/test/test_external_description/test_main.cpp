@@ -206,6 +206,9 @@ void test_threshold_description_uses_measurement_metadata_and_values() {
     assertContains(payload, "\"name\":\"max_measurement_age_ms\"");
     assertContains(payload, "\"value\":15000");
     assertNotContains(payload, "\"minimum\":0");
+    threshold.onThresholdOptions.step = 0.5F;
+    TEST_ASSERT_TRUE(buildControllerDescription(slot, payload));
+    assertContains(payload, "\"step\":0.5,\"value\":30");
 
     slot.implementation = ControllerImplementation::None;
     TEST_ASSERT_FALSE(buildControllerDescription(slot, payload));

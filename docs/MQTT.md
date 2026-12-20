@@ -102,6 +102,13 @@ They publish commands without retain and display the persisted value returned by
 state topic. The configured measurement source determines how EnvNode interprets the
 entered number.
 
+Each threshold can have its own numeric `step` in the canonical unit. For example,
+setting both steps to 25 for tank volume publishes `"step":25` in both number
+components with the existing litre range. Leaving a step blank keeps the discovery
+default derived from the measurement precision. The controller description includes
+explicit steps. Step changes trigger discovery refresh and leave topics unchanged.
+MQTT accepts finite off-grid values subject to the existing controller checks.
+
 Blink durations and Threshold maximum age use decimal milliseconds. Threshold values use finite, locale-independent decimal floating-point syntax. Complete candidate validation enforces threshold ordering, freshness range, source compatibility, target capability and exclusive enabled-Controller target ownership.
 
 The mutation path is:

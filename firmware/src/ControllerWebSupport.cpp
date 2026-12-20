@@ -33,6 +33,13 @@ bool parseFiniteFloat(const String& text, float& result) {
 
 } // namespace
 
+bool parseParameterStep(const String& text, NumericParameterOptions& options) {
+    float step = 0;
+    if (!text.isEmpty() && (!parseFiniteFloat(text, step) || step <= 0)) return false;
+    options.step = step;
+    return true;
+}
+
 bool isThresholdCompatibleMeasurementType(MeasurementType type) {
     const MeasurementTypeMetadata& metadata = measurementTypeMetadata(type);
     return metadata.expectedValueKind == ValueKind::FloatingPoint

@@ -63,6 +63,8 @@ uint32_t controllerSignature(const ControllerSlotConfiguration& slot) {
             hashValue(hash, threshold.targetActuatorId);
             hashValue(hash, threshold.onThreshold);
             hashValue(hash, threshold.offThreshold);
+            hashValue(hash, threshold.onThresholdOptions.step);
+            hashValue(hash, threshold.offThresholdOptions.step);
             hashValue(hash, threshold.direction);
             hashValue(hash, threshold.maxMeasurementAgeMs);
             break;

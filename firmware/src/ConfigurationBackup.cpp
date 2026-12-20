@@ -276,7 +276,7 @@ private:
     size_t recordPosition_ = 0;
 };
 void configurationFields(Fields& f, Configuration& c, bool passwords, const String& version) {
-    const bool hasDewFields = version == "8" || version == "9" || version == "10" || version == "11";
+    const bool hasDewFields = version == "8" || version == "9" || version == "10" || (version == "11" || version == "12");
     // Reserved schema 4-7 fields are consumed for backwards compatibility only.
     // New exports cannot enable SD; selections are mirrored for old importers.
     bool legacyEnabled=false,legacySystemLog=!f.reading() && c.networkLogging.systemLog;
@@ -406,6 +406,14 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
         if (type != measurementTypeStableId(t.source.measurementType)) f.ok = false;
         f.number(p + ".threshold.actuator", t.targetActuatorId, MaxActuatorSlotCount);
         f.floating(p + ".threshold.on", t.onThreshold); f.floating(p + ".threshold.off", t.offThreshold);
+        if (version == "12") {
+            f.floating(p + ".threshold.onStep", t.onThresholdOptions.step);
+            f.floating(p + ".threshold.offStep", t.offThresholdOptions.step);
+            if (!t.onThresholdOptions.valid() || !t.offThresholdOptions.valid()) f.ok = false;
+        } else {
+            t.onThresholdOptions = {};
+            t.offThresholdOptions = {};
+        }
         f.number(p + ".threshold.direction", t.direction, 1); f.number(p + ".threshold.maxAgeMs", t.maxMeasurementAgeMs, UINT32_MAX);
         auto& sel = s.implementationConfiguration.selector;
         f.number(p + ".selector.value", sel.modeValueId, 65535);
@@ -454,13 +462,13 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
 
     for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
         auto& supply = c.sensorSlots[i].probeSupply;
-        if (version == "9" || version == "10" || version == "11") {
+        if (version == "9" || version == "10" || (version == "11" || version == "12")) {
             f.number("sensor." + String(static_cast<unsigned>(i + 1)) + ".probeSupply", supply, 2);
         } else if (f.reading()) {
             supply = ProbeSupply::Off;
         }
     }
-    if (version == "10" || version == "11") {
+    if (version == "10" || (version == "11" || version == "12")) {
         for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
             auto& slot = c.sensorSlots[i];
             if (slot.implementation != SensorImplementation::CisternVolume) continue;
@@ -477,7 +485,7 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
 
     for (size_t i = 0; i < MaxSensorSlotCount; ++i) {
         auto& slot = c.sensorSlots[i];
-        if (version == "11" && slot.implementation == SensorImplementation::Ads1115) {
+        if ((version == "11" || version == "12") && slot.implementation == SensorImplementation::Ads1115) {
             const String key = "sensor." + String(static_cast<unsigned>(i + 1)) + ".ads1115.";
             f.number(key + "channel", slot.ads1115.channel, 3);
             f.number(key + "module", slot.ads1115.module, 2);
@@ -488,6 +496,10 @@ void configurationFields(Fields& f, Configuration& c, bool passwords, const Stri
 
 }
 const char* backupVersion(const Configuration& configuration) {
+    for (const auto& slot : configuration.controllerSlots) {
+        const auto& t = slot.implementationConfiguration.threshold;
+        if (t.onThresholdOptions.step != 0 || t.offThresholdOptions.step != 0) return "12";
+    }
     bool hasProbeSupply = false;
     bool hasCistern = false;
     for (const auto& sensor : configuration.sensorSlots) {
@@ -504,7 +516,7 @@ void header(Fields& f, bool& passwords, String& firmware, String& version) {
     unsigned int profile = static_cast<unsigned int>(currentBoardProfile().id);
     f.text("format", format); f.text("version", version); f.text("license", license);
     f.text("firmware", firmware); f.number("boardProfile", profile, 255); f.boolean("includesPasswords", passwords);
-    if (format != "EnvNode-configuration" || (version != "1" && version != "2" && version != "3" && version != "4" && version != "5" && version != "6" && version != "7" && version != "8" && version != "9" && version != "10" && version != "11")
+    if (format != "EnvNode-configuration" || (version != "1" && version != "2" && version != "3" && version != "4" && version != "5" && version != "6" && version != "7" && version != "8" && version != "9" && version != "10" && version != "11" && version != "12")
         || profile != static_cast<unsigned int>(currentBoardProfile().id)) f.ok = false;
 }
 }
