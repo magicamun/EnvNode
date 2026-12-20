@@ -39,6 +39,24 @@ bleiben. Ein erfolgreicher Erststart allein reicht für den Merge nicht aus.
 
 ## Merge zurück nach main
 
+### Funktionale Änderung separat übernehmen
+
+Der Commit `d2d1133` ergänzt konfigurierbare Schrittweiten für beide
+Hysterese-Schwellwerte im Webeditor und in MQTT Discovery einschließlich
+Speicherung und Backup. Die Funktion ist unabhängig vom Plattformumbau.
+Auf dem Feature-Branch bestanden 133 native Tests und der ESP32-Build.
+Der RainControl-Praxistest bestätigte 25 L für beide Schwellwerte.
+
+- [ ] Vor dem Abgleich mit `main` einen eigenen Funktionsbranch vom aktuellen
+  `main` abzweigen und `d2d1133` mit `git cherry-pick -x d2d1133` übernehmen.
+- [ ] Build, Controller-, Discovery- und Backup-Tests auf diesem Stand prüfen.
+  Die Funktion separat in `main` integrieren und den Zielcommit hier vermerken.
+- [ ] Beim anschließenden Architekturmerge prüfen, dass der Diff gegenüber
+  `main` die Schrittweitenfunktion bereits voraussetzt. Im Merge-Bericht
+  auf den separaten Funktionscommit verweisen.
+
+### Architektur abnehmen und zusammenführen
+
 Die Integration bleibt bis zur Abnahme auf `feature/firmware-architecture`.
 Vor dem Rückmerge die zwischenzeitlichen Änderungen aus `main` in den
 Feature-Branch integrieren. Insbesondere die parallel gepflegten Tester-,
