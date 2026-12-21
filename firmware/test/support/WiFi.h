@@ -4,6 +4,7 @@
 #include "IPAddress.h"
 #include <vector>
 constexpr int WIFI_ALL_CHANNEL_SCAN = 10, WIFI_CONNECT_AP_BY_SIGNAL = 11;
+constexpr int WIFI_SCAN_RUNNING = -1;
 constexpr int WIFI_STA = 1;
 constexpr int WIFI_AP = 2;
 constexpr int WL_CONNECTED = 3;
@@ -11,6 +12,13 @@ constexpr int WL_DISCONNECTED = 6;
 class WiFiClass {
 public:
     struct AccessPoint { String ssid; int32_t rssi; int channel; };
+    bool autoReconnect = true;
+    int selectedChannel = 0, selectedId = 0;
+    uint8_t mac[6] = {};
+    void setAutoReconnect(bool enabled) { autoReconnect = enabled; }
+    uint8_t* BSSID(int index) { mac[5] = index + 1; return mac; }
+    String BSSIDstr(int index) { return String(index + 1); }
+    int16_t scanComplete() { return scanResult; }
     int scanMethod = -1, sortMethod = -1;
     void setScanMethod(int value) { scanMethod = value; }
     void setSortMethod(int value) { sortMethod = value; }
@@ -28,7 +36,8 @@ public:
     int status() const { return currentStatus; }
     void mode(int value) { currentMode = value; }
     bool setHostname(const char* value) { configuredHostname = value; return true; }
-    void begin(const char* ssid, const char* password) {
+    void begin(const char* ssid, const char* password, int ch = 0, const uint8_t* target = nullptr) {
+        selectedChannel = ch; selectedId = target ? target[5] : 0;
         ++beginCalls; connectedSsid = ssid; connectedPassword = password;
     }
     bool softAP(const char* ssid) { ++apCalls; apSsid = ssid; return true; }

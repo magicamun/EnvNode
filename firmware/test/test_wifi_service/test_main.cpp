@@ -90,18 +90,18 @@ void test_driver_rejecting_static_configuration_falls_back_to_ap() {
 }
 void test_timeout_scans_without_erasing_credentials_then_starts_ap() {
     NetworkSettings settings; TestLogger logger; WiFiService service(logger, settings); service.begin();
-    arduinoTestMillis() = 29999; service.loop(); TEST_ASSERT_EQUAL(0, WiFi.scanCalls);
+    arduinoTestMillis() = 29999; service.loop(); TEST_ASSERT_EQUAL(1, WiFi.scanCalls);
     WiFi.accessPoints.push_back({"Lab", -50, 6}); WiFi.scanResult = 1;
     arduinoTestMillis() = 30000; service.loop();
-    TEST_ASSERT_TRUE(service.inSetupAccessPointMode()); TEST_ASSERT_EQUAL(1, WiFi.scanCalls);
-    TEST_ASSERT_EQUAL(1, WiFi.scanDeleteCalls); TEST_ASSERT_FALSE(WiFi.lastErase);
+    TEST_ASSERT_TRUE(service.inSetupAccessPointMode()); TEST_ASSERT_EQUAL(2, WiFi.scanCalls);
+    TEST_ASSERT_EQUAL(2, WiFi.scanDeleteCalls); TEST_ASSERT_FALSE(WiFi.lastErase);
     TEST_ASSERT_FALSE(WiFi.lastWifiOff); TEST_ASSERT_TRUE(logger.contains("target=exact-match"));
     TEST_ASSERT_FALSE(logger.contains("secret"));
 }
 void test_failed_scan_still_starts_setup_ap() {
     NetworkSettings settings; TestLogger logger; WiFiService service(logger, settings); service.begin();
     WiFi.scanResult = -2; arduinoTestMillis() = 30000; service.loop();
-    TEST_ASSERT_TRUE(service.inSetupAccessPointMode()); TEST_ASSERT_EQUAL(0, WiFi.scanDeleteCalls);
+    TEST_ASSERT_TRUE(service.inSetupAccessPointMode()); TEST_ASSERT_EQUAL(1, WiFi.scanDeleteCalls);
     TEST_ASSERT_TRUE(logger.contains("scan failed"));
 }
 void test_disconnect_retries_after_five_seconds_using_current_settings() {
@@ -119,8 +119,48 @@ void test_disconnect_retries_after_five_seconds_using_current_settings() {
     TEST_ASSERT_EQUAL_STRING("new-secret", WiFi.connectedPassword.c_str());
     WiFi.currentStatus = WL_CONNECTED; service.loop(); TEST_ASSERT_TRUE(service.connected());
 }
+void test_rank_candidates_and_rescan_after_loss() {
+    NetworkSettings settings; TestLogger logger; WiFiService service(logger, settings);
+    WiFi.accessPoints = {{"Lab", -77, 1}, {"Lab", -58, 11}, {"Lab-Other", -30, 6}, {"Lab", -68, 6}};
+    WiFi.scanResult = WIFI_SCAN_RUNNING;
+    service.begin(); service.loop();
+    TEST_ASSERT_FALSE(WiFi.autoReconnect);
+    TEST_ASSERT_EQUAL(0, WiFi.beginCalls);
+    WiFi.scanResult = 4; service.loop();
+    TEST_ASSERT_EQUAL(2, WiFi.selectedId);
+    TEST_ASSERT_EQUAL(11, WiFi.selectedChannel);
+    TEST_ASSERT_TRUE(logger.contains("WiFi selecting"));
+    arduinoTestMillis() = 6999; service.loop();
+    TEST_ASSERT_EQUAL(1, WiFi.beginCalls);
+    arduinoTestMillis() = 7000; service.loop();
+    TEST_ASSERT_EQUAL(4, WiFi.selectedId);
+    TEST_ASSERT_EQUAL(6, WiFi.selectedChannel);
+    arduinoTestMillis() = 14000; service.loop();
+    TEST_ASSERT_EQUAL(1, WiFi.selectedId);
+    WiFi.currentStatus = WL_CONNECTED; service.loop();
+    WiFi.currentStatus = WL_DISCONNECTED; service.loop();
+    WiFi.accessPoints[3].rssi = -42;
+    arduinoTestMillis() = 19000; service.loop();
+    TEST_ASSERT_EQUAL(2, WiFi.scanCalls);
+    TEST_ASSERT_EQUAL(4, WiFi.selectedId);
+    arduinoTestMillis() = 26000; service.loop();
+    TEST_ASSERT_EQUAL(2, WiFi.selectedId);
+    TEST_ASSERT_FALSE(logger.contains("secret"));
+}
+
+void test_failed_initial_scan_uses_ssid() {
+    NetworkSettings settings; TestLogger logger; WiFiService service(logger, settings);
+    WiFi.scanResult = -2; service.begin();
+    TEST_ASSERT_EQUAL(0, WiFi.selectedId);
+    TEST_ASSERT_EQUAL_STRING("Lab", WiFi.connectedSsid.c_str());
+    WiFi.currentStatus = WL_CONNECTED; service.loop();
+    TEST_ASSERT_TRUE(service.connected());
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_rank_candidates_and_rescan_after_loss);
+    RUN_TEST(test_failed_initial_scan_uses_ssid);
     RUN_TEST(test_missing_credentials_start_setup_ap_once);
     RUN_TEST(test_dhcp_connection_and_station_status);
     RUN_TEST(test_static_configuration_applies_before_connection);

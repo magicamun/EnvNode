@@ -1,5 +1,7 @@
 #include "WiFiService.h"
 #include <Arduino.h>
+#include <algorithm>
+#include <cstring>
 
 namespace EnvNode {
 
@@ -88,11 +90,68 @@ int WiFiService::channel() const {
     return connected() ? WiFi.channel() : 0;
 }
 
-void WiFiService::connectStation(const NetworkConfiguration& network) {
-    // Compare all matching APs on each connection. Leave power saving unchanged.
-    WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
-    WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
-    WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
+void WiFiService::scanStations() {
+    candidates_.clear();
+    nextCandidate_ = 0;
+    scanning_ = true;
+    finishScan(WiFi.scanNetworks(true, true));
+}
+
+void WiFiService::finishScan(int16_t count) {
+    if (count == WIFI_SCAN_RUNNING) return;
+    scanning_ = false;
+    const auto& network = configurationService_.getNetworkConfiguration();
+    // Arduino indexes scan records with uint8_t. Copy before freeing the scan.
+    for (int i = 0; i < count && i < 256; ++i) {
+        if (WiFi.SSID(i) != network.wifiSSID) continue;
+        const auto* mac = WiFi.BSSID(i);
+        if (!mac || WiFi.channel(i) <= 0) continue;
+        Candidate ap{{}, WiFi.channel(i), WiFi.RSSI(i)};
+        memcpy(ap.mac, mac, sizeof(ap.mac));
+        candidates_.push_back(ap);
+        logger_.infof("WiFi candidate BSSID=%s channel=%d RSSI=%d dBm",
+            WiFi.BSSIDstr(i).c_str(), ap.channel, int(ap.signal));
+    }
+    if (count >= 0) WiFi.scanDelete();
+    std::sort(candidates_.begin(), candidates_.end(),
+        [](const Candidate& a, const Candidate& b) { return a.signal > b.signal; });
+    tryStation();
+}
+
+void WiFiService::tryStation() {
+    const auto& network = configurationService_.getNetworkConfiguration();
+    attempting_ = true;
+    attemptStartMs_ = millis();
+    if (nextCandidate_ < candidates_.size()) {
+        const auto& ap = candidates_[nextCandidate_++];
+        const auto* m = ap.mac;
+        logger_.infof("WiFi selecting BSSID=%02X:%02X:%02X:%02X:%02X:%02X channel=%d RSSI=%d dBm",
+            m[0], m[1], m[2], m[3], m[4], m[5], ap.channel, int(ap.signal));
+        WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str(), ap.channel, m);
+    } else {
+        // Hidden SSIDs and failed scans still get a normal connection attempt.
+        logger_.warn("WiFi no visible candidate or scan failed; connecting by SSID");
+        WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
+        WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
+        WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
+    }
+}
+
+void WiFiService::updateAttempt() {
+    if (scanning_) {
+        finishScan(WiFi.scanComplete());
+        return;
+    }
+    if (!attempting_ || millis() - attemptStartMs_ < CandidateTimeoutMs) return;
+    if (nextCandidate_ < candidates_.size()) {
+        logger_.warn("WiFi candidate timed out; trying next AP");
+        WiFi.disconnect(false, false);
+        tryStation();
+    } else if (state_ == State::Reconnecting) {
+        WiFi.disconnect(false, false);
+        attempting_ = false;
+        lastReconnectAttemptMs_ = millis();
+    }
 }
 
 void WiFiService::startConnection() {
@@ -115,8 +174,9 @@ void WiFiService::startConnection() {
         return;
     }
 
-    connectStation(network);
+    WiFi.setAutoReconnect(false);
     connectionStartTimeMs_ = millis();
+    scanStations();
     state_ = State::Connecting;
 }
 
@@ -176,6 +236,8 @@ void WiFiService::logStateTransition(State nextState) {
 
 void WiFiService::updateConnectedState() {
     if (WiFi.status() == WL_CONNECTED) {
+        attempting_ = false;
+        candidates_.clear();
         logStateTransition(State::Connected);
         return;
     }
@@ -183,6 +245,8 @@ void WiFiService::updateConnectedState() {
     if (millis() - connectionStartTimeMs_ >= ConnectionTimeoutMs) {
         logNetworkScanDiagnostics();
         startSetupAccessPoint();
+    } else {
+        updateAttempt();
     }
 }
 
@@ -232,14 +296,20 @@ void WiFiService::logNetworkScanDiagnostics() {
 
 void WiFiService::updateReconnectingState() {
     if (WiFi.status() == WL_CONNECTED) {
+        attempting_ = false;
+        candidates_.clear();
         logStateTransition(State::Connected);
         return;
     }
 
+    if (scanning_ || attempting_) {
+        updateAttempt();
+        return;
+    }
     if (millis() - lastReconnectAttemptMs_ >= ReconnectIntervalMs) {
         const NetworkConfiguration& network = configurationService_.getNetworkConfiguration();
         if (!network.wifiSSID.isEmpty()) {
-            connectStation(network);
+            scanStations();
         }
         lastReconnectAttemptMs_ = millis();
     }
