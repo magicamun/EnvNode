@@ -192,129 +192,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -3889,7 +3766,7 @@
 		)
 		(uuid "19b98392-0fa5-4ccb-aeb8-086b0523f475")
 	)
-	(hierarchical_label "I2C0_SDA"
+	(hierarchical_label "I2C1_SDA"
 		(shape input)
 		(at 119.38 124.46 180)
 		(effects
@@ -3966,7 +3843,7 @@
 		)
 		(uuid "53dc8000-673c-4f3f-b9b0-65fac808575d")
 	)
-	(hierarchical_label "I2C1_SDA"
+	(hierarchical_label "I2C0_SDA"
 		(shape input)
 		(at 119.38 129.54 180)
 		(effects
@@ -3999,7 +3876,7 @@
 		)
 		(uuid "62d08cde-7661-4f39-b5b1-2e9a43c76fb6")
 	)
-	(hierarchical_label "I2C0_SCL"
+	(hierarchical_label "I2C1_SCL"
 		(shape input)
 		(at 119.38 121.92 180)
 		(effects
@@ -4054,7 +3931,7 @@
 		)
 		(uuid "84d63e8a-d070-4f05-86de-7b66504aa4cf")
 	)
-	(hierarchical_label "I2C1_SCL"
+	(hierarchical_label "I2C0_SCL"
 		(shape input)
 		(at 119.38 127 180)
 		(effects
@@ -4086,17 +3963,6 @@
 			(justify right)
 		)
 		(uuid "92ec8cdf-a6d2-4334-908b-e5b57cf2fc04")
-	)
-	(hierarchical_label "RADIO_NRST"
-		(shape output)
-		(at 60.96 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "980149d8-dd15-4fde-8193-e06a5f965204")
 	)
 	(hierarchical_label "VDD_MCU"
 		(shape input)
@@ -5665,83 +5531,6 @@
 			(project "RemoteNode"
 				(path "/c0994c8f-ea2a-4bf2-87d5-2e4ca7bdf41f/6a631997-fa6a-4006-bec8-468e789d5d48"
 					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 60.96 107.95 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "65a50e64-0443-4e8d-b5ff-01952b4bbbd2")
-		(property "Reference" "TP1"
-			(at 57.658 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 57.658 105.41 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 60.96 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 60.96 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 60.96 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c395172c-7752-4291-9caf-d3f33aeec01a")
-		)
-		(instances
-			(project "RemoteNode"
-				(path "/c0994c8f-ea2a-4bf2-87d5-2e4ca7bdf41f/6a631997-fa6a-4006-bec8-468e789d5d48"
-					(reference "TP1")
 					(unit 1)
 				)
 			)

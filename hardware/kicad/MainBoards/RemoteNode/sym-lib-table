@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "EnvNode-Symbols") (type "KiCad") (uri "${KIPRJMOD}/../../Libraries/EnvNode-Symbols.kicad_sym") (options "") (descr "EnvNode project symbols"))
   (lib (name "H1") (type "KiCad") (uri "${KIPRJMOD}/H1.kicad_sym") (options "") (descr "RemoteNode power"))
+  (lib (name "Carrier") (type "KiCad") (uri "${KIPRJMOD}/Carrier.kicad_sym") (options "") (descr "RemoteNode E22 carrier symbol"))
 )

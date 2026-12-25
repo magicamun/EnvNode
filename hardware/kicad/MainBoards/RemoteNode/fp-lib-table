@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "EnvNode-Footprints")(type "KiCad")(uri "${KIPRJMOD}/../../Libraries/EnvNode-Footprints.pretty")(options "")(descr "EnvNode project footprints"))
   (lib (name "H1") (type "KiCad") (uri "${KIPRJMOD}/H1.pretty") (options "") (descr "RemoteNode power"))
+  (lib (name "Carrier") (type "KiCad") (uri "${KIPRJMOD}/Carrier.pretty") (options "") (descr "RemoteNode E22 carrier footprint"))
 )
