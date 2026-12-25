@@ -4,9 +4,11 @@
 
 ## Zielschaltung
 
-Zwei AA-Zellen in Reihe, Alkaline oder extern geladene NiMH. Kein Ladepfad im Gerät. Das Gateway konfiguriert das Batterieprofil. Spannung allein identifiziert die Chemie nicht zuverlässig. Ein sparsamer Step-up-Wandler soll 3,3 V liefern. USB erhält Vorrang über eine automatische Umschaltung mit Rückstromsperre. Weiterbetrieb bei USB-Ausfall ist ein möglicher Nebeneffekt, keine garantierte USV-Funktion.
+Zwei gleichartige AA-Zellen in Reihe. Unterstützte Zielprofile sind `AA_ALKALINE`, `AA_NIMH` und `AA_LIION_1V5` (geregelter 1,5-V-Ausgang). Akkus ausschließlich extern laden. Ungeregelte 3,6/3,7-V-Zellen sind ausgeschlossen. Für geregelte Akkus die Reihenschaltung je Modell qualifizieren und mit abruptem Abschalten ohne Vorwarnung rechnen. Siehe [H1-Entwurf und Prüfplan](../../../hardware/kicad/MainBoards/RemoteNode/H1-Energie.md).
 
-Der Entwurf ist elektrisch noch offen. USB-Zweig, Regler, Batteriepfad und Verbindung der hierarchischen Versorgungsnetze prüfen. PVM1 ist Kandidat für die Erkennung, wenn VDDUSB nur vom USB-Zweig versorgt wird. Ein Spannungsindikator belegt weder eine Datenverbindung noch eine gültige Serviceanforderung. Verhalten im Schlaf, bei Unterspannung und beim Umstecken messen. Alternativ einen geeigneten VBUS-Eingang prüfen.
+Kein Ladepfad im Gerät. Das Gateway konfiguriert das Batterieprofil. Spannung allein identifiziert die Chemie nicht zuverlässig. Ein LTC3530EMS regelt im H1-Schaltplan auf 3,3 V und beherrscht Aufwärts- und Abwärtsbetrieb. USB erhält Vorrang über eine automatische Umschaltung mit Rückstromsperre. Weiterbetrieb bei USB-Ausfall ist ein möglicher Nebeneffekt, keine garantierte USV-Funktion.
+
+H1 führt VDDUSB ausschließlich vom USB-Regler zu U1.36. PVM1 bleibt Kandidat für die Anwesenheitserkennung. USB_SEL an PC13 meldet die Auswahl des Multiplexers. Beide Signale am Prototyp prüfen. Ein Spannungsindikator belegt weder eine Datenverbindung noch eine gültige Serviceanforderung. Verhalten im Schlaf, bei Unterspannung und beim Umstecken messen. Alternativ einen geeigneten VBUS-Eingang prüfen.
 
 ## Betrieb
 

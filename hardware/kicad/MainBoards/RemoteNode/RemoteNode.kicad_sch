@@ -7,7 +7,17 @@
 	(lib_symbols)
 	(wire
 		(pts
-			(xy 128.27 113.03) (xy 146.05 113.03)
+			(xy 74.93 80.01) (xy 88.9 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23178312-171a-4608-9db1-a455d11895fb")
+	)
+	(wire
+		(pts
+			(xy 146.05 90.17) (xy 163.83 90.17)
 		)
 		(stroke
 			(width 0)
@@ -17,7 +27,47 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 107.95) (xy 146.05 107.95)
+			(xy 95.25 49.53) (xy 95.25 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2be1056b-135e-4206-93c1-e6a04926922b")
+	)
+	(wire
+		(pts
+			(xy 99.06 49.53) (xy 99.06 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "399af6d6-6b49-4119-9784-28c7f4eccf5f")
+	)
+	(wire
+		(pts
+			(xy 118.11 49.53) (xy 118.11 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d7ab38c-6c2e-41d9-b5d6-25ee5de430d3")
+	)
+	(wire
+		(pts
+			(xy 74.93 92.71) (xy 88.9 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50efc5ce-f2f9-4295-800c-c26fb478843c")
+	)
+	(wire
+		(pts
+			(xy 146.05 85.09) (xy 163.83 85.09)
 		)
 		(stroke
 			(width 0)
@@ -27,7 +77,37 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 102.87) (xy 146.05 102.87)
+			(xy 133.35 49.53) (xy 133.35 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e3f0500-bf3f-44ea-be55-af85154b21cb")
+	)
+	(wire
+		(pts
+			(xy 88.9 34.29) (xy 59.69 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67b62b81-9d65-43c3-ae93-14e8ab4ac095")
+	)
+	(wire
+		(pts
+			(xy 59.69 34.29) (xy 59.69 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7323da08-9733-4692-ba52-78b82728aa24")
+	)
+	(wire
+		(pts
+			(xy 146.05 80.01) (xy 163.83 80.01)
 		)
 		(stroke
 			(width 0)
@@ -37,7 +117,7 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 128.27) (xy 146.05 128.27)
+			(xy 146.05 105.41) (xy 163.83 105.41)
 		)
 		(stroke
 			(width 0)
@@ -47,7 +127,17 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 118.11) (xy 146.05 118.11)
+			(xy 124.46 49.53) (xy 124.46 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84244f51-fe1b-43f9-b79e-651d877447b9")
+	)
+	(wire
+		(pts
+			(xy 146.05 95.25) (xy 163.83 95.25)
 		)
 		(stroke
 			(width 0)
@@ -57,7 +147,47 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 123.19) (xy 146.05 123.19)
+			(xy 129.54 49.53) (xy 129.54 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad25357f-d29a-4384-83a6-3a92cb08a0c0")
+	)
+	(wire
+		(pts
+			(xy 186.69 49.53) (xy 186.69 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9a1064e-cc14-4143-b48f-020857ae2387")
+	)
+	(wire
+		(pts
+			(xy 74.93 88.9) (xy 88.9 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc99a8ac-9bd9-46d6-a2b9-67a7adf28a56")
+	)
+	(wire
+		(pts
+			(xy 74.93 83.82) (xy 88.9 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd843386-82aa-4eba-ba82-d7259fb5bf73")
+	)
+	(wire
+		(pts
+			(xy 146.05 100.33) (xy 163.83 100.33)
 		)
 		(stroke
 			(width 0)
@@ -67,7 +197,17 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 133.35) (xy 146.05 133.35)
+			(xy 111.76 49.53) (xy 111.76 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce0aafc8-f71c-41e0-a233-7f4f4557cf72")
+	)
+	(wire
+		(pts
+			(xy 146.05 110.49) (xy 163.83 110.49)
 		)
 		(stroke
 			(width 0)
@@ -75,8 +215,114 @@
 		)
 		(uuid "ce98dc88-d913-421a-9ebd-26ab1674ad50")
 	)
+	(wire
+		(pts
+			(xy 106.68 49.53) (xy 106.68 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfb52080-cd5e-46ad-b0d1-401b412299e4")
+	)
 	(sheet
-		(at 71.12 89.535)
+		(at 25.4 67.31)
+		(size 49.53 59.055)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4d6c7b9d-3332-497f-9f16-587964a1bdb9")
+		(property "Sheetname" "Sensors"
+			(at 25.4 66.5984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Sensors.kicad_sch"
+			(at 25.4 126.9496 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "I2C0_SCL" input
+			(at 74.93 80.01 0)
+			(uuid "5aa7cd64-df47-4774-be2f-e574cb59276d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C0_SDA" input
+			(at 74.93 83.82 0)
+			(uuid "bb3403cc-4d64-4fde-87a1-cbcca849ccc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VDD_SENSOR" input
+			(at 59.69 67.31 90)
+			(uuid "a9765ac7-e388-42e3-9017-83b3783a6686")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C1_SCL" input
+			(at 74.93 88.9 0)
+			(uuid "a270a8e7-8722-4c8c-b903-f27d56586eb2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C1_SDA" input
+			(at 74.93 92.71 0)
+			(uuid "de1dc481-720f-4284-a786-f16d5d6ebcd8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "RemoteNode"
+				(path "/c0994c8f-ea2a-4bf2-87d5-2e4ca7bdf41f"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 88.9 67.31)
 		(size 57.15 58.42)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -92,7 +338,7 @@
 		)
 		(uuid "6a631997-fa6a-4006-bec8-468e789d5d48")
 		(property "Sheetname" "STM32"
-			(at 71.12 88.8234 0)
+			(at 88.9 65.9634 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -103,7 +349,7 @@
 			)
 		)
 		(property "Sheetfile" "STM32.kicad_sch"
-			(at 71.12 148.5396 0)
+			(at 88.9 125.6796 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -114,7 +360,7 @@
 			)
 		)
 		(pin "RADIO_BUSY" input
-			(at 128.27 102.87 0)
+			(at 146.05 80.01 0)
 			(uuid "b1b0f281-8bdf-43a8-b20d-50c44ce9ae3a")
 			(effects
 				(font
@@ -124,7 +370,7 @@
 			)
 		)
 		(pin "RADIO_DIO1" input
-			(at 128.27 107.95 0)
+			(at 146.05 85.09 0)
 			(uuid "497d0ca6-8823-4e4a-8d1c-cbece3f44f7a")
 			(effects
 				(font
@@ -134,7 +380,7 @@
 			)
 		)
 		(pin "RADIO_MISO" input
-			(at 128.27 113.03 0)
+			(at 146.05 90.17 0)
 			(uuid "80fcb2fa-8729-4dee-a1d5-24b17c768ed6")
 			(effects
 				(font
@@ -144,7 +390,7 @@
 			)
 		)
 		(pin "RADIO_MOSI" output
-			(at 128.27 118.11 0)
+			(at 146.05 95.25 0)
 			(uuid "7c3fb212-608e-47e1-87a4-725e8272ec88")
 			(effects
 				(font
@@ -154,7 +400,7 @@
 			)
 		)
 		(pin "RADIO_NRST" output
-			(at 128.27 123.19 0)
+			(at 146.05 100.33 0)
 			(uuid "6b5c8a55-971e-402f-824d-40609de7dbe9")
 			(effects
 				(font
@@ -164,7 +410,7 @@
 			)
 		)
 		(pin "RADIO_NSS" output
-			(at 128.27 128.27 0)
+			(at 146.05 105.41 0)
 			(uuid "ec943a0f-6e69-47aa-92d9-80dfcdcc8f87")
 			(effects
 				(font
@@ -174,7 +420,7 @@
 			)
 		)
 		(pin "RADIO_SCK" output
-			(at 128.27 133.35 0)
+			(at 146.05 110.49 0)
 			(uuid "ebe5106e-0d33-4344-a16c-bdfdf372161c")
 			(effects
 				(font
@@ -184,7 +430,7 @@
 			)
 		)
 		(pin "USB_DM" bidirectional
-			(at 88.9 89.535 90)
+			(at 106.68 67.31 90)
 			(uuid "9ec87670-dc2c-4796-940d-b2e0c0a27883")
 			(effects
 				(font
@@ -194,7 +440,7 @@
 			)
 		)
 		(pin "USB_DP" bidirectional
-			(at 93.345 89.535 90)
+			(at 111.76 67.31 90)
 			(uuid "1fd5acda-876f-4ca0-9638-87ff329b1af6")
 			(effects
 				(font
@@ -204,7 +450,7 @@
 			)
 		)
 		(pin "VDD_MCU" input
-			(at 99.695 89.535 90)
+			(at 118.11 67.31 90)
 			(uuid "e1914e59-6a8d-4d9f-be57-bda43e918f65")
 			(effects
 				(font
@@ -214,8 +460,88 @@
 			)
 		)
 		(pin "VDD_USB" input
-			(at 104.775 89.535 90)
+			(at 124.46 67.31 90)
 			(uuid "f060c8b1-7f20-40a9-ac32-b52966d4242d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C0_SCL" input
+			(at 88.9 80.01 180)
+			(uuid "326c2189-d54b-46b8-84c6-92a5c8203156")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C0_SDA" input
+			(at 88.9 83.82 180)
+			(uuid "422c321f-ec08-4660-a625-703b67d2596e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C1_SCL" input
+			(at 88.9 88.9 180)
+			(uuid "39a7f255-0765-4c5f-a0ee-393f91613b9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C1_SDA" input
+			(at 88.9 92.71 180)
+			(uuid "9692350f-5365-4c03-b258-f72211b8173e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SWCLK" input
+			(at 129.54 67.31 90)
+			(uuid "6e81534c-6430-4efb-a66f-ccf13dea389e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SWDIO" input
+			(at 133.35 67.31 90)
+			(uuid "1054c498-fc88-42c1-aeb7-3e9bcbdb5510")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BOOT0" input
+			(at 95.25 67.31 90)
+			(uuid "948df670-3266-417d-8ebc-714b0fc88276")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "NRST" input
+			(at 99.06 67.31 90)
+			(uuid "6b084ab8-4cc6-46bc-a6d1-392733e95ccb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -232,7 +558,7 @@
 		)
 	)
 	(sheet
-		(at 71.12 41.275)
+		(at 88.9 18.415)
 		(size 128.27 31.115)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -248,7 +574,7 @@
 		)
 		(uuid "d5fb0d92-4ae2-4f54-8698-f270a01352fd")
 		(property "Sheetname" "Power_USB"
-			(at 71.12 40.5634 0)
+			(at 88.9 17.7034 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -259,7 +585,7 @@
 			)
 		)
 		(property "Sheetfile" "Power_USB.kicad_sch"
-			(at 71.12 72.9746 0)
+			(at 88.9 50.1146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -267,6 +593,106 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 106.68 49.53 270)
+			(uuid "d3ec7231-70b0-4c6f-b72b-affcb5ae88d6")
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 111.76 49.53 270)
+			(uuid "2106ac5e-20ca-4353-9359-d6024082afcf")
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "VDD_MCU" output
+			(at 118.11 49.53 270)
+			(uuid "aa9ecdf8-30ca-4f20-a760-2717cd0b0efb")
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "VDD_USB" output
+			(at 124.46 49.53 270)
+			(uuid "593dc498-d58e-45b7-b050-90752f434537")
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "VDD_RADIO" output
+			(at 186.69 49.53 270)
+			(uuid "e6555567-c72d-4d7d-8897-59bd7f1d7ec3")
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "VDD_SENSOR" bidirectional
+			(at 88.9 34.29 180)
+			(uuid "52908711-a5ce-4edc-b6cf-79c017943163")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BOOT0" input
+			(at 95.25 49.53 270)
+			(uuid "bd89c063-cdd1-43cf-82b7-de8f44b7624e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "NRST" input
+			(at 99.06 49.53 270)
+			(uuid "60435c6e-d90e-4aff-a5e8-05d8140e1f77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SWCLK" input
+			(at 129.54 49.53 270)
+			(uuid "11e92c42-159a-48d6-a538-0ca8735ad887")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SWDIO" input
+			(at 133.35 49.53 270)
+			(uuid "6ce3610b-d4da-4cd8-a689-e2e74a9c3703")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
@@ -278,7 +704,7 @@
 		)
 	)
 	(sheet
-		(at 146.05 90.17)
+		(at 163.83 67.31)
 		(size 53.34 57.15)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -294,7 +720,7 @@
 		)
 		(uuid "f9d86c21-34c6-443b-b69c-f2f1f346c9ed")
 		(property "Sheetname" "Radio"
-			(at 146.05 89.4584 0)
+			(at 163.83 66.5984 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -305,7 +731,7 @@
 			)
 		)
 		(property "Sheetfile" "Radio.kicad_sch"
-			(at 146.05 147.9046 0)
+			(at 163.83 125.0446 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -316,7 +742,7 @@
 			)
 		)
 		(pin "RADIO_BUSY" output
-			(at 146.05 102.87 180)
+			(at 163.83 80.01 180)
 			(uuid "bf1e22dd-dcff-4188-855b-cd808b19f919")
 			(effects
 				(font
@@ -326,7 +752,7 @@
 			)
 		)
 		(pin "RADIO_DIO1" output
-			(at 146.05 107.95 180)
+			(at 163.83 85.09 180)
 			(uuid "659167ff-8325-4c12-8dc4-7cf888e35d93")
 			(effects
 				(font
@@ -336,7 +762,7 @@
 			)
 		)
 		(pin "RADIO_MISO" output
-			(at 146.05 113.03 180)
+			(at 163.83 90.17 180)
 			(uuid "2a927276-98bb-41d5-ae28-50a28155d257")
 			(effects
 				(font
@@ -346,7 +772,7 @@
 			)
 		)
 		(pin "RADIO_MOSI" input
-			(at 146.05 118.11 180)
+			(at 163.83 95.25 180)
 			(uuid "c381f826-40af-4a35-ab80-37f758cd68a4")
 			(effects
 				(font
@@ -356,7 +782,7 @@
 			)
 		)
 		(pin "RADIO_NRST" input
-			(at 146.05 123.19 180)
+			(at 163.83 100.33 180)
 			(uuid "39e75435-3980-4091-877e-73a23bfdcee8")
 			(effects
 				(font
@@ -366,7 +792,7 @@
 			)
 		)
 		(pin "RADIO_NSS" input
-			(at 146.05 128.27 180)
+			(at 163.83 105.41 180)
 			(uuid "e118f8a6-65fb-4d9d-bc22-eb428d8da08b")
 			(effects
 				(font
@@ -376,7 +802,7 @@
 			)
 		)
 		(pin "RADIO_SCK" input
-			(at 146.05 133.35 180)
+			(at 163.83 110.49 180)
 			(uuid "c61a430c-b460-4025-ac03-9058a561e5cb")
 			(effects
 				(font
@@ -386,7 +812,7 @@
 			)
 		)
 		(pin "VDD_RADIO" input
-			(at 168.275 90.17 90)
+			(at 186.69 67.31 90)
 			(uuid "e17de78b-390b-410f-a57c-1957071c56fe")
 			(effects
 				(font
