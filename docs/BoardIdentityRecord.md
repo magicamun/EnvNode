@@ -81,6 +81,11 @@ a separate hardware revision and an explicit compatibility assessment. Patch pro
 belongs in the PCB title block, fabrication output and revision notes; historical
 source fingerprints and validation records remain tied to their original source state.
 
+Selecting a qualified, fully interchangeable manufacturer part within the same
+unchanged component specification is a procurement decision recorded per lot.
+It does not advance the PCB revision or patch level. See the
+[hardware revision and kit assembly convention](../hardware/kicad/Hardware_Revision_Convention.md).
+
 `BoardSerialNumber` contains at most 17 ASCII characters. Letters `A-Z`/`a-z`, digits, hyphen,
 underscore and dot are permitted. Serial matching is case-sensitive. Length 0 means unassigned;
 an otherwise valid record may still select its profile, but reports `UnassignedSerial`.

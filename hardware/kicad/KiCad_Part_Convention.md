@@ -122,6 +122,12 @@ Das Beispiel zeigt die Schreibweise und ersetzt keine Artikelfreigabe.
 
 ## 4. Bestückung und Stücklisten
 
+Der Bestückungsplan je Kit und Revision folgt der
+[Revisions- und Bestückungskonvention](Hardware_Revision_Convention.md).
+Im vorbestückten Kit werden standardmäßig nur elektronische SMD-Bauteile
+vorbestückt. Mechanische und elektromechanische SMD-Teile bleiben
+standardmäßig zur Kundenmontage vorgesehen.
+
 Die native KiCad-Eigenschaft **DNP** steuert die Nichtbestückung für den
 jeweiligen Fertigungsstand. Kein zweites DNP-Textfeld pflegen. Die Auswahl
 der Bestückungsseite ist davon unabhängig. Ein Test nur auf der Vorderseite
