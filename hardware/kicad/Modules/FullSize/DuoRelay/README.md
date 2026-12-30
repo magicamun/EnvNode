@@ -2,12 +2,19 @@
 
 `DuoRelay` is a FullSize THT daughterboard for the EnvNode Revision 0.3 module interface. It provides two independently controlled 5 V electromechanical changeover relays.
 
+## PCB revision 0.3.1
+
+U2 and C1 moved to the front for single-sided assembly. The module interface
+remains at 0.3. See [Manufacturing.md](production/Manufacturing.md) for
+the 14 factory placements and customer assembly of J1, J3, J4, K1 and K2.
+The 0.3 guide predates this placement change.
+
 ## Project Files
 
 - `DuoRelay.kicad_pro`
 - `DuoRelay.kicad_sch`
 - `DuoRelay.kicad_pcb`
-- `Documentation/DuoRelay_Bestueckungs_und_Bringup_Rev0.3.pdf` — current assembly and bring-up guide; Revision 0.2 remains historical.
+- `Documentation/DuoRelay_Bestueckungs_und_Bringup_Rev0.3.pdf` — assembly and bring-up guide for 0.3; Revision 0.2 remains historical.
 
 ## Interface Use
 
@@ -27,7 +34,7 @@ Each channel uses a BC817 low-side driver with a 1 kΩ base resistor, a 100 kΩ 
 
 ## Module Identification
 
-The board provides a `24LC32` (U2, SOIC-8; kit part ENP-00102 / `24LC32A-I/SN`) module-identification EEPROM and a local 100 nF decoupling capacitor (C1) on the bottom side. The EEPROM follows the EnvNode discovery convention:
+The board provides a `24LC32` (U2, SOIC-8; kit part ENP-00102 / `24LC32A-I/SN`) module-identification EEPROM and a local 100 nF decoupling capacitor (C1) on the front side as of 0.3.1. The EEPROM follows the EnvNode discovery convention:
 
 - SDA and SCL use `I2C0`;
 - `A1` is tied to `+3V3_SYS`;
