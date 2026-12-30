@@ -3,6 +3,8 @@
 Diese Konvention gilt für alle EnvNode-Platinen, Module und Bausätze.
 Freigegebene Fertigungsstände bleiben unverändert. Änderungen werden gegen
 den letzten freigegebenen Stand geprüft und mit ihrem Grund dokumentiert.
+Für Dateiumfang, Prüfung und Freigabe gilt die
+[Konvention für Fertigungsdaten](Manufacturing_Convention.md).
 
 ## 1. Was wird versioniert?
 
@@ -23,9 +25,37 @@ verwenden. Maßgeblich ist die vollständig aufgebaute Baugruppe.
 | Lieferant oder reine Verpackungsvariante wechseln | Revision beibehalten, technische Identität prüfen |
 | Anderen Herstellerartikel für dieselbe IPN verwenden | Revision nur bei nachgewiesener Austauschbarkeit nach Abschnitt 3 beibehalten |
 | Montage zwischen Bestücker und Kunde aufteilen oder neu zuordnen | Kit-Variante bzw. Fertigungslos dokumentieren, sofern der Endaufbau gleich bleibt |
-| Bestückungsdruck, Dokumentation oder Fertigungsausgabe eines freigegebenen PCB-Stands korrigieren, elektrisch und mechanisch unverändert | PCB-Patch `major.minor.patch` |
-| Bauteil im Endaufbau hinzufügen, entfernen oder seine geforderte Funktion, seinen Wert oder seine Toleranz ändern | Neue Hardware-Revision `major.minor` |
-| Bauform, Padgeometrie, Pinbelegung, Leiterbahnführung, Bohrungen, Platinenkontur oder Montagegeometrie ändern | Neue Hardware-Revision `major.minor` |
+| Bestückungsdruck oder Fertigungsausgabe eines freigegebenen PCB-Stands korrigieren, einschließlich zugehöriger Aufbauhinweise | PCB-Patch `major.minor.patch` |
+| Bauteile versetzen, Bestückungsseite wechseln oder Leiterbahnen für die Fertigung optimieren | PCB-Patch bei unveränderter Funktion und bestätigter Kompatibilität |
+| Kabel-Lötanschluss durch JST-PH ersetzen, einschließlich lokaler Änderungen an Pads, Bohrungen und Leiterbahnen | PCB-Patch unter den unten genannten Bedingungen |
+| Elektrische Schaltung, geforderten Bauteilwert, geforderte Toleranz, externe Pinbelegung oder Firmware-Schnittstelle ändern | Neue Hardware-Revision `major.minor` |
+| Sonstige Bauform- oder Bohrbildwechsel, geänderte Platinenkontur oder inkompatible Einbau- oder Steckgeometrie | Neue Hardware-Revision `major.minor` |
+
+### Bedingungen für einen Fertigungspatch
+
+Ein Patch erhält Schaltungsfunktion, elektrische Anforderungen, Anschlussbelegung,
+Firmwareprofil und Einbaubarkeit der fertigen Baugruppe. Vor der Freigabe
+Schaltplan und Netze vergleichen, ERC und DRC ausführen und die betroffenen
+Funktionen und mechanischen Schnittstellen prüfen. Solange Nachweise fehlen,
+den Stand als ungeprüft bzw. in Prüfung kennzeichnen. Bei Inkompatibilität
+eine neue Hardware-Revision vergeben.
+
+- **Einseitige Bestückung.** EEPROM und Abblockkondensator dürfen zusammen
+  auf die Vorderseite wechseln. Versorgung, Busadresse, Entkopplung, Abstände,
+  Bauhöhe, Handlötbarkeit und Freiraum zum Gegenstück prüfen.
+- **Kabelanschluss.** Der Wechsel von direkt angelöteten Litzen auf eine
+  vierpolige JST-PH-Stiftleiste ist als Patch zulässig, wenn Signalfolge,
+  Spannungen und die Schnittstelle zum Mainboard erhalten bleiben. Das
+  passende Kabel, die Steckrichtung und den Platz im Gehäuse prüfen.
+  Dies gilt für SCT013Head 0.2.1 und RainDetectorController 0.4.1.
+  Die alten und neuen Leiterplatten haben unterschiedliche Bohrbilder.
+  Ein Wechsel zwischen inkompatiblen externen Stecksystemen bleibt eine
+  neue Hardware-Revision.
+
+Für geänderte physische Leiterplatten in InvenTree eine neue PCB-IPN
+anlegen und als Revision des Vorgängers verknüpfen. Bei geänderter PCB-IPN
+oder geändertem Lieferumfang das Kit mit eigener Stückliste fortschreiben.
+Alte Kit-BOMs und Bestände bleiben ihrem ursprünglichen Stand zugeordnet.
 
 Bei mehreren Änderungen gilt die weitestgehende Entscheidung. Eine neue
 Hardware-Revision erfordert eine ausdrückliche Prüfung der Kompatibilität
