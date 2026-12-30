@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "d4f5e987-f509-4ce4-9428-d20b1343f07d")
 	(paper "A4")
+	(title_block
+		(title "SD-Card")
+		(date "2026-12-30")
+		(rev "0.1.1")
+	)
 	(lib_symbols
 		(symbol "Adafruit-Breakouts:Adafruit_254_MicroSD"
 			(pin_names
@@ -1978,7 +1983,7 @@
 				)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 0.1%"
 			(at 153.67 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2021,6 +2026,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00018"
+			(at 153.67 135.89 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 153.67 135.89 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RT1206BRD0710KL"
+			(at 153.67 135.89 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C136889"
+			(at 153.67 135.89 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "17ec718c-542c-45af-99cc-f262e3cc2be2")
 		)
@@ -2358,7 +2375,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "546415f7-d30d-4841-ae52-4b136d7aaaeb")
 		(property "Reference" "J1"
@@ -2371,7 +2388,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "2x07 2.54mm"
 			(at 123.19 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2414,6 +2431,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00059"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL14G2"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "5d4046ae-564b-4902-b86d-999ea147791d")
 		)
@@ -2636,7 +2662,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "73a28817-d10d-40ba-abac-e0e059cd4996")
@@ -2727,7 +2753,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24LC32"
+		(property "Value" "24LC32A-I/SN"
 			(at 176.1333 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2771,6 +2797,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00102"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Microchip Technology"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "24LC32AT-I/SN"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C615715"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "2203a672-fd24-49b5-b103-895193451127")
 		)
@@ -2950,6 +2988,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "69bf98fa-c5fa-459e-9308-ea3b6f567a65")
 		)
@@ -3052,7 +3102,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "e441fac1-8340-49b6-86de-a7c2cdf9a18e")
 		(property "Reference" "U1"
@@ -3108,6 +3158,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00136"
+			(at 123.19 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Adafruit Industries LLC"
+			(at 123.19 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "254"
+			(at 123.19 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "c203f060-1d10-4344-8be9-e7dba1c231fd")
 		)
@@ -3149,7 +3208,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f9eb295b-1b08-48bf-8717-b978071bc821")
