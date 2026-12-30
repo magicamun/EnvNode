@@ -1,0 +1,4 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+C1,1206,1,10nF,C5128370
+C2,1206,1,10uF,C14860
+"R1, R2, R3, R4",1206,4,10k 0.1%,C136889
