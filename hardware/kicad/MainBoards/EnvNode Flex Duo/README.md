@@ -15,6 +15,27 @@ Slot A is J9 on the right, slot B is J10 on the left. R2 and R1 provide the resp
 J1–J4 are Qwiic connectors. J5–J8 switch the I²C pull-ups. U1 is the 24LC32, U2 the DevKit and U3 the power module.
 The previous connector references below apply only to earlier revisions.
 
+### Kit assembly for 0.12.0
+
+ENK-00063 is the self-solder kit. The customer fits all parts and supplies
+the ESP32-DevKitC. For the pre-assembled variant, use the following split.
+Do not pack fitted components a second time.
+
+| References | Quantity | Assembly |
+| --- | ---: | --- |
+| C1–C2, D1–D2, R1–R6, U1 | 11 | Top-side SMT. R1/R2 require 10 kΩ ±5%. Fit ENP-00222 (1%) for PCBA. The self-solder kit retains ENP-00094 (5%). |
+| J1–J4 | 4 | Include the 1 mm Qwiic connectors in SMT to simplify assembly. |
+| J5–J8, J11–J12 | 6 | Customer cuts ENP-00145 into six two-pin headers and fits the six ENP-00101 jumpers as required. |
+| J9–J10, ADC1–ADC2, RST1, TP1 | 6 | Customer installs through-hole connectors. Keep RST1 (ENP-00132) and TP1 (ENP-00012) separate. |
+| U2 | 1 | Cut two ENP-00004 sockets to 19 positions each. DevKit supplied by customer. |
+| U3 | 1 | Customer solders the separately assembled ORing Power 0.3 module. No paste on the five carrier pads. |
+
+DNP marks customer assembly in the PCBA export. The local U3 footprint
+differs from the library in its paste layers. Check these after library
+updates. Export with DNP exclusion enabled. Verify 15 top-side placements,
+six BOM lines and 52 paste apertures. Check D1/D2 polarity and the
+Semtech 1N4148W (C81598) SOD-123 package against the 1206 hand-solder lands before ordering.
+
 ## Historical revision 0.11.0
 
 PCB **ENP-00205** is supplied in kit **ENK-00060** with ORing Power Classic 0.2.

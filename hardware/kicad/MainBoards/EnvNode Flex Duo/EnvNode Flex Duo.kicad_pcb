@@ -151,7 +151,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4148"
+		(property "Value" "1N4148W"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "bef64008-ef34-4966-a9c5-796eb7f6e768")
@@ -162,7 +162,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C81598.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -178,6 +178,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b89286a7-40fd-41f2-a6df-fa1719f81618")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00033"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b83a60c0-d7d0-4507-a3b3-94ee8741f600")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Semtech Electronics Ltd."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3debb315-d21e-4493-b56d-54801847a9d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82e71249-d129-4c47-80e9-e4d71d2f9014")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C81598"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88a1e8c3-6662-4cfa-9470-e3e8f63a957c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -387,7 +431,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "9a095665-24ba-481a-8921-b20e07809f35")
@@ -420,6 +464,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b36ab83-baa3-4963-9d1c-4efb56d59867")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ca7e166-a432-4b5e-aba3-45e3d1d1e910")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac5c33b8-17c8-417e-bb2a-ba2bc315e399")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "878819f5-a9d7-454d-b57d-5b9faec45a20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -442,7 +530,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -714,7 +802,7 @@
 				)
 			)
 		)
-		(property "Value" "Qwiic"
+		(property "Value" "BM04B-SRSS-TB"
 			(at 0 3.3 0)
 			(layer "F.Fab")
 			(uuid "b918807c-4560-42f0-8049-da49b717541e")
@@ -741,6 +829,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "41b285d1-9977-4f2b-acd3-75986734e023")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00122"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8a3c080-ff79-4756-8ee3-4a4f131e00e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4717b7e8-6885-4923-9adf-114b1db0761f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM04B-SRSS-TB(LF)(SN)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24520d33-9cb4-483a-85e3-ce11670306ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C160390"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7b07d3ea-ab3e-4a42-9a22-4ba068afcf03")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Qwiic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76b6af60-e4b2-4a4d-a596-8546043c57b2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1199,7 +1342,7 @@
 				)
 			)
 		)
-		(property "Value" "ORingPower_Module_Rev03"
+		(property "Value" "ORing Power Rev. 0.3"
 			(at 0 8 0)
 			(layer "F.Fab")
 			(uuid "f046f39f-b1de-4b79-946a-df053a5d76de")
@@ -1234,11 +1377,35 @@
 				)
 			)
 		)
+		(property "IPN" "ENK-00061"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2e3b999-1448-45ea-ad8c-adbd027066b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, separate module"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe8b99a4-1af9-4545-9d4e-1344f5835f93")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "ORingPower*_Rev03")
 		(path "/0c9cd894-ae71-4b36-baa6-f16d44b376f3/76d52295-99f2-45e5-8df5-dd1251d36db0")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -19.65 -4.4)
@@ -1426,7 +1593,7 @@
 		(pad "1" smd rect
 			(at -19.5 -2.54)
 			(size 3 2.2)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
@@ -1435,7 +1602,7 @@
 		(pad "2" smd roundrect
 			(at -19.5 2.54)
 			(size 3 2.2)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.15)
 			(net "/Power/+5V_EXT")
 			(pinfunction "+5V_2")
@@ -1445,7 +1612,7 @@
 		(pad "3" smd roundrect
 			(at 19.5 -2.54)
 			(size 3 2.2)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.15)
 			(net "+3V3_DEVKIT")
 			(pinfunction "+3V3_DEVKIT_3")
@@ -1455,7 +1622,7 @@
 		(pad "4" smd roundrect
 			(at 19.5 2.54)
 			(size 3 2.2)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.15)
 			(net "/Power/+3V3_EXT")
 			(pinfunction "+3V3_EXT_4")
@@ -1465,7 +1632,7 @@
 		(pad "5" smd roundrect
 			(at 0 -4.25)
 			(size 2.2 3)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.15)
 			(net "/Power/+3V3_SYS")
 			(pinfunction "+3V3_SYS_5")
@@ -1547,7 +1714,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -1609,7 +1776,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "8b474607-a72e-4135-9c5b-2130d7683684")
@@ -1642,6 +1809,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32e37dd9-ba49-469a-977e-c4c97a7f61cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1dcd701a-8004-4872-9dc1-d00234b23563")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54c009e5-d404-4e78-9686-3cf4febe779a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6556bf2f-1dda-46c4-bcb8-5d1cd157a04a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -1664,7 +1875,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.38 1.27)
@@ -1851,7 +2062,7 @@
 				)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 5%"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "3a74b3b4-656e-493b-8607-4be6ae94cbb9")
@@ -1878,6 +2089,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c715dc41-0f45-48b7-b950-777ce82ba5a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00222"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53ebf4fa-7e02-44da-8974-7f8e63bddfd0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82345f90-0c0a-4b94-9520-74a5c807ed8b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206W4F1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88a918be-ad0a-4355-b3a9-528c7a120775")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17902"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47f17ed6-aadf-40c3-96d0-9d3d5057616d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "5% required, 1% fitted for PCBA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e619e0aa-fcc2-4dde-bd22-7f28c3c5f9b6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2010,7 +2276,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x04_Pin"
+		(property "Value" "B4B-PH-K-S"
 			(at 3 4 90)
 			(layer "F.Fab")
 			(uuid "dcef9f1f-d24a-4f8c-af7f-ae67e27618cb")
@@ -2043,6 +2309,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00025"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf2d5ae5-a263-48d2-a3e1-2937e582d9b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "63713899-cddf-4714-bb11-65e6ac57a63d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B4B-PH-K-S"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d03dc14d-f07d-44cf-818c-1f6e8665941e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "425d069c-cd4b-40ef-9951-5208bc93cd9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/JST"
 			(at 0 0 90)
 			(layer "F.SilkS")
@@ -2065,7 +2375,7 @@
 				(pins "1" "2" "3" "4")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.11 -2.11)
@@ -2530,6 +2840,17 @@
 				)
 			)
 		)
+		(property "AssemblyNote" "Customer supplied DevKit, install two ENP-00004 sockets cut to 19 positions"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2b0385c-d131-4e6b-bbdb-8b97be145da6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/58c5c7a7-de73-4602-8652-83d350ff8bac/eafa4701-3097-4475-950e-e83ca2db56cd")
 		(sheetname "/ESP32Core/")
 		(sheetfile "ESP32Core.kicad_sch")
@@ -2542,7 +2863,7 @@
 				)
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.5 46.82)
@@ -3702,7 +4023,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -3764,7 +4085,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PH 1x02 2.00mm"
 			(at 1 4 0)
 			(layer "F.Fab")
 			(uuid "3cb55607-b087-4fc2-850f-7e7433f08846")
@@ -3797,6 +4118,28 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00132"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5d59216-01e1-486e-a390-c4974842fda4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, PH compatible"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c9f111c-1012-4a09-bf6d-6cdccb34c96c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/JST"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -3819,7 +4162,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.36 -2.11)
@@ -4149,7 +4492,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "B2B-PH-K-S"
 			(at 1 4 0)
 			(layer "F.Fab")
 			(uuid "94ec8fbf-99e1-4689-b73d-cb0e5c4845c2")
@@ -4182,6 +4525,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00012"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0d8da25-d1ef-48c4-892a-db390b1aa8e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52ebd3fa-eb96-44d6-bb2c-6b3ad179a52f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-PH-K-S"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a5abac8b-d8ed-4865-b6b1-63f6cb995605")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4500431-d36a-4dcb-8550-d06b0fe6fe0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/JST"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -4204,7 +4591,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.36 -2.11)
@@ -4589,7 +4976,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4706,7 +5093,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4768,7 +5155,7 @@
 				)
 			)
 		)
-		(property "Value" "Qwiic"
+		(property "Value" "BM04B-SRSS-TB"
 			(at 0 3.3 0)
 			(layer "F.Fab")
 			(uuid "2327cd4c-e295-43fe-ab4b-41d794281c42")
@@ -4795,6 +5182,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5ee3d6d5-5557-4881-8840-bae4bbdcabb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00122"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae9bfd84-2fbb-4f85-afc5-0dfe42a54017")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50a5a813-45a9-4526-9f13-d5e4c89f552d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM04B-SRSS-TB(LF)(SN)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be655fc3-69e1-4d8e-8527-6b7e93c68c58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C160390"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0864805-6876-4943-8ae3-2fc6ddebfb42")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Qwiic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7b10901-d19b-4c32-94bb-320b9265aa7c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5253,7 +5695,7 @@
 				)
 			)
 		)
-		(property "Value" "Qwiic"
+		(property "Value" "BM04B-SRSS-TB"
 			(at 0 3.3 0)
 			(layer "F.Fab")
 			(uuid "af76dbd2-97ec-4203-803d-3d58215e93aa")
@@ -5280,6 +5722,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6ed3cfdf-8b7d-43ce-9e5b-1c3fdc317e0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00122"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d96a5cc-97a2-4aa0-bedf-101c7aec099a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "612e1cc8-1778-4de5-8f59-36fd604b3c94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM04B-SRSS-TB(LF)(SN)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "503085d4-0381-44f8-ac2a-ed9f12dfcdaf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C160390"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72794c48-6bba-4dbc-8506-3581d2340e87")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Qwiic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "43a9d0ad-8dde-4707-92f3-b2a21a3c9e6d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5738,7 +6235,7 @@
 				)
 			)
 		)
-		(property "Value" "24LC32"
+		(property "Value" "24LC32A-I/SN"
 			(at 0 3.4 0)
 			(layer "F.Fab")
 			(uuid "0c3d3d76-3cca-42fd-a738-8154a316588a")
@@ -5765,6 +6262,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1d98da10-312f-430a-9b16-3d6f3f522c92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00102"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd1dd67f-5237-4445-b38e-d4fb526a2cd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip Technology"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa757001-c03a-4c54-8a99-e446769165d5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "24LC32AT-I/SN"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75e4ed2d-6531-41c1-8cf5-e1c014b6aeb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C615715"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30c2e74e-ce3f-4922-80f7-cee0d077a87f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6121,7 +6662,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "PinSocket 2x07 2.54mm"
 			(at -5.08 7.82 180)
 			(layer "F.Fab")
 			(uuid "a925dd3b-5c4c-4586-ab8c-bcb7188a252a")
@@ -6154,6 +6695,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00109"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea922198-05e7-4903-b269-d6af0f1b70f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12c97c34-56bc-40ec-9a91-2aec17d79bc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "61301421821"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80c934fc-0469-4317-a696-90f9793bda89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8743eb77-51f5-4b50-bd7a-42ac6d3651b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 90)
 			(layer "F.SilkS")
@@ -6176,7 +6761,7 @@
 				(pins "1" "3" "5" "7" "9" "11" "13" "2" "4" "6" "8" "10" "12" "14")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.33 -1.33)
@@ -6545,7 +7130,7 @@
 				)
 			)
 		)
-		(property "Value" "4,7 kOhm"
+		(property "Value" "4.7k 1%"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "b21ec3ff-2530-47d5-afad-a05ed4471475")
@@ -6572,6 +7157,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4d052b12-c621-4644-a855-e062950edbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00005"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0588ec5-d6f2-4083-92a2-a56cdd24f414")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc6c74d2-ca52-4cbd-827f-2db6584bf30b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12064K70FKEA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6d0ce2f-9ea6-4f4c-8cfc-ad02bfe2da09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C242482"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24e98d1c-e660-4269-9e58-158f77e9c717")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6704,7 +7333,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "39cd0c80-71e6-47bf-bfc6-21b872f291ec")
@@ -6737,6 +7366,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d35e48e-24bf-4f53-a907-078e9d0ed9e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "466e780a-0f32-4f57-9464-331d5fccdc73")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef0fd7f2-bdae-4e3a-a2e3-7c34318fea25")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd2b5d03-9615-4c7b-97c4-12e486657b5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -6759,7 +7432,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.38 1.27)
@@ -6946,7 +7619,7 @@
 				)
 			)
 		)
-		(property "Value" "Qwiic"
+		(property "Value" "BM04B-SRSS-TB"
 			(at 0 3.3 0)
 			(layer "F.Fab")
 			(uuid "abb7984a-b5a2-47f2-8b84-0bb0410864f2")
@@ -6973,6 +7646,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7832b40-4e8a-481a-8518-1e7bd3759506")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00122"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e002b961-c004-4a9f-9d03-80d607f4f72c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0686e89-ed89-4d57-ab28-4924c53f18e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM04B-SRSS-TB(LF)(SN)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd08a0ad-8feb-468e-8af2-5d95d91de439")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C160390"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80636e6f-90dc-4a4e-a20a-ebaf71229f30")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Qwiic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcddb52c-8b77-46b8-874e-e52350aadd42")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7431,7 +8159,7 @@
 				)
 			)
 		)
-		(property "Value" "4,7 kOhm"
+		(property "Value" "4.7k 1%"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "c713bf91-d8b9-4bbc-a850-7b169ab02426")
@@ -7458,6 +8186,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1ad14b5b-d927-47fe-985c-80221def50e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00005"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf13ff22-4de7-45f8-bab6-7165178b7c32")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "737491c9-c801-42ce-a599-cd3b06251dce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12064K70FKEA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3bc172bd-3191-4736-a712-72509f4c41ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C242482"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0efc0b7c-150b-4745-9517-d338ea8522e2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7617,6 +8389,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9dcd5b97-fb99-4fd1-814c-c99a7f3f7133")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00006"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e96c7f8-2275-4c6f-9bde-d18f31a47140")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85a47baf-2295-45ad-8a26-e6e45a3db62f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K1RACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1561b77f-b7b1-4299-a178-90db71f702a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C141183"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b69d81c-a217-4d8c-8f84-5f93ca128916")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7834,7 +8650,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "6e04aba7-87f8-44af-a30e-c7e6131eb58d")
@@ -7867,6 +8683,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cacab895-959c-4fb2-bf42-8578ad6bffb5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e7ef6a8-9879-4438-9b8b-b74d1cf80515")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04e78638-4f19-4716-bc3c-bde3a2754cc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed9a093b-80e8-42ba-9278-661bd4f689d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -7889,7 +8749,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -8076,7 +8936,7 @@
 				)
 			)
 		)
-		(property "Value" "4,7 kOhm"
+		(property "Value" "4.7k 1%"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "ffd8de4b-957d-4f97-9e96-64f122bf4f66")
@@ -8103,6 +8963,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "01771541-6b9d-4385-845e-31f44d976c83")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00005"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b26737e1-d854-4596-a464-c97e7ec26ef9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "718eb874-551a-4330-9b87-1b0f56d45b10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12064K70FKEA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79b4cb6e-b29e-4e29-b967-25f47af2f67f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C242482"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "547be087-90df-4fc7-b16c-9aad8f21e991")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8234,7 +9138,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "4fa4b728-8f73-4734-9291-f8597e4f1188")
@@ -8267,6 +9171,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78df6938-4031-41ae-a082-4bee0e89f1c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5c605ba-4eb6-4a92-8d5b-336e917290e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8aa952ca-4fb8-4f90-bf66-6e9bbae06901")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd1560bb-c16b-4a9e-acc4-b4f8148258d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -8289,7 +9237,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.38 1.27)
@@ -8476,7 +9424,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4148"
+		(property "Value" "1N4148W"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "ffa24cf2-c64d-4639-99d7-8aa514dc9e15")
@@ -8487,7 +9435,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C81598.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8503,6 +9451,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "85f72c41-90ad-4c55-96ce-37dfab9d40ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00033"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d98a4fa7-2dd2-4aae-baea-85d68d2dabac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Semtech Electronics Ltd."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f60b078-9b76-45e3-a42d-efd4f98c864e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c759893-7252-46a1-a87f-d465da38f4bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C81598"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f30fdad9-cbf8-462a-9185-ff8f53ba5e6e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8712,7 +9704,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "PinSocket 2x07 2.54mm"
 			(at -5.08 7.82 180)
 			(layer "F.Fab")
 			(uuid "bab619c0-f006-4b9e-a77a-ea89cae0a2e6")
@@ -8745,6 +9737,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00109"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20d3ca71-1b7d-4e25-8939-e3da083b9551")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "628c7d74-b6e9-4bb0-a0db-e229845dd7e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "61301421821"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef22ab6f-01c2-41e0-84f5-3e0b6874d305")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5decb71-5469-4d1e-a1fa-8fb450952367")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 90)
 			(layer "F.SilkS")
@@ -8767,7 +9803,7 @@
 				(pins "1" "3" "5" "7" "9" "11" "13" "2" "4" "6" "8" "10" "12" "14")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.33 -1.33)
@@ -9136,7 +10172,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x04_Pin"
+		(property "Value" "B4B-PH-K-S"
 			(at 3 4 90)
 			(layer "F.Fab")
 			(uuid "8e37a144-9d14-4be3-bfda-ee0b192ae881")
@@ -9169,6 +10205,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00025"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60c8618b-a451-45db-be64-182aaf38aaa5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97055461-f64f-4fde-98a9-7719d88d1041")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B4B-PH-K-S"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "418e5cd7-fe38-4139-8dda-8b9ba961a61e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56ef99c1-52b5-4114-9d6a-95427e5f8b83")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/JST"
 			(at 0 0 90)
 			(layer "F.SilkS")
@@ -9191,7 +10271,7 @@
 				(pins "1" "2" "3" "4")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.45 2.3)
@@ -9708,7 +10788,7 @@
 				)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 5%"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(uuid "0bb6ed3b-3b0d-4992-8fc0-d91594dfb7b7")
@@ -9735,6 +10815,61 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b5cbffdb-6793-4339-b94f-71a99da20cc6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00222"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0516bba7-8a88-470d-9344-5f57ac60c4a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26d7cdd9-4ce5-4648-954a-4ee9cde01e29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206W4F1002T5E"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1de95382-b602-4880-886e-7f4d4a6e7614")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17902"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1474c044-53a0-4c0e-925c-0dde6e974207")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "5% required, 1% fitted for PCBA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6294461-63e3-41f6-89ea-544239678dc8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9952,7 +11087,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Pin"
+		(property "Value" "PinHeader 1x02 2.54mm"
 			(at 0 4.92 0)
 			(layer "F.Fab")
 			(uuid "aa1ad134-11ef-439b-9b8f-021e892c2513")
@@ -9985,6 +11120,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f16a951-6545-4cdb-a0a9-2fb3a2d9b1e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECON Connect"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fdb5462-0bc5-4e59-a18d-643b7554e5f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SL40G1B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc47d14b-6863-4020-a2a5-ce9981431609")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, two contacts plus jumper ENP-00101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "633d6d49-1f15-4415-8328-c846e82a1836")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -10007,7 +11186,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.38 1.27)
@@ -10227,6 +11406,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b06057f-e5c1-46b4-84c8-ce27030caef0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9dc84c74-ed9a-4f40-9cc0-9485cbdd1ebb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K1RACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7743a22-0e46-4131-98e8-3379e771739b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C141183"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3484c012-10a4-4433-9087-c0d915914bb0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -10402,7 +11625,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr exclude_from_bom allow_missing_courtyard)
+		(attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -10455,7 +11678,7 @@
 				)
 			)
 		)
-		(property "Value" "4,7 kOhm"
+		(property "Value" "4.7k 1%"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "34ac1e4e-f10b-4d76-a645-3637515df7a7")
@@ -10482,6 +11705,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3dd330d8-fe0c-4166-b3f0-131740864974")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00005"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c054033-4327-4979-8e57-30e7771afdea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5dec19d3-f5d5-4099-92f0-103cfcce5773")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12064K70FKEA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4dd7882-4b2e-4bb6-abbc-d5e987e31798")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C242482"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2528209a-f710-4cbe-8a87-253b6bd82545")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10667,7 +11934,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr exclude_from_bom allow_missing_courtyard)
+		(attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
