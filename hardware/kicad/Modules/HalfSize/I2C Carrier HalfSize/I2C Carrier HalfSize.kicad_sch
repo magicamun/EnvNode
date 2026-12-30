@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "d4f5e987-f509-4ce4-9428-d20b1343f07d")
 	(paper "A4")
+	(title_block
+		(title "I2C Carrier HalfSize")
+		(date "2026-12-30")
+		(rev "0.1.1")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x04_Socket"
 			(pin_names
@@ -2531,7 +2536,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5085ed02-8372-4315-876a-efc0cdb09fdb")
 		(property "Reference" "J3"
@@ -2545,7 +2550,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "I2C1"
+		(property "Value" "1x04 2.54mm"
 			(at 173.99 115.5699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2589,6 +2594,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00003"
+			(at 172.72 113.03 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "BKL"
+			(at 172.72 113.03 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "10120946"
+			(at 172.72 113.03 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "4"
 			(uuid "3998e271-1afd-4cda-b7b2-5d88e24f5ea9")
 		)
@@ -2619,7 +2633,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "546415f7-d30d-4841-ae52-4b136d7aaaeb")
 		(property "Reference" "J1"
@@ -2632,7 +2646,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "2x07 2.54mm"
 			(at 123.19 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2675,6 +2689,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00059"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL14G2"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "5d4046ae-564b-4902-b86d-999ea147791d")
 		)
@@ -2818,7 +2841,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "58c70b62-83d7-4dde-910d-37dfac859e1a")
@@ -3084,7 +3107,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7b2be96f-c03c-4769-916e-b5d2fcd38148")
 		(property "Reference" "U2"
@@ -3098,7 +3121,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24LC32"
+		(property "Value" "24LC32A-I/SN"
 			(at 176.1333 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3142,6 +3165,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00102"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Microchip Technology"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "24LC32AT-I/SN"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C615715"
+			(at 173.99 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "2203a672-fd24-49b5-b103-895193451127")
 		)
@@ -3183,7 +3218,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8eb8db94-d3c3-4c8c-bef0-cc050159208c")
@@ -3291,7 +3326,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ad2e530c-1f8c-4bb9-8e0c-2e0ceb75766b")
 		(property "Reference" "J2"
@@ -3305,7 +3340,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "I2C0"
+		(property "Value" "1x04 2.54mm"
 			(at 173.99 101.5999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3349,6 +3384,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00003"
+			(at 172.72 99.06 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "BKL"
+			(at 172.72 99.06 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "10120946"
+			(at 172.72 99.06 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "4"
 			(uuid "ac4239e0-e43f-40e1-825d-33b005e0fa9e")
 		)
@@ -3378,7 +3422,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ce514cee-87a2-4d04-876c-7ca12c638eb1")
@@ -3486,7 +3530,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d84c331e-cb9d-4389-9739-a673231d42b8")
 		(property "Reference" "C1"
@@ -3544,6 +3588,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "69bf98fa-c5fa-459e-9308-ea3b6f567a65")
 		)
@@ -3645,7 +3701,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f2b24f51-b209-4768-98b6-10097a0d334b")
@@ -3752,7 +3808,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f9eb295b-1b08-48bf-8717-b978071bc821")
