@@ -1,6 +1,18 @@
-# EnvNode RainDetector Controller — Revision 0.4
+# EnvNode RainDetector Controller — Revision 0.4.1
 
-## Current mechanical revision - 2026-10-21
+## Connector update 0.4.1
+
+Fit two vertical JST PH B4B-PH-K-S headers (ENP-00025) on the front by
+hand. Both use pin 1 GND, pin 2 +5 V and pin 4 +3.3 V. Pin 3 carries
+HEATER_EN on J3 and RAIN_FREQ on J4. Verify cable and enclosure clearance
+before assembly. Use matching cables instead of soldering pigtails directly.
+
+The patch number is an explicit exception for this pitch change from
+2.54 mm to 2.00 mm. The drilled patterns differ. The InvenTree kit BOM,
+PCB article, renders and guide below still describe 0.4. Previous production
+files are in `production/archive/0.4`.
+
+## Mechanical baseline 0.4 - 2026-10-21
 
 PCB **ENP-00138**, revision **0.4**, paired with RainDetectorHead **0.2**.
 The outline is **62.12 x 54.52 mm** (Edge.Cuts centerline), enlarged for the
@@ -10,18 +22,33 @@ relative to the previous committed PCB. No electrical or firmware change follows
 from this mechanical revision. The head C1 footprint identifier is
 `RainDetector_Interdigitated_44.78x37.25mm_P0.51mm`.
 
-![Current component/sensor side](../../../../images/rain-detector/RainDetectorController-Rev0.4-top.png)
+![0.4 component side](../../../../images/rain-detector/RainDetectorController-Rev0.4-top.png)
 
-![Current underside](../../../../images/rain-detector/RainDetectorController-Rev0.4-bottom.png)
+![0.4 underside](../../../../images/rain-detector/RainDetectorController-Rev0.4-bottom.png)
 
-Current guide: [Revision 0.4 assembly and bring-up](Documentation/RainDetectorController_Bestueckungs_und_Bringup_Rev0.4.pdf).
+Baseline guide: [Revision 0.4 assembly and bring-up](Documentation/RainDetectorController_Bestueckungs_und_Bringup_Rev0.4.pdf).
 Structure, typography, ochre colors and component-table columns follow the
 DuoRelay revision 0.3 assembly guide.
 Native KiCad renders and source fingerprints: [render provenance](../../../../images/rain-detector/README.md).
-The guide uses the new PCB article; kit/assembly records are awaiting the user's
-update and were not modified here. Prior PDFs and the historical notes below
-remain records of their respective revisions, not the current mechanical guide.
-No new full ERC/DRC or physical qualification is claimed for the enlarged boards.
+
+## Assembly options for 0.4.1 based on ENK-00006
+
+The customer fits all components in the self-solder kit. For pre-assembly,
+select **top only** and exclude DNP in the fabrication toolkit.
+
+| Reference | IPN | Quantity | Assembly |
+| --- | --- | ---: | --- |
+| C1, Q1, U1 | ENP-00006, ENP-00013, ENP-00020 | 1 each | Top SMT |
+| R1, R3 | ENP-00017, ENP-00018 | 1 each | Top SMT |
+| R2, R4 | ENP-00016 | 2 | Top SMT, retain kit tolerance for both |
+| J1, J2 | ENP-00116 | 2 | Customer solders sockets on the bottom. Check mating height with the head. |
+| J3, J4 | ENP-00025 | 2 | Customer installs JST PH headers after SMT. |
+
+Check six BOM lines, seven top placements and 21 paste apertures.
+The schematic CSV includes customer assembly positions marked DNP.
+Use the files in production for the assembly order.
+
+Physical qualification remains pending. Earlier PDFs retain their original scope.
 
 ## Previous revision notes (historical)
 
