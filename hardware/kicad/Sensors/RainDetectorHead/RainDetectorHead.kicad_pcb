@@ -209,7 +209,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -326,7 +326,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -443,7 +443,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -554,7 +554,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_text user "${REFERENCE}"
 			(at 0 2.5 0)
@@ -1211,7 +1211,7 @@
 				(pins)
 			)
 		)
-		(attr exclude_from_bom)
+		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -1274,7 +1274,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "bf7cebfc-2b65-44b8-baea-d4a9a3ee9d40")
@@ -1303,6 +1303,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "faffa852-6842-43a3-a4bd-6cd0d91e86ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7aaab52b-6127-4d28-ba48-29abdb6bc41b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "35bfdeac-7618-48fb-b62f-60497faf993a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8c97beb7-0fbe-4a88-8fa7-05edeba60851")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e50ae7d9-0311-414e-a891-b7413d1700ef")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1439,7 +1487,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "c3df5a31-c903-48d9-ba6c-c92ef94b5918")
@@ -1468,6 +1516,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6c7b9a57-79af-4479-906e-52cf98b99467")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3f36cad2-ac44-4e55-ba36-a43497e96a51")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "03ee3dd0-8a6a-47bc-902a-fd6cfc9dbbb2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3ffc4f4a-6e4c-4eb0-88ef-b46d6c113b13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dc70c59b-8f24-4286-adc0-1cb1de583bb7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1604,7 +1700,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "a3416ab5-7334-4eb6-bb51-c11774fb1dc0")
@@ -1633,6 +1729,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0b8cf4fa-da49-4fe6-8baa-c883e6002abd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1c0990d5-7961-4503-acae-655a6449abf6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "013e9a58-47ba-45db-9a85-bc744073be97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bf83103f-707b-4603-90db-165ade38e54e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "29e3f899-c8f1-4ccb-b0dc-88c0c5fd500f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1769,7 +1913,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "f1d282f0-1216-463e-8360-cedf8a0fd2a8")
@@ -1798,6 +1942,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "888dfd0a-690d-4e79-bf33-8aefff1f7f29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "011357d0-cd8e-4961-b8ec-03f4e296b103")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a8405446-c0cf-4b2f-a98d-30b52dd35a9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5132a584-51b5-4da5-a2c1-134c5aaa35fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e033088-d387-489b-8720-fef642cb63a7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1934,7 +2126,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "38974f28-f2c5-4709-9d34-4b743bd8cbce")
@@ -1963,6 +2155,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "59828c3d-c7b9-4d4a-9b62-cd878c555a15")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bbe176f9-703b-468e-a330-4afcee676933")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "493b8bc4-a020-479e-85f5-23927674ee4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "445bdf47-92a2-4e92-a33d-65e00944b658")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1c08e177-9e4a-419a-8903-fbf1dca73dad")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2099,7 +2339,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "bdf61ac6-225f-4714-ba40-071d4df1a115")
@@ -2128,6 +2368,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7ff0c2dc-1eb1-4f3d-8f7e-e71229f0f990")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0deeb2b3-a4db-4d74-a384-cfb38b14661e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "aec28cce-1378-476f-b8d6-64109c334a7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "06007bb7-fedc-41f8-8560-8965fac5c0ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b38c6ece-7598-4f04-93b2-598b05940947")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2264,7 +2552,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "9c0e563f-b56f-4711-9e70-a6846bf98062")
@@ -2293,6 +2581,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "59583734-c4e3-4d39-8e95-e638c26f4e2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "304239fd-6f5b-42b9-891b-3a4ed2fa934f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "542c3f0c-f32f-4695-bb6e-4954f49ec835")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3eb18bfe-ea04-4f3e-aff1-d6e0f96641e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3a977ef5-f658-46fa-8435-aa37d9fb0c81")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2429,7 +2765,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "5b008f41-208b-4f1d-a896-d72df219aea2")
@@ -2458,6 +2794,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6a82b2cb-460e-47b7-9622-c20a28102987")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "091647fe-41f1-4640-b529-a9ac8b8ab477")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "79f98b55-2c16-403f-98b1-1982e69873d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85aab63a-ae1d-49d6-aeb6-7ae5cbf24312")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6968fbc6-3c2b-4365-80dc-fc5382b1fc3b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2594,7 +2978,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "225e043d-bf7b-44db-8ef0-519846318611")
@@ -2623,6 +3007,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "25064f36-6943-4bb2-a524-3cf85a9ad5b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "595fd090-165f-4d31-91a6-91de4b7a59c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b2ff9cf-a21e-4e97-b890-07e17493e4cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3510cb90-1b24-4485-a64b-f1d97bc91a1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f41d5e9d-ee30-42d3-8a76-7ad0e2d01c22")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2759,7 +3191,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "7d634ddf-2428-449f-82f1-eace349b9273")
@@ -2788,6 +3220,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "fa14585c-7748-410a-b59b-48d8c745c85a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "df6affda-22d2-4d8f-97aa-2a07ca20fecb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3ca800a1-a894-428e-8dd0-663002bc73cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b7865929-700b-4e9f-953f-755616435e5a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0748d3b5-00a6-463c-b0ad-0c8d7c8c8b3e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2924,7 +3404,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "7908f175-117b-471d-a782-0d93ce943c72")
@@ -2953,6 +3433,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "5e2b9d61-5756-4dd7-84c3-ecc5a40a67fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e38608b1-0d43-4396-9a10-7474ce4709b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "09a99f6d-9932-4151-bdb1-8aa640810ac5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2f1ee337-c443-4406-a9d7-d9b872aa5c91")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "201c8832-b2c8-47fc-9141-82fc793477b0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3088,7 +3616,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "Conn_02x02_Odd_Even"
+		(property "Value" "PinHeader 2x02 2.54mm"
 			(at 0 -3.65 90)
 			(layer "B.Fab")
 			(uuid "1a71b97f-10d8-4a4e-9d29-6a0cd0920568")
@@ -3124,6 +3652,30 @@
 				(justify mirror)
 			)
 		)
+		(property "IPN" "ENP-00111"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d2b2d59f-50da-4e17-b354-d4885c2b4e9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, cut two 2x2 headers from one 2x10 strip"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "35241c31-b723-4433-a60d-73537146d68c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 90)
 			(layer "B.SilkS")
@@ -3147,7 +3699,7 @@
 				(pins "1" "3" "2" "4")
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.65 2.65)
@@ -3435,7 +3987,7 @@
 		(pad "1" smd rect
 			(at -2.525 1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/SENSE")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
@@ -3444,7 +3996,7 @@
 		(pad "2" smd rect
 			(at 2.525 1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J2-Pin_2-Pad2)")
 			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
@@ -3453,7 +4005,7 @@
 		(pad "3" smd rect
 			(at -2.525 -1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J2-Pin_3-Pad3)")
 			(pinfunction "Pin_3_3")
 			(pintype "passive+no_connect")
@@ -3462,7 +4014,7 @@
 		(pad "4" smd rect
 			(at 2.525 -1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/HEATER-")
 			(pinfunction "Pin_4_4")
 			(pintype "passive")
@@ -3500,7 +4052,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "eb05c2d4-432c-47cb-85bc-145ae4eba2ee")
@@ -3529,6 +4081,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "edb06eda-b6ad-4e16-8f2d-f1117e69a3ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fdd266da-2cec-4fca-994f-83a8de7ef37a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd71f6e2-77e7-48c8-885b-7770a047342d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c1bb276a-3488-4bbb-bfb6-f5f271d5cd8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6ff3aa8c-dbe9-46c6-9aa2-2a51fcb07992")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3665,7 +4265,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "5e5aff48-e953-4edd-90c9-1b07e0d9e933")
@@ -3694,6 +4294,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0e9de809-0639-4b83-8a5d-a3385f090913")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eddc5cfa-9176-4e05-a01d-2caa4263929a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6f6eb0d8-160a-41e7-90ae-d2ab977e98b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e8f4c31e-6b92-4188-9f01-4781a2271169")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dfb4b429-95d8-4d7c-9666-32fbd373ed88")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3829,7 +4477,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "Conn_02x02_Odd_Even"
+		(property "Value" "PinHeader 2x02 2.54mm"
 			(at 0 -3.65 90)
 			(layer "B.Fab")
 			(uuid "b1d546bc-7fac-45f8-a8b9-50e7cd46597a")
@@ -3865,6 +4513,30 @@
 				(justify mirror)
 			)
 		)
+		(property "IPN" "ENP-00111"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "afd669f2-5431-4113-a2d6-cfbb689ccbfd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, cut two 2x2 headers from one 2x10 strip"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ea8a4b24-ea65-4966-a9bc-a53f14cc8041")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
 			(at 0 0 90)
 			(layer "B.SilkS")
@@ -3888,7 +4560,7 @@
 				(pins "1" "3" "2" "4")
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.65 2.65)
@@ -4176,7 +4848,7 @@
 		(pad "1" smd rect
 			(at -2.525 1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/HEATER+")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
@@ -4185,7 +4857,7 @@
 		(pad "2" smd rect
 			(at 2.525 1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J1-Pin_2-Pad2)")
 			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
@@ -4194,7 +4866,7 @@
 		(pad "3" smd rect
 			(at -2.525 -1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "unconnected-(J1-Pin_3-Pad3)")
 			(pinfunction "Pin_3_3")
 			(pintype "passive+no_connect")
@@ -4203,7 +4875,7 @@
 		(pad "4" smd rect
 			(at 2.525 -1.27 270)
 			(size 3.15 1)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "GND")
 			(pinfunction "Pin_4_4")
 			(pintype "passive")
@@ -4241,7 +4913,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "c1d9195c-3da5-4897-8a7a-3fafc4ba46bc")
@@ -4270,6 +4942,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "be7936e9-a3d9-4a6d-a598-3f90a74bf6fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f63cc3a3-35fe-4cf0-b033-ba135fe09973")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "89cd1986-7019-4266-870f-72e4ef65a028")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "29336228-801a-49b9-8e0a-beb82a65ce2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "767b65ca-96ff-4c0b-8b15-85dcdd5f2f4b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4406,7 +5126,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "3305daba-c1ae-4176-be18-3dcb0b237a23")
@@ -4435,6 +5155,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "420d8964-090c-4cd8-ad6e-185183f1b5b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "94d0d2ad-b1e4-4430-b391-77d449c96d3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "41ad19c9-e8a4-48ab-9e0d-c3af84e0a7ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "64c31cd0-bf43-41af-9071-1d287188f032")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b9807962-4a93-42f5-8520-09e7d3068e25")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4571,7 +5339,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "1bf134f3-3dac-4f1a-b5d1-569ed067d818")
@@ -4600,6 +5368,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "42a96705-d28f-43f5-b544-73cf33c4d6fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ba351765-6ee0-4e6a-8dea-a16e89e47baf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c9e6da70-cf67-459e-98bb-3b23037bb754")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "96645eaf-4102-4c1c-964d-3e9e2504a5a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e125c6b4-b13e-408b-ba70-e8675715aaac")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4736,7 +5552,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "8f091cba-0892-43b7-81f0-b9fd70f6c886")
@@ -4765,6 +5581,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "bb2d3311-5002-4b45-9480-1fc082a8b515")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "64129b66-0252-4a68-92a3-ca6915052adb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "41150a6c-ef3c-4b31-90e0-564ca2f4a631")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c7220b21-55ac-4601-a889-86b77ff11d81")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f2e82d6d-27d2-4000-a0cb-a08d65c76821")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4901,7 +5765,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "f0702075-fcf6-44a9-9af8-f342283fefae")
@@ -4930,6 +5794,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e02dfc0b-7f49-4895-abde-759344f28cc0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6fa1145d-fd18-4315-b99d-de36efe4c6b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1e9261f5-9fa6-43c5-aa6c-0141770bc500")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8d479b04-bad1-470e-b74e-0427c6a31a2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5ca89018-3575-4a5d-aa30-fd9a01c2d0f0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5066,7 +5978,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "6dad5e67-df9a-4d6b-9575-6998e40431f0")
@@ -5095,6 +6007,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7a8c6259-cbe6-41df-ac46-5e437545bc7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "410f33a4-d1ab-4df8-a914-73b638ee9ca1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c4ba148d-f0cf-40c0-bef8-86f376c6d519")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "02405b04-dbac-4110-ad51-cbb66fccaae3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f938dfbf-604c-4664-b0dc-1e32d12f5190")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5231,7 +6191,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "15Ohm"
+		(property "Value" "15R 1% 0.25W"
 			(at 0 -1.83 90)
 			(layer "B.Fab")
 			(uuid "e9f58a80-05ea-41fd-933f-20e0ae5c214c")
@@ -5260,6 +6220,54 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "975ae42c-6fa4-4b2b-9fb7-ce34153f36f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "IPN" "ENP-00115"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a65c5306-194b-4d74-911e-4abe1af9dc5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c7a465d3-799c-46a8-9ba7-9057e215840d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0715RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "087dcac3-c623-4650-9ddd-cb6bdb2e6b68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC Part #" "C137386"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e2d1d98e-9723-4972-ac3f-f3537c2b43b8")
 			(effects
 				(font
 					(size 1.27 1.27)
