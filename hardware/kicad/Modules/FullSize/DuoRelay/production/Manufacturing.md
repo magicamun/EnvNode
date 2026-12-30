@@ -1,10 +1,16 @@
 # DuoRelay – Fertigungsstand 0.3.1
 
-**30.12.2026 · Lokal und in der JLCPCB-Vorschau geprüft. Fertigungsfreigabe offen.**
+**30.12.2026 · Neuer Routingstand lokal geprüft. JLCPCB-Vorschau für das aktualisierte ZIP und Fertigungsfreigabe offen.**
 
 U2 und C1 liegen ab 0.3.1 auf der Vorderseite. Die FullSize-Schnittstelle
 bleibt auf 0.3. Die Abbildungen der bisherigen [Anleitung](../README.md)
 zeigen U2 und C1 noch auf der Rückseite.
+
+## Aktualisiertes EEPROM-Routing
+
+Die Leiterbahnen und Vias für U2 und C1 entsprechen der [FullSize-Vorlage Empty-THT 0.3.1](../../Empty-THT/README.md). Die neue Führung lässt mehr Platz für Anschlüsse an J1. Ein zusätzliches GND-Via bei X 146,84 mm und Y 39,90 mm verbindet die Masseflächen auf dem DuoRelay.
+
+Gegenüber dem ersten Export von 0.3.1 haben sich beide Kupferlagen, die metallisierten Bohrungen und deren Bohrplan geändert. Für die Bestellung das neue ZIP verwenden. BOM und CPL sind bytegleich zum zuvor geprüften Stand.
 
 ## Bestellung bei JLCPCB
 
@@ -21,7 +27,7 @@ zeigen U2 und C1 noch auf der Rückseite.
 
 ## Preisreferenz vom 30.12.2026
 
-JLCPCB-Angebot für die einseitig SMD-bestückte Platine. Relais, Klemmen, Stiftleiste und Befestigungssatz sind separat zu kalkulieren. Versand und Steuern wurden nicht gesondert erfasst.
+JLCPCB-Angebot vor der Routingänderung für die einseitig SMD-bestückte Platine. Relais, Klemmen, Stiftleiste und Befestigungssatz sind separat zu kalkulieren. Versand und Steuern wurden nicht gesondert erfasst.
 
 | Losgröße | Gesamtpreis | Pro Platine (gerundet) |
 | ---: | ---: | ---: |
@@ -81,5 +87,5 @@ Blick von oben mit J1 oben und den Klemmen unten. Pin 1 der Dioden und LEDs ist 
 | Kontaktbereich | Zusätzliche temporäre DRC-Regel für 8 mm Abstand zwischen Netzklasse 250VAC und übrigen Netzen bestanden. Die Prüfung deckt keine Freigabe für Netzspannung ab. Siehe [Einsatzgrenzen](../README.md#relay-contact-region). |
 | Gerber, Bohrdaten und Schablone | Kontur und Bohrdaten im ZIP enthalten. 36 Pastenöffnungen auf den 14 SMD-Positionen vorne, keine hinten. |
 | BOM und CPL | Alle 14 Referenzen je einmal. Mittelpunkte und LCSC-Nummern mit dem PCB abgeglichen. Keine THT-Positionen oder Montagebohrungen enthalten. |
-| JLCPCB | Matching aller acht Artikel einschließlich C434438 und C118725 bestätigt. Alle 14 Positionen sitzen in der Vorschau korrekt auf der Vorderseite. |
+| JLCPCB | Beim ersten Export waren alle acht Artikel und 14 Platzierungen bestätigt. Nach dem Upload des neuen ZIP die Vorschau und Verfügbarkeit erneut prüfen. |
 | Passprobe und Funktion | Offen. Mechanik, Modulstecker und Befestigung prüfen. EEPROM an den vorgesehenen Slot-Adressen sowie beide Relaiskanäle und die Helligkeit der neuen LEDs mit den 1,5-kΩ-Vorwiderständen testen. |
