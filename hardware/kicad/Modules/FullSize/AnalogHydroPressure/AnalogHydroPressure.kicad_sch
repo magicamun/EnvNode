@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "AnalogHydroPressure")
-		(rev "0.8")
+		(rev "0.9")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x03_Pin"
@@ -2056,7 +2056,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "1e21d4f5-3501-4a7b-824b-eba484293bdd")
 		(property "Reference" "J1"
@@ -2069,7 +2069,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03_Pin"
+		(property "Value" "1x03 2.54mm"
 			(at 39.37 49.53 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2112,6 +2112,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 39.37 44.45 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 39.37 44.45 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL40G1B"
+			(at 39.37 44.45 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "2002b8bc-efb1-4e19-b0aa-00defbf99744")
 		)
@@ -2296,7 +2305,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "546415f7-d30d-4841-ae52-4b136d7aaaeb")
 		(property "Reference" "J3"
@@ -2309,7 +2318,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "2x07 2.54mm"
 			(at 123.19 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2352,6 +2361,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00059"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL14G2"
+			(at 121.92 69.85 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "5d4046ae-564b-4902-b86d-999ea147791d")
 		)
@@ -2495,7 +2513,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "73a28817-d10d-40ba-abac-e0e059cd4996")
@@ -2709,6 +2727,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 200.66 66.04 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "69bf98fa-c5fa-459e-9308-ea3b6f567a65")
 		)
@@ -2733,7 +2763,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d949f2df-540c-4193-ab4c-37c2abc6483c")
 		(property "Reference" "J2"
@@ -2746,7 +2776,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03_Pin"
+		(property "Value" "1x03 2.54mm"
 			(at 39.37 54.61 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2789,6 +2819,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 39.37 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 39.37 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL40G1B"
+			(at 39.37 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "454fa20b-2215-4479-affd-6b7f4a9e4269")
 		)
@@ -2830,7 +2869,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24LC32"
+		(property "Value" "24LC32A-I/SN"
 			(at 174.8633 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2874,6 +2913,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00102"
+			(at 172.72 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Microchip Technology"
+			(at 172.72 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "24LC32AT-I/SN"
+			(at 172.72 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C615715"
+			(at 172.72 67.31 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "adda075d-2624-4465-a541-aec858e3be23")
 		)
