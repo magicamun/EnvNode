@@ -743,6 +743,8 @@ ENVNODE_WEB_TEXT(RestoreHelp, "Select a JSON backup (maximum 96 KiB). All settin
 ENVNODE_WEB_TEXT(RestorePreview, "Review configuration restore", "Wiederherstellung prüfen")
 ENVNODE_WEB_TEXT(RestoreConfirm, "Replace settings with this backup", "Einstellungen durch diese Sicherung ersetzen")
 ENVNODE_WEB_TEXT(RestoreWarning, "Restoration replaces all application settings. Network settings can change the device address after restart. Hardware identities remain unchanged.", "Die Wiederherstellung ersetzt alle Anwendungseinstellungen. Netzwerkeinstellungen können nach dem Neustart die Geräteadresse ändern. Hardware-Identitäten bleiben erhalten.")
+ENVNODE_WEB_TEXT(BackupExportFailed, "Backup failed", "Sicherung fehlgeschlagen")
+ENVNODE_WEB_TEXT(BackupExportError, "Could not create the backup file. See the device log for details. No settings have been changed.", "Die Sicherungsdatei konnte nicht erstellt werden. Details stehen im Geräteprotokoll. Es wurden keine Einstellungen geändert.")
 ENVNODE_WEB_TEXT(RestoreFailed, "Configuration restore failed", "Wiederherstellung fehlgeschlagen")
 ENVNODE_WEB_TEXT(BackupInvalid, "The backup is invalid, incompatible or too large. No settings have been changed.", "Die Sicherung ist ungültig, inkompatibel oder zu groß. Es wurden keine Einstellungen geändert.")
 ENVNODE_WEB_TEXT(RestoreExpired, "The preview expired or was replaced. Please upload and check the backup again.", "Die Vorschau ist abgelaufen oder wurde ersetzt. Bitte die Sicherung erneut hochladen und prüfen.")

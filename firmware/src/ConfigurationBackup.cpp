@@ -155,11 +155,48 @@ private:
     size_t fieldCount_ = 0;
     size_t capacity_ = 0;
 };
+// Keep the last chunk until the second pass has matched the declared length.
+class BackupBuffer {
+public:
+    BackupBuffer(BackupSink& sink, BackupExportDiagnostics& diagnostics)
+        : sink_(sink), d_(diagnostics), data_(new (std::nothrow) uint8_t[BackupChunkSize]) {}
+    bool allocated() const { return data_ != nullptr; }
+    size_t size() const { return d_.written + used_; }
+    bool ok() const { return ok_; }
+    void operator+=(char c) {
+        if (!ok_) return;
+        if (size() >= d_.required) { ok_ = false; d_.stage = "size-mismatch"; return; }
+        if (used_ == BackupChunkSize && !flush()) return;
+        data_[used_++] = static_cast<uint8_t>(c);
+    }
+    void operator+=(const char* text) {
+        while (ok_ && *text) *this += *text++;
+    }
+    bool flush() {
+        const size_t sent = sink_.write(data_.get(), used_);
+        d_.written += sent;
+        ++d_.chunks;
+        if (sent != used_) { ok_ = false; d_.stage = "send"; }
+        used_ = 0;
+        return ok_;
+    }
+private:
+    BackupSink& sink_;
+    BackupExportDiagnostics& d_;
+    std::unique_ptr<uint8_t[]> data_;
+    size_t used_ = 0;
+    bool ok_ = true;
+};
+
 class Fields {
 public:
     Fields(uint8_t* output, size_t capacity) : compactOutput_(output), compactCapacity_(capacity), compactMode_(true) {}
     size_t compactSize() const { return compactPosition_; }
-    Fields(String& output) : output_(&output) {}
+    Fields(BackupExportDiagnostics& diagnostics, String* output = nullptr)
+        : output_(output), diagnostics_(&diagnostics) {}
+    Fields(BackupExportDiagnostics& diagnostics, BackupBuffer& stream)
+        : stream_(&stream), diagnostics_(&diagnostics) {}
+    size_t jsonSize() const { return jsonPosition_ + 3; } // closing newline, brace, newline
     Fields(JsonObject& input) : input_(&input) {}
     Fields(std::vector<uint8_t>& output, bool) : recordOutput_(&output) {}
     Fields(const std::vector<uint8_t>& input) : recordInput_(&input) {}
@@ -198,11 +235,26 @@ public:
             if (decoded.find('\0') != std::string::npos) { ok = false; return; }
             value = decoded.c_str(); return;
         }
-        const size_t expected = output_->length() + (output_->length() > 2 ? 2 : 0)
-            + jsonLength(key) + 2 + jsonLength(value);
-        if (output_->length() > 2) *output_ += ",\n";
+        ++diagnostics_->field;
+        const bool separator = jsonPosition_ > 2;
+        jsonPosition_ += (separator ? 2 : 0) + jsonLength(key) + 2 + jsonLength(value);
+        if (stream_) {
+            if (separator) *stream_ += ",\n";
+            writeJsonString(*stream_, key.c_str());
+            *stream_ += ": ";
+            writeJsonString(*stream_, value.c_str());
+            ok = stream_->ok() && stream_->size() == jsonPosition_;
+            return;
+        }
+        if (!output_) return; // JSON sizing pass
+        if (separator) *output_ += ",\n";
         appendJsonString(*output_, key.c_str()); *output_ += ": "; appendJsonString(*output_, value.c_str());
-        if (output_->length() != expected || expected > MaxConfigurationBackupLength) ok = false;
+        if (output_->length() != jsonPosition_) {
+            ok = false;
+            diagnostics_->written = output_->length();
+            diagnostics_->stage = "append";
+            if (diagnostics_->sample) diagnostics_->sample(*diagnostics_);
+        }
     }
     template<class T> void number(const String& key, T& value, uint32_t maximum) {
         String textValue = String(static_cast<unsigned int>(value));
@@ -269,6 +321,9 @@ private:
     size_t compactCapacity_ = 0;
     size_t compactPosition_ = 0;
     bool compactMode_ = false;
+    size_t jsonPosition_ = 2; // opening brace and newline
+    BackupBuffer* stream_ = nullptr;
+    BackupExportDiagnostics* diagnostics_ = nullptr;
     String* output_ = nullptr;
     JsonObject* input_ = nullptr;
     std::vector<uint8_t>* recordOutput_ = nullptr;
@@ -520,16 +575,83 @@ void header(Fields& f, bool& passwords, String& firmware, String& version) {
         || profile != static_cast<unsigned int>(currentBoardProfile().id)) f.ok = false;
 }
 }
-bool encodeConfigurationBackup(const Configuration& configuration, bool includePasswords,
-    const char* firmwareVersion, String& output) {
+static bool exportBackup(const Configuration& configuration, bool includePasswords,
+    const char* firmwareVersion, String* output, BackupSink* sink, BackupExportDiagnostics& d) {
+    auto sample = d.sample;
+    d = BackupExportDiagnostics{};
+    d.sample = sample;
+    auto finish = [&](const char* stage, size_t written) {
+        d.stage = stage;
+        d.written = written;
+        if (d.sample) d.sample(d);
+    };
     std::unique_ptr<Configuration> copy(new (std::nothrow) Configuration(configuration));
-    if (!copy) return false;
-    String result("{\n"), firmware(firmwareVersion);
-    Fields f(result); String version(backupVersion(configuration)); header(f, includePasswords, firmware, version); configurationFields(f, *copy, includePasswords, version);
-    const size_t expected = result.length() + 3;
+    if (!copy) { finish("copy", 0); return false; }
+    String firmware(firmwareVersion), version(backupVersion(configuration));
+    Fields count(d);
+    header(count, includePasswords, firmware, version);
+    if (!count.ok) { finish("header", 0); return false; }
+    configurationFields(count, *copy, includePasswords, version);
+    if (!count.ok) { finish("count-fields", 0); return false; }
+    d.required = count.jsonSize();
+    if (d.required > MaxConfigurationBackupLength) { finish("size-limit", 0); return false; }
+
+    d.field = 0;
+    if (sink) {
+        BackupBuffer buffer(*sink, d);
+        if (!buffer.allocated()) { finish("buffer", 0); return false; }
+        if (!sink->begin(d.required)) { finish("begin", 0); return false; }
+        buffer += "{\n";
+        Fields writer(d, buffer);
+        header(writer, includePasswords, firmware, version);
+        if (writer.ok) configurationFields(writer, *copy, includePasswords, version);
+        if (!writer.ok) {
+            finish(buffer.ok() ? "write-fields" : d.stage, d.written);
+            return false;
+        }
+        buffer += "\n}\n";
+        if (!buffer.ok() || buffer.size() != d.required) {
+            finish(buffer.ok() ? "size-mismatch" : d.stage, d.written);
+            return false;
+        }
+        const bool sent = buffer.flush();
+        finish(sent ? "complete" : d.stage, d.written);
+        return sent;
+    }
+    String result;
+    // Arduino String reserves character capacity, excluding the terminating NUL.
+    if (!result.reserve(d.required)) {
+        d.reservation = "failed";
+        finish("reserve", 0);
+        return false;
+    }
+    d.reservation = "ok";
+    result += "{\n";
+    if (result.length() != 2) { finish("open", result.length()); return false; }
+    Fields writer(d, &result);
+    header(writer, includePasswords, firmware, version);
+    if (writer.ok) configurationFields(writer, *copy, includePasswords, version);
+    if (!writer.ok) {
+        if (writer.jsonSize() == result.length() + 3) finish("write-fields", result.length());
+        return false;
+    }
     result += "\n}\n";
-    if (!f.ok || result.length() != expected || result.length() > MaxConfigurationBackupLength) return false;
-    output = std::move(result); return output.length() == expected;
+    if (result.length() != writer.jsonSize()) { finish("close", result.length()); return false; }
+    if (result.length() != d.required) { finish("size-mismatch", result.length()); return false; }
+    *output = std::move(result);
+    const bool success = output->length() == d.required;
+    finish(success ? "complete" : "transfer", output->length());
+    return success;
+}
+bool streamConfigurationBackup(const Configuration& configuration, bool includePasswords,
+    const char* firmwareVersion, BackupSink& sink, BackupExportDiagnostics& diagnostics) {
+    return exportBackup(configuration, includePasswords, firmwareVersion, nullptr, &sink, diagnostics);
+}
+bool encodeConfigurationBackup(const Configuration& configuration, bool includePasswords,
+    const char* firmwareVersion, String& output, BackupExportDiagnostics* diagnostics) {
+    BackupExportDiagnostics local;
+    return exportBackup(configuration, includePasswords, firmwareVersion, &output, nullptr,
+        diagnostics ? *diagnostics : local);
 }
 bool decodeConfigurationBackupCandidate(const String& input, const Configuration& current,
     std::unique_ptr<Configuration>& candidate, bool& includesPasswords) {

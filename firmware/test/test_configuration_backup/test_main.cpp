@@ -34,6 +34,122 @@ String withoutDiagnosticTail(const String& input) {
     std::string value(input.c_str());const auto tail=value.find(",\n\"sd.systemDiagnostics\"");
     TEST_ASSERT_TRUE(tail!=std::string::npos);value.erase(tail);value+="\n}\n";return value.c_str();
 }
+class RecordingBackupSink final : public BackupSink {
+public:
+    size_t declared = 0;
+    size_t calls = 0;
+    size_t failAt = 0;
+    std::string bytes;
+    bool begin(size_t length) override {
+        declared = length;
+        return true;
+    }
+    size_t write(const uint8_t* data, size_t length) override {
+        TEST_ASSERT_TRUE(length > 0 && length <= BackupChunkSize);
+        TEST_ASSERT_TRUE(bytes.size() + length <= declared);
+        if (++calls == failAt) --length;
+        bytes.append(reinterpret_cast<const char*>(data), length);
+        return length;
+    }
+};
+
+void test_stream_matches_json_without_large_reservation() {
+    ConfigurationService service; service.loadConfiguration();
+    Configuration config = service.getConfiguration();
+    config.network.wifiPassword = "secret\n\"\\";
+    config.device.name = "Gärten\tWest";
+    BackupExportDiagnostics d;
+    for (bool passwords : {false, true}) {
+        String reference;
+        TEST_ASSERT_TRUE(encodeConfigurationBackup(config, passwords, "1.2.3", reference));
+        RecordingBackupSink sink;
+        const size_t previous = String::reservationLimit();
+        String::reservationLimit() = 15183;
+        const bool ok = streamConfigurationBackup(config, passwords, "1.2.3", sink, d);
+        String::reservationLimit() = previous;
+        TEST_ASSERT_TRUE(ok);
+        TEST_ASSERT_EQUAL_STRING("complete", d.stage);
+        TEST_ASSERT_EQUAL(reference.length(), sink.declared);
+        TEST_ASSERT_EQUAL(sink.declared, d.written);
+        TEST_ASSERT_EQUAL((d.required + BackupChunkSize - 1) / BackupChunkSize, d.chunks);
+        TEST_ASSERT_EQUAL_STRING(reference.c_str(), sink.bytes.c_str());
+        TEST_ASSERT_EQUAL(passwords, sink.bytes.find("secret") != std::string::npos);
+    }
+}
+
+void test_stream_rejects_before_begin_and_stops_on_short_write() {
+    ConfigurationService service; service.loadConfiguration();
+    Configuration config = service.getConfiguration();
+    BackupExportDiagnostics d;
+    RecordingBackupSink sink;
+    sink.failAt = 2;
+    TEST_ASSERT_FALSE(streamConfigurationBackup(config, false, "1.2.3", sink, d));
+    TEST_ASSERT_EQUAL_STRING("send", d.stage);
+    TEST_ASSERT_EQUAL(2, sink.calls);
+    TEST_ASSERT_EQUAL(2 * BackupChunkSize - 1, d.written);
+    RecordingBackupSink rejected;
+    config.pressureReduction.maxTemperatureAgeMs = 0;
+    TEST_ASSERT_FALSE(streamConfigurationBackup(config, false, "1.2.3", rejected, d));
+    TEST_ASSERT_EQUAL_STRING("count-fields", d.stage);
+    TEST_ASSERT_EQUAL(0, rejected.declared);
+    TEST_ASSERT_EQUAL(0, rejected.calls);
+}
+
+void test_export_reservation_boundary() {
+    ConfigurationService service; service.loadConfiguration();
+    BackupExportDiagnostics d;
+    String reference;
+    TEST_ASSERT_TRUE(encodeConfigurationBackup(service.getConfiguration(), false, "1.2.3", reference));
+    const size_t required = reference.length();
+    const size_t previous = String::reservationLimit();
+    String output("unchanged");
+    String::reservationLimit() = required - 1;
+    const bool exported = encodeConfigurationBackup(service.getConfiguration(), false, "1.2.3", output, &d);
+    String::reservationLimit() = previous;
+    TEST_ASSERT_FALSE(exported);
+    TEST_ASSERT_EQUAL_STRING("reserve", d.stage);
+    TEST_ASSERT_EQUAL_STRING("failed", d.reservation);
+    TEST_ASSERT_EQUAL(required, d.required);
+    TEST_ASSERT_EQUAL(0, d.written);
+    TEST_ASSERT_EQUAL(0, d.field);
+    TEST_ASSERT_EQUAL_STRING("unchanged", output.c_str());
+
+    String::reservationLimit() = required;
+    const bool retried = encodeConfigurationBackup(service.getConfiguration(), false, "1.2.3", output, &d);
+    String::reservationLimit() = previous;
+    TEST_ASSERT_TRUE(retried);
+    TEST_ASSERT_EQUAL_STRING("ok", d.reservation);
+    TEST_ASSERT_EQUAL_STRING(reference.c_str(), output.c_str());
+}
+void test_export_diagnostics() {
+    ConfigurationService service; service.loadConfiguration();
+    Configuration config = service.getConfiguration();
+    config.network.wifiPassword = "secret\n\"";
+    BackupExportDiagnostics d;
+    d.sample = [](BackupExportDiagnostics& snapshot) { snapshot.heap = 1234; };
+    String output;
+    for (bool passwords : {false, true}) {
+        TEST_ASSERT_TRUE(encodeConfigurationBackup(config, passwords, "1.2.3", output, &d));
+        TEST_ASSERT_EQUAL_STRING("complete", d.stage);
+        TEST_ASSERT_EQUAL_STRING("ok", d.reservation);
+        TEST_ASSERT_EQUAL(output.length(), d.required);
+        TEST_ASSERT_EQUAL(output.length(), d.written);
+        TEST_ASSERT_EQUAL(1234, d.heap);
+        TEST_ASSERT_TRUE(d.field > 0);
+    }
+    output = "unchanged";
+    std::string huge(MaxConfigurationBackupLength, 'x');
+    TEST_ASSERT_FALSE(encodeConfigurationBackup(config, false, huge.c_str(), output, &d));
+    TEST_ASSERT_EQUAL_STRING("size-limit", d.stage);
+    TEST_ASSERT_EQUAL_STRING("skipped", d.reservation);
+    TEST_ASSERT_TRUE(d.required > MaxConfigurationBackupLength);
+    TEST_ASSERT_EQUAL(0, d.written);
+    config.pressureReduction.maxTemperatureAgeMs = 0;
+    TEST_ASSERT_FALSE(encodeConfigurationBackup(config, false, "1.2.3", output, &d));
+    TEST_ASSERT_EQUAL_STRING("count-fields", d.stage);
+    TEST_ASSERT_EQUAL(0, d.required);
+    TEST_ASSERT_EQUAL_STRING("unchanged", output.c_str());
+}
 void test_roundtrip_and_credentials() {
     ConfigurationService service; service.loadConfiguration();
     TEST_ASSERT_TRUE(service.setDeviceName("Garten \"West\""));
@@ -571,6 +687,10 @@ int main() {
     RUN_TEST(test_temperature_settings_backup_v3_and_v2_migration);
     RUN_TEST(test_geoposition_validation_persistence_and_empty_override);
     RUN_TEST(test_new_backup_roundtrip_and_legacy_json_and_snapshot_migration);
+    RUN_TEST(test_stream_matches_json_without_large_reservation);
+    RUN_TEST(test_stream_rejects_before_begin_and_stops_on_short_write);
+    RUN_TEST(test_export_reservation_boundary);
+    RUN_TEST(test_export_diagnostics);
     RUN_TEST(test_roundtrip_and_credentials);
     RUN_TEST(test_reject_malformed_and_incompatible);
     RUN_TEST(test_atomic_restore_and_normal_edits);

@@ -5,8 +5,30 @@
 #include <memory>
 namespace EnvNode {
 constexpr size_t MaxConfigurationBackupLength = 96 * 1024;
+struct BackupExportDiagnostics {
+    const char* stage = "copy";
+    const char* reservation = "skipped";
+    size_t required = 0;
+    size_t written = 0;
+    size_t field = 0;
+    size_t chunks = 0;
+    uint32_t heap8 = 0;
+    uint32_t largest8 = 0;
+    uint32_t heap = 0;
+    uint32_t largest = 0;
+    void (*sample)(BackupExportDiagnostics&) = nullptr;
+};
+constexpr size_t BackupChunkSize = 1024;
+class BackupSink {
+public:
+    virtual ~BackupSink() = default;
+    virtual bool begin(size_t length) = 0;
+    virtual size_t write(const uint8_t* data, size_t length) = 0;
+};
+bool streamConfigurationBackup(const Configuration& configuration, bool includePasswords,
+    const char* firmwareVersion, BackupSink& sink, BackupExportDiagnostics& diagnostics);
 bool encodeConfigurationBackup(const Configuration& configuration, bool includePasswords,
-    const char* firmwareVersion, String& output);
+    const char* firmwareVersion, String& output, BackupExportDiagnostics* diagnostics = nullptr);
 bool decodeConfigurationBackup(const String& input, const Configuration& current,
     Configuration& candidate, bool& includesPasswords);
 // Web preview takes ownership of the decoded object, avoiding a second full model.

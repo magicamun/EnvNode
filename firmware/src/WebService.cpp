@@ -830,16 +830,52 @@ void WebService::handleConfiguration() {
     sendPage(uiText(TextId::Configuration), "/configuration", std::move(c));
 }
 
-void WebService::handleConfigurationDownload() {
-    String backup;
-    const bool passwords = server_.arg("includePasswords") == "1";
-    if (!encodeConfigurationBackup(configurationService_.getConfiguration(), passwords,
-            FirmwareBuildInfo::SemanticVersion, backup)) {
-        sendResult(uiText(TextId::RestoreFailed), "/configuration", uiText(TextId::BackupInvalid), false); return;
+namespace {
+class HttpBackupSink final : public BackupSink {
+public:
+    explicit HttpBackupSink(WebServer& server) : server_(server) {}
+    bool begin(size_t length) override {
+        if (!server_.client().connected()) return false;
+        server_.sendHeader("Cache-Control", "no-store");
+        server_.sendHeader("Content-Disposition", "attachment; filename=\"envnode-configuration.json\"");
+        server_.setContentLength(length);
+        started = true;
+        server_.send_P(200, PSTR("application/json; charset=utf-8"), PSTR(""));
+        return true;
     }
-    server_.sendHeader("Cache-Control", "no-store");
-    server_.sendHeader("Content-Disposition", "attachment; filename=\"envnode-configuration.json\"");
-    server_.send(200, "application/json; charset=utf-8", backup);
+    size_t write(const uint8_t* data, size_t length) override {
+        return server_.client().write(data, length);
+    }
+    bool started = false;
+private:
+    WebServer& server_;
+};
+}
+
+void WebService::handleConfigurationDownload() {
+    HttpBackupSink sink(server_);
+    const bool passwords = server_.arg("includePasswords") == "1";
+    BackupExportDiagnostics diagnostics;
+    diagnostics.sample = [](BackupExportDiagnostics& d) {
+        d.heap = freeHeap();
+        d.largest = largestHeapBlock();
+        d.heap8 = webFreeHeap8();
+        d.largest8 = webLargestHeap8();
+    };
+    logger_.infof("Backup export start heap8=%u largest8=%u", webFreeHeap8(), webLargestHeap8());
+    const bool success = streamConfigurationBackup(configurationService_.getConfiguration(), passwords,
+        FirmwareBuildInfo::SemanticVersion, sink, diagnostics);
+    logger_.infof("Backup export stage=%s required=%u written=%u chunks=%u",
+        diagnostics.stage, static_cast<unsigned>(diagnostics.required), static_cast<unsigned>(diagnostics.written),
+        static_cast<unsigned>(diagnostics.chunks));
+    logger_.infof("Backup export field=%u heap8=%u largest8=%u", static_cast<unsigned>(diagnostics.field),
+        static_cast<unsigned>(diagnostics.heap8), static_cast<unsigned>(diagnostics.largest8));
+    if (success) return;
+    if (sink.started) {
+        server_.client().stop();
+        return;
+    }
+    sendResult(uiText(TextId::BackupExportFailed), "/configuration", uiText(TextId::BackupExportError), false);
 }
 
 void WebService::handleConfigurationUploadData() {
