@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "SX1262-Remote")
-		(date "2026-09-21")
-		(rev "0.3")
+		(date "2026-12-30")
+		(rev "0.3.1")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x03_Pin"
@@ -4116,7 +4116,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 0.1%"
 			(at 142.24 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4160,6 +4160,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00018"
+			(at 139.7 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 139.7 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RT1206BRD0710KL"
+			(at 139.7 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C136889"
+			(at 139.7 130.81 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "311dc0d9-fa9d-47eb-950f-adee14b730f9")
 		)
@@ -4341,7 +4353,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "44e87ecd-8dda-4848-9c72-3be5312c1d50")
 		(property "Reference" "JDBG1"
@@ -4354,7 +4366,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x05_Odd_Even"
+		(property "Value" "2x05 2.54mm"
 			(at 193.04 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4397,6 +4409,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00146"
+			(at 191.77 110.49 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "BINDER MPE GMBH"
+			(at 191.77 110.49 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "087-2-040-0-S-XS0-1260"
+			(at 191.77 110.49 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "6"
 			(uuid "33a823bc-bdfe-43ae-97b9-65c728dfed88")
 		)
@@ -4582,6 +4603,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00163"
+			(at 41.91 140.97 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 41.91 140.97 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 41.91 140.97 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C12891"
+			(at 41.91 140.97 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "e0cea1c6-0561-451f-9c1e-202f3ef5b575")
 		)
@@ -4606,7 +4639,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "546415f7-d30d-4841-ae52-4b136d7aaaeb")
 		(property "Reference" "J1"
@@ -4619,7 +4652,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x07_Odd_Even"
+		(property "Value" "2x07 2.54mm"
 			(at 124.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4662,6 +4695,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00059"
+			(at 123.19 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 123.19 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL14G2"
+			(at 123.19 57.15 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "5d4046ae-564b-4902-b86d-999ea147791d")
 		)
@@ -5099,6 +5141,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 107.95 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 107.95 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 107.95 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 107.95 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "1474c5fd-388c-4a94-945b-d65585569ec4")
 		)
@@ -5136,7 +5190,7 @@
 				)
 			)
 		)
-		(property "Value" "1kOhm"
+		(property "Value" "1k 1%"
 			(at 128.27 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5179,6 +5233,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00036"
+			(at 128.27 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Vishay"
+			(at 128.27 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "CRCW12061K00FKEA"
+			(at 128.27 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C844942"
+			(at 128.27 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "695207c5-4f43-4524-912f-0f5610500a89")
 		)
@@ -5202,7 +5268,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "73a28817-d10d-40ba-abac-e0e059cd4996")
@@ -5372,7 +5438,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24LC32"
+		(property "Value" "24LC32A-I/SN"
 			(at 177.4033 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5416,6 +5482,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00102"
+			(at 175.26 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Microchip Technology"
+			(at 175.26 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "24LC32AT-I/SN"
+			(at 175.26 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C615715"
+			(at 175.26 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "5"
 			(uuid "2203a672-fd24-49b5-b103-895193451127")
 		)
@@ -5551,7 +5629,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 0.1%"
 			(at 96.52 158.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5595,6 +5673,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00018"
+			(at 93.98 157.48 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 93.98 157.48 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RT1206BRD0710KL"
+			(at 93.98 157.48 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C136889"
+			(at 93.98 157.48 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "2b201d2c-e531-43e8-be4b-3eb9dc46b6f4")
 		)
@@ -5698,7 +5788,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b358f71c-0978-442a-910e-06bb39472766")
 		(property "Reference" "JRF1"
@@ -5711,7 +5801,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x03_Pin"
+		(property "Value" "1x03 2.54mm"
 			(at 229.235 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5754,6 +5844,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00145"
+			(at 228.6 107.95 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "ECON Connect"
+			(at 228.6 107.95 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SL40G1B"
+			(at 228.6 107.95 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "3ba15d57-f2ef-418f-a990-2a7ad4232e17")
 		)
@@ -5795,7 +5894,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC817"
+		(property "Value" "BC817-25"
 			(at 142.24 140.9699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5819,7 +5918,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC818-D.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C118725.pdf"
 			(at 137.16 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -5842,6 +5941,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00035"
+			(at 137.16 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Semtech Electronics Ltd."
+			(at 137.16 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "BC817-25(6CS)"
+			(at 137.16 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C118725"
+			(at 137.16 139.7 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(property "Sim.Device" "NPN"
 			(at 137.16 139.7 0)
 			(hide yes)
@@ -5904,7 +6015,7 @@
 				)
 			)
 		)
-		(property "Value" "10kOhm"
+		(property "Value" "10k 0.1%"
 			(at 100.33 128.27 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5947,6 +6058,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00018"
+			(at 100.33 132.08 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 100.33 132.08 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RT1206BRD0710KL"
+			(at 100.33 132.08 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C136889"
+			(at 100.33 132.08 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "9da5382f-fa9c-4afd-a9d4-92b6736eed92")
 		)
@@ -6108,6 +6231,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 201.93 53.34 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 201.93 53.34 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 201.93 53.34 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 201.93 53.34 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "2"
 			(uuid "69bf98fa-c5fa-459e-9308-ea3b6f567a65")
 		)
@@ -6211,7 +6346,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "db6bf1a9-420c-42d9-9e50-5641d71f9e26")
 		(property "Reference" "J2"
@@ -6267,6 +6402,9 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00218"
+			(at 60.96 52.07 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "22"
 			(uuid "5d217f89-7524-48fc-8c02-dc0f134404cc")
 		)
@@ -6428,7 +6566,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f9eb295b-1b08-48bf-8717-b978071bc821")
@@ -6541,7 +6679,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.nxp.com/docs/en/data-sheet/PCA9536.pdf"
+		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCA9536.pdf"
 			(at 69.85 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -6563,6 +6701,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00162"
+			(at 74.93 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "NXP Semiconductors"
+			(at 74.93 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "PCA9536D,118"
+			(at 74.93 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C2688883"
+			(at 74.93 163.83 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "fb9924ca-f3fa-42d5-a29b-5a19d689af1c")
 		)

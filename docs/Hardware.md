@@ -11,6 +11,8 @@ revision-specific assembly documentation remain the hardware references.
 
 ## Specifications and Guidelines
 
+- [Manufacturing files and release workflow](../hardware/kicad/Manufacturing_Convention.md) covers the Git-tracked upload files, assembly checks and board-specific release tags.
+- [Hardware revisions and kit assembly](../hardware/kicad/Hardware_Revision_Convention.md) defines revision changes, qualified substitutions and the assembly plan for each kit.
 - [EnvNode Module Interface – Hardware Specification](EnvNode_Module_Interface_Hardware_Specification.md) defines the shared electrical and mechanical expansion-module interface.
 - [Hardware Design Guidelines](hardware_guidelines.md) contains general design rules used across EnvNode hardware.
 - [EnvNode PCB Color Convention](../hardware/kicad/PCB_Color_Convention.md) defines solder mask colors by board function and lists RGB values for KiCad rendering.

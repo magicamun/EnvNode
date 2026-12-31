@@ -27,6 +27,13 @@ entwickelt wurden. **0.5.0 Basis** bezeichnet den Stand ab `e449374`.
 
 ## Mainboards und Firmware
 
+**Classic-Referenzstand in Vorbereitung (31.12.2026).** EnvNode 0.11.0
+und Tester 0.21.0 laufen auf dem klassischen ESP32. Tester 0.21.0 bietet
+mit Test-Controller 0.2 den geführten Selbsttest für den ESP32-S3
+DevKitC-Adapter 0.1 an. Die praktische Abnahme dieses Adapters und das
+Prüfprofil für Sense Uno S3 stehen noch aus. Für den Sense Uno S3 selbst
+ist ein eigenes Firmware-Image erforderlich.
+
 | Mainboard | Hardwarestand | Firmware-Zuordnung | Betriebsnachweis | Mindeststand Firmware | Kommentar |
 | --- | --- | --- | --- | --- | --- |
 | [Flex Duo 0.11.0](mainboards/flex-duo/revisions/0.11.0.md) | Aktueller CAD-Stand | ID 2, Identity 0.11 | Physische Abnahme offen | 0.9.0 geplant | Tester 0.18.0 geplant. Zwei Modulslots. TP1 und RST1 jeweils JST-PH, zweipolig. |

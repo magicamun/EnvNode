@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "24 V Boost – LM2577")
-		(rev "0.8")
+		(rev "0.9")
 	)
 	(lib_symbols
 		(symbol "Device:C"
@@ -2117,7 +2117,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "08b5ae1f-b124-459e-a436-f9d46807a9fc")
 		(property "Reference" "C7"
 			(at 218.44 80.01 0)
@@ -2129,7 +2129,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF / 50V"
+		(property "Value" "100uF 50V Low ESR"
 			(at 218.44 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2171,6 +2171,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00192"
+			(at 212.09 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Panasonic"
+			(at 212.09 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "EEU-FR1H101"
+			(at 212.09 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "ccee6aec-5024-448d-bfc6-0d1ea7b38e8b")
 		)
@@ -2209,7 +2218,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "100k 0.1%"
 			(at 48.26 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2253,6 +2262,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00016"
+			(at 45.72 74.93 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 45.72 74.93 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RT1206BRD07100KL"
+			(at 45.72 74.93 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C728669"
+			(at 45.72 74.93 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "0f3dd88d-85cb-46f1-adc6-e957e2d9b1f1")
 		)
@@ -2289,7 +2310,7 @@
 				)
 			)
 		)
-		(property "Value" "LM2577S-ADJ/NOPB"
+		(property "Value" "LM2577S-ADJ"
 			(at 146.05 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2310,7 +2331,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm2577.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/3f85c95e3a7c4cafba59d278f8648a29.pdf?productCode=C5122561"
 			(at 146.05 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2331,6 +2352,27 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00194"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Slkor"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "LM2577S-ADJ"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C5122561"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "AssemblyNote" "Qualification only - verify pinout, GND tab and startup"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "FT Rotation Offset" "270"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "FT Position Offset" "-3.0,0"
+			(at 146.05 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "f0b6d34c-2e14-472b-b3cb-b947f22bd18f")
 		)
@@ -2364,7 +2406,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "15dace29-aae7-47cd-a2d2-660dba06ba2b")
 		(property "Reference" "C4"
 			(at 109.22 80.01 0)
@@ -2376,7 +2418,7 @@
 				)
 			)
 		)
-		(property "Value" "47uF / 16V"
+		(property "Value" "47uF 16V Low ESR"
 			(at 109.22 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2418,6 +2460,15 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00191"
+			(at 102.87 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Panasonic"
+			(at 102.87 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "EEU-FR1H470"
+			(at 102.87 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "e0699416-d5f7-474d-859b-28928c05bdd2")
 		)
@@ -2496,6 +2547,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 120.65 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "KEMET"
+			(at 120.65 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "C1206C104K1RACTU"
+			(at 120.65 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C141183"
+			(at 120.65 81.28 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "35537d0d-8a8d-402f-a75d-492ed9f43646")
 		)
@@ -2574,6 +2637,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00106"
+			(at 175.26 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 175.26 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "B260S1F-7"
+			(at 175.26 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C5272863"
+			(at 175.26 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "6a83f734-f29a-43fd-b5a5-742892f7fdf7")
 		)
@@ -2652,6 +2727,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00186"
+			(at 146.05 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Bourns"
+			(at 146.05 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "SRR1260-221K"
+			(at 146.05 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C1329361"
+			(at 146.05 45.72 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "d1872e14-d7e0-43ca-a603-26ee1cbc41b4")
 		)
@@ -2688,7 +2775,7 @@
 				)
 			)
 		)
-		(property "Value" "1.00k"
+		(property "Value" "1k 1%"
 			(at 195.58 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2730,6 +2817,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00036"
+			(at 189.23 86.36 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Vishay"
+			(at 189.23 86.36 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "CRCW12061K00FKEA"
+			(at 189.23 86.36 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C844942"
+			(at 189.23 86.36 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "3da5bd7d-eac2-4d40-89e0-4c8d5e0e04a0")
 		)
@@ -2766,7 +2865,7 @@
 				)
 			)
 		)
-		(property "Value" "18.2k"
+		(property "Value" "18k 1%"
 			(at 195.58 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2808,6 +2907,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00249"
+			(at 189.23 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 189.23 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "1206W4F1802T5E"
+			(at 189.23 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C17921"
+			(at 189.23 54.61 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "dd6049a2-be52-435a-9fc9-bca97f9fdff0")
 		)
@@ -2844,7 +2955,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF / 25V X7R"
+		(property "Value" "10uF 25V X7R"
 			(at 124.46 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2886,6 +2997,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00007"
+			(at 132.08 93.98 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 132.08 93.98 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "CL31B106KAHNNNE"
+			(at 132.08 93.98 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C14860"
+			(at 132.08 93.98 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "d70d8dae-6c00-477d-853b-3a3855703219")
 		)
@@ -2923,7 +3046,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS22918DBVT"
+		(property "Value" "TPS22918DBV"
 			(at 62.23 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2966,6 +3089,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00185"
+			(at 62.23 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Texas Instruments"
+			(at 62.23 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "TPS22918DBVR"
+			(at 62.23 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C131941"
+			(at 62.23 68.58 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "4"
 			(uuid "5498e272-ba0b-4c69-9e77-1db97eff0ca6")
 		)
@@ -3058,6 +3193,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00028"
+			(at 58.42 87.63 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Kyocera"
+			(at 58.42 87.63 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "12065C105JAT2A"
+			(at 58.42 87.63 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C597503"
+			(at 58.42 87.63 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "6b4ee0aa-6d1a-4514-a59e-86f4d1dc9a20")
 		)
@@ -3171,7 +3318,7 @@
 				)
 			)
 		)
-		(property "Value" "300R"
+		(property "Value" "499R 1%"
 			(at 195.58 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3213,6 +3360,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00250"
+			(at 189.23 64.77 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 189.23 64.77 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "1206W4F4990T5E"
+			(at 189.23 64.77 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C18016"
+			(at 189.23 64.77 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "e95990b7-b47b-4cfb-86c0-af06dbdc7351")
 		)
@@ -3251,7 +3410,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "1nF 50V C0G"
 			(at 76.2 78.7399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3295,6 +3454,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00193"
+			(at 72.39 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "FH"
+			(at 72.39 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "1206CG102J500NT"
+			(at 72.39 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C1885"
+			(at 72.39 77.47 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "d8e88ed8-3c0e-4f32-8906-5015fb02a816")
 		)
@@ -3331,7 +3502,7 @@
 				)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "470R 1%"
 			(at 125.73 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3373,6 +3544,18 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00189"
+			(at 132.08 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "Manufacturer" "Yageo"
+			(at 132.08 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "MPN" "RC1206FR-07470RL"
+			(at 132.08 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C114945"
+			(at 132.08 80.01 0) (hide yes) (show_name no) (do_not_autoplace no)
+			(effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "f1dbc260-8ca9-4c6a-b296-042003970ec0")
 		)

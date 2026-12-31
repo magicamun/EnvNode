@@ -23,3 +23,24 @@ TP1 carries diode test points only. See the repository LICENSE.
 | I²C0 / I²C1 (SDA, SCL) | 14, 15 / 16, 17 |
 | SPI (MOSI, MISO, SCK, CS) | 11, 13, 12, 10 |
 | Slot A AUX1, AUX2 | 5, 8 |
+
+### Kit assembly for 0.1
+
+ENK-00064 is the self-solder kit with PCB ENP-00210. The customer fits all
+parts and supplies the ESP32-S3-DevKitC. For the pre-assembled variant, omit
+the fitted parts from the loose components.
+
+| References | Quantity | Assembly |
+| --- | ---: | --- |
+| C1, C3, D1–D2, R1–R5, U2 | 10 | Top-side SMT. R5 requires 10 kΩ ±5%. Fit ENP-00222 (1%) for PCBA. The self-solder kit retains ENP-00094 (5%). |
+| I2C0_1–I2C0_4, I2C1_1–I2C1_4 | 8 | Include the 1 mm Qwiic connectors in SMT to simplify assembly. |
+| J1–J4, J6–J7 | 6 | Customer cuts ENP-00145 into six two-pin headers and fits the six ENP-00101 jumpers as required. |
+| J5, ADC1–ADC4, GPIO1–GPIO6, RST1, TP1 | 13 | Customer installs through-hole connectors. Keep RST1 (ENP-00132) and TP1 (ENP-00012) separate. |
+| U3 | 1 | Fit two 22-position ENP-00211 sockets. DevKit supplied by customer. |
+| U1 | 1 | Customer solders the separately assembled ORing Power 0.3 module (ENK-00061). |
+
+DNP marks customer assembly in the PCBA export. The five U1 carrier pads
+omit paste locally, causing a library footprint warning. Recheck after
+library updates. Export with DNP exclusion enabled. Verify 18 top-side
+placements, six BOM lines and 74 paste apertures. Check D1/D2 polarity
+and the Semtech 1N4148W (C81598) SOD-123 package against the 1206 hand-solder lands before ordering.

@@ -1,4 +1,4 @@
-# EnvNode SD-Card Rev. 0.1
+# EnvNode SD-Card Rev. 0.1.1
 
 EnvNode-owned materials: LicenseRef-EnvNode-Use-and-Redistribution-1.0; see the
 repository root LICENSE. Adafruit designs/adapters and KiCad models retain their
@@ -8,7 +8,14 @@ FullSize carrier (38 x 64 mm) for the assembled **Adafruit MicroSD card breakout
 board+ / product 254** (Reichelt DEBO MICROSD). J1 is the bottom-mounted 2x7
 EnvNode module connector. U1 mounts on the top through a vertical 1x8, 2.54 mm
 header soldered directly to the carrier; choose its height and supports together. U2 (24LC32,
-SOIC-8) and C1 (100 nF, 1206) are on the bottom; R1 (10 kOhm, 1206) is on top.
+SOIC-8) and C1 (100 nF, 1206) are on the front alongside R1 (10 kOhm, 1206).
+
+## Single-sided assembly for 0.1.1
+
+The EEPROM and bypass capacitor follow the FullSize Empty-THT 0.3.1 routing.
+J1 and U1 remain customer-installed. See [Manufacturing.md](production/Manufacturing.md)
+for the current export and the InvenTree comparison. The guide, render images
+and kit records below refer to 0.1. The updated PCB article is pending.
 
 ## Purpose and scope
 

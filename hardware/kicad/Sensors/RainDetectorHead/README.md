@@ -18,10 +18,22 @@ Current guide: [Revision 0.2 assembly and bring-up](Documentation/RainDetectorHe
 Structure, typography, ochre colors and component-table columns follow the
 DuoRelay revision 0.3 assembly guide.
 Native KiCad renders and source fingerprints: [render provenance](../../../../images/rain-detector/README.md).
-The guide uses the new PCB article; kit/assembly records are awaiting the user's
-update and were not modified here. Prior PDFs and the historical notes below
-remain records of their respective revisions, not the current mechanical guide.
-No new full ERC/DRC or physical qualification is claimed for the enlarged boards.
+## Assembly options for ENK-00030
+
+The customer fits all components in the self-solder kit. For pre-assembly,
+select **bottom only** and exclude DNP in the fabrication toolkit.
+
+| Reference | IPN | Quantity | Assembly |
+| --- | --- | ---: | --- |
+| R1–R20 | ENP-00115 | 20 | Bottom SMT, Yageo RC1206FR-0715RL (C137386), 15 Ω ±1%, 250 mW per resistor |
+| J1, J2 | ENP-00111 | 1 strip | Customer cuts two 2×2 headers from the 2×10 strip and solders them on the bottom before mating. |
+
+C1 is the interdigitated electrode on ENP-00139. Keep it out of the BOM
+and placement file. The top has no paste. J1 and J2 omit B.Paste locally,
+which causes two library footprint warnings. After library updates, verify
+40 paste apertures on the bottom, all on the heater resistors.
+
+Physical qualification remains pending. Earlier PDFs retain their original scope.
 
 ## Previous revision notes (historical)
 

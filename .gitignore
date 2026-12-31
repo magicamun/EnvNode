@@ -21,6 +21,13 @@ hardware/kicad/*/*/*-backups/
 hardware/kicad/*/*/*.kicad_prl
 hardware/kicad/*/*/_autosave-*
 hardware/kicad/*/*/*.lck
+# KiCad fabrication exports: keep only the current upload set and its record.
+/hardware/kicad/**/production/*
+!/hardware/kicad/**/production/*.zip
+!/hardware/kicad/**/production/bom.csv
+!/hardware/kicad/**/production/positions.csv
+!/hardware/kicad/**/production/Manufacturing.md
+
 hardware/Orders/*
 .pio/
 

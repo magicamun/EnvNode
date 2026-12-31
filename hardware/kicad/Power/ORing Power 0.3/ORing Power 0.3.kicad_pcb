@@ -150,7 +150,7 @@
 				)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "47uF 10V"
 			(at 0 2.35 90)
 			(layer "F.Fab")
 			(uuid "87336f27-7d2e-498e-8f73-532b7185937e")
@@ -172,11 +172,66 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Tantalum capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ddf2271f-0d1c-4f72-b771-2d98cacbed27")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00008"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f8ae048-eedd-488e-9cfe-aadcb767dd31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Kyocera AVX"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6520278e-d6ce-4a41-9116-b8501b52f7da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TAJB476K010RNJ"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f37f41e8-50e1-402b-a484-9186b933d7bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C22036"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2a18b6d-328f-4366-8333-7dfc80ec04fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c166b8fc-1b2a-47af-8af2-d509ed4964f0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -404,7 +459,7 @@
 				(pins "1" "2" "5" "3" "4")
 			)
 		)
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -19.2 -4)
@@ -629,7 +684,7 @@
 		(layer "F.Cu")
 		(uuid "550bc674-f724-4f29-87d3-250934e01179")
 		(at 139.04 102.26)
-		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 5.0x5.4mm")
+		(descr "SMD capacitor, aluminum electrolytic, 5.0x5.4mm")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C2"
 			(at -3.91 1.91 180)
@@ -642,7 +697,7 @@
 				)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "47uF 6.3V"
 			(at 0 3.7 0)
 			(layer "F.Fab")
 			(uuid "19a56c0e-c195-4cb0-acc7-c60124d90f59")
@@ -653,7 +708,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/aluminum-electrolytic-capacitors-surface-mount-type/series/88994/model/89435"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -664,11 +719,66 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Aluminum electrolytic capacitor, 5 x 5.8 mm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f0801b12-b42e-453f-a651-84731951f901")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00179"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e131ed4-11b9-4e85-b2af-115de24128d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "103f2258-a82e-4a2b-9607-9160b7f06e0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEEFK0J470R"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "056b8914-24d5-49f1-9ab1-9a141853e418")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C336203"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f08919e4-0ace-4511-bb11-b5e6545d7279")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9922f4c-b1e7-4396-9936-209ea60d91cf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -680,66 +790,6 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "87f3a647-ee6b-4baa-bd0d-6140cb027822")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nichicon"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b93f69e-3df1-4bce-ba56-0b0c80dd87b3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "UWG0J470MCL1GB"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "86a56d4e-89f3-4aa2-b0a0-fea109d87f5f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Supplier" "DigiKey"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b013e66-cb54-4d7b-a3b8-5cab0a5ec28c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Supplier Part Number" "493-9737-1-ND"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aafa2e18-5b4b-44d2-9d63-c7d87c774c27")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Voltage" "6.3 V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d2e8ae01-b9f5-41dd-a183-cd961224e583")
 			(effects
 				(font
 					(size 1 1)
@@ -1184,6 +1234,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00006"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6958576-0259-4c9d-b91a-8559d5432430")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3e6d7e0-021c-43c2-865d-80b5aaedb076")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K1RACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc2ec37d-7a51-49c2-9716-22da61ea1416")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C141183"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fea87fda-167b-4ccc-be57-d662ef2146e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -1310,7 +1404,7 @@
 				)
 			)
 		)
-		(property "Value" "Connector_JST_PH_SMD_01x02_Pin_MP"
+		(property "Value" "B2B-PH-SM4-TBT"
 			(at 0 4.45 90)
 			(layer "F.Fab")
 			(uuid "edc2c38b-694b-42c8-9a57-c60a0e7a10b2")
@@ -1337,6 +1431,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2058e07d-e80d-4b27-afab-01a8ad395e93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00119"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b076f52-f3c0-4cbf-a397-c7b2a4a262d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a1da481-44ef-4142-aca6-7e548e6d68fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-PH-SM4-TBT"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b3aa436-56d0-467b-992a-07918cff728c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C265003"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a69adbc8-182f-46c3-a458-40bf6315cb9a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1811,6 +1949,58 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00055"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "efdacbf0-2a0f-4a4e-8369-a2f5d67589b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01127e42-01a3-4095-b2a6-c84fca0ee127")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS14-E3/61T"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f2da9a7-de75-4d6e-9281-3cbf0342d81d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC Part #" "C47460"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b09e7bdc-0317-4ca8-8536-06a9160dd543")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "D*SMA*")
 		(path "/9355e989-a7e6-4cd9-9ec9-9a9338b9b4f4")
 		(sheetname "/")
@@ -2091,6 +2281,58 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00055"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53ec39af-511e-4c6c-83b9-1ebb898710db")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2040fb3a-17e6-44e4-9ad2-0567d866d8e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS14-E3/61T"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45d8372c-646f-4e80-a1ba-e4481580bf6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC Part #" "C47460"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfdc5a36-87b0-496f-8b7a-7b01e07ce1df")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "D*SMA*")
 		(path "/14fa456d-13a3-4a9d-8b9c-809c1c483900")
 		(sheetname "/")
@@ -2334,7 +2576,7 @@
 				)
 			)
 		)
-		(property "Value" "LM3940IMP-3.3/NOPB"
+		(property "Value" "LM3940IMPX-3.3/NOPB"
 			(at 0 4.5 0)
 			(layer "F.Fab")
 			(uuid "cb8fedf5-d9f0-44fb-ad47-d6be14fd78c1")
@@ -2345,7 +2587,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/1963aff.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm3940.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2358,12 +2600,64 @@
 				)
 			)
 		)
-		(property "Description" "3.3V, 1.5A, Low Noise, Fast Transient Response LDO Regulator, SOT-223"
+		(property "Description" "3.3V, 1A LDO regulator, SOT-223"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2cb2ffd0-116f-4cf1-9a11-66ffd25f12ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "IPN" "ENP-00009"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cf2e56b-4f6f-45e3-ac2b-6a13b3186e60")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9141edca-8141-4f9a-aa21-f1802a45247e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LM3940IMPX-3.3/NOPB"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2071702f-a57d-4764-846b-3621c2dd0194")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC Part #" "C544820"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15e24b41-4e69-4794-aff2-6485f691f5cf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2642,6 +2936,50 @@
 				)
 			)
 		)
+		(property "IPN" "ENP-00007"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da1e0276-f4eb-48cd-95de-8e1f181f1779")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85acec78-1cc1-4cf1-ac08-b96fa879e439")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B106KAHNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eaa4f107-d6ba-4040-94af-4a3adac3ebee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C14860"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e97ddc0-554a-4a5e-9da9-44079280838f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -2795,6 +3133,50 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7e642f49-d8d5-45a8-8c9d-b30366ddec08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENP-00006"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e9aa4999-f7c5-4830-aa9e-8d8c795dd278")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "216b7dac-06b6-4b82-ad3e-fb5a9d71c18e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K1RACTU"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9f27c26-58dc-462d-ae54-637d73561a12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C141183"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d196a46-5567-433d-943a-caf51c63b930")
 			(effects
 				(font
 					(size 1.27 1.27)

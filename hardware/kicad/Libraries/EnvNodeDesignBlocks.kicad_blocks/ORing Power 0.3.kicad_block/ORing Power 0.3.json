@@ -1,0 +1,5 @@
+{
+  "description": "EnvNode ORing Power 0.3 for direct integration on a mainboard. The LM3940 converts +5V_EXT to +3V3_EXT. Two SS14 Schottky diodes feed +3V3_SYSEXT from +3V3_EXT or +3V3_DEVKIT. The output includes the diode voltage drop. The vertical 2-pin JST-PH input (2 mm, THT) uses pin 1 for GND and pin 2 for +5V_EXT. For SMD-only assembly, mark the connector DNP. Check for duplicate PWR_FLAG symbols on the host board.",
+  "keywords": "EnvNode ORing Power 0.3 diode OR power supply Stromversorgung Schottky SS14 LM3940 LDO 5V 3V3 ESP32 DevKit JST-PH B2B-PH-K-S THT SMD mainboard integrated",
+  "fields": {}
+}

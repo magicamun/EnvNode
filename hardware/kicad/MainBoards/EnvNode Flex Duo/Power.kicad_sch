@@ -907,7 +907,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "76d52295-99f2-45e5-8df5-dd1251d36db0")
 		(property "Reference" "U3"
@@ -920,7 +920,7 @@
 				)
 			)
 		)
-		(property "Value" "ORingPower_Module_Rev03"
+		(property "Value" "ORing Power Rev. 0.3"
 			(at 139.7 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -953,6 +953,28 @@
 			)
 		)
 		(property "Description" "EnvNode ORing Power Rev. 0.3, 39 x 11 mm, five-pin castellated module"
+			(at 139.7 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "IPN" "ENK-00061"
+			(at 139.7 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AssemblyNote" "Customer installed, separate module"
 			(at 139.7 57.15 0)
 			(hide yes)
 			(show_name no)

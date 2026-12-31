@@ -1,6 +1,6 @@
 # EnvNode FullSize SX1262 Remote Radio Module
 
-This KiCad 10 project implements a Revision 0.3 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
+This KiCad 10 project implements a Revision 0.3.1 EnvNode FullSize radio daughterboard using the complete EBYTE E22-900M22S module. The E22 contains a Semtech SX1262 transceiver and supports the 868 MHz and 915 MHz ISM bands. The regional frequency and radio parameters are selected in firmware.
 
 The board uses the 38 mm × 64 mm FullSize outline, bottom-mounted 2 × 7 THT module connector, two M2.5 support holes and the standard module-identification EEPROM circuit.
 
@@ -12,9 +12,16 @@ See the [Sense Uno S3 integration and release checks](Integration.md) and [Inven
 
 ## Assembly
 
+Revision 0.3.1 moves the identification EEPROM U3 and its bypass capacitor
+C4 to the front. The [manufacturing record](production/Manufacturing.md)
+describes the nine top-side placements. Use the CSV files in production
+for JLCPCB. The root BOM.csv covers the kit, including customer assembly.
+C2 on this board remains optional and has no paste apertures. The separate
+carrier retains both of its capacitors.
+
 Fit J1 underneath and J2 on top. Use two 1×11 female strips for J2 and block position 21 marked 21 KEY. Secure the FullSize board before inserting the [E22-Carrier Rev. 0.2](../../../Adapter/EBYTE%20E22-Carrier/README.md). Match the pin 1 marks and remove all power before mating.
 
-InvenTree assembly ENK-00068 uses bare PCB ENP-00217. The BOM counts two individual 1×11 sockets at J2, five contact pairs at JDBG1 and three positions at JRF1. The carrier is a separate subassembly (ENK-00067). Its U2, C1 and C2 must be counted only once. JDBG1 and JRF1 may remain bare test pads.
+InvenTree assembly ENK-00068 still references ENP-00217 for PCB 0.3. Confirm the PCB assignment for 0.3.1 before release. The BOM counts two individual 1×11 sockets at J2, five contact pairs at JDBG1 and three positions at JRF1. The carrier is a separate subassembly (ENK-00067). Its U2, C1 and C2 must be counted only once. JDBG1 and JRF1 may remain bare test pads.
 
 ## Host interface
 

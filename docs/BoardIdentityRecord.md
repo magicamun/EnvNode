@@ -69,17 +69,24 @@ record format versions. Revision `255.255` is reserved and invalid so that an er
 cannot become semantically valid. Firmware must explicitly decide which revisions it supports
 for each `BoardProfileId`.
 
-A third PCB revision component, written `major.minor.patch`, identifies an electrically
-and mechanically unchanged silkscreen/documentation or fabrication-output correction.
-Patch numbers start at 1 and increase for subsequent such corrections. For example,
-Mini PCB `0.8.1` retains Board Identity revision `0.8`, and Weather PCB `0.2.1` retains
-`0.2`. The patch component is not encoded in EEPROM, does not change the board profile,
-and does not require reprovisioning. Guides for the corresponding `major.minor`
-revision continue to apply. A patch must not change components, pin assignments,
-copper, holes, board outline, or mounting/connector geometry. Such changes require
-a separate hardware revision and an explicit compatibility assessment. Patch provenance
-belongs in the PCB title block, fabrication output and revision notes; historical
-source fingerprints and validation records remain tied to their original source state.
+A third PCB revision component, written `major.minor.patch`, identifies a
+compatible PCB change under the [hardware revision rules](../hardware/kicad/Hardware_Revision_Convention.md#2-entscheidung-über-eine-neue-revision).
+Patch numbers start at 1. Mini PCB `0.8.1` retains Board Identity `0.8`,
+and Weather PCB `0.2.1` retains `0.2`. The EEPROM stores only `major.minor`.
+A patch preserves the board profile and requires no reprovisioning.
+
+A manufacturing patch can change placement, routing or a local cable termination
+while preserving electrical function, pin assignments and firmware compatibility.
+A board identity alone cannot identify the drill pattern or the required cable.
+Use the full PCB revision to select the fabrication files, kit BOM and assembly
+guide. Record the patch in the PCB title block, fabrication output and revision
+notes. Historical source fingerprints and test results apply only to the
+originally tested configuration.
+
+Selecting a qualified, fully interchangeable manufacturer part within the same
+unchanged component specification is a procurement decision recorded per lot.
+It does not advance the PCB revision or patch level. See the
+[hardware revision and kit assembly convention](../hardware/kicad/Hardware_Revision_Convention.md).
 
 `BoardSerialNumber` contains at most 17 ASCII characters. Letters `A-Z`/`a-z`, digits, hyphen,
 underscore and dot are permitted. Serial matching is case-sensitive. Length 0 means unassigned;
