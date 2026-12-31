@@ -93,6 +93,12 @@ Zuordnung von Referenz, IPN, Hersteller, MPN und Lieferantenartikel sichern.
 
 ## 4. Bestückungsplan je Kit und Revision
 
+**Standardvariante für EnvNode ist das SMD-vorbestückte Kit.**
+Das Selbstlötkit bleibt eine Option. Flex Duo, Sense Uno und Sense Uno S3
+verwenden ORing Power weiterhin als separat vorbestücktes Modul.
+Die [Entscheidung mit Kostenvergleich](Kit_Assembly_Decision.md) erläutert
+den Lieferumfang und die Gründe für die modulare Stromversorgung.
+
 Für jedes Kit und jede angebotene Variante festlegen, wer welche Teile
 montiert. Im Selbstlötkit montiert der Kunde alle vorgesehenen Bauteile.
 **Im vorbestückten Kit werden standardmäßig ausschließlich elektronische

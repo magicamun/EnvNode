@@ -20,6 +20,13 @@ abschließende Vorschau mit der korrigierten Positionsdatei steht noch aus.
 | Ausschlüsse | Keine DNP-Bauteile. U2 bezeichnet die fünf Halblochkontakte der Leiterplatte und ist aus BOM, CPL und Schablone ausgeschlossen. |
 | Export | Kupferflächen neu füllen, automatische Positions- und Winkelkorrektur aktivieren, DNP ausschließen. Keine globalen Plugin-Anpassungen. |
 
+## Preisreferenz
+
+JLCPCB kalkulierte am 30.12.2026 für 20 bestückte Module mit J1 und
+aktivierten Halblochkontakten 108,00 € (5,40 € je Modul). Die Einzelplatine
+wurde ohne eigenen Nutzen hochgeladen. Siehe auch den
+[Kostenvergleich mit integriertem ORing Power](../../../Kit_Assembly_Decision.md).
+
 ## Auswahl für die Vorbestückung
 
 | Referenz | IPN | Hersteller und MPN | LCSC Part # |
