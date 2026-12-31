@@ -1,0 +1,42 @@
+{
+  "license": "See repository LICENSE",
+  "pcb_sha256": "b005bd78ff0a5ec20d5bd76720ee20f3f4f8e79d5450748d5d758d61fd912720",
+  "removed_model_entries": 20,
+  "reference": "main/tools/docs_board_views.py; rain-controller-0.4/views.json",
+  "views": [
+    {
+      "side": "front",
+      "projection": "orthographic",
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "zoom": 0.78,
+      "stackup_colors": true,
+      "component_models": false,
+      "image_sha256": "72f476bfd9076f0569bfb8499c5a728d99d7635bfe712a4fe46682a995b41713"
+    },
+    {
+      "side": "back",
+      "projection": "orthographic",
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "canvas_size_px": [
+        2800,
+        2800
+      ],
+      "zoom": 0.78,
+      "stackup_colors": true,
+      "component_models": false,
+      "image_sha256": "fb96dd72c9c8cd2ae4d95fd9ccd3370fbf9ff0cdd2a7214dd06a78761c07c298"
+    }
+  ]
+}

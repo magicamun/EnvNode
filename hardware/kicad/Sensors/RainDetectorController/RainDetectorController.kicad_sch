@@ -5,6 +5,258 @@
 	(uuid "003db691-998b-489a-8e0b-06c48a6b6d50")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Amplifier_Operational:OPA197xD"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "OPA197xD"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at -2.54 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa197.pdf"
+				(at 3.81 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single 36V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOIC-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "single opamp rtor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "OPA197xD_0_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "OPA197xD_1_1"
+				(pin no_connect line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 0 2.54 270)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x04_Pin"
 			(pin_names
 				(offset 1.016)
@@ -779,6 +1031,487 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "EnvNode-Symbols:DAC7571"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DAC7571"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac7571.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "12-bit I2C voltage DAC; TI pinout verified; see repository LICENSE."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DAC7571_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "DAC7571_1_1"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EnvNode-Symbols:Qwiic_1x04_MP"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Qwiic"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "EnvNode-Footprints:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Qwiic I²C connector, 4-pin JST SH, 1.0 mm pitch, with separate mechanical mounting pads (MP)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "EnvNode-Footprints:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Qwiic_1x04_MP_1_1"
+				(rectangle
+					(start 0.8636 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 5.08) (xy 0.8636 5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 2.54) (xy 0.8636 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 0.8636 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 0.8636 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -5.08) (xy 0.8636 -5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 5.08 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 3.81)
+					(name "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -1124,7 +1857,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:Q_NMOS_GSD"
+		(symbol "Transistor_BJT:BD139"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -1145,7 +1878,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Q_NMOS_GSD"
+			(property "Value" "BD139"
 				(at 5.08 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1156,8 +1889,21 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" ""
-				(at 5.08 2.54 0)
+			(property "Footprint" "Package_TO_SOT_THT:TO-126-3_Vertical"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.st.com/internet/com/TECHNICAL_RESOURCES/TECHNICAL_LITERATURE/DATASHEET/CD00001225.pdf"
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1165,9 +1911,10 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Description" "1.5A Ic, 80V Vce, Low Voltage Transistor, TO-126"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1178,7 +1925,7 @@
 					)
 				)
 			)
-			(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(property "Sim.Device" "NPN"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1189,7 +1936,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(property "Sim.Pins" "1=E 2=C 3=B"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1200,22 +1947,32 @@
 					)
 				)
 			)
-			(symbol "Q_NMOS_GSD_0_1"
-				(polyline
-					(pts
-						(xy 0.254 1.905) (xy 0.254 -1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
+			(property "ki_keywords" "Low Voltage Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
+			)
+			(property "ki_fp_filters" "TO?126*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BD139_0_1"
 				(polyline
 					(pts
-						(xy 0.254 0) (xy -2.54 0)
+						(xy -2.54 0) (xy 0.635 0)
 					)
 					(stroke
 						(width 0)
@@ -1227,81 +1984,10 @@
 				)
 				(polyline
 					(pts
-						(xy 0.762 2.286) (xy 0.762 1.27)
+						(xy 0.635 1.905) (xy 0.635 -1.905)
 					)
 					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 0.508) (xy 0.762 -0.508)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.27) (xy 0.762 -2.286)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 1.651 0)
-					(radius 2.794)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54) (xy 2.54 1.778)
-					)
-					(stroke
-						(width 0)
+						(width 0.508)
 						(type default)
 					)
 					(fill
@@ -1309,57 +1995,10 @@
 					)
 				)
 				(circle
-					(center 2.54 1.778)
-					(radius 0.254)
+					(center 1.27 0)
+					(radius 2.8194)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 2.54 -1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.921 0.381) (xy 3.683 0.381)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
-					)
-					(stroke
-						(width 0)
+						(width 0.254)
 						(type default)
 					)
 					(fill
@@ -1367,11 +2006,47 @@
 					)
 				)
 			)
-			(symbol "Q_NMOS_GSD_1_1"
-				(pin input line
-					(at -5.08 0 0)
+			(symbol "BD139_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "G"
+					(name "E"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1387,9 +2062,9 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 -5.08 90)
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "S"
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1404,10 +2079,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 2.54 5.08 270)
+				(pin input line
+					(at -5.08 0 0)
 					(length 2.54)
-					(name "D"
+					(name "B"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1935,10 +2610,46 @@
 		)
 	)
 	(junction
-		(at 128.27 111.76)
+		(at 165.1 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4162f338-4c31-456a-be49-13e31d5a8489")
+		(uuid "0450c953-2e01-4ffb-87e2-739af7efdd6d")
+	)
+	(junction
+		(at 175.26 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "369c3e2e-c964-436d-8801-f227fc0ab456")
+	)
+	(junction
+		(at 231.14 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c2ca394-9131-49b2-b363-bdc9e87933f7")
+	)
+	(junction
+		(at 165.1 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "56de8c7d-1538-46f8-a51b-b8886047a67d")
+	)
+	(junction
+		(at 231.14 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "698ade26-05bf-436a-8bef-ca8a809cf39a")
+	)
+	(junction
+		(at 223.52 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "74f340a8-d407-4bf2-b2be-485ef58e934f")
+	)
+	(junction
+		(at 165.1 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8cd676a3-8e6e-4c37-abd7-c183b825a930")
 	)
 	(junction
 		(at 36.83 109.22)
@@ -1947,10 +2658,28 @@
 		(uuid "9a161c31-543a-4770-9dca-0f79a24ea2a4")
 	)
 	(junction
+		(at 223.52 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d2345471-c5c2-4326-8bcd-dce73058cb79")
+	)
+	(junction
+		(at 149.86 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e49173ea-aad6-4f7d-aaec-30f7ec57f605")
+	)
+	(junction
 		(at 43.18 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e72869e7-0308-4017-a465-62f55de0ace5")
+	)
+	(junction
+		(at 187.96 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ff073065-c268-48b5-9c75-dfbc8bc516d8")
 	)
 	(no_connect
 		(at 33.02 29.21)
@@ -1974,13 +2703,43 @@
 	)
 	(wire
 		(pts
-			(xy 127 111.76) (xy 128.27 111.76)
+			(xy 161.29 87.63) (xy 165.1 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "089bb4aa-8893-46c0-8cfa-f635a1a8fffb")
+		(uuid "05f3ece1-874e-45c3-8329-ac3bb3cf486c")
+	)
+	(wire
+		(pts
+			(xy 223.52 101.6) (xy 223.52 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c2d387b-35c8-4cd0-a3d1-800f20e8fa08")
+	)
+	(wire
+		(pts
+			(xy 177.8 92.71) (xy 182.88 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d5d10b9-b513-45ac-b7a5-5465f790e0d5")
+	)
+	(wire
+		(pts
+			(xy 187.96 73.66) (xy 196.85 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14efec75-1a47-4cb7-ba7b-5742ab4652b3")
 	)
 	(wire
 		(pts
@@ -1994,13 +2753,213 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 116.84) (xy 137.16 123.19)
+			(xy 223.52 90.17) (xy 223.52 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "24b4595c-5039-422d-ae35-0911c6d229a0")
+		(uuid "2da8909b-cc8f-4a8f-a7fe-894c6a4194c8")
+	)
+	(wire
+		(pts
+			(xy 231.14 107.95) (xy 208.28 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3564766b-384e-47e4-b1d7-3d08ace7df1a")
+	)
+	(wire
+		(pts
+			(xy 165.1 99.06) (xy 168.91 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c9fa177-7478-4293-bc16-a6fea9ded21b")
+	)
+	(wire
+		(pts
+			(xy 198.12 90.17) (xy 209.55 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cfd77a8-6371-4dd3-9ff2-60fd101a9f41")
+	)
+	(wire
+		(pts
+			(xy 223.52 104.14) (xy 231.14 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40bccdf3-fe63-4e43-a2aa-05397ff8d30c")
+	)
+	(wire
+		(pts
+			(xy 165.1 99.06) (xy 165.1 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40f264bd-278f-4b77-a836-e53ca0a82905")
+	)
+	(wire
+		(pts
+			(xy 168.91 110.49) (xy 168.91 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "529e13e3-8af3-4557-b812-723886da0c32")
+	)
+	(wire
+		(pts
+			(xy 160.02 113.03) (xy 165.1 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "591ce3db-9f8d-409f-a0e1-ee623e4ff43c")
+	)
+	(wire
+		(pts
+			(xy 187.96 69.85) (xy 187.96 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "596d95a9-b75d-4843-813a-1a975446fbe3")
+	)
+	(wire
+		(pts
+			(xy 149.86 87.63) (xy 153.67 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "639babd3-41af-4c41-a66d-447e7a79aa4d")
+	)
+	(wire
+		(pts
+			(xy 165.1 87.63) (xy 175.26 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "714fd7cd-4edd-410d-b416-1b24e80a185d")
+	)
+	(wire
+		(pts
+			(xy 231.14 104.14) (xy 231.14 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "736945fb-e67f-4e63-82d8-206958f06dd2")
+	)
+	(wire
+		(pts
+			(xy 231.14 95.25) (xy 231.14 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7530c6fe-5689-4fc3-be46-b49321a90be5")
+	)
+	(wire
+		(pts
+			(xy 175.26 146.05) (xy 170.18 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a34a9a0-1a7c-43ac-98dd-a6884b77ff0e")
+	)
+	(wire
+		(pts
+			(xy 170.18 148.59) (xy 208.28 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "806b1139-df53-41bf-b9fc-65784156727f")
+	)
+	(wire
+		(pts
+			(xy 170.18 143.51) (xy 170.18 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "859f20ac-5bf9-4f0e-8d22-798ccb48fea5")
+	)
+	(wire
+		(pts
+			(xy 160.02 102.87) (xy 160.02 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87c9b4b9-f852-44b3-88ee-6ca70db67ae5")
+	)
+	(wire
+		(pts
+			(xy 217.17 90.17) (xy 223.52 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89c6dbd6-cb94-478e-90c6-c5da022360c0")
+	)
+	(wire
+		(pts
+			(xy 160.02 110.49) (xy 160.02 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bfba0af-d8c9-4b54-9fd3-cdace3e65922")
+	)
+	(wire
+		(pts
+			(xy 223.52 104.14) (xy 177.8 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d8e4794-c469-4fce-afe1-07ca1ca91389")
+	)
+	(wire
+		(pts
+			(xy 187.96 73.66) (xy 187.96 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92c5f1b1-50cd-4c33-9c6a-61e267d45ab1")
 	)
 	(wire
 		(pts
@@ -2014,13 +2973,43 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 111.76) (xy 129.54 111.76)
+			(xy 170.18 124.46) (xy 149.86 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a05b6efd-a70b-4ad3-b53c-1ff52759ca2b")
+		(uuid "95e6d8ac-6302-49db-9e28-dac242295260")
+	)
+	(wire
+		(pts
+			(xy 175.26 87.63) (xy 182.88 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fcc7f41-b2c4-4829-998e-3862d80c82d1")
+	)
+	(wire
+		(pts
+			(xy 149.86 124.46) (xy 149.86 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9feaac99-e79a-4043-8e18-7c9af69ecfd8")
+	)
+	(wire
+		(pts
+			(xy 165.1 113.03) (xy 168.91 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac4803c1-0fcd-4c88-bf09-11791f3fe56a")
 	)
 	(wire
 		(pts
@@ -2034,13 +3023,63 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 119.38) (xy 128.27 123.19)
+			(xy 165.1 113.03) (xy 165.1 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c76850d9-4a62-4a62-8a1c-8159e78313a0")
+		(uuid "c1432afd-1158-487f-92e6-764d4304dbee")
+	)
+	(wire
+		(pts
+			(xy 177.8 104.14) (xy 177.8 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c424f284-7d49-42eb-adda-873e2c0c29ed")
+	)
+	(wire
+		(pts
+			(xy 208.28 107.95) (xy 208.28 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9151f5e-31a0-49d1-80b7-6adbd487178c")
+	)
+	(wire
+		(pts
+			(xy 168.91 99.06) (xy 168.91 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9995a4c-885a-489f-9aaa-6e5a691cb52b")
+	)
+	(wire
+		(pts
+			(xy 175.26 87.63) (xy 175.26 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d71f0972-b96d-4759-a636-4debc2d3abb5")
+	)
+	(wire
+		(pts
+			(xy 187.96 97.79) (xy 187.96 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e029546b-924c-423d-b972-9490481a9c65")
 	)
 	(wire
 		(pts
@@ -2054,6 +3093,16 @@
 	)
 	(wire
 		(pts
+			(xy 160.02 99.06) (xy 165.1 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8424f49-0fa2-40d7-93f9-d3cf15361e97")
+	)
+	(wire
+		(pts
 			(xy 43.18 114.3) (xy 43.18 116.84)
 		)
 		(stroke
@@ -2061,6 +3110,56 @@
 			(type default)
 		)
 		(uuid "ec626943-6c9b-466d-9a85-81178d144d32")
+	)
+	(label "SDA"
+		(at 109.22 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "277ebad6-55fe-4a09-b8f3-ff8bedb875b2")
+	)
+	(label "SCL"
+		(at 134.62 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3fdfdee9-9ea5-4271-b9a3-8213358f62c3")
+	)
+	(label "SCL"
+		(at 109.22 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "597e7e2e-339d-4a9e-95d5-abb73e0dbf1e")
+	)
+	(label "SDA"
+		(at 134.62 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "be0b7e6e-3189-4307-81d7-eaaa4a84ff15")
+	)
+	(label "EMITTER"
+		(at 231.14 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0b55725-0689-48cc-affe-3b2e5570a34f")
 	)
 	(global_label "SENSE"
 		(shape input)
@@ -2075,30 +3174,6 @@
 		(uuid "29992a88-0b8d-4562-bb63-52de30fbbac4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 34.29 125.8727 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HEATER_EN"
-		(shape input)
-		(at 119.38 111.76 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "38ff1a24-e648-47e9-b7c5-ddfc5eeb33cc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.993 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2184,7 +3259,7 @@
 	)
 	(global_label "HEATER-"
 		(shape input)
-		(at 137.16 106.68 90)
+		(at 231.14 85.09 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2194,31 +3269,7 @@
 		)
 		(uuid "ddcf8d2d-795f-4a34-b235-3aacc23ba6cd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 95.1677 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "HEATER_EN"
-		(shape input)
-		(at 128.27 148.59 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e49596d2-e84b-4816-aa74-f9fe2155276e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 141.657 148.59 0)
+			(at 231.14 73.5777 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2256,7 +3307,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 128.27 151.13 270)
+		(at 109.22 143.51 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2266,8 +3317,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "05a9cbe8-a697-44a3-92e2-19260465d387")
-		(property "Reference" "#PWR05"
-			(at 124.46 151.13 0)
+		(property "Reference" "#PWR016"
+			(at 105.41 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +3329,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 132.08 151.1299 90)
+			(at 113.03 143.5099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2289,7 +3340,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 151.13 0)
+			(at 109.22 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2300,7 +3351,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 151.13 0)
+			(at 109.22 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2311,7 +3362,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 128.27 151.13 0)
+			(at 109.22 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2327,15 +3378,15 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR05")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:Q_NMOS_GSD")
-		(at 134.62 111.76 0)
+		(lib_id "power:GND")
+		(at 165.1 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2344,31 +3395,30 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "1780dfed-5d4b-441f-a6fb-38d4af2b5593")
-		(property "Reference" "Q1"
-			(at 140.97 110.4899 0)
+		(uuid "09104ab0-6e5f-42e7-a682-84e06f772b6c")
+		(property "Reference" "#PWR020"
+			(at 165.1 121.92 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "AO3400A"
-			(at 140.97 113.0299 0)
+		(property "Value" "GND"
+			(at 165.1 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 139.7 109.22 0)
+		(property "Footprint" ""
+			(at 165.1 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2379,7 +3429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 111.76 0)
+			(at 165.1 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2389,8 +3439,8 @@
 				)
 			)
 		)
-		(property "Description" "N-MOSFET transistor, gate/source/drain"
-			(at 134.62 111.76 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 165.1 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2399,20 +3449,491 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "c576a99d-6f82-43dc-85e4-33f088d4dd2c")
-		)
-		(pin "2"
-			(uuid "9da8a1cc-08d6-4511-bad4-d5da5f343cfc")
 		)
 		(pin "1"
-			(uuid "a6214271-1b74-40e8-bd2a-bf6c331fd076")
+			(uuid "a17472dd-e503-4878-89cf-7d57014bf38e")
 		)
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "Q1")
+					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 187.96 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "09566ef0-e44d-4f6c-9a5e-bf535cff2f7d")
+		(property "Reference" "#PWR022"
+			(at 187.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.96 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 187.96 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "59a98147-2927-4d7c-abad-fa9eb9e81b1e")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 187.96 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0c8cbcff-73a5-4928-97b9-0502dc8736b8")
+		(property "Reference" "#PWR021"
+			(at 187.96 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 187.96 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 187.96 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85e97eb5-4c9a-46e7-a3b6-502e96779bdd")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 151.13 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1365e10d-24aa-4623-9cfb-a7ce7c690b0a")
+		(property "Reference" "#PWR026"
+			(at 176.53 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 173.99 151.1299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f501a970-47ac-44b0-a7fe-da155b979950")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 134.62 90.17 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "187d4d2d-320c-43b1-bf96-9540a07cc28a")
+		(property "Reference" "#PWR017"
+			(at 128.27 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 130.81 90.1699 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 134.62 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e1db6b1-00fb-49b9-8057-1d75383ac8b3")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 157.48 87.63 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "223ee1d9-d8e6-4f9b-8c4c-96bcb2446026")
+		(property "Reference" "R3"
+			(at 157.48 85.598 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "36,5k"
+			(at 160.274 89.916 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 157.48 89.408 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 157.48 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "efa58dbf-cc23-4718-af37-ee257cc62fdf")
+		)
+		(pin "2"
+			(uuid "b92cd5e1-f73e-433c-a6b8-e0c10c0df516")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 160.02 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "29b69114-051b-41a3-aa0a-3d3bb4f536d1")
+		(property "Reference" "C2"
+			(at 163.83 105.4099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 163.83 107.9499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 160.9852 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 160.02 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "759ca124-c6cf-431f-bb61-9df162e9908a")
+		)
+		(pin "1"
+			(uuid "8086adf1-b845-4cf7-9507-d56748979775")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -2489,6 +4010,276 @@
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
 					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 147.32 69.85 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "37dd3cf2-0aa3-43dd-9bc5-6c3bace23bf3")
+		(property "Reference" "C3"
+			(at 146.0499 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 148.5899 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 143.51 70.8152 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 147.32 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "eafb1453-7c6b-4af3-acef-f1cc8101fcaf")
+		)
+		(pin "1"
+			(uuid "44f69a2e-3758-4619-a728-c623c5dd34b3")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "38a284e9-d10d-46c4-8d43-3166c6d4fe26")
+		(property "Reference" "#PWR023"
+			(at 231.14 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 231.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 231.14 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3da87174-a041-45f0-8473-1823e67f29dd")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:BD139")
+		(at 228.6 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3ba3b83c-1851-4b63-a8cf-af835e2d3b20")
+		(property "Reference" "Q1"
+			(at 233.68 88.8999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BD139"
+			(at 233.68 91.4399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-126-3_Horizontal_TabUp"
+			(at 233.68 92.075 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://www.st.com/internet/com/TECHNICAL_RESOURCES/TECHNICAL_LITERATURE/DATASHEET/CD00001225.pdf"
+			(at 228.6 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "1.5A Ic, 80V Vce, Low Voltage Transistor, TO-126"
+			(at 228.6 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 228.6 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=C 3=B"
+			(at 228.6 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "51ef995a-613d-4f73-ba78-fc9a9e9e0e5a")
+		)
+		(pin "1"
+			(uuid "7a64fd1b-24fe-4d45-b7f4-9d5b6f7bfce4")
+		)
+		(pin "3"
+			(uuid "2cf8c7e8-a98c-4b18-9fe1-11447a61505f")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -2577,6 +4368,105 @@
 		)
 	)
 	(symbol
+		(lib_id "Amplifier_Operational:OPA197xD")
+		(at 190.5 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "42165ba6-cf04-4b0e-a62e-639db699bcdb")
+		(property "Reference" "U3"
+			(at 201.93 83.7498 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "OPA197xD"
+			(at 201.93 86.2898 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 187.96 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa197.pdf"
+			(at 194.31 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single 36V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOIC-8"
+			(at 190.5 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "3c1c991e-29ba-4202-a46f-64e173f00626")
+		)
+		(pin "7"
+			(uuid "11b6faba-5437-43a7-809e-d46193ca9dfc")
+		)
+		(pin "6"
+			(uuid "1ed1d393-ded2-4b38-8376-07ff0b168152")
+		)
+		(pin "4"
+			(uuid "caee334b-1cdd-429c-9ec3-42478177b3c4")
+		)
+		(pin "3"
+			(uuid "e4b713bc-745c-4172-8fcf-25c77e7f4a9c")
+		)
+		(pin "2"
+			(uuid "99341349-5f50-4b96-b283-a85c336119c9")
+		)
+		(pin "1"
+			(uuid "91e7170d-875c-491d-8466-83b3a672596c")
+		)
+		(pin "8"
+			(uuid "05576578-11bc-4a31-be40-cad1836bb062")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 60.96 55.88 180)
 		(unit 1)
@@ -2588,7 +4478,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4579ea38-e30b-4e34-9d78-39494224b5ce")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR012"
 			(at 60.96 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -2648,7 +4538,175 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR018")
+					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 223.52 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "46338666-f38b-48a7-a05f-20587b69891f")
+		(property "Reference" "R6"
+			(at 226.06 96.5199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 226.06 99.0599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 221.742 97.79 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 223.52 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cb784a99-f2eb-40b5-8989-9352a898286c")
+		)
+		(pin "2"
+			(uuid "c22fd417-e0b3-4bae-9f0f-4b7eadf6397d")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x04_Pin")
+		(at 165.1 146.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "46566e7d-373f-468d-879f-8e161aada65e")
+		(property "Reference" "TP1"
+			(at 165.735 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "HEATER_CTRL"
+			(at 165.735 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+			(at 165.1 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated"
+			(at 165.1 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "9091e3cb-4b30-48c8-89f0-922a2fe3af07")
+		)
+		(pin "1"
+			(uuid "869f4660-5145-4cb3-8d69-c17c99a860e1")
+		)
+		(pin "3"
+			(uuid "b9cc8887-28d5-47f0-acbc-8fb9b7e9a0a2")
+		)
+		(pin "2"
+			(uuid "254c7dc7-cc43-4d0a-9f54-75c2dbf79581")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -2666,7 +4724,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "483e8a1f-870e-4148-ade3-c2ea13651d12")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR011"
 			(at 55.88 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2726,93 +4784,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x04_Pin")
-		(at 123.19 146.05 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "4ce79114-d60c-43ad-be47-1d8e9289e52a")
-		(property "Reference" "J3"
-			(at 123.825 138.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "HEATER_CTRL"
-			(at 123.825 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 123.19 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x04, script generated"
-			(at 123.19 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "7075b88e-2c12-45d7-8cdc-212e95a68b6e")
-		)
-		(pin "1"
-			(uuid "b16d1d31-f58a-49d0-abbc-36172e8ee389")
-		)
-		(pin "3"
-			(uuid "6fa5bc9d-cc3f-46f0-b768-463eccf64d84")
-		)
-		(pin "2"
-			(uuid "fb3a57e6-c89e-4c13-ada6-b53ef60e8d0a")
-		)
-		(instances
-			(project "RainDetectorController"
-				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "J3")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -2830,7 +4802,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4edd303c-276f-4d4a-8f21-136a49f0ab79")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR07"
 			(at 53.34 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2890,7 +4862,167 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR013")
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 231.14 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5359a965-dd6a-40c9-bd10-1cb99c95a26c")
+		(property "Reference" "R7"
+			(at 233.68 110.4899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0,22Ohm"
+			(at 233.68 113.0299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 229.362 111.76 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 231.14 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5f7d4a91-df76-472a-9f47-253e49b2ab4d")
+		)
+		(pin "2"
+			(uuid "ef3d3b25-c140-4a50-8c60-e151df545f7a")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 151.13 69.85 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "54cd8bff-ce15-4d4e-a98c-37ffe42624e3")
+		(property "Reference" "#PWR024"
+			(at 157.48 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 156.21 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 151.13 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 151.13 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad59dce2-b784-4ecf-af7f-46028711480d")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -2975,8 +5107,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 123.19 111.76 270)
+		(lib_id "power:GND")
+		(at 109.22 151.13 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2985,9 +5117,10 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "62c1359a-2031-45f5-b9e6-35953a9a01be")
-		(property "Reference" "R1"
-			(at 123.19 105.41 90)
+		(uuid "5b395f39-f24d-4ff9-81c9-1378f8e335f8")
+		(property "Reference" "#PWR028"
+			(at 115.57 151.13 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2996,18 +5129,19 @@
 				)
 			)
 		)
-		(property "Value" "100Ohm"
-			(at 123.19 107.95 90)
+		(property "Value" "GND"
+			(at 113.03 151.1299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 123.19 109.982 90)
+		(property "Footprint" ""
+			(at 109.22 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3018,7 +5152,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 123.19 111.76 0)
+			(at 109.22 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3028,8 +5162,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 123.19 111.76 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 109.22 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3040,15 +5174,94 @@
 			)
 		)
 		(pin "1"
-			(uuid "f774bc09-3b07-4fe0-b22c-360f979274e5")
-		)
-		(pin "2"
-			(uuid "d82bfc5d-23de-4bb4-9f21-9bb951ee8710")
+			(uuid "68ac5f93-e1c7-49f4-a06b-e3408e153000")
 		)
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "R1")
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 168.91 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "643fcc6e-824e-4388-9d75-ba5d9583fdfb")
+		(property "Reference" "R4"
+			(at 171.45 105.4099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 171.45 107.9499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 167.132 106.68 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 168.91 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc457ea4-6d0a-415d-a197-47ac431d8842")
+		)
+		(pin "2"
+			(uuid "19d7a0ff-3713-476f-bf62-86fd1262ea02")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -3125,6 +5338,163 @@
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
 					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 142.24 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69ea98a2-dfab-4460-bf2a-30253acf8b60")
+		(property "Reference" "#PWR018"
+			(at 142.24 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 142.24 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 142.24 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa23ee3d-73e1-41f6-a160-381c7afbbac6")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 213.36 90.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6aa2c998-b0e8-4b49-bfc1-b45af8ec45ea")
+		(property "Reference" "R5"
+			(at 213.36 83.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100Ohm"
+			(at 219.71 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 213.36 91.948 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 213.36 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "de7a1fcb-3ba0-4e88-bb75-55999ba1054a")
+		)
+		(pin "2"
+			(uuid "2aef27d6-3fe6-45d2-8bef-d48ab74d7903")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -3326,7 +5696,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "737ff85b-6277-4e7d-952a-f3465705b0eb")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR03"
 			(at 46.99 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3387,7 +5757,85 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR016")
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 204.47 73.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "75ee69b8-24db-467e-9a87-2cf4c623a810")
+		(property "Reference" "#PWR027"
+			(at 210.82 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 209.55 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 204.47 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ecf1f96-36b8-437c-9c12-5c4f8e4dc6ac")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -3464,88 +5912,6 @@
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
 					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 128.27 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "79540ea7-ef56-43a3-b1d4-1cdea94f3b3a")
-		(property "Reference" "R2"
-			(at 130.81 114.2999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100kOhm"
-			(at 130.81 116.8399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 126.492 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 128.27 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8365d4e7-13ed-4232-808f-2211d6d1dd35")
-		)
-		(pin "2"
-			(uuid "51dfb4fc-53ca-4027-ba2c-eac521fb96ea")
-		)
-		(instances
-			(project "RainDetectorController"
-				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -3717,7 +6083,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "929a9746-5938-4a74-a3c5-0bcc4061e585")
-		(property "Reference" "R4"
+		(property "Reference" "R1"
 			(at 31.75 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3781,7 +6147,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "R4")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -3799,7 +6165,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "92af29be-bc8d-4ef7-848f-f169c5605a88")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR06"
 			(at 53.34 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3859,85 +6225,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR012")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 137.16 123.19 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9646fc4a-fbb0-4ed7-9a08-a4e6346e2c6b")
-		(property "Reference" "#PWR09"
-			(at 137.16 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 137.16 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 137.16 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2eb77eba-6347-482a-81c0-6002b6ed8ee0")
-		)
-		(instances
-			(project "RainDetectorController"
-				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR09")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -3955,7 +6243,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9ca7e24d-50e8-49b8-b365-19eeaf08f8c3")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR010"
 			(at 50.8 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4016,7 +6304,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR06")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -4034,7 +6322,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9e3fa731-8a1e-429c-a4bf-fb752e1c6f1f")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR013"
 			(at 72.39 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4094,7 +6382,86 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR019")
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 143.51 69.85 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a0557870-cd2f-48cc-9f7e-19bbfc8677ac")
+		(property "Reference" "#PWR025"
+			(at 147.32 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 139.7 69.8499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 143.51 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 143.51 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 143.51 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd6ab017-26af-45f9-9851-deb5defce561")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -4112,7 +6479,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a44017e8-40cf-4a47-b69c-4ee2f8b1a004")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR08"
 			(at 60.96 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -4173,7 +6540,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR03")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -4191,7 +6558,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b23b9a53-80c0-4758-98b6-c68b590e24ba")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR02"
 			(at 36.83 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4251,164 +6618,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR014")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 128.27 146.05 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b2cf40b5-da96-46f3-a391-7ad20fc9b52d")
-		(property "Reference" "#PWR01"
-			(at 124.46 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 132.08 146.0499 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 128.27 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 128.27 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a4ec299f-0c19-4336-a0f9-e6033a216d5f")
-		)
-		(instances
-			(project "RainDetectorController"
-				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 128.27 123.19 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ba5966db-09c3-4031-8b9d-251ae9382863")
-		(property "Reference" "#PWR08"
-			(at 128.27 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 128.27 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 128.27 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c7f7b160-a138-4104-b4a0-ef4446753845")
-		)
-		(instances
-			(project "RainDetectorController"
-				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR08")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -4426,7 +6636,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bd489175-841d-43e5-8810-8b09bae1ee41")
-		(property "Reference" "R3"
+		(property "Reference" "R2"
 			(at 39.37 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4490,7 +6700,178 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "R3")
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EnvNode-Symbols:Qwiic_1x04_MP")
+		(at 104.14 146.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c07e618b-2c83-4ee2-9873-33ea91ac6c06")
+		(property "Reference" "I2C1"
+			(at 104.775 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Qwiic"
+			(at 104.775 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EnvNode-Footprints:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"
+			(at 104.14 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Qwiic I²C connector, 4-pin JST SH, 1.0 mm pitch, with separate mechanical mounting pads (MP)"
+			(at 104.14 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "MP"
+			(uuid "6eccdd5e-112f-4ee7-82e1-8914a7b83792")
+		)
+		(pin "4"
+			(uuid "7d1f4197-669e-484d-b51f-b4406201ea7b")
+		)
+		(pin "3"
+			(uuid "373d4fd7-e8fb-49c2-bc48-a9a25891f88d")
+		)
+		(pin "2"
+			(uuid "addec9da-a7e9-449e-a168-569110ee3335")
+		)
+		(pin "1"
+			(uuid "c624b5d8-393d-45aa-8eb7-b0e458152d7f")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "I2C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 200.66 73.66 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c08507bc-6ae1-43e4-9804-85d730649bb4")
+		(property "Reference" "C4"
+			(at 199.3899 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 201.9299 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 196.85 74.6252 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 200.66 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1d9b33b0-47a6-4882-8682-d9781871df8a")
+		)
+		(pin "1"
+			(uuid "744d8c80-29c8-4edd-802c-3bc77972ec1d")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -4508,7 +6889,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cd670819-6ec8-424f-b7db-64e06d56a7a6")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR04"
 			(at 52.07 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -4569,7 +6950,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR015")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -4587,7 +6968,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d15dfa99-b2da-4708-93ce-e0f70a571905")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR05"
 			(at 53.34 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4647,7 +7028,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR011")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -4665,7 +7046,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d586313d-6704-4235-87ae-74dc9706959f")
-		(property "Reference" "J4"
+		(property "Reference" "GPIO1"
 			(at 50.165 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4685,7 +7066,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
 			(at 49.53 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -4733,7 +7114,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "J4")
+					(reference "GPIO1")
 					(unit 1)
 				)
 			)
@@ -4751,7 +7132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d7780f9d-ddbd-4117-b274-e227b06b3b30")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR01"
 			(at 36.83 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -4812,7 +7193,99 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR017")
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EnvNode-Symbols:DAC7571")
+		(at 142.24 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dbbf66bf-25da-4ae7-82c2-aa59b889de91")
+		(property "Reference" "U2"
+			(at 153.67 81.2098 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DAC7571"
+			(at 153.67 83.7498 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 142.24 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac7571.pdf"
+			(at 142.24 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "12-bit I2C voltage DAC; TI pinout verified; see repository LICENSE."
+			(at 142.24 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "9c4f42c5-cce2-42e5-bd37-be9f5e0e1725")
+		)
+		(pin "4"
+			(uuid "a793e121-3512-467d-8f9c-2bfcfb1bfb0d")
+		)
+		(pin "5"
+			(uuid "8d1d849b-2a58-4b4a-830b-6abcc44d16ea")
+		)
+		(pin "1"
+			(uuid "e3b3d646-2895-4413-997b-05ac24f0f107")
+		)
+		(pin "3"
+			(uuid "0ff3d697-6759-4a4c-bc5b-a13149ac09f1")
+		)
+		(pin "2"
+			(uuid "eb4bbbc5-ccb7-45b1-8410-0da881f8cecf")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -4898,7 +7371,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 143.51 90)
+		(at 109.22 140.97 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4908,8 +7381,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "de21b136-ed90-4b7b-a8a8-41157788d195")
-		(property "Reference" "#PWR02"
-			(at 134.62 143.51 0)
+		(property "Reference" "#PWR015"
+			(at 115.57 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4920,7 +7393,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132.08 143.5099 90)
+			(at 113.03 140.9699 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4931,7 +7404,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 143.51 0)
+			(at 109.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4942,7 +7415,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 143.51 0)
+			(at 109.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4953,7 +7426,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 143.51 0)
+			(at 109.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4969,7 +7442,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR02")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -4987,7 +7460,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e1ee9ec6-d6c2-4e39-8d54-30a9074ead17")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR09"
 			(at 50.8 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5048,7 +7521,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR04")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -5066,7 +7539,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e308ebdd-d863-4919-bccb-109fd5a0b3f7")
-		(property "Reference" "J2"
+		(property "Reference" "J3"
 			(at 72.39 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5134,7 +7607,7 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "J2")
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -5152,7 +7625,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "eb07695b-cec9-4e86-b2f0-446760e69035")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR014"
 			(at 85.09 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5212,7 +7685,85 @@
 		(instances
 			(project "RainDetectorController"
 				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
-					(reference "#PWR020")
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ecdd4fb0-7a5b-4666-b605-758ec311888f")
+		(property "Reference" "#PWR019"
+			(at 142.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 142.24 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "15654c30-3c7a-4639-b699-3c46049217ae")
+		)
+		(instances
+			(project "RainDetectorController"
+				(path "/003db691-998b-489a-8e0b-06c48a6b6d50"
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)

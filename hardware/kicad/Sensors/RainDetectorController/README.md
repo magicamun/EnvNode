@@ -1,3 +1,65 @@
+# RainDetectorController 0.5.1 – Prototyp mit analoger Heizungsregelung
+
+**Stand 31.12.2026.** Der Aufbau wartet auf fehlende Bauteile. Die Funktion
+der analogen Regelung und die Eignung für die Fertigung sind noch offen.
+Die PWM-Variante 0.4.1 bleibt in `main`.
+
+Ziel ist, die nichtlineare Beeinflussung der Messfrequenz des Heads durch
+die PWM-Heizung zu vermeiden. Der DAC7571 gibt über den OPA197 und den
+BD139 den Heizstrom vor. Der DAC-Sollwert ist kein Messwert der Heizleistung.
+
+## Anschlüsse der 0.5.1
+
+Die [Projektstückliste](RainDetectorController.csv) folgt dem aktuellen PCB.
+DNP kennzeichnet die von der Vorbestückung ausgenommenen Positionen.
+
+| Referenz | Ausführung | Pin 1 | Pin 2 | Pin 3 | Pin 4 |
+| --- | --- | --- | --- | --- | --- |
+| GPIO1 | JST-PH, 4-polig, THT, DNP | GND | +5 V | RAIN_FREQ | +3,3 V |
+| I2C1 | JST-SH, 4-polig, SMD, Qwiic | GND | +3,3 V | SDA | SCL |
+| TP1 | Diagnose, 2,54 mm, DNP | DAC-Ausgang | Sollwert U3.3 | Emitter / Shunt | GND |
+
+**Pin 2 hat an GPIO1 und I2C1 unterschiedliche Versorgungsspannungen.**
+Der frühere PWM-Anschluss HEATER_EN entfällt. U2.6 (A0) liegt an GND,
+die vorgesehene I²C-Adresse ist `0x4C`.
+
+KiCad-Prüfung am 31.12.2026 mit den aktiven Projektregeln bestanden.
+ERC und DRC ohne Meldungen, keine offenen Verbindungen oder Abweichungen
+zwischen Schaltplan und PCB nach Neufüllen der Zonen im Speicher.
+
+## Fehlerhistorie der beiden Aufbauten von 0.5
+
+| Aufbau | Beobachtungen | Offene Ursache |
+| --- | --- | --- |
+| 1 | I²C-Kommunikation bestätigt. Bei 2,96 V an 3V3_SYS blieb VOUT trotz Sollwert bei 0 V. Zwischen VOUT und GND wurden 0 Ω gemessen. Beim Löten hatte es eine Brücke zwischen U2.1 und U2.2 gegeben. | Eine verbliebene Lötbrücke und ein interner Schaden am DAC ließen sich nicht unterscheiden. Beim Auslöten wurden DAC und Platine beschädigt. |
+| 2 | Leiterbahnen einschließlich SDA und SCL vor der Bestückung geprüft. Nach dem Aufbau waren die Spannungen direkt an den DAC-Pins plausibel. Der DAC antwortete auch nach Wechsel des I²C-Ports nicht. | Ursache ungeklärt. Ein Defekt des zweiten DAC ist nicht nachgewiesen. |
+
+Die beiden Fehlerbilder traten vor dem Nachweis der Heizungsfunktion auf.
+Ein Vergleich mit der PWM-Regelung steht aus.
+
+## Nächste Prüfung an 0.5.1
+
+1. Vor dem Löten U2 anhand der Pin-1-Markierung, des Footprints und der
+   Pads prüfen. Nach dem Löten VOUT und GND stromlos auf Kurzschluss prüfen.
+2. Zunächst ohne Head und ohne 5-V-Heizversorgung die I²C-Antwort und
+   anschließend VOUT an TP1.1 bei mehreren Sollwerten protokollieren.
+3. Erst nach erfolgreichem DAC-Test Stromregelung und Erwärmung unter
+   Last prüfen. Die [Laborhinweise zur DAC-Ansteuerung](../../../../docs/RainDetector.md)
+   einschließlich des Verhaltens bei Reset und Busverlust beachten.
+4. Bei gleichem Head und vergleichbaren Bedingungen Frequenz und Streuung
+   trocken und nass messen. Heizung aus, PWM und analoge Regelung bei
+   möglichst gleicher Heizleistung vergleichen.
+
+## Historische Unterlagen zur Revision 0.5
+
+Die [Aufbauanleitung](Documentation/RainDetectorController_Bestueckungs_und_Bringup_Rev0.5.pdf),
+die [damalige Stückliste](Documentation/RainDetectorController-0.5.csv)
+und die [Abbildungen](../../../../images/rain-detector/README.md) zeigen
+die Stiftleisten der 0.5. Für 0.5.1 gilt die Anschlusstabelle oben.
+Der [Schaltungsentwurf](Documentation/Linear-Heater-Design.md) und das
+[Review](Documentation/Review-Linear-Heater-2026-11-12.md) dokumentieren
+die Entwicklung der linearen Heizungsregelung.
+
 # EnvNode RainDetector Controller — Revision 0.4
 
 ## Current mechanical revision - 2026-10-21

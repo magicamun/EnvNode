@@ -21,3 +21,22 @@ The native render includes model geometry referenced by the PCB and provided by 
 installed KiCad libraries. Third-party models and library data retain their original
 licenses and notices; no model files are copied or relicensed by this update.
 Renderings show intended geometry, not proof of coating, via sealing or manufacture.
+
+## Controller 0.5 - 4 December 2026
+
+These images document the original 0.5 headers. The 0.5.1 PCB uses JST-PH
+and JST-SH connectors. Use the original 0.5 source matching the recorded
+hashes to reproduce these historical views.
+
+`render_controller_05.py` generates the two Rev.0.5 views with the same
+perspective, camera angles, lighting and resolution as the established
+RainDetector / ORing renders. `--use-board-stackup-colors` reads the mask
+colors from the saved PCB stackup (purple), without modifying the PCB.
+Commands and source/output hashes: `provenance-controller-0.5.json`.
+
+Controller 0.5 assembly plans use `render_assembly_controller_05.py`, matching
+`main/tools/docs_board_views.py`: orthographic top/bottom views, 2800×2800
+canvas, rotation 0/0/0, zoom 0.78, high quality and native stackup colors.
+Only model blocks are removed from a temporary PCB copy. Provenance is in
+`provenance-assembly-controller-0.5.json`. These are bare PCB renders, not
+line plots or simulated component-location diagrams.

@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 0.6,
-          "width": 1.95
+          "height": 1.8,
+          "width": 1.325
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -534,7 +534,23 @@
         "microvia_drill": 0.1,
         "name": "+5V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 39
+      },
+      {
+        "bus_width": 118,
+        "clearance": 0.2,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "EMITTER",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.8,
         "tuning_profile": "",
@@ -550,7 +566,7 @@
         "microvia_drill": 0.1,
         "name": "HEATER",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.8,
         "tuning_profile": "",
@@ -572,6 +588,10 @@
       {
         "netclass": "HEATER",
         "pattern": "HEATER-"
+      },
+      {
+        "netclass": "EMITTER",
+        "pattern": "/EMITTER"
       }
     ]
   },
@@ -728,7 +748,7 @@
         "uuid": "003db691-998b-489a-8e0b-06c48a6b6d50"
       }
     ],
-    "used_designators": "#FLG1-3,H1-4,R1-4,Q1,C1,#PWR1-22,J1-6,U1",
+    "used_designators": "#FLG1-3,Q1-2,C1-4,#PWR1-28,H1-4,I2C1-2,R1-9,J1-6,U1-3",
     "variants": []
   },
   "sheets": [
