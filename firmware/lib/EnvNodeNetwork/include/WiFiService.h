@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <vector>
 #include "IWiFiService.h"
 #include "INetworkConfiguration.h"
 #include "Logger.h"
@@ -33,7 +34,21 @@ private:
     };
 
     void startConnection();
-    void connectStation(const NetworkConfiguration& network);
+    struct Candidate {
+        uint8_t mac[6];
+        int channel;
+        int32_t signal;
+    };
+    void scanStations();
+    void finishScan(int16_t count);
+    void tryStation();
+    void updateAttempt();
+    std::vector<Candidate> candidates_;
+    size_t nextCandidate_ = 0;
+    bool scanning_ = false;
+    bool attempting_ = false;
+    unsigned long attemptStartMs_ = 0;
+    static constexpr unsigned long CandidateTimeoutMs = 7000;
     bool applyAddressConfiguration(const NetworkConfiguration& network);
     void startSetupAccessPoint();
     bool configurationIsValid() const;

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- EnvNode and Tester now scan for matching WiFi access points at startup and
+  after connection loss, select the strongest by BSSID and channel, and try
+  the next candidate if the connection times out.
+
 - Threshold controllers support separate on and off steps in the web editor and
   Home Assistant MQTT discovery. Existing setpoints and display formats are preserved.
 
