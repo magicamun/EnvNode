@@ -94,16 +94,26 @@ void WiFiService::scanStations() {
     candidates_.clear();
     nextCandidate_ = 0;
     scanning_ = true;
-    finishScan(WiFi.scanNetworks(true, true));
+    scanStartMs_ = millis();
+    const int16_t result = state_ == State::Connecting
+        ? WiFi.scanNetworks(true, true, false, StartupScanMsPerChannel)
+        : WiFi.scanNetworks(true, true);
+    logger_.infof("WiFi scan start phase=%s start_ms=%lu rc=%d",
+        state_ == State::Reconnecting ? "reconnect" : "startup", scanStartMs_, int(result));
+    finishScan(result);
 }
 
 void WiFiService::finishScan(int16_t count) {
     if (count == WIFI_SCAN_RUNNING) return;
+    // Measure up to the observed result, excluding candidate logging and sorting.
+    const unsigned long elapsed = millis() - scanStartMs_;
     scanning_ = false;
+    unsigned matches = 0;
     const auto& network = configurationService_.getNetworkConfiguration();
     // Arduino indexes scan records with uint8_t. Copy before freeing the scan.
     for (int i = 0; i < count && i < 256; ++i) {
         if (WiFi.SSID(i) != network.wifiSSID) continue;
+        ++matches;
         const auto* mac = WiFi.BSSID(i);
         if (!mac || WiFi.channel(i) <= 0) continue;
         Candidate ap{{}, WiFi.channel(i), WiFi.RSSI(i)};
@@ -112,7 +122,20 @@ void WiFiService::finishScan(int16_t count) {
         logger_.infof("WiFi candidate BSSID=%s channel=%d RSSI=%d dBm",
             WiFi.BSSIDstr(i).c_str(), ap.channel, int(ap.signal));
     }
-    if (count >= 0) WiFi.scanDelete();
+    if (count < 0) {
+        // The driver also reports timeouts as a generic scan failure.
+        logger_.warnf("WiFi scan failed elapsed_ms=%lu rc=%d", elapsed, int(count));
+        if (state_ == State::Connecting && !startupRetry_) {
+            startupRetry_ = true;
+            scanWaitStartMs_ = millis();
+            logger_.infof("WiFi startup scan retry in %lu ms", StartupRetryDelayMs);
+            return;
+        }
+    } else {
+        logger_.infof("WiFi scan done elapsed_ms=%lu rc=%d aps=%d matches=%u usable=%u",
+            elapsed, int(count), int(count), matches, static_cast<unsigned>(candidates_.size()));
+        WiFi.scanDelete();
+    }
     std::sort(candidates_.begin(), candidates_.end(),
         [](const Candidate& a, const Candidate& b) { return a.signal > b.signal; });
     tryStation();
@@ -130,7 +153,7 @@ void WiFiService::tryStation() {
         WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str(), ap.channel, m);
     } else {
         // Hidden SSIDs and failed scans still get a normal connection attempt.
-        logger_.warn("WiFi no visible candidate or scan failed; connecting by SSID");
+        logger_.warn("WiFi fallback: connecting by SSID");
         WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
         WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
         WiFi.begin(network.wifiSSID.c_str(), network.wifiPassword.c_str());
@@ -176,7 +199,10 @@ void WiFiService::startConnection() {
 
     WiFi.setAutoReconnect(false);
     connectionStartTimeMs_ = millis();
-    scanStations();
+    scanWaitStartMs_ = connectionStartTimeMs_;
+    startupRetry_ = false;
+    logger_.infof("WiFi startup scan delay_ms=%lu channel_ms=%u", StartupScanDelayMs,
+        static_cast<unsigned>(StartupScanMsPerChannel));
     state_ = State::Connecting;
 }
 
@@ -245,6 +271,10 @@ void WiFiService::updateConnectedState() {
     if (millis() - connectionStartTimeMs_ >= ConnectionTimeoutMs) {
         logNetworkScanDiagnostics();
         startSetupAccessPoint();
+    } else if (!scanning_ && !attempting_) {
+        // Both waits count towards the original connection deadline.
+        const auto delayMs = startupRetry_ ? StartupRetryDelayMs : StartupScanDelayMs;
+        if (millis() - scanWaitStartMs_ >= delayMs) scanStations();
     } else {
         updateAttempt();
     }

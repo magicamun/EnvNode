@@ -57,7 +57,12 @@ public:
     int32_t RSSI(int index) const { return accessPoints[index].rssi; }
     int channel(int index) const { return accessPoints[index].channel; }
     String SSID(int index) const { return accessPoints[index].ssid; }
-    int16_t scanNetworks(bool, bool) { ++scanCalls; return scanResult; }
+    uint32_t scanMsPerChannel = 0;
+    int16_t scanNetworks(bool, bool, bool = false, uint32_t channelMs = 300) {
+        ++scanCalls;
+        scanMsPerChannel = channelMs;
+        return scanResult;
+    }
     void scanDelete() { ++scanDeleteCalls; }
 };
 extern WiFiClass WiFi;

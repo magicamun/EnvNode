@@ -45,6 +45,12 @@ private:
     void updateAttempt();
     std::vector<Candidate> candidates_;
     size_t nextCandidate_ = 0;
+    static constexpr unsigned long StartupScanDelayMs = 500;
+    static constexpr unsigned long StartupRetryDelayMs = 1000;
+    static constexpr uint32_t StartupScanMsPerChannel = 500;
+    bool startupRetry_ = false;
+    unsigned long scanWaitStartMs_ = 0;
+    unsigned long scanStartMs_ = 0;
     bool scanning_ = false;
     bool attempting_ = false;
     unsigned long attemptStartMs_ = 0;
