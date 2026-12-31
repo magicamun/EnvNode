@@ -144,6 +144,12 @@ void appendParameters(
             appendJsonUnsigned(output, descriptor.maximum);
         }
         output += ',';
+        const float step = configuredParameterStep(slot, descriptor.parameter);
+        if (step > 0) {
+            appendJsonName(output, "step");
+            output += parameterNumber(step);
+            output += ',';
+        }
         appendJsonName(output, "value");
         appendParameterValue(output, slot, descriptor.parameter);
         output += '}';

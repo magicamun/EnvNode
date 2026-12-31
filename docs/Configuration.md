@@ -8,6 +8,14 @@ validation and NVS persistence. The Web adapter uploads a bounded file, validate
 summary and requires confirmation before applying it. Omitted passwords preserve the target
 credentials. Included passwords are explicitly requested and stored in plaintext in the download.
 
+The Threshold controller editor accepts a positive step for each threshold in the
+source's canonical unit. Leave either field blank to restore automatic discovery
+for that parameter. Save and reopen the editor to use new increments. The editor
+derives decimal places from the step and retains extra digits for existing values.
+Changing a step leaves the switching points and local display formats untouched.
+Explicit steps select backup and storage record version 12. Earlier versions load
+with automatic steps. Without explicit steps the previous version selection applies.
+
 Restore validates the complete candidate, including hardware occupancy and Controller/Value
 references, before writing. It writes a complete inactive NVS bank, verifies readback, then commits
 a single active-bank pointer. Failed writes and interrupted staging leave the previous bank active.

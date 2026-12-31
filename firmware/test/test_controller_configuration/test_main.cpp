@@ -9,6 +9,7 @@
 #include "ControllerTargetIdentity.h"
 #include "ControllerImplementationRegistry.h"
 #include "ControllerWebSupport.h"
+#include "ControllerParameterMetadata.h"
 #include "SelectorWebView.h"
 #include "ConfigurationBackup.h"
 #include "ConfigurationRuntimeEffect.h"
@@ -686,6 +687,20 @@ void test_threshold_web_fields_map_to_typed_configuration_without_changing_commo
         slot.implementationConfiguration.blink.offDurationMs);
 }
 
+void test_parameter_steps_preserve_setpoints_and_format_decimals() {
+    NumericParameterOptions options;
+    TEST_ASSERT_TRUE(parseParameterStep("25", options));
+    TEST_ASSERT_EQUAL_STRING("1525", parameterNumber(1525, options.step).c_str());
+    TEST_ASSERT_EQUAL_STRING("1512.5", parameterNumber(1512.5F, options.step).c_str());
+    TEST_ASSERT_EQUAL_STRING("21.0", parameterNumber(21, 0.5F).c_str());
+    TEST_ASSERT_EQUAL_STRING("21.50", parameterNumber(21.5F, 0.25F).c_str());
+    TEST_ASSERT_EQUAL_STRING("0.1", parameterNumber(0.1F).c_str());
+    for (const char* invalid : {"-1", "nan", "inf", "0", "abc"})
+        TEST_ASSERT_FALSE(parseParameterStep(invalid, options));
+    TEST_ASSERT_TRUE(parseParameterStep("", options));
+    TEST_ASSERT_EQUAL_FLOAT(0, options.step);
+}
+
 void test_threshold_web_syntax_and_configuration_validation_reject_invalid_posts() {
     Fixture fixture;
     TEST_ASSERT_TRUE(fixture.service.setActuatorSlotConfiguration(
@@ -932,6 +947,7 @@ int main(int, char**) {
     RUN_TEST(test_threshold_web_bme280_measurements_are_compatible_unique_state_values);
     RUN_TEST(test_threshold_web_sensor_switch_preserves_only_a_supported_measurement);
     RUN_TEST(test_threshold_web_fields_map_to_typed_configuration_without_changing_common_or_blink_fields);
+    RUN_TEST(test_parameter_steps_preserve_setpoints_and_format_decimals);
     RUN_TEST(test_threshold_web_syntax_and_configuration_validation_reject_invalid_posts);
     return UNITY_END();
 }

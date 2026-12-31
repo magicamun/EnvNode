@@ -1,8 +1,39 @@
 #include "ControllerParameterMetadata.h"
 
+#include "ControllerSlotConfiguration.h"
+
 #include <climits>
+#include <cstdio>
+#include <cstdlib>
 
 namespace EnvNode {
+
+float configuredParameterStep(const ControllerSlotConfiguration& slot, ControllerParameter parameter) {
+    const auto& t = slot.implementationConfiguration.threshold;
+    switch (parameter) {
+        case ControllerParameter::OnThreshold: return t.onThresholdOptions.step;
+        case ControllerParameter::OffThreshold: return t.offThresholdOptions.step;
+        default: return 0.0F;
+    }
+}
+
+// Use the step's decimal places, but never round away a stored setpoint.
+String parameterNumber(float value, float step) {
+    char text[64];
+    int decimals = 0;
+    for (; decimals <= 9; ++decimals) {
+        if (step > 0) {
+            snprintf(text, sizeof(text), "%.*f", decimals, static_cast<double>(step));
+            if (strtof(text, nullptr) != step) continue;
+            step = 0;
+        }
+        snprintf(text, sizeof(text), "%.*f", decimals, static_cast<double>(value));
+        if (strtof(text, nullptr) == value) return String(text);
+    }
+    snprintf(text, sizeof(text), "%.9g", static_cast<double>(value));
+    return String(text);
+}
+
 namespace {
 
 const ControllerParameterDescriptor BlinkParameters[] = {

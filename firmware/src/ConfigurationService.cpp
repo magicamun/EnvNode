@@ -465,8 +465,12 @@ void ConfigurationService::loadControllerSlots() {
             controllerKey(expectedId, "tact").c_str(), InvalidActuatorId));
         threshold.onThreshold = storage_.preferences().getFloat(
             controllerKey(expectedId, "on").c_str(), 70.0F);
+        threshold.onThresholdOptions.step = storage_.preferences().getFloat(
+            controllerKey(expectedId, "onStep").c_str(), 0.0F);
         threshold.offThreshold = storage_.preferences().getFloat(
             controllerKey(expectedId, "off").c_str(), 65.0F);
+        threshold.offThresholdOptions.step = storage_.preferences().getFloat(
+            controllerKey(expectedId, "offStep").c_str(), 0.0F);
         threshold.direction = storage_.preferences().getUInt(
             controllerKey(expectedId, "tdir").c_str(), 0) == 1
             ? ThresholdDirection::OnBelow : ThresholdDirection::OnAbove;
@@ -927,7 +931,8 @@ bool ConfigurationService::validateControllerSlot(
     } else if (slot.implementation == ControllerImplementation::Threshold) {
         const ThresholdControllerConfiguration& threshold =
             slot.implementationConfiguration.threshold;
-        if (!std::isfinite(threshold.onThreshold)
+        if (!threshold.onThresholdOptions.valid() || !threshold.offThresholdOptions.valid()
+            || !std::isfinite(threshold.onThreshold)
             || !std::isfinite(threshold.offThreshold)
             || !validThresholdOrdering(threshold.direction,
                 threshold.onThreshold, threshold.offThreshold)
@@ -1241,7 +1246,9 @@ bool ConfigurationService::persistControllerSlot(
             measurementTypeStableId(threshold.source.measurementType))
         && persistUInt(controllerKey(id, "tact").c_str(), threshold.targetActuatorId)
         && persistFloat(controllerKey(id, "on").c_str(), threshold.onThreshold)
+        && persistFloat(controllerKey(id, "onStep").c_str(), threshold.onThresholdOptions.step)
         && persistFloat(controllerKey(id, "off").c_str(), threshold.offThreshold)
+        && persistFloat(controllerKey(id, "offStep").c_str(), threshold.offThresholdOptions.step)
         && persistUInt(controllerKey(id, "tdir").c_str(),
             static_cast<uint32_t>(threshold.direction))
         && persistUInt(controllerKey(id, "age").c_str(),

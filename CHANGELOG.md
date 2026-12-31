@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Threshold controllers support separate on and off steps in the web editor and
+  Home Assistant MQTT discovery. Existing setpoints and display formats are preserved.
+
 ## EnvNode 0.10.0 and Tester 0.20.0
 
 - EnvNode adds Home Assistant discovery for writable controller parameters,
