@@ -642,6 +642,12 @@ void WebService::loop() {
         restoreCandidate_.reset(); restoreToken_ = String();
     }
     webHost_.loop();
+    // WebServer handles multipart callbacks and the preview synchronously.
+    // Malformed multipart framing can bypass both preview and upload-aborted.
+    if (configurationUpload_ || configurationUploadFailed_ || configurationUploadComplete_) {
+        configurationUpload_.reset();
+        configurationUploadFailed_ = configurationUploadComplete_ = false;
+    }
 }
 
 bool WebService::administrationAvailable() const { return webHost_.administrationAvailable(); }
@@ -881,58 +887,59 @@ void WebService::handleConfigurationDownload() {
 void WebService::handleConfigurationUploadData() {
     HTTPUpload& upload = server_.upload();
     if (upload.status == UPLOAD_FILE_START) {
-        // Multiple files in one request are rejected rather than silently selecting the last one.
-        configurationUploadFailed_ = !configurationUpload_.isEmpty() || configurationUploadComplete_;
-        restoreCandidate_.reset(); restoreToken_ = String();
-        if (otaService_.busy() || upload.name != "configuration") configurationUploadFailed_ = true;
-        const String hint = server_.arg("configurationSize");
-        const TextUploadResult preparation = configurationUploadFailed_ ? TextUploadResult::InvalidSize
-            : prepareTextUpload(configurationUpload_, hint, MaxConfigurationBackupLength);
-        configurationUploadFailed_ = configurationUploadFailed_ || preparation != TextUploadResult::Success;
-        logger_.infof("Configuration backup upload started field=%s expected=%s result=%s heap=%u largest=%u",
-            upload.name.c_str(), hint.isEmpty() ? "unknown" : hint.c_str(), textUploadResultName(preparation),
-            static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
+        const bool multiple = configurationUpload_ || configurationUploadComplete_ || configurationUploadFailed_;
+        restoreCandidate_.reset();
+        restoreToken_ = String();
+        configurationUpload_.reset();
+        configurationExpected_ = 0;
+        configurationUploadFailed_ = multiple || otaService_.busy() || upload.name != "configuration"
+            || parseTextUploadSize(server_.arg("configurationSize"), MaxConfigurationBackupLength,
+                configurationExpected_) != TextUploadResult::Success;
+        if (!configurationUploadFailed_) {
+            configurationUpload_.reset(new (std::nothrow) BackupImport);
+            configurationUploadFailed_ = !configurationUpload_;
+        }
+        logger_.infof("Backup upload expected=%u rejected=%u heap8=%u largest8=%u",
+            static_cast<unsigned>(configurationExpected_), configurationUploadFailed_ ? 1u : 0u,
+            webFreeHeap8(), webLargestHeap8());
     } else if (upload.status == UPLOAD_FILE_WRITE && !configurationUploadFailed_) {
-        const size_t offset = configurationUpload_.length();
-        const TextUploadResult result = appendTextUpload(configurationUpload_, upload.buf,
-            upload.currentSize, MaxConfigurationBackupLength);
-        if (result != TextUploadResult::Success) {
-            logger_.warnf("Configuration backup upload rejected result=%s offset=%u chunk=%u heap=%u largest=%u",
-                textUploadResultName(result), static_cast<unsigned>(offset), static_cast<unsigned>(upload.currentSize),
-                static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
-            configurationUploadFailed_ = true; configurationUpload_ = String();
+        if (!configurationUpload_ || !configurationUpload_->append(upload.buf, upload.currentSize)) {
+            logger_.warnf("Backup upload stage=%s offset=%u heap8=%u largest8=%u",
+                configurationUpload_ ? configurationUpload_->stage() : "missing",
+                configurationUpload_ ? static_cast<unsigned>(configurationUpload_->bytes()) : 0u,
+                webFreeHeap8(), webLargestHeap8());
+            configurationUploadFailed_ = true;
+            configurationUpload_.reset();
         }
     } else if (upload.status == UPLOAD_FILE_END) {
         configurationUploadComplete_ = true;
-        size_t expected = 0;
-        const String hint = server_.arg("configurationSize");
-        if (parseTextUploadSize(hint, MaxConfigurationBackupLength, expected) != TextUploadResult::Success
-            || (expected && expected != configurationUpload_.length())) configurationUploadFailed_ = true;
-        logger_.infof("Configuration backup upload complete bytes=%u rejected=%u heap=%u largest=%u",
-            static_cast<unsigned>(configurationUpload_.length()), configurationUploadFailed_ ? 1u : 0u,
-            static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
+        const size_t bytes = configurationUpload_ ? configurationUpload_->bytes() : 0;
+        if (!bytes || (configurationExpected_ && configurationExpected_ != bytes)) configurationUploadFailed_ = true;
+        logger_.infof("Backup upload bytes=%u packed=%u rejected=%u heap8=%u largest8=%u",
+            static_cast<unsigned>(bytes), configurationUpload_ ? static_cast<unsigned>(configurationUpload_->packed()) : 0u,
+            configurationUploadFailed_ ? 1u : 0u, webFreeHeap8(), webLargestHeap8());
+        if (configurationUploadFailed_) configurationUpload_.reset();
     } else if (upload.status == UPLOAD_FILE_ABORTED) {
-        logger_.warn("Configuration backup upload aborted by client");
-        configurationUploadFailed_ = false; configurationUploadComplete_ = false; configurationUpload_ = String();
-        restoreCandidate_.reset(); restoreToken_ = String();
+        logger_.warn("Backup upload aborted");
+        configurationUploadFailed_ = configurationUploadComplete_ = false;
+        configurationUpload_.reset();
+        restoreCandidate_.reset();
+        restoreToken_ = String();
     }
 }
 
 void WebService::handleConfigurationPreview() {
     const uint32_t startedAt = millis();
     restoreCandidate_.reset();
-    logger_.infof("Configuration preview decoding bytes=%u heap=%u largest=%u",
-        static_cast<unsigned>(configurationUpload_.length()),
-        static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
-    bool valid = !otaService_.busy() && !configurationUploadFailed_ && configurationUploadComplete_
-        && decodeConfigurationBackupCandidate(configurationUpload_,
-            configurationService_.getConfiguration(), restoreCandidate_, restoreIncludesPasswords_);
-    // The candidate owns its strings. Release the uploaded JSON before domain
-    // validation and rendering, instead of keeping both representations alive.
-    configurationUpload_ = String(); configurationUploadFailed_ = false; configurationUploadComplete_ = false;
-    logger_.infof("Configuration preview decoded=%u elapsed=%u heap=%u largest=%u",
-        valid ? 1u : 0u, static_cast<unsigned>(millis() - startedAt),
-        static_cast<unsigned>(freeHeap()), static_cast<unsigned>(largestHeapBlock()));
+    const bool ready = !otaService_.busy() && !configurationUploadFailed_ && configurationUploadComplete_
+        && configurationUpload_;
+    bool valid = ready && configurationUpload_->decode(configurationService_.getConfiguration(),
+        restoreCandidate_, restoreIncludesPasswords_);
+    const char* stage = ready ? configurationUpload_->stage() : "rejected";
+    configurationUpload_.reset();
+    configurationUploadFailed_ = configurationUploadComplete_ = false;
+    logger_.infof("Backup preview stage=%s ms=%u heap8=%u largest8=%u", stage,
+        static_cast<unsigned>(millis() - startedAt), webFreeHeap8(), webLargestHeap8());
     if (valid && !sensorDriversAvailableForRestore(restoreCandidate_->sensorSlots)) {
         restoreCandidate_.reset();
         restoreToken_ = String();
@@ -940,9 +947,11 @@ void WebService::handleConfigurationPreview() {
             uiText(TextId::SensorDriverUnavailable), false);
         return;
     }
-    if (valid) valid = configurationService_.validateRestore(*restoreCandidate_);
-    logger_.infof("Configuration preview validated=%u elapsed=%u", valid ? 1u : 0u,
-        static_cast<unsigned>(millis() - startedAt));
+    if (valid) {
+        valid = configurationService_.validateRestore(*restoreCandidate_);
+        logger_.infof("Backup preview validated=%u ms=%u heap8=%u largest8=%u", valid ? 1u : 0u,
+            static_cast<unsigned>(millis() - startedAt), webFreeHeap8(), webLargestHeap8());
+    }
     if (!valid) {
         restoreCandidate_.reset(); restoreToken_ = String();
         sendResult(uiText(TextId::RestoreFailed), "/configuration", uiText(TextId::BackupInvalid), false); return;
@@ -983,14 +992,13 @@ void WebService::handleConfigurationPreview() {
         + uiText(TextId::CancelRestore) + "</button></form></section>";
     server_.sendHeader("Cache-Control", "no-store");
     sendPage(uiText(TextId::RestorePreview), "/configuration", html);
-    logger_.infof("Configuration preview response sent elapsed=%u heap=%u largest=%u",
-        static_cast<unsigned>(millis() - startedAt), static_cast<unsigned>(freeHeap()),
-        static_cast<unsigned>(largestHeapBlock()));
+    logger_.infof("Backup preview sent ms=%u heap8=%u largest8=%u",
+        static_cast<unsigned>(millis() - startedAt), webFreeHeap8(), webLargestHeap8());
 }
 
 void WebService::handleConfigurationRestore() {
     logger_.info("Configuration restore confirmation received");
-    if (otaService_.busy() || !restoreCandidate_ || server_.arg("confirmRestore") != "1"
+    if (otaService_.busy() || !restoreCandidate_ || restoreToken_.isEmpty() || server_.arg("confirmRestore") != "1"
         || server_.arg("token") != restoreToken_ || millis() - restorePreviewTime_ > 300000UL) {
         logger_.warn("Configuration restore confirmation rejected: missing, expired or mismatched preview");
         sendResult(uiText(TextId::RestoreFailed), "/configuration", uiText(TextId::RestoreExpired), false); return;

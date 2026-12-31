@@ -13,61 +13,109 @@
 #include <cstring>
 
 namespace EnvNode {
-namespace {
-// Bounded, string-only JSON object. No recursive parsing or implicit numeric coercion.
-class JsonObject {
-public:
-    explicit JsonObject(const String& input) : input_(input) {}
-    bool parse() {
-        // Count and validate first. Allocate exactly once rather than growing a
-        // vector whose reallocation can abort an ESP32 with a fragmented heap.
-        if (!parseFields(false)) return false;
-        capacity_ = fieldCount_;
-        fields_.reset(new (std::nothrow) Field[capacity_]);
-        if (!fields_) return false;
-        position_ = 0;
-        fieldCount_ = 0;
-        return parseFields(true);
-    }
-    bool get(const String& key, String& value) {
-        const uint32_t wanted = hash(key);
-        for (size_t index = 0; index < fieldCount_; ++index) {
-            auto& field = fields_[index];
-            if (field.used || field.hash != wanted) continue;
-            position_ = field.keyPosition;
-            String actual;
-            if (!quoted(actual, 100) || actual != key) continue;
-            position_ = field.valuePosition;
-            value = String();
-            if (!quoted(value, 30000)) return false;
-            field.used = true; return true;
+// Store decoded records in small pages. Each key shares its prefix with
+// the previous key. A cursor follows export order and wraps for reordered JSON.
+class BackupImport::State {
+    static constexpr size_t PageSize = 1024;
+    static constexpr size_t MaxFields = 1600;
+    static constexpr size_t MaxKey = 100;
+    std::unique_ptr<uint8_t[]> pages[MaxConfigurationBackupLength / PageSize];
+    size_t end = 0, count = 0, consumed = 0;
+    uint8_t used[MaxFields / 8] = {};
+    char key[MaxKey + 1] = {}, previous[MaxKey + 1] = {}, lookup[MaxKey + 1] = {};
+    size_t keyLength = 0, lengthOffset = 0, cursor = 0, index = 0;
+    enum class Phase { Open, Key, InKey, Colon, Value, InValue, Separator, Done };
+    enum class Escape { None, Slash, Hex, LowSlash, LowU };
+    Phase phase = Phase::Open;
+    Escape escape = Escape::None;
+    unsigned digits = 0, code = 0, high = 0;
+
+    uint8_t& at(size_t offset) { return pages[offset / PageSize][offset % PageSize]; }
+    bool put(uint8_t byte) {
+        if (end >= MaxConfigurationBackupLength) return false;
+        if (end % PageSize == 0) {
+            auto& page = pages[end / PageSize];
+            page.reset(new (std::nothrow) uint8_t[PageSize]);
+            if (!page) { error = "page"; return false; }
         }
-        return false;
-    }
-    bool empty() const {
-        for (size_t index = 0; index < fieldCount_; ++index) if (!fields_[index].used) return false;
+        at(end++) = byte;
         return true;
     }
-private:
-    bool parseFields(bool recordPositions) {
-        if (!take('{')) return false;
-        do {
-            String key, value;
-            const size_t keyPosition = position_;
-            if (!quoted(key, 100) || !take(':')) return false;
-            const size_t valuePosition = position_;
-            if (!quoted(value, 30000) || fieldCount_ >= 1600) return false;
-            if (recordPositions) {
-                if (fieldCount_ >= capacity_) return false;
-                fields_[fieldCount_] = {hash(key), keyPosition, valuePosition, false};
+    bool emit(uint8_t byte) {
+        if (!byte) return false;
+        if (phase == Phase::InKey) {
+            if (keyLength == MaxKey) return false;
+            key[keyLength++] = static_cast<char>(byte);
+            return true;
+        }
+        return end - lengthOffset - 2 < 30000 && put(byte);
+    }
+    bool unicode(uint32_t cp) {
+        if (cp < 0x80) return emit(cp);
+        if (cp < 0x800) return emit(0xc0 | (cp >> 6)) && emit(0x80 | (cp & 63));
+        if (cp >= 0x10000 && !emit(0xf0 | (cp >> 18))) return false;
+        return emit((cp < 0x10000 ? 0xe0 : 0x80) | ((cp >> 12) & 63))
+            && emit(0x80 | ((cp >> 6) & 63)) && emit(0x80 | (cp & 63));
+    }
+    bool hex(uint8_t c) {
+        int n = c >= '0' && c <= '9' ? c-'0' : c >= 'a' && c <= 'f' ? c-'a'+10
+            : c >= 'A' && c <= 'F' ? c-'A'+10 : -1;
+        if (n < 0) return false;
+        code = code * 16 + n;
+        if (++digits < 4) return true;
+        escape = Escape::None;
+        if (high) {
+            if (code < 0xdc00 || code > 0xdfff) return false;
+            code = 0x10000 + ((high - 0xd800) << 10) + code - 0xdc00;
+            high = 0;
+        } else if (code >= 0xd800 && code <= 0xdbff) {
+            high = code;
+            escape = Escape::LowSlash;
+            return true;
+        } else if (code >= 0xdc00 && code <= 0xdfff) return false;
+        return unicode(code);
+    }
+    bool startRecord() {
+        key[keyLength] = 0;
+        size_t prefix = 0;
+        while (prefix < keyLength && key[prefix] == previous[prefix]) ++prefix;
+        if (!put(prefix) || !put(keyLength - prefix)) return false;
+        for (size_t i = prefix; i < keyLength; ++i) if (!put(key[i])) return false;
+        memcpy(previous, key, keyLength + 1);
+        lengthOffset = end;
+        return put(0) && put(0);
+    }
+    bool quoted(uint8_t c) {
+        switch (escape) {
+        case Escape::LowSlash: escape = Escape::LowU; return c == '\\';
+        case Escape::LowU: if (c != 'u') return false; escape = Escape::Slash; break;
+        case Escape::Hex: return hex(c);
+        case Escape::None:
+            if (c < 32) return false;
+            if (c == '\\') { escape = Escape::Slash; return true; }
+            if (c != '"') return emit(c);
+            if (phase == Phase::InKey) {
+                phase = Phase::Colon;
+                return startRecord();
             }
-            ++fieldCount_;
-            space();
-            if (position_ < input_.length() && input_[position_] == '}') {
-                ++position_; space(); return position_ == input_.length();
-            }
-        } while (take(','));
-        return false;
+            at(lengthOffset) = static_cast<uint8_t>(end - lengthOffset - 2);
+            at(lengthOffset + 1) = static_cast<uint8_t>((end - lengthOffset - 2) >> 8);
+            ++count;
+            phase = Phase::Separator;
+            return true;
+        case Escape::Slash: break;
+        }
+        escape = Escape::None;
+        switch (c) {
+        case '"': case '\\': case '/': return emit(c);
+        case 'n': return emit('\n');
+        case 'r': return emit('\r');
+        case 't': return emit('\t');
+        case 'b': return emit('\b');
+        case 'f': return emit('\f');
+        case 'u': code = digits = 0; escape = Escape::Hex; return true;
+        default: return false;
+        }
     }
     static bool validUtf8(const String& text) {
         for (size_t i = 0; i < text.length();) {
@@ -88,73 +136,69 @@ private:
         }
         return true;
     }
-    void space() { while (position_ < input_.length() &&
-        (input_[position_] == ' ' || input_[position_] == '\n' || input_[position_] == '\r' || input_[position_] == '\t')) ++position_; }
-    bool take(char c) { space(); if (position_ >= input_.length() || input_[position_] != c) return false; ++position_; return true; }
-    bool hex(unsigned& value) {
-        value = 0;
-        for (int i = 0; i < 4; ++i) {
-            if (position_ >= input_.length()) return false;
-            char c = input_[position_++];
-            int digit = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
-            if (digit < 0) return false;
-            value = value * 16 + digit;
+public:
+    const char* error = "syntax";
+    bool complete() const { return phase == Phase::Done; }
+    bool empty() const { return consumed == count; }
+    size_t packed() const { return end; }
+    bool feed(uint8_t c) {
+        if (phase == Phase::InKey || phase == Phase::InValue) return quoted(c);
+        if (c == ' ' || c == '\n' || c == '\r' || c == '\t') return true;
+        switch (phase) {
+        case Phase::Open: phase = Phase::Key; return c == '{';
+        case Phase::Key: keyLength = 0; phase = Phase::InKey; return c == '"' && count < MaxFields;
+        case Phase::Colon: phase = Phase::Value; return c == ':';
+        case Phase::Value: phase = Phase::InValue; return c == '"';
+        case Phase::Separator:
+            if (c == '}') { phase = Phase::Done; return true; }
+            phase = Phase::Key;
+            return c == ',';
+        default: return false;
         }
-        return true;
     }
-    bool quoted(String& value, size_t maximum) {
-        if (!take('"')) return false;
-        while (position_ < input_.length()) {
-            unsigned char c = input_[position_++];
-            if (c == '"') return validUtf8(value);
-            if (c < 32) return false;
-            if (c == '\\') {
-                if (position_ >= input_.length()) return false;
-                c = input_[position_++];
-                switch (c) {
-                    case '"': case '\\': case '/': value += static_cast<char>(c); break;
-                    case 'n': value += '\n'; break;
-                    case 'r': value += '\r'; break;
-                    case 't': value += '\t'; break;
-                    case 'b': value += '\b'; break;
-                    case 'f': value += '\f'; break;
-                    case 'u': {
-                        unsigned code;
-                        if (!hex(code) || code == 0) return false;
-                        if (code >= 0xd800 && code <= 0xdbff) {
-                            unsigned low;
-                            if (position_ + 2 > input_.length() || input_[position_++] != '\\'
-                                || input_[position_++] != 'u' || !hex(low) || low < 0xdc00 || low > 0xdfff) return false;
-                            code = 0x10000 + ((code - 0xd800) << 10) + low - 0xdc00;
-                        } else if (code >= 0xdc00 && code <= 0xdfff) return false;
-                        if (code < 0x80) value += static_cast<char>(code);
-                        else {
-                            if (code >= 0x10000) value += static_cast<char>(0xf0 | (code >> 18));
-                            if (code >= 0x800) value += static_cast<char>((code >= 0x10000 ? 0x80 : 0xe0) | ((code >> 12) & (code >= 0x10000 ? 0x3f : 0xf)));
-                            value += static_cast<char>((code >= 0x800 ? 0x80 : 0xc0) | ((code >> 6) & (code >= 0x800 ? 0x3f : 0x1f)));
-                            value += static_cast<char>(0x80 | (code & 0x3f));
-                        }
-                        break;
-                    }
-                    default: return false;
-                }
-            } else value += static_cast<char>(c);
-            if (value.length() > maximum) return false;
+    bool get(const String& wanted, String& value) {
+        for (size_t scanned = 0; scanned < count; ++scanned) {
+            if (index == count) { index = cursor = 0; }
+            const size_t field = index++;
+            const size_t prefix = at(cursor++);
+            const size_t suffix = at(cursor++);
+            for (size_t i = 0; i < suffix; ++i) lookup[prefix+i] = static_cast<char>(at(cursor++));
+            lookup[prefix+suffix] = 0;
+            const size_t length = at(cursor) | (at(cursor+1) << 8);
+            cursor += 2;
+            size_t start = cursor;
+            cursor += length;
+            const uint8_t mask = 1u << (field % 8);
+            if ((used[field/8] & mask) || strcmp(wanted.c_str(), lookup) != 0) continue;
+            value = String();
+            if (length && !value.reserve(length)) { error = "value"; return false; }
+            while (start < cursor) value += static_cast<char>(at(start++));
+            if (value.length() != length || !validUtf8(value)) return false;
+            used[field/8] |= mask;
+            ++consumed;
+            return true;
         }
         return false;
     }
-    static uint32_t hash(const String& text) {
-        uint32_t result = 2166136261u;
-        for (size_t i = 0; i < text.length(); ++i) result = (result ^ static_cast<uint8_t>(text[i])) * 16777619u;
-        return result;
-    }
-    struct Field { uint32_t hash; size_t keyPosition; size_t valuePosition; bool used; };
-    const String& input_;
-    size_t position_ = 0;
-    std::unique_ptr<Field[]> fields_;
-    size_t fieldCount_ = 0;
-    size_t capacity_ = 0;
 };
+BackupImport::BackupImport() : state_(new (std::nothrow) State) {}
+BackupImport::~BackupImport() = default;
+bool BackupImport::append(const uint8_t* data, size_t size) {
+    if (!state_) return false;
+    if ((!data && size) || size > MaxConfigurationBackupLength - bytes_) {
+        stage_ = "size"; state_.reset(); return false;
+    }
+    for (size_t i = 0; i < size; ++i) {
+        ++bytes_;
+        if (!state_->feed(data[i])) {
+            stage_ = state_->error; state_.reset(); return false;
+        }
+    }
+    stage_ = state_->complete() ? "ready" : "partial";
+    return true;
+}
+size_t BackupImport::packed() const { return state_ ? state_->packed() : 0; }
+namespace {
 // Keep the last chunk until the second pass has matched the declared length.
 class BackupBuffer {
 public:
@@ -197,7 +241,7 @@ public:
     Fields(BackupExportDiagnostics& diagnostics, BackupBuffer& stream)
         : stream_(&stream), diagnostics_(&diagnostics) {}
     size_t jsonSize() const { return jsonPosition_ + 3; } // closing newline, brace, newline
-    Fields(JsonObject& input) : input_(&input) {}
+    Fields(BackupImport::State& input) : input_(&input) {}
     Fields(std::vector<uint8_t>& output, bool) : recordOutput_(&output) {}
     Fields(const std::vector<uint8_t>& input) : recordInput_(&input) {}
     bool reading() const { return input_ != nullptr || recordInput_ != nullptr; }
@@ -325,7 +369,7 @@ private:
     BackupBuffer* stream_ = nullptr;
     BackupExportDiagnostics* diagnostics_ = nullptr;
     String* output_ = nullptr;
-    JsonObject* input_ = nullptr;
+    BackupImport::State* input_ = nullptr;
     std::vector<uint8_t>* recordOutput_ = nullptr;
     const std::vector<uint8_t>* recordInput_ = nullptr;
     size_t recordPosition_ = 0;
@@ -653,17 +697,33 @@ bool encodeConfigurationBackup(const Configuration& configuration, bool includeP
     return exportBackup(configuration, includePasswords, firmwareVersion, &output, nullptr,
         diagnostics ? *diagnostics : local);
 }
+bool BackupImport::decode(const Configuration& current,
+    std::unique_ptr<Configuration>& candidate, bool& includesPasswords) {
+    auto object = std::move(state_);
+    if (!object) return false;
+    if (!object->complete()) { stage_ = "incomplete"; return false; }
+    std::unique_ptr<Configuration> copy(new (std::nothrow) Configuration(current));
+    if (!copy) { stage_ = "copy"; return false; }
+    bool passwords = false;
+    String firmware, version("8");
+    Fields f(*object);
+    object->error = "header";
+    header(f, passwords, firmware, version);
+    if (!f.ok) { stage_ = object->error; return false; }
+    object->error = "fields";
+    configurationFields(f, *copy, passwords, version);
+    if (!f.ok) { stage_ = object->error; return false; }
+    if (!object->empty()) { stage_ = "extra"; return false; }
+    candidate = std::move(copy);
+    includesPasswords = passwords;
+    stage_ = "decoded";
+    return true;
+}
 bool decodeConfigurationBackupCandidate(const String& input, const Configuration& current,
     std::unique_ptr<Configuration>& candidate, bool& includesPasswords) {
-    if (input.length() > MaxConfigurationBackupLength || strlen(input.c_str()) != input.length()) return false;
-    JsonObject object(input);
-    if (!object.parse()) return false;
-    std::unique_ptr<Configuration> copy(new (std::nothrow) Configuration(current));
-    if (!copy) return false;
-    bool passwords = false; String firmware;
-    Fields f(object); String version("8"); header(f, passwords, firmware, version); configurationFields(f, *copy, passwords, version);
-    if (!f.ok || !object.empty()) return false;
-    candidate = std::move(copy); includesPasswords = passwords; return true;
+    BackupImport upload;
+    return upload.append(reinterpret_cast<const uint8_t*>(input.c_str()), input.length())
+        && upload.decode(current, candidate, includesPasswords);
 }
 bool decodeConfigurationBackup(const String& input, const Configuration& current,
     Configuration& candidate, bool& includesPasswords) {

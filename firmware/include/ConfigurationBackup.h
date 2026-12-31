@@ -29,6 +29,22 @@ bool streamConfigurationBackup(const Configuration& configuration, bool includeP
     const char* firmwareVersion, BackupSink& sink, BackupExportDiagnostics& diagnostics);
 bool encodeConfigurationBackup(const Configuration& configuration, bool includePasswords,
     const char* firmwareVersion, String& output, BackupExportDiagnostics* diagnostics = nullptr);
+// Single-use, bounded import. decode releases the pages on success or failure.
+class BackupImport {
+public:
+    class State;
+    BackupImport();
+    ~BackupImport();
+    bool append(const uint8_t* data, size_t size);
+    bool decode(const Configuration& current, std::unique_ptr<Configuration>& candidate, bool& passwords);
+    size_t bytes() const { return bytes_; }
+    size_t packed() const;
+    const char* stage() const { return stage_; }
+private:
+    std::unique_ptr<State> state_;
+    size_t bytes_ = 0;
+    const char* stage_ = "state";
+};
 bool decodeConfigurationBackup(const String& input, const Configuration& current,
     Configuration& candidate, bool& includesPasswords);
 // Web preview takes ownership of the decoded object, avoiding a second full model.

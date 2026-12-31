@@ -171,6 +171,79 @@ void test_roundtrip_and_credentials() {
     String result; TEST_ASSERT_TRUE(encodeConfigurationBackup(candidate, true, "1.2.3", result));
     TEST_ASSERT_EQUAL_STRING(backup.c_str(), result.c_str());
 }
+void test_incremental_import_boundaries_and_passwords() {
+    ConfigurationService service; service.loadConfiguration();
+    Configuration original = service.getConfiguration();
+    original.network.wifiPassword = "source-pass";
+    Configuration current = original;
+    current.network.wifiPassword = "local-pass";
+    for (bool include : {false, true}) {
+        String backup;
+        TEST_ASSERT_TRUE(encodeConfigurationBackup(original, include, "test", backup));
+        backup = replace(backup, "WeatherStation", R"(W\u00e4\uD83C\uDF27\n\")");
+        const auto* data = reinterpret_cast<const uint8_t*>(backup.c_str());
+        for (size_t block : {1u, 257u, 1436u}) {
+            BackupImport upload;
+            for (size_t pos = 0; pos < backup.length(); pos += block) {
+                const size_t remaining = backup.length() - pos;
+                TEST_ASSERT_TRUE(upload.append(data + pos, remaining < block ? remaining : block));
+            }
+            TEST_ASSERT_EQUAL(backup.length(), upload.bytes());
+            TEST_ASSERT_TRUE(upload.packed() < 24576);
+            TEST_ASSERT_EQUAL_STRING("ready", upload.stage());
+            std::unique_ptr<Configuration> candidate;
+            bool passwords = !include;
+            TEST_ASSERT_TRUE(upload.decode(current, candidate, passwords));
+            TEST_ASSERT_EQUAL(0, upload.packed());
+            TEST_ASSERT_EQUAL(include, passwords);
+            TEST_ASSERT_EQUAL_STRING("Wä🌧\n\"", candidate->device.name.c_str());
+            TEST_ASSERT_EQUAL_STRING(include ? "source-pass" : "local-pass", candidate->network.wifiPassword.c_str());
+            TEST_ASSERT_EQUAL_STRING("local-pass", current.network.wifiPassword.c_str());
+            TEST_ASSERT_FALSE(upload.decode(current, candidate, passwords));
+        }
+    }
+}
+
+void test_incremental_import_releases_on_error() {
+    ConfigurationService service; service.loadConfiguration();
+    String backup;
+    TEST_ASSERT_TRUE(encodeConfigurationBackup(service.getConfiguration(), false, "test", backup));
+    const auto* data = reinterpret_cast<const uint8_t*>(backup.c_str());
+    std::unique_ptr<Configuration> candidate;
+    bool passwords = true;
+    BackupImport truncated;
+    TEST_ASSERT_TRUE(truncated.append(data, backup.length()/2));
+    TEST_ASSERT_FALSE(truncated.decode(service.getConfiguration(), candidate, passwords));
+    TEST_ASSERT_EQUAL_STRING("incomplete", truncated.stage());
+    TEST_ASSERT_EQUAL(0, truncated.packed());
+    BackupImport extra;
+    TEST_ASSERT_TRUE(extra.append(data, backup.length()));
+    TEST_ASSERT_FALSE(extra.append(data, 1));
+    TEST_ASSERT_EQUAL(0, extra.packed());
+    TEST_ASSERT_FALSE(extra.decode(service.getConfiguration(), candidate, passwords));
+    BackupImport oversized;
+    TEST_ASSERT_TRUE(oversized.append(data, backup.length()));
+    TEST_ASSERT_FALSE(oversized.append(data, MaxConfigurationBackupLength));
+    TEST_ASSERT_EQUAL_STRING("size", oversized.stage());
+    TEST_ASSERT_EQUAL(0, oversized.packed());
+    TEST_ASSERT_TRUE(passwords);
+    TEST_ASSERT_NULL(candidate.get());
+}
+
+void test_incremental_import_beyond_arduino_string_limit() {
+    ConfigurationService service; service.loadConfiguration();
+    String backup;
+    TEST_ASSERT_TRUE(encodeConfigurationBackup(service.getConfiguration(), false, "test", backup));
+    BackupImport upload;
+    TEST_ASSERT_TRUE(upload.append(reinterpret_cast<const uint8_t*>(backup.c_str()), backup.length()));
+    const uint8_t space = ' ';
+    while (upload.bytes() < MaxConfigurationBackupLength) TEST_ASSERT_TRUE(upload.append(&space, 1));
+    std::unique_ptr<Configuration> candidate;
+    bool passwords = true;
+    TEST_ASSERT_TRUE(upload.decode(service.getConfiguration(), candidate, passwords));
+    TEST_ASSERT_FALSE(passwords);
+}
+
 void test_reject_malformed_and_incompatible() {
     ConfigurationService service; service.loadConfiguration();
     String backup; Configuration candidate; bool passwords;
@@ -692,6 +765,9 @@ int main() {
     RUN_TEST(test_export_reservation_boundary);
     RUN_TEST(test_export_diagnostics);
     RUN_TEST(test_roundtrip_and_credentials);
+    RUN_TEST(test_incremental_import_boundaries_and_passwords);
+    RUN_TEST(test_incremental_import_releases_on_error);
+    RUN_TEST(test_incremental_import_beyond_arduino_string_limit);
     RUN_TEST(test_reject_malformed_and_incompatible);
     RUN_TEST(test_atomic_restore_and_normal_edits);
     RUN_TEST(test_failed_staging_and_commit_preserve_old_configuration);

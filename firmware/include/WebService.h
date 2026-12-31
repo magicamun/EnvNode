@@ -130,7 +130,8 @@ private:
     void handleConfigurationUploadData();
     void handleConfigurationPreview();
     void handleConfigurationRestore();
-    String configurationUpload_;
+    std::unique_ptr<BackupImport> configurationUpload_;
+    size_t configurationExpected_ = 0;
     std::unique_ptr<Configuration> restoreCandidate_;
     bool configurationUploadFailed_ = false;
     bool configurationUploadComplete_ = false;
