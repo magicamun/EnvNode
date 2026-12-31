@@ -2,12 +2,20 @@
 
 ## Unreleased
 
+## EnvNode 0.11.0 and Tester 0.21.0 (ESP32 Classic)
+
+- Tester on Test-Controller 0.2 adds the ESP32-S3 DevKitC adapter 0.1 to
+  guided self-test. Physical adapter acceptance and the Sense Uno S3 test
+  profile are still pending.
+
 - EnvNode and Tester now scan for matching WiFi access points at startup and
   after connection loss, select the strongest by BSSID and channel, and try
   the next candidate if the connection times out.
 
 - Threshold controllers support separate on and off steps in the web editor and
   Home Assistant MQTT discovery. Existing setpoints and display formats are preserved.
+  Explicit steps use storage and backup format 12. Older backups default to
+  automatic steps.
 
 ## EnvNode 0.10.0 and Tester 0.20.0
 
