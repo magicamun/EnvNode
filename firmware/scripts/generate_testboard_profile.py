@@ -20,9 +20,13 @@ ROOT = Path(__file__).resolve().parents[2]
 # One maintained hardware record supplies runtime, provisioning, test data and image.
 PROFILE_RECORDS = [json.loads(p.read_text()) for p in sorted((ROOT/'firmware/hardware-profiles').glob('*.json'))]
 PROFILES = [r['testGeneration'] for r in PROFILE_RECORDS if r['testing'] is not None]
-# Preserve the original built-in/catalog order and immutable v1 assets.
-_LEGACY_ORDER = ['Weather','Mini','Weather03','Mini09','Mini010','Weather04']
-PROFILES.sort(key=lambda p: _LEGACY_ORDER.index(p['symbol']) if p['symbol'] in _LEGACY_ORDER else len(_LEGACY_ORDER))
+# v1 testers have fixed measurement policies for these exact revisions only.
+V1_IDS = (
+    'weather-0.2-pcb0.2.1', 'mini-0.8-pcb0.8.1', 'weather-0.3-pcb0.3.0',
+    'mini-0.9-pcb0.9.0', 'mini-0.10-pcb0.10.0', 'weather-0.4-pcb0.4',
+)
+V1_CATALOG_SHA256 = '5fca282cb4ed1ffc7e76dadb54b42de3219713005eb7add6ab424482f3c89bb9'
+PROFILES.sort(key=lambda p: V1_IDS.index(p['id']) if p['id'] in V1_IDS else len(V1_IDS))
 
 def cbor(value):
     def head(major,n):
@@ -289,8 +293,7 @@ def generate():
     boards = ', '.join(f'&{p["symbol"]}Board' for p in local)
     outputs['firmware/src/testboard/testing/LocalBoards.inc'] = (
         header + includes + 'static const BoardDefinition* const boards[] = {' + boards + '};\n')
-    catalog = []
-    remote = []
+    catalogs = {1: [], 2: []}
     if not 1 <= len(PROFILES) <= 8:
         raise ValueError('Remote catalog capacity exceeded')
     for profile in PROFILES:
@@ -305,30 +308,30 @@ def generate():
         published_svg = svg.replace('</svg>', '<!-- EnvNode: see LICENSE.txt in this directory (LicenseRef-EnvNode-Use-and-Redistribution-1.0). --></svg>')
         published_svg = '\n'.join(line.rstrip() for line in published_svg.splitlines())+'\n'
         image = hashlib.sha256(published_svg.encode()).hexdigest()+'.svg'
-        binary = wire_profile(definition,image)
-        digest = hashlib.sha256(binary).hexdigest()
-        filename = definition['id']+'.'+digest+'.cbor'
-        prefix = 'docs/site/assets/testboard/v1/'
-        outputs[prefix+image] = published_svg
-        outputs[prefix+filename] = binary
-        catalog.append([definition['id'],definition['name'],definition['identityRevision'],definition['pcbRevision'],filename,len(binary),digest])
-        binary = wire_profile(definition, image, plan)
-        digest = hashlib.sha256(binary).hexdigest()
-        filename = definition['id']+'.'+digest+'.cbor'
-        prefix = 'docs/site/assets/testboard/v2/'
-        outputs[prefix+image] = published_svg
-        outputs[prefix+filename] = binary
-        remote.append(catalog[-1][:4] + [filename, len(binary), digest])
-    outputs[prefix+'catalog.cbor'] = cbor([2, remote])
-    outputs[prefix+'LICENSE.txt'] = (ROOT/'LICENSE').read_text()
+        identity = [definition[k] for k in ('id', 'name', 'identityRevision', 'pcbRevision')]
+        versions = (1, 2) if definition['id'] in V1_IDS else (2,)
+        for version in versions:
+            binary = wire_profile(definition, image, plan if version == 2 else None)
+            digest = hashlib.sha256(binary).hexdigest()
+            filename = definition['id']+'.'+digest+'.cbor'
+            prefix = f'docs/site/assets/testboard/v{version}/'
+            outputs[prefix+image] = published_svg
+            outputs[prefix+filename] = binary
+            catalogs[version].append(identity + [filename, len(binary), digest])
+    # Each entry pins the profile digest, which in turn pins the SVG filename.
+    for version, entries in catalogs.items():
+        data = cbor([version, entries])
+        if version == 1 and hashlib.sha256(data).hexdigest() != V1_CATALOG_SHA256:
+            raise ValueError('Frozen tester v1 catalog changed; keep the six historical profiles intact')
+        prefix = f'docs/site/assets/testboard/v{version}/'
+        outputs[prefix+'catalog.cbor'] = data
+        outputs[prefix+'LICENSE.txt'] = (ROOT/'LICENSE').read_text()
     assets += 'struct BoardAsset { const char* id; const uint8_t* json; size_t jsonSize; const uint8_t* svg; size_t svgSize; };\nstatic const BoardAsset BoardAssets[] = {\n'
     for profile in local:
         symbol = profile['symbol']
         assets += f'    {{"{profile["id"]}", {symbol}DefinitionJson, sizeof({symbol}DefinitionJson), {symbol}SvgGzip, sizeof({symbol}SvgGzip)}},\n'
     assets += '};\n} }\n'
     outputs['firmware/src/testboard/testing/BoardAssets.h'] = assets
-    outputs['docs/site/assets/testboard/v1/catalog.cbor'] = cbor([1,catalog])
-    outputs['docs/site/assets/testboard/v1/LICENSE.txt'] = (ROOT/'LICENSE').read_text()
     return outputs
 
 if __name__ == '__main__':
