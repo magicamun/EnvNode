@@ -140,7 +140,9 @@
         "name": "ADC1",
         "capabilities": [
           "GpioCapability::AnalogInput",
-          "GpioCapability::SctInput"
+          "GpioCapability::SctInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       },
       {
@@ -148,7 +150,9 @@
         "name": "ADC2",
         "capabilities": [
           "GpioCapability::AnalogInput",
-          "GpioCapability::SctInput"
+          "GpioCapability::SctInput",
+          "GpioCapability::DigitalInput",
+          "GpioCapability::Interrupt"
         ]
       },
       {

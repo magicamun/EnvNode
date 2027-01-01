@@ -118,6 +118,32 @@ void test_port_map_checks_sct_and_b16_for_every_pin_and_capability_byte() {
     }
 }
 
+void test_classic_adc_connectors_preserve_sct_and_only_allow_qualified_digital_inputs() {
+    for (size_t i = 0; i < boardIdentityProfileCount(); ++i) {
+        const auto* record = boardIdentityProfileAt(i);
+        BoardPortMap map;
+        TEST_ASSERT_TRUE(BoardPortMapCodec::decode(record->portMap, record->portMapSize, map));
+        unsigned checked = 0;
+        for (size_t j = 0; j < map.gpioCount; ++j) {
+            const auto& gpio = map.gpios[j];
+            if (gpio.pin != 34 && gpio.pin != 35 && gpio.pin != 36 && gpio.pin != 39) continue;
+            ++checked;
+            const auto caps = static_cast<GpioCapability>(gpio.capabilities);
+            // GPIO-3.11: GPIO36/39 may glitch when the ADC powers up. The
+            // unfiltered RainDetector counter requires only DigitalInput.
+            const bool digital = gpio.pin <= 35 && record->id != BoardProfileId::EnvNodeMainboard;
+            TEST_ASSERT_EQUAL(digital, hasGpioCapabilities(caps, GpioCapability::DigitalInput));
+            TEST_ASSERT_EQUAL(digital, hasGpioCapabilities(caps, GpioCapability::Interrupt));
+            TEST_ASSERT_TRUE(hasGpioCapabilities(caps, GpioCapability::AnalogInput));
+            TEST_ASSERT_EQUAL(gpio.pin <= 35 || record->id == BoardProfileId::EnvNodeWeather,
+                hasGpioCapabilities(caps, GpioCapability::SctInput));
+            TEST_ASSERT_FALSE(hasGpioCapabilities(caps, GpioCapability::DigitalOutput));
+            TEST_ASSERT_FALSE(hasGpioCapabilities(caps, GpioCapability::InternalPullup));
+        }
+        TEST_ASSERT_EQUAL(4, checked);
+    }
+}
+
 void test_all_generated_maps_round_trip_with_original_pin_mappings() {
     for(size_t i=0;i<boardIdentityProfileCount();++i){
         const auto* record=boardIdentityProfileAt(i);BoardPortMap p;
@@ -266,11 +292,20 @@ void test_generation_wraparound_selects_the_newest_committed_bank() {
 }
 void test_runtime_owns_loaded_data_after_decode_buffer_is_released() {
     auto p=mini();p.profileId=42;p.revision={0,77};p.slots[0].aux1=17;
+    // A deployed EEPROM retains its original capabilities until reprovisioned.
     for (size_t i=0; i<p.gpioCount; ++i)
-        if (p.gpios[i].pin == 35) p.gpios[i].capabilities &= ~32;
+        if (p.gpios[i].pin == 35)
+            p.gpios[i].capabilities = static_cast<uint8_t>(GpioCapability::AnalogInput);
     TEST_ASSERT_TRUE(selectCurrentBoardPortMap(p));
     TEST_ASSERT_TRUE(supportsSctPort(34));
     TEST_ASSERT_FALSE(supportsSctPort(35));
+    const auto& capabilities = BoardCapabilities::current();
+    TEST_ASSERT_EQUAL(HardwareResourceValidationResult::Valid, capabilities.validate(
+        HardwareInterfaceKind::GPIO, HardwareResourceAssignment::gpioResource(GpioResource(34)),
+        GpioCapability::DigitalInput | GpioCapability::Interrupt));
+    TEST_ASSERT_EQUAL(HardwareResourceValidationResult::ResourceUnavailable, capabilities.validate(
+        HardwareInterfaceKind::GPIO, HardwareResourceAssignment::gpioResource(GpioResource(35)),
+        GpioCapability::DigitalInput));
     strcpy(p.name,"Overwritten");p.slots[0].aux1=4;
     TEST_ASSERT_EQUAL_STRING("EnvNode Mini",currentBoardProfile().displayName);
     TEST_ASSERT_EQUAL(17,boardModuleSlot(currentBoardProfile(),ModuleSlot::A)->auxGpio1.number);
@@ -437,6 +472,7 @@ int main(int,char**) {
     RUN_TEST(test_port_map_checks_sct_and_b16_for_every_pin_and_capability_byte);
     RUN_TEST(test_board_manufacturing_survives_eeprom_and_boot_with_v3);
     RUN_TEST(test_invalid_board_manufacturing_does_not_write);
+    RUN_TEST(test_classic_adc_connectors_preserve_sct_and_only_allow_qualified_digital_inputs);
     RUN_TEST(test_all_generated_maps_round_trip_with_original_pin_mappings);
     RUN_TEST(test_map_store_preserves_identity_and_unrelated_regions);
     RUN_TEST(test_each_interrupted_bank_write_keeps_previous_map);

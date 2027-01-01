@@ -38,8 +38,8 @@ const BoardGpioCapability Hardware1Gpios[] = {
     {GpioResource(23), "GPIO23", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(32), "GPIO32", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup | GpioCapability::AnalogInput},
     {GpioResource(33), "GPIO33", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup | GpioCapability::AnalogInput},
-    {GpioResource(34), "ADC1", GpioCapability::AnalogInput | GpioCapability::SctInput},
-    {GpioResource(35), "ADC2", GpioCapability::AnalogInput | GpioCapability::SctInput},
+    {GpioResource(34), "ADC1", GpioCapability::AnalogInput | GpioCapability::SctInput | GpioCapability::DigitalInput | GpioCapability::Interrupt},
+    {GpioResource(35), "ADC2", GpioCapability::AnalogInput | GpioCapability::SctInput | GpioCapability::DigitalInput | GpioCapability::Interrupt},
     {GpioResource(36), "ADC3", GpioCapability::AnalogInput | GpioCapability::SctInput},
     {GpioResource(39), "ADC4", GpioCapability::AnalogInput | GpioCapability::SctInput},
 };
@@ -64,8 +64,8 @@ const BoardGpioCapability Hardware2Gpios[] = {
     {GpioResource(27), "GPIO27", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup},
     {GpioResource(32), "GPIO32", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup | GpioCapability::AnalogInput},
     {GpioResource(33), "GPIO33", GpioCapability::DigitalInput | GpioCapability::DigitalOutput | GpioCapability::Interrupt | GpioCapability::InternalPullup | GpioCapability::AnalogInput},
-    {GpioResource(34), "ADC1", GpioCapability::AnalogInput | GpioCapability::SctInput},
-    {GpioResource(35), "ADC2", GpioCapability::AnalogInput | GpioCapability::SctInput},
+    {GpioResource(34), "ADC1", GpioCapability::AnalogInput | GpioCapability::SctInput | GpioCapability::DigitalInput | GpioCapability::Interrupt},
+    {GpioResource(35), "ADC2", GpioCapability::AnalogInput | GpioCapability::SctInput | GpioCapability::DigitalInput | GpioCapability::Interrupt},
     {GpioResource(36), "GPIO36", GpioCapability::AnalogInput},
     {GpioResource(39), "GPIO39", GpioCapability::AnalogInput},
 };
