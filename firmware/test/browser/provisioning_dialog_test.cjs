@@ -5,11 +5,12 @@ class Element {
  addEventListener(n,f){(this.listeners[n]??=[]).push(f);}
  async fire(n){const e={defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};for(const f of this.listeners[n]||[])await f(e);return e;}
  appendChild(o){this.children.push(o);} get options(){return this.children;}
- set textContent(v){this.text=v;this.children=[];this.value='';}get textContent(){return this.text||'';}
+ set textContent(v){this.text=v;this.children=[];if(this.tagName==='select')this.value='';}get textContent(){return this.text||'';}
  removeAttribute(n){delete this[n];}reportValidity(){return !!items['remote-profile-confirm'].checked;}
 }
 const items={};
 for(const id of ['provision-module-template','provision-result','provision-snapshot-token','provision-read','provision-adopt','provision-current-status','provision-current-target','provision-current-fields','provision-comparison','remote-profile-slot','remote-profile-batch','remote-profile-date','provision-details','remote-profile-form','remote-profile-key','provision-hardware-kind','remote-profile-image','remote-profile-confirm','remote-profile-submit','remote-profile-entry','remote-profile-data','remote-module-fields','remote-profile-serial','remote-profile-minimum','provision-board-key','remote-profile-status'])items[id]=new Element();
+items['remote-profile-key'].tagName='select';
 const root=new Element();root.dataset.de='1';root.querySelector=s=>items[s.slice(1)];
 const doc={readyState:'complete',html:'',getElementById:()=>root,createElement:()=>new Element(),open(){},write(s){this.html=s;},close(){}};
 for(const [key,name,kind,revision] of [['board:2:0.9','EnvNode Mini',0,'0.9'],['board:1:0.4','EnvNode Weather',0,'0.4'],['module:duo-relay-0.3','EnvNode DuoRelay',1,'0.3'],['module:analog-hydro-pressure-0.6','EnvNode AnalogHydroPressure',1,'0.6'],['module:analog-hydro-pressure-0.8','EnvNode AnalogHydroPressure',1,'0.8']]){
@@ -90,9 +91,41 @@ async function settled(){for(let i=0;i<10;i++)await new Promise(r=>setImmediate(
  select.value='module:analog-hydro-pressure-0.8';await select.fire('change');assert.equal(items['provision-module-template'].value,'analog-hydro-pressure-0.8');assert.equal(form.action,'/hardware/module-descriptor/write');
  select.value='module:duo-relay-0.3';await select.fire('change');assert.equal(items['provision-module-template'].value,'duo-relay-0.3');assert.equal(form.action,'/hardware/module-descriptor/write');assert.equal(items['remote-profile-serial'].maxLength,64);
  items['remote-profile-slot'].value='B';confirm.checked=true;await items['remote-profile-slot'].fire('change');await settled();assert.equal(confirm.checked,false);assert.equal(items['provision-snapshot-token'].value,'B:module');assert.ok(calls.includes('/hardware/eeprom?kind=module&slot=B'));
- root.provisioning.online([{key:'duo|123',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:'assets/images/duorelay-assembly/top.png'}]);assert.equal(select.options.length,4);assert.equal(select.value,'duo|123');assert.equal(confirm.checked,false);
+ const duoOnline={key:'duo|123',name:'EnvNode DuoRelay',kind:1,revision:[0,3],minimum:[0,5,0],image:'assets/images/duorelay-assembly/top.png'};
+ confirm.checked=true;
+ root.provisioning.online([duoOnline]);await settled();
+ assert.equal(select.options.length,5);
+ assert.equal(select.value,'module:duo-relay-0.3');
+ assert.equal(confirm.checked,false);
+ assert.equal(form.action,'/hardware/module-descriptor/write');
+ assert.equal(items['provision-module-template'].value,'duo-relay-0.3');
+ const label=key=>select.options.find(o=>o.value===key).textContent;
+ assert.ok(label(select.value).endsWith('eingebaut'));
+ assert.ok(label(duoOnline.key).endsWith('online'));
+ select.value=duoOnline.key;await select.fire('change');await settled();
+ assert.equal(form.action,'/hardware/profile/write');
+ assert.equal(items['provision-module-template'].value,'');
+ confirm.checked=true;
+ root.provisioning.online([duoOnline]);await settled();
+ assert.equal(select.value,duoOnline.key);
+ assert.equal(confirm.checked,false);
+ const replacement={...duoOnline,key:'duo|456'};
+ confirm.checked=true;
+ root.provisioning.online([replacement]);await settled();
+ assert.equal(select.value,'');
+ assert.equal(confirm.checked,false);
+ assert.equal(items['remote-profile-submit'].disabled,true);
+ assert.equal(root.provisioning.canWrite(),false);
+ select.value=replacement.key;await select.fire('change');await settled();
+ root.provisioning.online([]);await settled();
+ assert.equal(select.value,'');
+ assert.equal(items['remote-profile-submit'].disabled,true);
+ select.value='module:duo-relay-0.3';await select.fire('change');await settled();
+ assert.equal(form.action,'/hardware/module-descriptor/write');
+ root.provisioning.online([replacement]);await settled();
+ select.value=replacement.key;await select.fire('change');await settled();
  confirm.checked=true;assert.equal((await form.fire('submit')).defaultPrevented,true);root.dataset.remoteReady='1';confirm.checked=true;assert.equal((await form.fire('submit')).defaultPrevented,false);
  unavailable=true;await items['provision-read'].fire('click');await settled();assert.equal(items['provision-snapshot-token'].value,'');assert.equal(items['provision-adopt'].disabled,true);assert.equal(items['remote-profile-submit'].disabled,true);assert.equal(confirm.checked,false);
  assert.ok(items['provision-current-status'].textContent.includes('Lesen fehlgeschlagen'));
- console.log('PASS shared dialog: EEPROM display, explicit adoption, before/after comparison, stale-write refusal, reconfirmation, board/module/slot binding, offline failure and online deduplication');
+ console.log('PASS shared dialog: EEPROM display, explicit adoption, before/after comparison, stale-write refusal, reconfirmation, board/module/slot binding, offline failure, board precedence and explicit module source selection');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -101,10 +101,8 @@
       const [major, minor] = entry.minimum;
       return (major > 0 || minor >= 10) && !builtInBoards.has(signature(entry));
     }
-    const entries = () => {
-      const remoteModules = new Set(online.filter(e => e.kind).map(signature));
-      return local.filter(e => !e.kind || !remoteModules.has(signature(e))).concat(online);
-    };
+    // Board precedence is handled by compatible(). Module sources stay selectable.
+    const entries = () => local.concat(online);
     function manufacturingChanged() {
       confirmation.checked = false; comparison();
       const entry = entries().find(e => e.key === select.value);
@@ -132,9 +130,9 @@
       form.action = entry && entry.local ? (entry.kind ? '/hardware/module-descriptor/write' : '/hardware/board-identity/write') : '/hardware/profile/write';
       readSnapshot(); comparison();
     }
-    function render(previous) {
-      if (!previous || !previous.key) previous = entries().find(e => e.key === select.value);
-      const key = previous && signature(previous);
+    function render() {
+      // Online keys include the content digest. Never substitute a different payload.
+      const key = select.value;
       select.textContent = '';
       const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = de ? 'Profil auswählen' : 'Select profile'; select.appendChild(placeholder);
       const profiles = entries().filter(e => e.kind === Number(kind.value));
@@ -142,7 +140,7 @@
       for (const entry of profiles) {
         const option = document.createElement('option'); option.value = entry.key;
         option.textContent = entry.name + ' ' + entry.revision.join('.') + ' · ' + (entry.local ? (de ? 'eingebaut' : 'built-in') : 'online');
-        select.appendChild(option); if (signature(entry) === key) select.value = entry.key;
+        select.appendChild(option); if (entry.key === key) select.value = entry.key;
       }
       selected();
     }
@@ -163,7 +161,7 @@
       } catch (error) { confirmation.checked=false;find('provision-result').textContent=(de?'Schreibergebnis unklar. EEPROM erneut lesen: ':'Write result unknown. Read EEPROM again: ')+error.message;token.value=''; }
       finally { submit.disabled = !canWrite(); }
     });
-    root.provisioning = {canWrite, changed, invalidate() { token.value='';confirmation.checked=false;submit.disabled=true; }, report(message) { find('provision-result').textContent = message; }, online(values) { const previous = entries().find(e => e.key === select.value); online = values.filter(compatible); render(previous); }};
+    root.provisioning = {canWrite, changed, invalidate() { token.value='';confirmation.checked=false;submit.disabled=true; }, report(message) { find('provision-result').textContent = message; }, online(values) { online = values.filter(compatible); render(); }};
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();
