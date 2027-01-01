@@ -48,7 +48,8 @@ void TimeService::loop() {
         return;
     }
 
-    if (isTimeValid()) {
+    // COMPLETED is consumed on read. Latch it for this synchronization session.
+    if (esp_sntp_get_sync_status() == SNTP_SYNC_STATUS_COMPLETED && clockValid()) {
         synchronized_ = true;
         logger_.info("Time synchronized successfully");
         logger_.debugf("UTC timestamp: %s", iso8601Utc().c_str());
@@ -100,11 +101,12 @@ void TimeService::startSynchronization() {
     esp_sntp_setservername(0, ntpServer1);
     esp_sntp_setservername(1, ntpServer2);
     esp_sntp_setservername(2, nullptr);
+    esp_sntp_set_sync_status(SNTP_SYNC_STATUS_RESET);
     esp_sntp_init();
     syncStarted_ = true;
 }
 
-bool TimeService::isTimeValid() const {
+bool TimeService::clockValid() const {
     time_t t = now();
     return t > 1609459200; // 2021-01-01 UTC
 }

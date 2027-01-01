@@ -12,6 +12,8 @@ public:
     virtual void begin() = 0;
     virtual void loop() = 0;
     virtual bool synchronized() const = 0;
+    // A plausible clock can survive a warm reset before the first SNTP reply.
+    virtual bool clockValid() const { return synchronized(); }
     virtual time_t now() const = 0;
     virtual bool localCivilTime(tm& localTime) const = 0;
     virtual String iso8601Utc() const = 0;

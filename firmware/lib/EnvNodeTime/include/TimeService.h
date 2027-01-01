@@ -15,6 +15,7 @@ public:
 
     bool applyTimezone();
     void begin() override;
+    bool clockValid() const override;
     void loop() override;
     bool synchronized() const override;
     time_t now() const override;
@@ -26,7 +27,6 @@ public:
 
 private:
     void startSynchronization();
-    bool isTimeValid() const;
     bool timezoneReady_ = false;
     String formatIso8601(time_t timestamp, bool local) const;
 

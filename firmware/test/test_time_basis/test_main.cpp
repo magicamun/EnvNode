@@ -39,7 +39,19 @@ void test_no_sntp_before_wifi_and_defaults_are_preserved(){
     TEST_ASSERT_EQUAL_STRING("time.cloudflare.com",nativeSntp().servers[1].c_str());
     TEST_ASSERT_TRUE(nativeSntp().servers[2].empty());
     TEST_ASSERT_EQUAL_STRING("CET-1CEST,M3.5.0/2,M10.5.0/3",getenv("TZ"));
-    service.loop();TEST_ASSERT_TRUE(service.synchronized());service.loop();TEST_ASSERT_EQUAL(1,nativeSntp().starts);
+    service.loop();
+    TEST_ASSERT_TRUE(service.clockValid());
+    TEST_ASSERT_FALSE(service.synchronized());
+    nativeSntp().status = SNTP_SYNC_STATUS_IN_PROGRESS;
+    service.loop();
+    TEST_ASSERT_FALSE(service.synchronized());
+    nativeSntp().status = SNTP_SYNC_STATUS_COMPLETED;
+    service.loop();
+    TEST_ASSERT_TRUE(service.synchronized());
+    TEST_ASSERT_EQUAL(SNTP_SYNC_STATUS_RESET, nativeSntp().status);
+    service.loop();
+    TEST_ASSERT_TRUE(service.synchronized());
+    TEST_ASSERT_EQUAL(1,nativeSntp().starts);
 }
 void test_warm_boot_uses_relative_logs_until_timezone_then_local_time_without_wifi() {
     struct Clock : IMonotonicClock { uint32_t nowMs() const override { return 123; } } clock;
@@ -68,7 +80,13 @@ void test_custom_settings_restart_existing_sntp_in_order(){
     TEST_ASSERT_EQUAL_STRING("ntp-one.local",nativeSntp().servers[0].c_str());
     TEST_ASSERT_EQUAL_STRING("ntp-two.local",nativeSntp().servers[1].c_str());
     TEST_ASSERT_EQUAL_STRING("UTC0",getenv("TZ"));
+    nativeSntp().status = SNTP_SYNC_STATUS_COMPLETED;
+    service.loop();
+    TEST_ASSERT_TRUE(service.synchronized());
+    nativeSntp().status = SNTP_SYNC_STATUS_COMPLETED;
     service.begin();TEST_ASSERT_FALSE(service.synchronized());service.loop();TEST_ASSERT_EQUAL(2,nativeSntp().starts);
+    service.loop();
+    TEST_ASSERT_FALSE(service.synchronized());
 }
 void test_iso_local_offsets_follow_timezone_for_fixed_timestamp(){
     Logger logger;WiFi wifi;Settings settings;TimeService service(logger,settings,wifi);
