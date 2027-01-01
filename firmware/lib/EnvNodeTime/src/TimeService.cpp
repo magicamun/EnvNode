@@ -19,7 +19,17 @@ TimeService::TimeService(ILogger& logger, ITimeConfiguration& configurationServi
     , wifiService_(wifiService) {
 }
 
+bool TimeService::applyTimezone() {
+    const auto& zone = configurationService_.getTimeConfiguration().timezone;
+    timezoneReady_ = setenv("TZ", zone.isEmpty() ? DefaultTimezone : zone.c_str(), 1) == 0;
+    if (timezoneReady_) tzset();
+    else logger_.error("Unable to set local timezone");
+    return timezoneReady_;
+}
+
 void TimeService::begin() {
+    // EnvNode applies the zone earlier, before hardware startup logs.
+    if (!timezoneReady_ || syncStarted_) applyTimezone();
     syncStarted_ = false;
     synchronized_ = false;
 }
@@ -77,7 +87,6 @@ uint32_t TimeService::epoch() const {
 
 void TimeService::startSynchronization() {
     const TimeConfiguration& cfg = configurationService_.getTimeConfiguration();
-    const char* timezone = cfg.timezone.isEmpty() ? DefaultTimezone : cfg.timezone.c_str();
     const char* ntpServer1 = cfg.ntpServer1.isEmpty() ? DefaultNtpServer1 : cfg.ntpServer1.c_str();
     const char* ntpServer2 = cfg.ntpServer2.isEmpty() ? DefaultNtpServer2 : cfg.ntpServer2.c_str();
 
@@ -92,9 +101,6 @@ void TimeService::startSynchronization() {
     esp_sntp_setservername(1, ntpServer2);
     esp_sntp_setservername(2, nullptr);
     esp_sntp_init();
-
-    setenv("TZ", timezone, 1);
-    tzset();
     syncStarted_ = true;
 }
 

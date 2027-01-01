@@ -1,6 +1,7 @@
 // EnvNode: see repository LICENSE.
 #include <unity.h>
 #include "TimeService.h"
+#include "SystemLogTimeProvider.h"
 #include "LocaleFormatter.h"
 #include "esp_sntp.h"
 #include <cstdlib>
@@ -40,6 +41,24 @@ void test_no_sntp_before_wifi_and_defaults_are_preserved(){
     TEST_ASSERT_EQUAL_STRING("CET-1CEST,M3.5.0/2,M10.5.0/3",getenv("TZ"));
     service.loop();TEST_ASSERT_TRUE(service.synchronized());service.loop();TEST_ASSERT_EQUAL(1,nativeSntp().starts);
 }
+void test_warm_boot_uses_relative_logs_until_timezone_then_local_time_without_wifi() {
+    struct Clock : IMonotonicClock { uint32_t nowMs() const override { return 123; } } clock;
+    SystemLogTimeProvider logs(clock);
+    int64_t epoch = 0;
+    TEST_ASSERT_FALSE(logs.wallClockEpochSeconds(epoch));
+    TEST_ASSERT_EQUAL(123, logs.monotonicMs());
+    Logger logger; WiFi wifi; Settings settings;
+    setenv("TZ","UTC0",1); tzset();
+    TimeService service(logger,settings,wifi);
+    logs.setTimezoneReady(service.applyTimezone());
+    TEST_ASSERT_TRUE(logs.wallClockEpochSeconds(epoch));
+    TEST_ASSERT_EQUAL_STRING("2026-01-01T01:00:00+01:00", service.iso8601Local(1767225600).c_str());
+    TEST_ASSERT_EQUAL_STRING("2026-07-01T02:00:00+02:00", service.iso8601Local(1782864000).c_str());
+    service.begin();
+    service.loop();
+    TEST_ASSERT_EQUAL(0, nativeSntp().starts);
+    TEST_ASSERT_FALSE(service.synchronized());
+}
 void test_custom_settings_restart_existing_sntp_in_order(){
     Logger logger;WiFi wifi;wifi.online=true;Settings settings;
     settings.time={"UTC0","ntp-one.local","ntp-two.local"};nativeSntp().enabled=true;
@@ -72,4 +91,4 @@ void test_locale_formatting_and_live_locale_changes(){
     time.tm_hour=0;TEST_ASSERT_EQUAL_STRING("12:04:05 AM",formatter.formatTime(time).c_str());
     TEST_ASSERT_EQUAL_STRING("1.250000",formatter.formatNumber(1.25,9).c_str());
 }
-int main(){UNITY_BEGIN();RUN_TEST(test_no_sntp_before_wifi_and_defaults_are_preserved);RUN_TEST(test_custom_settings_restart_existing_sntp_in_order);RUN_TEST(test_iso_local_offsets_follow_timezone_for_fixed_timestamp);RUN_TEST(test_locale_formatting_and_live_locale_changes);return UNITY_END();}
+int main(){UNITY_BEGIN();RUN_TEST(test_warm_boot_uses_relative_logs_until_timezone_then_local_time_without_wifi);RUN_TEST(test_no_sntp_before_wifi_and_defaults_are_preserved);RUN_TEST(test_custom_settings_restart_existing_sntp_in_order);RUN_TEST(test_iso_local_offsets_follow_timezone_for_fixed_timestamp);RUN_TEST(test_locale_formatting_and_live_locale_changes);return UNITY_END();}

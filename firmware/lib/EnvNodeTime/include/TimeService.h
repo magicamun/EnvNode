@@ -13,6 +13,7 @@ class TimeService : public ITimeService {
 public:
     TimeService(ILogger& logger, ITimeConfiguration& configurationService, IWiFiService& wifiService);
 
+    bool applyTimezone();
     void begin() override;
     void loop() override;
     bool synchronized() const override;
@@ -26,6 +27,7 @@ public:
 private:
     void startSynchronization();
     bool isTimeValid() const;
+    bool timezoneReady_ = false;
     String formatIso8601(time_t timestamp, bool local) const;
 
     ILogger& logger_;

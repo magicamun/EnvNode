@@ -224,6 +224,7 @@ void setupEnvNodeFirmware() {
     if (identityResolution.source == BoardIdentitySource::Provisioning) {
         logger.warn("Board provisioning required at /hardware. Normal runtime disabled until restart.");
         configurationService.loadConfiguration();
+        logTimeProvider.setTimezoneReady(timeService.applyTimezone());
         wifiService.begin();
         webService.begin();
         provisioningStarted = true;
@@ -274,6 +275,7 @@ void setupEnvNodeFirmware() {
     configurationService.setModuleHardwareResolver(moduleOccupancy);
     actuatorRuntime.setModuleHardwareResolver(moduleOccupancy);
     configurationService.loadConfiguration();
+    logTimeProvider.setTimezoneReady(timeService.applyTimezone());
     valueRuntime.begin();
     const Configuration& configuration = configurationService.getConfiguration();
     moduleActuatorComposer.compose(

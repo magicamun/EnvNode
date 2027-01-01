@@ -18,6 +18,7 @@ uint32_t SystemLogTimeProvider::monotonicMs() const {
 }
 
 bool SystemLogTimeProvider::wallClockEpochSeconds(int64_t& epochSeconds) const {
+    if (!timezoneReady_) return false;
     const time_t now = time(nullptr);
     if (static_cast<int64_t>(now) <= MinimumValidEpochSeconds) return false;
     epochSeconds = static_cast<int64_t>(now);
